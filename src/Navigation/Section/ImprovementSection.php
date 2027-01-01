@@ -65,7 +65,7 @@ final class ImprovementSection extends AbstractSection
 
     public static function todoSources(): array
     {
-        return ['nonconformity', 'objective'];
+        return ['nonconformity', 'nonconformity_action', 'effectiveness_review', 'objective'];
     }
 
     public static function pages(): array

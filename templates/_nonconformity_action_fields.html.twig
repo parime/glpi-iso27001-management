@@ -1,0 +1,58 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2060 : champs d'une action de non-conformité, communs à l'ajout (onglet) et à la modification (page). #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="row g-2">
+   <div class="col-md-4">
+      <label class="form-label" for="grc-nc-action-type">{{ __('Type', 'grcmanager') }}</label>
+      <select class="form-select" id="grc-nc-action-type" name="action_type" aria-describedby="grc-nc-action-type-hint">
+         {% for key, label in action_types %}<option value="{{ key }}"{{ key == values.action_type ? ' selected' }}>{{ label }}</option>{% endfor %}
+      </select>
+      <div class="form-hint" id="grc-nc-action-type-hint">{{ __('Correction: repairs the problem. Corrective action: removes its cause.', 'grcmanager') }}</div>
+   </div>
+   <div class="col-md-8">
+      <label class="form-label required" for="grc-nc-action-description">{{ __('What must be done', 'grcmanager') }}</label>
+      <textarea class="form-control" id="grc-nc-action-description" name="description" rows="2" required>{{ values.description }}</textarea>
+   </div>
+   <div class="col-md-4">
+      {{ fields.dropdownField('User', 'users_id', values.users_id, __('Owner', 'grcmanager'), {
+         'right': 'all', 'entity': entities_id, 'full_width': true, 'is_horizontal': false,
+      }) }}
+   </div>
+   <div class="col-md-4">
+      <label class="form-label" for="grc-nc-action-due">{{ __('Due date', 'grcmanager') }}</label>
+      <input type="date" class="form-control" id="grc-nc-action-due" name="due_date" value="{{ values.due_date }}">
+   </div>
+   <div class="col-md-4">
+      <label class="form-label" for="grc-nc-action-status">{{ __('Status', 'grcmanager') }}</label>
+      <select class="form-select" id="grc-nc-action-status" name="action_status">
+         {% for key, label in statuses %}<option value="{{ key }}"{{ key == values.action_status ? ' selected' }}>{{ label }}</option>{% endfor %}
+      </select>
+   </div>
+   <div class="col-md-6">
+      <label class="form-label" for="grc-nc-action-document">{{ __('Evidence: a document of this non-conformity', 'grcmanager') }}</label>
+      <select class="form-select" id="grc-nc-action-document" name="documents_id">
+         <option value="0">{{ __('None', 'grcmanager') }}</option>
+         {% if values.documents_id > 0 and documents[values.documents_id] is not defined %}
+            <option value="{{ values.documents_id }}" selected>{{ __('Current document, not visible to you', 'grcmanager') }}</option>
+         {% endif %}
+         {% for key, label in documents %}<option value="{{ key }}"{{ key == values.documents_id ? ' selected' }}>{{ label }}</option>{% endfor %}
+      </select>
+   </div>
+   <div class="col-md-6">
+      <label class="form-label" for="grc-nc-action-file">{{ __('or send a new file', 'grcmanager') }}</label>
+      <input type="file" class="form-control" id="grc-nc-action-file" name="evidence_file">
+   </div>
+</div>

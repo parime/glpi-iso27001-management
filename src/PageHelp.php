@@ -803,8 +803,8 @@ class PageHelp
                     'grcmanager'
                 ),
                 'expected'  => __(
-                    'Analyse the cause, describe the corrective action, assign an owner and a due date, then check '
-                        . 'its effectiveness before closing.',
+                    'Analyse the cause, then list the actions in the Actions tab, each with an owner and a due date. '
+                        . 'Once they are done, check in the same tab that the problem has not come back.',
                     'grcmanager'
                 ),
                 // Issue #1567 : articles communs aux normes de systèmes de management sans ISO 27001.

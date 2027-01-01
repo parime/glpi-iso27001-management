@@ -505,6 +505,8 @@ class ManagementReviewDossier extends CommonGLPI
                 'status'                    => 'verified',
                 'closure_verification_date' => ['>=', $start],
             ], [['closure_verification_date' => ['<=', $end]]], $scope)),
+            // Issue #2060 : vérifications qui ont jugé les actions non efficaces.
+            'ineffective' => EffectivenessReview::countIneffective($start, $end),
             'open'     => (int) self::card('openNonconformitiesCount')['number'],
             'overdue'  => (int) self::card('overdueCapaCount')['number'],
             'trend'    => self::trendFromSnapshots(1, $start, $end),

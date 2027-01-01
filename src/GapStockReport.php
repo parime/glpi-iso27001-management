@@ -226,7 +226,7 @@ class GapStockReport extends CommonGLPI
         }
         $statuses = Nonconformity::getStatuses();
         $rows = [];
-        foreach (
+        $found = iterator_to_array(
             $DB->request([
                 'SELECT'    => array_merge([
                     "$table.id", "$table.title", "$table.finding_type", "$table.severity", "$table.status",
@@ -238,8 +238,12 @@ class GapStockReport extends CommonGLPI
                 'LEFT JOIN' => [$audits => ['FKEY' => [$table => 'plugin_grcmanager_audits_id', $audits => 'id']]],
                 'WHERE'     => $where,
                 'ORDER'     => "$table.id ASC",
-            ]) as $row
-        ) {
+            ]),
+            false
+        );
+        // Issue #2060 : vérifications qui ont jugé les actions non efficaces, lues ensemble.
+        $ineffective = EffectivenessReview::ineffectiveDates(array_column($found, 'id'));
+        foreach ($found as $row) {
             $status = (string) $row['status'];
             $closed = null;
             if (in_array($status, Nonconformity::CLOSED_STATUSES, true)) {
@@ -263,6 +267,7 @@ class GapStockReport extends CommonGLPI
                 'due'         => $row['due_date'] ?: null,
                 'closed'      => $closed,
                 'verified'    => $status === 'verified' || !empty($row['closure_verification_date']),
+                'ineffective' => $ineffective[(int) $row['id']] ?? [],
                 'url'         => Nonconformity::getFormURLWithID((int) $row['id']),
             ];
         }
@@ -514,6 +519,7 @@ class GapStockReport extends CommonGLPI
             __('Opened on', 'grcmanager'), __('Due date', 'grcmanager'), __('Closed on', 'grcmanager'),
             __('Age (days)', 'grcmanager'), __('Days overdue', 'grcmanager'),
             __('Effectiveness verified', 'grcmanager'),
+            __('Checks that found the actions not effective', 'grcmanager'),
         ]];
         $rows = self::rows($filters, $today);
         $linked = (new LinkedItems())->load(User::class, array_column($rows, 'users_id'));
@@ -530,6 +536,11 @@ class GapStockReport extends CommonGLPI
                 (string) ($row['due'] ?? ''), (string) ($row['closed'] ?? ''),
                 (string) Rules::days((string) $row['created'], $end), (string) $row['overdue_days'],
                 $row['kind'] === Rules::KIND_REVIEW_ACTION ? '' : ($row['verified'] ? __('Yes') : __('No')),
+                $row['kind'] === Rules::KIND_REVIEW_ACTION ? '' : (string) Rules::countWithin(
+                    $row['ineffective'],
+                    $periodStart,
+                    min(Rules::lastDay($filters['to']), $today)
+                ),
             ]);
         }
 

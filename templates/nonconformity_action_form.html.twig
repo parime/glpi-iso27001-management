@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2060 : modification d'une action de non-conformité. Voir front/nonconformityaction.form.php. #}
+<div class="container-fluid grcmanager-audits" style="max-width: 1100px;">
+   <p class="mb-2"><a href="{{ back_url }}" class="text-decoration-underline"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ finding_title }}</a></p>
+   <form method="post" action="{{ action_url }}" enctype="multipart/form-data" class="card" id="grc-nc-action-edit">
+      <div class="card-header"><h2 class="card-title h3"><i class="ti ti-pencil me-2" aria-hidden="true"></i>{{ __('Edit the action', 'grcmanager') }}</h2></div>
+      <div class="card-body">
+         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+         <input type="hidden" name="id" value="{{ values.id }}">
+         {{ include('@grcmanager/_nonconformity_action_fields.html.twig') }}
+      </div>
+      <div class="card-footer d-flex flex-wrap gap-2">
+         <button type="submit" name="save_action" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save') }}</button>
+         <a href="{{ back_url }}" class="btn btn-outline-secondary">{{ __('Cancel', 'grcmanager') }}</a>
+      </div>
+   </form>
+</div>

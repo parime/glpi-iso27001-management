@@ -106,6 +106,16 @@ final class GapStockRules
         return self::days((string) $row['due'], $today);
     }
 
+    /**
+     * Nombre de dates comprises dans la période, bornes incluses.
+     *
+     * @param list<string> $dates
+     */
+    public static function countWithin(array $dates, string $start, string $end): int
+    {
+        return count(array_filter($dates, static fn (string $date): bool => $date >= $start && $date <= $end));
+    }
+
     public static function ageBucket(int $days): string
     {
         foreach (self::AGE_BUCKETS as $bucket => $max) {
@@ -193,10 +203,13 @@ final class GapStockRules
         $verified = 0;
         $toVerify = 0;
         $openedInPeriod = 0;
+        $ineffective = 0;
         foreach ($rows as $row) {
             if ($row['created'] >= $periodStart && $row['created'] <= $periodEnd) {
                 $openedInPeriod++;
             }
+            // Issue #2060 : actions jugées non efficaces dans la période, même si la fiche est close depuis.
+            $ineffective += self::countWithin($row['ineffective'] ?? [], $periodStart, $periodEnd);
             if ($row['closed'] === null) {
                 $overdue = self::overdueDays($row, $today) > 0 ? 1 : 0;
                 $open['total']++;
@@ -238,6 +251,7 @@ final class GapStockRules
             'median_closure'   => $count > 0 ? $closedDays[intdiv($count, 2)] : null,
             'verified'         => $verified,
             'to_verify'        => $toVerify,
+            'ineffective'      => $ineffective,
             'verified_rate'    => $verified + $toVerify > 0
                 ? (int) round(100 * $verified / ($verified + $toVerify)) : null,
             'trend'            => self::trend($rows, $from, $to, $today),

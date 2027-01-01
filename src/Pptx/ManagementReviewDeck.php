@@ -289,6 +289,16 @@ final class ManagementReviewDeck
                 __('%d overdue corrective action(s)', 'grcmanager'),
                 (int) $sections['nonconformities']['overdue']
             );
+            $ineffective = (int) ($sections['nonconformities']['ineffective'] ?? 0);
+            $notes[] = sprintf(
+                _n(
+                    '%d check found the actions not effective',
+                    '%d checks found the actions not effective',
+                    $ineffective,
+                    'grcmanager'
+                ),
+                $ineffective
+            );
         }
         $risks = $sections['risks'] ?? null;
         if (is_array($risks) && RiskTreatmentAction::canView()) {

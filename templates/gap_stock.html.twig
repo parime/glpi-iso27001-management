@@ -124,6 +124,7 @@
       {{ _self.kpi('grc-gap-mean', 'ti ti-clock-check', 'info', s.mean_closure is null ? '-' : __('%d days', 'grcmanager')|format(s.mean_closure), __('Mean time to close', 'grcmanager'), __('%1$d closed in the period, median: %2$s', 'grcmanager')|format(s.closed_in_period, s.median_closure is null ? '-' : __('%d days', 'grcmanager')|format(s.median_closure))) }}
       {% set vcolor = s.verified_rate is null ? 'secondary' : (s.verified_rate >= 90 ? 'success' : (s.verified_rate >= 60 ? 'warning' : 'danger')) %}
       {{ _self.kpi('grc-gap-verified', 'ti ti-rosette-discount-check', vcolor, s.verified_rate is null ? '-' : s.verified_rate ~ ' %', __('Effectiveness verified', 'grcmanager'), __('Closed in the period: %1$d verified, %2$d to verify', 'grcmanager')|format(s.verified, s.to_verify)) }}
+      {{ _self.kpi('grc-gap-ineffective', 'ti ti-rotate-clockwise-2', s.ineffective > 0 ? 'warning' : 'success', s.ineffective, __('Actions not effective', 'grcmanager'), __('Checks of the period: the non-conformity was treated again', 'grcmanager')) }}
    </div>
 
    <div class="row row-cards mb-3">

@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Audit\BodyResponseRules;
 use GlpiPlugin\Grcmanager\Services\Audit\CertificationAuditRules;
 use GlpiPlugin\Grcmanager\Services\Capa\CapaRequirementService;
 use GlpiPlugin\Grcmanager\Services\Capa\CveCapaRules;
+use GlpiPlugin\Grcmanager\Services\Capa\EffectivenessRules;
 use GlpiPlugin\Grcmanager\Services\Capa\GapStockRules;
 use GlpiPlugin\Grcmanager\Services\Capa\OverdueCapaService;
 use GlpiPlugin\Grcmanager\Services\Cve\InventoryCveMatcher;
@@ -175,7 +176,7 @@ class Nonconformity extends NonconformityBase
     {
         $input = $this->assignEntity($input, true);
 
-        return $input === false ? false : $this->validateAndNormalize($input);
+        return $input === false ? false : $this->validateAndNormalize($input, true);
     }
 
     /**
@@ -186,7 +187,7 @@ class Nonconformity extends NonconformityBase
     {
         $input = $this->assignEntity($input, false);
 
-        return $input === false ? false : $this->validateAndNormalize($input);
+        return $input === false ? false : $this->validateAndNormalize($input, false);
     }
 
     /**
@@ -279,6 +280,8 @@ class Nonconformity extends NonconformityBase
         if ($cgaCheck !== '') {
             CgaAuditEvidence::attachFinding($cgaCheck, $this);
         }
+        // Issue #2060 : chaque texte saisi devient une action suivie.
+        NonconformityAction::followTexts($this, array_keys(EffectivenessRules::SOURCES));
         ChannelNotification::nonconformitySaved($this, null);
     }
 
@@ -286,6 +289,16 @@ class Nonconformity extends NonconformityBase
     public function post_updateItem($history = true)
     {
         parent::post_updateItem($history);
+        // Issue #2060 : l'action qui suit un texte change avec lui ; une fiche rouverte demande une
+        // nouvelle vérification.
+        NonconformityAction::followTexts($this, $this->updates);
+        if (
+            in_array('status', $this->updates, true)
+            && in_array((string) ($this->oldvalues['status'] ?? ''), self::CLOSED_STATUSES, true)
+            && !in_array((string) $this->fields['status'], self::CLOSED_STATUSES, true)
+        ) {
+            EffectivenessReview::supersede((int) $this->getID());
+        }
         if (array_intersect(['finding_type', 'status'], $this->updates) !== []) {
             ChannelNotification::nonconformitySaved($this, [
                 'finding_type' => (string) ($this->oldvalues['finding_type'] ?? $this->fields['finding_type']),
@@ -308,6 +321,9 @@ class Nonconformity extends NonconformityBase
         QrqcBoard::forgetNonconformity((int) $this->getID());
         // Issue #1893 : constat d'un test de résilience (DORA).
         DoraTestLinks::forget($this);
+        // Issue #2060 : actions et vérifications d'efficacité.
+        NonconformityAction::forget((int) $this->getID());
+        EffectivenessReview::forget((int) $this->getID());
     }
 
     /**
@@ -328,7 +344,7 @@ class Nonconformity extends NonconformityBase
      * @param array<string, mixed> $input
      * @return array<string, mixed>|false
      */
-    private function validateAndNormalize(array $input)
+    private function validateAndNormalize(array $input, bool $isNew)
     {
         // Issue #772 : constat d'un audit de certification saisi avec le vocabulaire de l'organisme
         // (NC majeure ou mineure, point sensible, piste de progrès), enregistré sur les deux axes
@@ -362,20 +378,24 @@ class Nonconformity extends NonconformityBase
         $findingType       = (string) (
             $input['finding_type'] ?? ($this->fields['finding_type'] ?? 'nonconformity')
         );
-        $correctiveAction  = trim((string) (
-            $input['corrective_action'] ?? ($this->fields['corrective_action'] ?? '')
-        ));
+        $current = $isNew ? [] : $this->fields;
+        $findingId = (int) ($current['id'] ?? 0);
+        $previous = (string) ($current['status'] ?? '');
+        $values = array_merge($current, $input, ['finding_type' => $findingType]);
 
-        $capaMandatory = CapaRequirementService::isCapaMandatory($findingType);
-
-        if ($capaMandatory && in_array($status, self::CLOSED_STATUSES, true) && $correctiveAction === '') {
-            Session::addMessageAfterRedirect(
-                __('A corrective action is required to close or verify a non-conformity.', 'grcmanager'),
-                false,
-                ERROR
-            );
-
-            return false;
+        if (
+            in_array($status, self::CLOSED_STATUSES, true)
+            && !EffectivenessReview::hasCorrectiveAction($findingId, $values)
+        ) {
+            return self::refuseStatus(self::correctiveActionRequired());
+        }
+        // Issue #2060 : « Vérifiée » demande une vérification d'efficacité concluante, quel que soit le
+        // chemin (formulaire, action massive, API, tableau d'équipe). Une fiche déjà vérifiée le reste.
+        if ($status === 'verified' && $previous !== 'verified') {
+            $error = EffectivenessReview::verifiedError($findingId, $values);
+            if ($error !== '') {
+                return self::refuseStatus($error);
+            }
         }
 
         // Issue #163 : origine incident/CVE, jamais une valeur libre.
@@ -390,11 +410,18 @@ class Nonconformity extends NonconformityBase
             $input['cve_id'] = preg_match('/^CVE-\d{4}-\d{4,}$/', $cve) === 1 ? $cve : '';
         }
 
-        $verificationDate = $input['closure_verification_date']
-            ?? ($this->fields['closure_verification_date'] ?? null);
-
-        if ($status === 'verified' && empty($verificationDate)) {
-            $input['closure_verification_date'] = date('Y-m-d');
+        // Issue #2060 : date donnée par la vérification d'efficacité, jamais saisie ni modifiée en masse ;
+        // une fiche rouverte n'est plus vérifiée.
+        unset($input['closure_verification_date']);
+        $verificationDate = $current['closure_verification_date'] ?? null;
+        if ($status === 'verified' && ($previous !== 'verified' || empty($verificationDate))) {
+            $input['closure_verification_date'] = EffectivenessReview::lastDate($findingId)
+                ?? date('Y-m-d');
+        } elseif (
+            !empty($verificationDate) && in_array($previous, self::CLOSED_STATUSES, true)
+            && !in_array($status, self::CLOSED_STATUSES, true)
+        ) {
+            $input['closure_verification_date'] = null;
         }
 
         // Issue #870 : date de clôture (délai moyen du rapport du stock d'écarts), jamais le statut.
@@ -410,6 +437,20 @@ class Nonconformity extends NonconformityBase
         }
 
         return $input;
+    }
+
+    public static function correctiveActionRequired(): string
+    {
+        return __('A corrective action is required to close or verify a non-conformity.', 'grcmanager');
+    }
+
+    /** Statut refusé : message en haut de la page et sous le champ. */
+    private static function refuseStatus(string $message): false
+    {
+        Session::addMessageAfterRedirect(htmlescape($message), false, ERROR);
+        FormErrors::add('status', $message);
+
+        return false;
     }
 
     public function rawSearchOptions()
@@ -479,6 +520,8 @@ class Nonconformity extends NonconformityBase
             'field'    => 'closure_verification_date',
             'name'     => __('Closure verification date', 'grcmanager'),
             'datatype' => 'date',
+            // Issue #2060 : donnée par la vérification d'efficacité.
+            'massiveaction' => false,
         ];
 
         $tab[] = [
@@ -591,6 +634,9 @@ class Nonconformity extends NonconformityBase
             'datatype' => 'text',
         ];
 
+        // Issue #2060 : actions et vérifications d'efficacité (identifiants 40 à 45).
+        array_push($tab, ...self::actionSearchOptions());
+
         // Issue #536 : périmètre de la non-conformité (entité GLPI) et visibilité dans les
         // sous-entités.
         $tab[] = [
@@ -616,6 +662,48 @@ class Nonconformity extends NonconformityBase
         return $tab;
     }
 
+    /**
+     * Issue #2060 : pour retrouver par exemple les fiches dont une action est en retard, ou dont les
+     * actions ont été jugées non efficaces.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function actionSearchOptions(): array
+    {
+        $actions = NonconformityAction::TABLE;
+        $reviews = EffectivenessReview::TABLE;
+        $child = ['jointype' => 'child'];
+        $common = ['itemtype' => self::class, 'forcegroupby' => true, 'massiveaction' => false];
+        $status = ['datatype' => 'specific', 'searchtype' => ['equals', 'notequals']];
+        $user = static fn (string $table, string $field): array => [
+            'table' => 'glpi_users', 'field' => 'name', 'linkfield' => $field, 'datatype' => 'dropdown',
+            'right' => 'all', 'forcegroupby' => true, 'massiveaction' => false,
+            'joinparams' => ['beforejoin' => ['table' => $table, 'joinparams' => ['jointype' => 'child']]],
+        ];
+
+        return [
+            ['id' => 40, 'name' => __('Action: owner', 'grcmanager')] + $user($actions, 'users_id'),
+            [
+                'id' => 41, 'table' => $actions, 'field' => 'due_date', 'datatype' => 'date',
+                'name' => __('Action: due date', 'grcmanager'), 'joinparams' => $child,
+            ] + $common,
+            [
+                'id' => 42, 'table' => $actions, 'field' => 'action_status', 'joinparams' => $child,
+                'name' => __('Action: status', 'grcmanager'),
+            ] + $status + $common,
+            ['id' => 43, 'name' => __('Effectiveness check: person', 'grcmanager')]
+                + $user($reviews, 'users_id_reviewer'),
+            [
+                'id' => 44, 'table' => $reviews, 'field' => 'planned_date', 'datatype' => 'date',
+                'name' => __('Effectiveness check: planned date', 'grcmanager'), 'joinparams' => $child,
+            ] + $common,
+            [
+                'id' => 45, 'table' => $reviews, 'field' => 'result', 'joinparams' => $child,
+                'name' => __('Effectiveness check: result', 'grcmanager'),
+            ] + $status + $common,
+        ];
+    }
+
     public static function getSpecificValueToDisplay($field, $values, array $options = [])
     {
         if (!is_array($values)) {
@@ -631,6 +719,14 @@ class Nonconformity extends NonconformityBase
 
             case 'status':
                 return self::statusBadge($values[$field] ?? null);
+
+            case 'action_status':
+                return ($values[$field] ?? '') === '' ? '' : RiskTreatmentAction::statusBadge((string) $values[$field]);
+
+            case 'result':
+                $result = EffectivenessReview::results()[(string) ($values[$field] ?? '')] ?? null;
+
+                return $result === null ? '' : Badge::html($result['class'], $result['icon'], $result['label']);
 
             case 'plugin_grcmanager_audits_id':
                 return self::auditLink((int) ($values[$field] ?? 0));
@@ -668,6 +764,16 @@ class Nonconformity extends NonconformityBase
 
             case 'status':
                 return Dropdown::showFromArray($name, self::getStatuses(), $options);
+
+            case 'action_status':
+                return Dropdown::showFromArray($name, RiskTreatmentAction::getStatuses(), $options);
+
+            case 'result':
+                return Dropdown::showFromArray(
+                    $name,
+                    array_map(static fn (array $r): string => $r['label'], EffectivenessReview::results()),
+                    $options
+                );
 
             case 'body_decision':
                 return Dropdown::showFromArray($name, CertificationResponse::getDecisions(), $options);
@@ -766,6 +872,8 @@ class Nonconformity extends NonconformityBase
         $tabs = [];
         // Issue #140 : preuves du constat (captures, extraits, rapport de vérification).
         $this->addDefaultFormTab($tabs)
+            // Issue #2060 : actions et vérification de leur efficacité.
+            ->addStandardTab(NonconformityActionTab::class, $tabs, $options)
             ->addStandardTab(Document_Item::class, $tabs, $options)
             ->addStandardTab(Log::class, $tabs, $options);
 
@@ -820,11 +928,34 @@ class Nonconformity extends NonconformityBase
         return true;
     }
 
+    /**
+     * Issue #2060 : une modification refusée (statut « Vérifiée » sans vérification, par exemple) garde ce
+     * qui a été saisi. GLPI ne le rend qu'au formulaire de création, même pour une autre fiche : la saisie
+     * est donc reprise avant initForm().
+     *
+     * @return array<string, mixed>
+     */
+    private function takeRefusedUpdate(): array
+    {
+        $saved = $_SESSION['saveInput'][self::class] ?? null;
+        if (!is_array($saved) || (int) ($saved['id'] ?? 0) <= 0) {
+            return [];
+        }
+        $this->clearSavedInput();
+        unset($saved['entities_id'], $saved['is_recursive']);
+
+        return $saved;
+    }
+
     public function showForm($ID, array $options = []): bool
     {
         global $DB;
 
+        $refused = $this->takeRefusedUpdate();
         $this->initForm($ID, $options);
+        if (!$this->isNewItem() && (int) ($refused['id'] ?? 0) === (int) $this->getID()) {
+            $this->fields = array_merge($this->fields, array_intersect_key($refused, $this->fields));
+        }
         // Issue #163 : « Proposer un plan d'action » depuis l'onglet CVE d'un incident pré-remplit
         // une nouvelle fiche, relue avant tout enregistrement.
         if ($this->isNewItem() && (int) ($options['from_incident'] ?? 0) > 0) {
@@ -969,6 +1100,7 @@ class Nonconformity extends NonconformityBase
             'severities'      => self::getSeverities(),
             'statuses'        => self::getStatuses(),
             'audits'          => $auditTitles,
+            'actions_url'     => $this->isNewItem() ? '' : NonconformityActionTab::url((int) $this->getID()),
             'audit_label'     => Audit::getTypeName(1),
             'checklist_draft' => $checklistDraft,
             'checklist_lines' => $this->isNewItem() ? [] : AuditChecklist::linesForFinding($this->getID()),
@@ -1119,16 +1251,20 @@ class Nonconformity extends NonconformityBase
      */
     public static function cronOverduecapa(CronTask $task): int
     {
-        $result = (new OverdueCapaService())->notify();
+        $service = new OverdueCapaService();
+        $result = $service->notify();
+        // Issue #2060 : actions en retard et vérifications à faire, un rappel chacune.
+        $quota = new TaskQuota();
+        $reminded = $service->notifyActions($quota);
 
-        $task->addVolume($result->getNotified());
+        $task->addVolume($result->getNotified() + $reminded);
         $task->log(sprintf(
             __('%d overdue corrective/preventive action(s), %d notification(s) raised.', 'grcmanager'),
             $result->getDue(),
             $result->getNotified()
         ));
 
-        return $result->getDue() > 0 ? 1 : 0;
+        return $quota->finish($task, $result->getDue() + $reminded);
     }
 
     /**

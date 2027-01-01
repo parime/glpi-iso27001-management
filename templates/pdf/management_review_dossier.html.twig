@@ -176,6 +176,7 @@
     <table class="kpis"><tr>
       {% for r in d.raised %}<td><span class="num">{{ r.number }}</span>{{ __('Raised during the period', 'grcmanager') }}: {{ r.label }}</td>{% endfor %}
       <td><span class="num">{{ d.verified }}</span>{{ __('Closure verified during the period', 'grcmanager') }}</td>
+      <td><span class="num {{ d.ineffective > 0 ? 'num-bad' }}">{{ d.ineffective }}</span>{{ __('Checks that found the actions not effective', 'grcmanager') }}</td>
       <td><span class="num">{{ d.open }}</span>{{ __('Open non-conformities', 'grcmanager') }}</td>
       <td><span class="num {{ d.overdue > 0 ? 'num-bad' }}">{{ d.overdue }}</span>{{ __('Overdue corrective/preventive actions', 'grcmanager') }}</td>
     </tr></table>

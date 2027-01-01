@@ -40,12 +40,15 @@ use GlpiPlugin\Grcmanager\DataBreach;
 use GlpiPlugin\Grcmanager\DataSubjectRequest;
 use GlpiPlugin\Grcmanager\Delegation;
 use GlpiPlugin\Grcmanager\Dpia;
+use GlpiPlugin\Grcmanager\EffectivenessReview;
 use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\IsmsCommunicationOccurrence;
 use GlpiPlugin\Grcmanager\ItemStandard;
 use GlpiPlugin\Grcmanager\LegitimateInterest;
 use GlpiPlugin\Grcmanager\Nonconformity;
+use GlpiPlugin\Grcmanager\NonconformityAction;
+use GlpiPlugin\Grcmanager\NonconformityActionTab;
 use GlpiPlugin\Grcmanager\Objective;
 use GlpiPlugin\Grcmanager\PciTra;
 use GlpiPlugin\Grcmanager\PeriodicReview;
@@ -64,6 +67,7 @@ use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\ServiceAssuranceReport;
 use GlpiPlugin\Grcmanager\ServiceAgreement;
+use GlpiPlugin\Grcmanager\Services\Capa\EffectivenessRules;
 use GlpiPlugin\Grcmanager\Services\Incident\RegulatoryDeadlines;
 use GlpiPlugin\Grcmanager\Services\Itsm\ServiceAgreementRules;
 use GlpiPlugin\Grcmanager\Services\Objective\ObjectiveStatuses;
@@ -117,6 +121,8 @@ final class MySpaceProvider
             self::controlTests($usersId),
             self::evidences($usersId),
             self::nonconformities($usersId),
+            self::nonconformityActions($usersId),
+            self::effectivenessReviews($usersId),
             self::periodicReviews($usersId),
             self::accessReviews($usersId),
             self::policies($usersId),
@@ -480,6 +486,92 @@ final class MySpaceProvider
         }
 
         return $list;
+    }
+
+    /**
+     * Issue #2060 : actions non terminées confiées à la personne sur une non-conformité ouverte qu'elle
+     * peut lire. Une action qui ne fait que répéter sa fiche n'est pas montrée deux fois.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function nonconformityActions(int $usersId): array
+    {
+        $table = NonconformityAction::TABLE;
+        $list = [];
+        $where = [
+            "$table.users_id"      => $usersId,
+            "$table.action_status" => ['<>', TreatmentPlanRules::STATUS_DONE],
+            Nonconformity::getTable() . '.status' => ['open', 'in_progress'],
+        ];
+        foreach (self::findingRows($table, $where) as $row) {
+            $finding = ['users_id' => $row['finding_owner'], 'due_date' => $row['finding_due']];
+            if (EffectivenessRules::repeatsFinding($row, $finding)) {
+                continue;
+            }
+            $list[] = self::candidate(
+                'nonconformity_action',
+                (int) $row['id'],
+                self::excerpt((string) $row['description']),
+                $row['due_date'],
+                NonconformityActionTab::url((int) $row[NonconformityAction::FK]),
+                true,
+                sprintf(__('%1$s: %2$s'), Nonconformity::getTypeName(1), (string) $row['finding_title'])
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Issue #2060 : vérifications d'efficacité prévues et confiées à la personne. Une fiche clôturée
+     * n'attend plus que cela : elle est montrée quelle que soit la date.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function effectivenessReviews(int $usersId): array
+    {
+        $table = EffectivenessReview::TABLE;
+        $list = [];
+        foreach (self::findingRows($table, ["$table.users_id_reviewer" => $usersId, "$table.result" => '']) as $row) {
+            $list[] = self::candidate(
+                'effectiveness_review',
+                (int) $row['id'],
+                (string) $row['finding_title'],
+                $row['planned_date'],
+                NonconformityActionTab::url((int) $row[EffectivenessReview::FK]),
+                $row['finding_status'] === 'closed',
+                self::excerpt((string) $row['criterion'])
+            );
+        }
+
+        return $list;
+    }
+
+    /**
+     * Lignes de $table (actions ou vérifications) avec leur fiche, dans les entités et les normes de la
+     * session.
+     *
+     * @param array<string, mixed> $where
+     * @return iterable<array<string, mixed>>
+     */
+    private static function findingRows(string $table, array $where): iterable
+    {
+        global $DB;
+
+        if (!Nonconformity::canView()) {
+            return [];
+        }
+        $findings = Nonconformity::getTable();
+
+        return $DB->request([
+            'SELECT'     => [
+                "$table.*", "$findings.title AS finding_title", "$findings.status AS finding_status",
+                "$findings.users_id AS finding_owner", "$findings.due_date AS finding_due",
+            ],
+            'FROM'       => $table,
+            'INNER JOIN' => [$findings => ['ON' => [$table => NonconformityAction::FK, $findings => 'id']]],
+            'WHERE'      => array_merge($where, ItemStandard::perimeter(Nonconformity::class, $findings)),
+        ]);
     }
 
     /**

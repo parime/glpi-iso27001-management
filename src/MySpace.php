@@ -152,6 +152,11 @@ class MySpace extends CommonGLPI
             'control_test'         => [__('Control effectiveness test', 'grcmanager'), 'ti-test-pipe'],
             'evidence'             => [__('Evidence to renew', 'grcmanager'), 'ti-file-certificate'],
             'nonconformity'        => [__('Nonconformity', 'grcmanager'), 'ti-alert-octagon'],
+            // Issue #2060 : action confiée, vérification d'efficacité à faire.
+            'nonconformity_action' => [__('Action on a nonconformity', 'grcmanager'), 'ti-list-check'],
+            'effectiveness_review' => [
+                __('Effectiveness of the actions to check', 'grcmanager'), 'ti-rosette-discount-check',
+            ],
             'periodic_review'      => [__('Periodic review', 'grcmanager'), 'ti-repeat'],
             'access_review'        => [__('Access review', 'grcmanager'), 'ti-user-search'],
             'policy_review'        => [__('Policy to review', 'grcmanager'), 'ti-file-text'],
