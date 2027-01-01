@@ -64,7 +64,7 @@
         <strong>{{ row.entity }}</strong><span>{{ row.label }}</span>
         <span class="text-muted">{{ row.group_name ?: __('inherited group', 'grcmanager') }}, {{ row.email ?: __('inherited address', 'grcmanager') }}</span>
         {% if can_edit_config %}
-          <button type="submit" name="delete_standard_exception" value="{{ row.standard }}:{{ row.entity_id }}" class="btn btn-sm btn-outline-danger ms-auto" aria-label="{{ __('Remove: %s', 'grcmanager')|format(row.entity ~ ', ' ~ row.label) }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove', 'grcmanager') }}</button>
+          <button type="submit" name="delete_standard_exception" value="{{ row.standard }}:{{ row.entity_id }}" class="btn btn-sm btn-outline-danger ms-auto" data-grc-confirm="{{ __('Remove this manager? The entity then follows its parent entity.', 'grcmanager') }}" aria-label="{{ __('Remove: %s', 'grcmanager')|format(row.entity ~ ', ' ~ row.label) }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove', 'grcmanager') }}</button>
         {% endif %}
       </form>
     {% endfor %}

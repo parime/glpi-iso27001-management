@@ -492,7 +492,8 @@ final class StandardManagers
         }
         // Une seule norme sans rôle dédié : le responsable du système de management est déjà le sien.
         $chosen = array_filter($rows, static fn (array $row): bool => $row['groups_id'] > 0 || $row['email'] !== '');
-        if (count($rows) < 2 && $chosen === []) {
+        // (Sapin II seule : ce rôle n'est pas proposé, elle garde son réglage propre.)
+        if (count($rows) < 2 && $chosen === [] && isset(IsmsRoles::getRoles()[IsmsRoles::ROLE_MANAGER])) {
             $rows = [];
         }
 

@@ -38,8 +38,6 @@ final class TapaSites extends CommonGLPI
 {
     public const RIGHTNAME = SectionRights::ASSET;
 
-    public static $rightname = self::RIGHTNAME;
-
     public static function activeStandard(): string
     {
         return StandardRules::TAPA;

@@ -15,16 +15,30 @@
 {# Issue #2057 : normes connues du plugin mais inactives (GlpiPlugin\\Grcmanager\\AvailableStandards::data()). #}
 {% if available is not null %}
   <div class="container-fluid">
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="grc-available-standards">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="grc-available-standards" data-names="{{ available.keys|join(',') }}">
       <span><i class="ti ti-certificate me-1" aria-hidden="true"></i><strong>{{ __('Other standards available:', 'grcmanager') }}</strong> {{ available.names|join(', ') }}.
       {% if not available.can_edit %}{{ __('To use one, ask your GLPI administrator.', 'grcmanager') }}{% endif %}</span>
       {% if available.can_edit %}
         <a href="{{ available.config_url }}" class="btn btn-sm btn-outline-primary">{{ __('Activate a standard', 'grcmanager') }}</a>
-        <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-          <button type="submit" name="hide_available_standards" value="1" class="btn btn-sm btn-ghost-secondary" title="{{ __('Hides this line for everyone. It can be shown again in the plugin configuration, "Active standards" box.', 'grcmanager') }}">{{ __('Hide for everyone', 'grcmanager') }}</button>
-        </form>
       {% endif %}
+      <button type="button" class="btn btn-sm btn-ghost-secondary" id="grc-available-standards-hide" title="{{ __('Hides this line on this browser. It comes back if the list changes. An administrator can hide it for everyone in the plugin configuration.', 'grcmanager') }}">{{ __('Hide', 'grcmanager') }}</button>
     </div>
   </div>
+  <script>
+    (function () {
+      const key = 'grcmanager.available-standards.hidden';
+      const line = document.getElementById('grc-available-standards');
+      const names = line.dataset.names;
+      try {
+        line.classList.toggle('d-none', window.localStorage.getItem(key) === names);
+        line.classList.toggle('d-flex', window.localStorage.getItem(key) !== names);
+      } catch (error) { /* stockage refusé par le navigateur : la ligne reste affichée */ }
+      document.getElementById('grc-available-standards-hide').addEventListener('click', function () {
+        line.classList.replace('d-flex', 'd-none');
+        try {
+          window.localStorage.setItem(key, names);
+        } catch (error) { /* masquée jusqu'à la page suivante */ }
+      });
+    })();
+  </script>
 {% endif %}

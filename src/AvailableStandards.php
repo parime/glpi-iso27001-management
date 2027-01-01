@@ -29,8 +29,7 @@ use Session;
  * Issue #2057 : ligne « Autres normes disponibles » du tableau de bord et de la page des référentiels. Une
  * norme inactive n'a plus de menu : sans cette ligne, rien ne disait qu'elle existe ni où l'activer.
  *
- * Masquée pour toute l'installation par qui peut régler le plugin, et réaffichée depuis l'encadré
- * « Normes actives ».
+ * Chacun peut la masquer sur son navigateur ; l'encadré « Normes actives » la masque pour tout le monde.
  */
 final class AvailableStandards
 {
@@ -60,7 +59,7 @@ final class AvailableStandards
     /**
      * Données de _available_standards.html.twig, ou null s'il n'y a rien à montrer.
      *
-     * @return array{names: list<string>, can_edit: bool, config_url: string}|null
+     * @return array{keys: list<string>, names: list<string>, can_edit: bool, config_url: string}|null
      */
     public static function data(): ?array
     {
@@ -70,6 +69,7 @@ final class AvailableStandards
         }
 
         return [
+            'keys'       => array_column($inactive, 'key'),
             'names'      => array_values(array_map(
                 static fn (array $row): string => self::shortName($row['label']),
                 $inactive

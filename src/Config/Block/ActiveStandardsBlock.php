@@ -25,7 +25,6 @@ use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService;
-use Html;
 use Session;
 
 /**
@@ -75,15 +74,6 @@ final class ActiveStandardsBlock extends ConfigBlock
 
     public static function handle(): bool
     {
-        if (isset($_POST['hide_available_standards'])) {
-            Session::checkRight(Installer::RIGHT_NAME, UPDATE);
-            AvailableStandards::hide(true);
-            Session::addMessageAfterRedirect(htmlescape(__(
-                'Line hidden. To show it again: plugin configuration, General tab, "Active standards" box.',
-                'grcmanager'
-            )));
-            Html::back();
-        }
         if (!isset($_POST[self::SUBMIT])) {
             return false;
         }
