@@ -35,7 +35,7 @@
         <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
       <a class="text-decoration-underline ms-1" href="{{ config('root_doc') }}/front/notification.php">{{ __('Open the GLPI notifications', 'grcmanager') }}</a>
-      <br>{{ __('Disabled by default. Once enabled, each person receives one message for the new exposures found by the "breachmonitor" automatic task. Exposures already in the register are sent only with the "Notify the user" action.', 'grcmanager') }}
+      <br>{{ __('Disabled by default. Once enabled, each person receives one message for the new exposures found by the automatic monitoring. Exposures already in the register are sent only with the "Notify the user" action.', 'grcmanager') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
@@ -67,7 +67,7 @@
       <div class="border rounded p-2 mb-2">
         <h3 class="h5 mb-1"><i class="ti ti-world-search me-1" aria-hidden="true"></i>XposedOrNot</h3>
         <p class="text-muted small mb-2">
-          {{ __('Free API: up to %d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the "breachmonitor" automatic action every hour.', 'grcmanager')|format(breach_xon_limit) }}
+          {{ __('Free API: up to %1$d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the automatic action "%2$s" every hour.', 'grcmanager')|format(breach_xon_limit, breach_task_label) }}
           <a href="https://xposedornot.com/api_doc" target="_blank" rel="noopener noreferrer">{{ __('API documentation', 'grcmanager') }}</a>
         </p>
         <label class="form-label" for="grc-xon-key">{{ __('XposedOrNot domain API key (optional)', 'grcmanager') }}</label>

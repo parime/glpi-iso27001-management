@@ -74,7 +74,8 @@
       <div class="col-12">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-evidence-source-enabled" name="evidence_source_enabled" value="1" {{ s.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-evidence-source-enabled">{{ __('Check the sources automatically every day (automatic action "evidencesourcewatch")', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-evidence-source-enabled">{{ __('Check the sources automatically every day', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(s.task_label) }}</div>
         </div>
         <div class="form-hint">{{ __('Without it, a source is only checked when someone clicks "Check now" on the evidence.', 'grcmanager') }}</div>
       </div>

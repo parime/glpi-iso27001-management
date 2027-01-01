@@ -63,6 +63,7 @@ final class BackupAlertBlock extends ConfigBlock
         return [
             'backup_alert' => [
                 'enabled'           => BackupAlert::isEnabled(),
+                'task_label'        => BackupAlert::cronInfo(BackupAlert::CRON_NAME)['description'] ?? '',
                 'can_manage'        => BackupCoverage::canManage(),
                 'profiles'          => count(BackupProfiles::getProfiles()),
                 'notifications_on'  => (bool) ($CFG_GLPI['use_notifications'] ?? false),

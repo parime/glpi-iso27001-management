@@ -374,6 +374,7 @@ class TrainingCycle extends CommonGLPI
             'next_start'       => ($next = self::nextStart($id)) !== null ? \Html::convDate($next) : '',
             'roster_count'     => count(Training::getParticipantIds($id)),
             'cron_active'      => $cronActive,
+            'task_label'       => self::cronInfo(self::CRON_NAME)['description'] ?? '',
             'can_edit'         => $programme->can($id, UPDATE) && Training::canCreate(),
             'action'           => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingcycle.form.php',
             'max_cycle_months' => CycleRules::MAX_CYCLE_MONTHS,

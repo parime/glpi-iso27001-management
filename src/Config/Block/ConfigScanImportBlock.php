@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigScanWatchSettings;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\ConfigurationCompliance;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanFolder;
 use GlpiPlugin\Grcmanager\Services\Compliance\ConfigScanParser;
@@ -82,6 +83,7 @@ final class ConfigScanImportBlock extends ConfigBlock
                 'relative'     => $relative,
                 'default'      => ConfigScanFolder::DEFAULT_RELATIVE,
                 'enabled'      => ConfigScanWatchSettings::isEnabled(),
+                'task_label'   => ConfigurationCompliance::cronInfo(ConfigurationCompliance::CRON_NAME)['description'] ?? '',
                 'found'        => $relative !== '' && ConfigScanWatchSettings::directory() !== null,
                 'extensions'   => implode(', ', array_map(
                     static fn (string $ext): string => '.' . $ext,

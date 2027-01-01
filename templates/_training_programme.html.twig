@@ -35,7 +35,7 @@
 
     {% if p.settings.cycle_months > 0 and not p.cron_active %}
       <div class="alert alert-warning">
-        <i class="ti ti-alert-triangle me-1"></i>{{ __('The automatic task "trainingcycle" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task.', 'grcmanager') }}
+        <i class="ti ti-alert-triangle me-1"></i>{{ __('The automatic task "%s" is disabled: the next cycles are not opened and the reminders are not sent by themselves. Open each cycle with the button below, or ask your GLPI administrator to enable the task.', 'grcmanager')|format(p.task_label) }}
       </div>
     {% endif %}
 

@@ -33,9 +33,47 @@ final class SettingLabelTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('url', SettingLabel::label('uptimekuma_url'));
         $this->assertNotSame(SettingLabel::label('zabbix_enabled'), SettingLabel::label('zabbix_url'));
         $this->assertStringStartsWith('GitLab', SettingLabel::label('codesecurity_gitlab_url'), 'Le plus précis.');
-        $this->assertStringContainsString('nms type', SettingLabel::label('zabbix_nms_type'));
-        $this->assertSame('Consistency rules', SettingLabel::label('consistency_rules'));
+        $this->assertStringContainsString('NMS type', SettingLabel::label('zabbix_nms_type'));
+        $this->assertSame('Consistency checks', SettingLabel::label('consistency_rules'));
         $this->assertStringNotContainsString('_', SettingLabel::label('ciso_groups_id'));
+    }
+
+    /** Un réglage inconnu n'est jamais nommé d'après son nom technique, qui resterait en anglais. */
+    public function testAnUnknownSettingIsNotNamedAfterItsTechnicalName(): void
+    {
+        $this->assertSame(SettingLabel::other(), SettingLabel::label('brand_new_thing'));
+        $this->assertStringStartsWith('Zabbix', SettingLabel::label('zabbix_brand_new'));
+        $this->assertStringEndsWith(SettingLabel::other(), SettingLabel::label('zabbix_brand_new'));
+        $this->assertStringNotContainsString('brand', SettingLabel::label('zabbix_brand_new'));
+    }
+
+    /** Chaque réglage enregistré par le plugin a son nom : un nouveau réglage s'ajoute à SettingLabel. */
+    public function testEverySettingWrittenByTheCodeHasAName(): void
+    {
+        $keys = array_keys(\Config::getConfigurationValues('plugin:grcmanager'));
+        $root = dirname(__DIR__, 2) . '/src';
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS));
+        foreach ($files as $file) {
+            $source = (string) file_get_contents($file->getPathname());
+            if (!str_contains($source, 'setConfigurationValues(')) {
+                continue;
+            }
+            preg_match_all("/const (?:CONFIG_\\w+|\\w*_KEY|CONFIG_KEY) = '([a-z0-9]+_[a-z0-9_]+)'/", $source, $constants);
+            preg_match_all("/setConfigurationValues\\([^;]*?'([a-z0-9]+_[a-z0-9_]+)'\\s*=>/s", $source, $literals);
+            array_push($keys, ...$constants[1], ...$literals[1]);
+        }
+        $keys = array_filter(
+            array_unique($keys),
+            // « grcmanager_… » et « plugin_grcmanager_… » : clés de session et de verrou, pas des réglages.
+            static fn (string $key): bool => !SettingsFile::isState($key)
+                && preg_match('/^(plugin_)?grcmanager_/', $key) !== 1
+        );
+        $this->assertGreaterThan(120, count($keys));
+        $unnamed = array_filter(
+            $keys,
+            static fn (string $key): bool => str_ends_with(SettingLabel::label($key), SettingLabel::other())
+        );
+        $this->assertSame([], array_values($unnamed));
     }
 
     public function testValuesAreReadable(): void

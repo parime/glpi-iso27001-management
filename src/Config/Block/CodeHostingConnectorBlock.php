@@ -87,6 +87,7 @@ final class CodeHostingConnectorBlock extends ConfigBlock
                 'has_forgejo'   => CodeSecurityConfig::hasForgejoToken(),
                 'configured'    => CodeSecurityConfig::isConfigured(),
                 'enabled'       => CodeSecurityConfig::isEnabled(),
+                'task_label'    => CodeSecurity::cronInfo(CodeSecurity::CRON_NAME)['description'] ?? '',
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'last_read'     => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',
             ]),

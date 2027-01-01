@@ -103,6 +103,7 @@ final class ZabbixConnectorBlock extends ConfigBlock
                 'configured'    => ZabbixConfig::isConfigured(),
                 'entity'        => ZabbixConfig::entity(),
                 'enabled'       => ZabbixConfig::isEnabled(),
+                'task_label'    => ZabbixMonitoring::cronInfo(ZabbixMonitoring::CRON_NAME)['description'] ?? '',
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'settings'      => ZabbixConfig::settings(),
                 'scopes'        => ZabbixMonitoring::scopeLabels(),
