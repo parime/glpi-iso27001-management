@@ -30,6 +30,7 @@ use GlpiPlugin\Grcmanager\NotificationSupport;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\StandardManagers;
 use GlpiPlugin\Grcmanager\Tests\Integration\Fake\CgaManagerGroups;
+use GlpiPlugin\Grcmanager\Tests\Integration\Fake\NoManagerGroups;
 use Group;
 use ReflectionMethod;
 
@@ -40,15 +41,14 @@ use ReflectionMethod;
  */
 final class ManagerGroupsContractTest extends GrcmanagerIntegrationTestCase
 {
+    use NoManagerGroups;
+
     private const WIZARD = '/plugins/configurationglpiauto/front/wizard.php';
 
     protected function setUp(): void
     {
         parent::setUp();
-        ActiveStandards::reset();
-        ActiveStandards::save([StandardRules::ISO27001, StandardRules::ISO9001, StandardRules::ISO14001]);
-        AuditTeam::setCisoGroupId(0);
-        IsmsRoles::save(['system_manager_groups_id' => 0]);
+        $this->startWithoutManagerGroups([StandardRules::ISO27001, StandardRules::ISO9001, StandardRules::ISO14001]);
         NotificationSupport::$forceCgaActive = false;
     }
 

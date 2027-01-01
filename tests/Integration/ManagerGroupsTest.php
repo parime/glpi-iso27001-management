@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\ManagerGroups;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\StandardManagers;
+use GlpiPlugin\Grcmanager\Tests\Integration\Fake\NoManagerGroups;
 use Group;
 use ReflectionMethod;
 
@@ -37,6 +38,8 @@ use ReflectionMethod;
  */
 final class ManagerGroupsTest extends GrcmanagerIntegrationTestCase
 {
+    use NoManagerGroups;
+
     /** @var array<string, mixed> */
     private array $session = [];
 
@@ -45,10 +48,7 @@ final class ManagerGroupsTest extends GrcmanagerIntegrationTestCase
         parent::setUp();
         $this->session = $_SESSION;
         \GlpiPlugin\Grcmanager\NotificationSupport::$forceCgaActive = false;
-        ActiveStandards::reset();
-        ActiveStandards::save([StandardRules::ISO27001, StandardRules::ISO9001, StandardRules::ISO14001]);
-        AuditTeam::setCisoGroupId(0);
-        IsmsRoles::save(['system_manager_groups_id' => 0]);
+        $this->startWithoutManagerGroups([StandardRules::ISO27001, StandardRules::ISO9001, StandardRules::ISO14001]);
     }
 
     protected function tearDown(): void
