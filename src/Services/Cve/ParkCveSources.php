@@ -67,6 +67,9 @@ final class ParkCveSources
     /** Un enregistrement (OSV ou CVE) est relu au bout de 7 jours, une recherche NVD aussi. */
     private const REFRESH_DAYS = 7;
 
+    /** Versions dont les données sont lues ensemble par reconcileAll(). */
+    private const RECONCILE_BATCH = 50;
+
     private const NVD_CVE_URL = 'https://services.nvd.nist.gov/rest/json/cves/2.0';
 
     /**
@@ -75,7 +78,11 @@ final class ParkCveSources
      *
      * @var array{settings?: array{distro: bool, cna: bool}, prefixes?: array<int, string>,
      *     records?: array<string, array<string, list<array{provider: string, container: string,
-     *     product: array<mixed>}>>>}
+     *     product: array<mixed>}>>>,
+     *     rows?: array<string, array<string, list<array<string, mixed>>>>, cves?: array<string, true>,
+     *     fixes?: array<string, list<array{ecosystem: string, package: string, fixed: string,
+     *     events: list<list<array<string, string>>>, versions: list<string>, binaries: list<string>}>>,
+     *     cpes?: array<string, string>}
      */
     private static array $cache = [];
 
@@ -414,10 +421,102 @@ final class ParkCveSources
             'settings' => self::settings(),
             'prefixes' => ParkVulnerabilitySync::prefixByCanonicalProduct(),
         ];
-        foreach ($pairs as [$canonicalId, $version]) {
-            self::reconcile($canonicalId, $version);
+        foreach (array_chunk($pairs, self::RECONCILE_BATCH) as $batch) {
+            self::preload($batch);
+            foreach ($batch as [$canonicalId, $version]) {
+                self::reconcile($canonicalId, $version);
+            }
         }
         self::$cache = [];
+    }
+
+    /**
+     * Issue #2042 : lit en une fois ce que reconcile() lit pour chaque version : CVE retenues, CVE écartées,
+     * correctifs et critères CPE de ces CVE.
+     *
+     * @param list<array{int, string}> $pairs
+     */
+    private static function preload(array $pairs): void
+    {
+        global $DB;
+
+        $rows = [];
+        foreach ($pairs as [$canonicalId, $version]) {
+            // Comparaison SQL sans casse ni accents : seules les versions en ASCII se retrouvent sûrement en PHP.
+            if (preg_match('/^[\x21-\x7e]+$/', $version) === 1) {
+                $rows[self::pairKey($canonicalId, $version)] = [Tables::PARK_CVES => [], Tables::DISMISSALS => []];
+            }
+        }
+        $cveIds = [];
+        foreach ([Tables::PARK_CVES, Tables::DISMISSALS] as $table) {
+            foreach (
+                $DB->request([
+                    'FROM'  => $table,
+                    'WHERE' => [
+                        'plugin_grcmanager_canonicalproducts_id' => array_values(array_unique(array_column($pairs, 0))),
+                        'version'                                => array_values(array_unique(array_column($pairs, 1))),
+                    ],
+                ]) as $row
+            ) {
+                $key = self::pairKey((int) $row['plugin_grcmanager_canonicalproducts_id'], (string) $row['version']);
+                if (isset($rows[$key])) {
+                    $rows[$key][$table][] = $row;
+                    $cveIds[(string) $row['cve_id']] = (string) $row['cve_id'];
+                }
+            }
+        }
+        $cveIds = array_values($cveIds);
+        self::$cache = [
+            'rows'  => $rows,
+            'fixes' => (self::$cache['settings'] ?? self::settings())['distro'] ? self::fixesFor($cveIds) : [],
+            'cpes'  => self::affectedCpes($cveIds),
+            'cves'  => array_fill_keys($cveIds, true),
+        ] + self::$cache;
+    }
+
+    private static function pairKey(int $canonicalId, string $version): string
+    {
+        return $canonicalId . "\0" . strtolower(rtrim($version, ' '));
+    }
+
+    /**
+     * Lignes d'une table pour une version : celles déjà lues par preload(), une seule fois (reconcile() les modifie
+     * ensuite), sinon la base.
+     *
+     * @return iterable<array<string, mixed>>
+     */
+    private static function rowsOf(string $table, int $canonicalId, string $version): iterable
+    {
+        global $DB;
+
+        $key = self::pairKey($canonicalId, $version);
+        if (isset(self::$cache['rows'][$key][$table])) {
+            $rows = self::$cache['rows'][$key][$table];
+            unset(self::$cache['rows'][$key][$table]);
+
+            return $rows;
+        }
+
+        return $DB->request([
+            'FROM'  => $table,
+            'WHERE' => ['plugin_grcmanager_canonicalproducts_id' => $canonicalId, 'version' => $version],
+        ]);
+    }
+
+    /**
+     * Ce que preload() a lu pour ces CVE, complété par $read pour les autres.
+     *
+     * @template T
+     * @param list<string> $cveIds
+     * @param callable(list<string>): array<string, T> $read
+     * @return array<string, T>
+     */
+    private static function ofCves(string $what, array $cveIds, callable $read): array
+    {
+        $known = array_intersect_key(array_flip($cveIds), self::$cache['cves'] ?? []);
+
+        return array_intersect_key(self::$cache[$what] ?? [], $known)
+            + $read(array_values(array_diff($cveIds, array_map('strval', array_keys($known)))));
     }
 
     /**
@@ -432,12 +531,12 @@ final class ParkCveSources
         $settings = self::$cache['settings'] ?? self::settings();
         $current = [];
         $currentPlatforms = [];
-        foreach ($DB->request(['FROM' => Tables::PARK_CVES, 'WHERE' => $pair]) as $row) {
+        foreach (self::rowsOf(Tables::PARK_CVES, $canonicalId, $version) as $row) {
             $current[(string) $row['cve_id']] = (string) ($row['origin'] ?? self::ORIGIN_NVD);
             $currentPlatforms[(string) $row['cve_id']] = (string) ($row['platforms'] ?? '');
         }
         $dismissed = [];
-        foreach ($DB->request(['FROM' => Tables::DISMISSALS, 'WHERE' => $pair]) as $row) {
+        foreach (self::rowsOf(Tables::DISMISSALS, $canonicalId, $version) as $row) {
             $dismissed[(string) $row['cve_id']] = [
                 'origin'  => (string) $row['origin'],
                 'reasons' => (string) $row['reasons'],
@@ -456,7 +555,9 @@ final class ParkCveSources
             }
         }
 
-        $fixes = $settings['distro'] ? self::fixesFor(array_keys($candidates)) : [];
+        $fixes = $settings['distro']
+            ? self::ofCves('fixes', array_keys($candidates), self::fixesFor(...))
+            : [];
         $machines = $fixes === [] ? null : self::machineReleases($canonicalId, $version);
         // Issue #1620 : systèmes visés par chaque CVE pour cette version (critères CPE de NVD).
         $platforms = self::platformsFor($canonicalId, $version, array_keys($candidates));
@@ -537,8 +638,6 @@ final class ParkCveSources
      */
     private static function platformsFor(int $canonicalId, string $version, array $cveIds): array
     {
-        global $DB;
-
         $prefixes = self::$cache['prefixes'] ?? ParkVulnerabilitySync::prefixByCanonicalProduct();
         $prefix = $prefixes[$canonicalId] ?? '';
         if ($cveIds === [] || !str_starts_with($prefix, 'cpe:2.3:a:')) {
@@ -546,6 +645,33 @@ final class ParkCveSources
         }
         $queryVersion = ParkVulnerabilityRules::queryVersion($version);
         $platforms = [];
+        foreach (self::ofCves('cpes', $cveIds, self::affectedCpes(...)) as $cveId => $json) {
+            $affected = json_decode($json, true);
+            if (!is_array($affected)) {
+                continue;
+            }
+            $criteria = array_values(array_filter($affected, static fn ($cpe): bool => is_array($cpe)
+                && is_string($cpe['cpe23_uri'] ?? null)));
+            $platforms[$cveId] = CpePlatform::platformsFor($criteria, $prefix, $queryVersion);
+        }
+
+        return $platforms;
+    }
+
+    /**
+     * Critères CPE (JSON) du cache d'enrichissement, par CVE.
+     *
+     * @param list<string> $cveIds
+     * @return array<string, string>
+     */
+    private static function affectedCpes(array $cveIds): array
+    {
+        global $DB;
+
+        if ($cveIds === []) {
+            return [];
+        }
+        $cpes = [];
         foreach (
             $DB->request([
                 'SELECT' => ['cve_id', 'affected_cpes'],
@@ -553,16 +679,10 @@ final class ParkCveSources
                 'WHERE'  => ['cve_id' => $cveIds, 'fetch_status' => 'ok'],
             ]) as $row
         ) {
-            $affected = json_decode((string) ($row['affected_cpes'] ?? ''), true);
-            if (!is_array($affected)) {
-                continue;
-            }
-            $criteria = array_values(array_filter($affected, static fn ($cpe): bool => is_array($cpe)
-                && is_string($cpe['cpe23_uri'] ?? null)));
-            $platforms[(string) $row['cve_id']] = CpePlatform::platformsFor($criteria, $prefix, $queryVersion);
+            $cpes[(string) $row['cve_id']] = (string) ($row['affected_cpes'] ?? '');
         }
 
-        return $platforms;
+        return $cpes;
     }
 
     /**
