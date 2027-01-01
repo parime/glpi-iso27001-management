@@ -455,6 +455,9 @@ class AuditLog extends CommonGLPI
      * Les empreintes ne sortent qu'avec tout le journal : ailleurs, elles ne servent à aucune vérification
      * et dépendent des entrées des autres entités.
      *
+     * Les libellés suivent la langue de la personne ; les codes enregistrés, stables, ferment la ligne pour
+     * les scripts et les SIEM : action, type d'élément, résultat.
+     *
      * @return list<string>
      */
     public static function csvHeaders(): array
@@ -466,9 +469,14 @@ class AuditLog extends CommonGLPI
             __('Incident', 'grcmanager'), 'IP', __('Result', 'grcmanager'), __('Details', 'grcmanager'),
         ];
 
-        return self::isWholeLogVisible() ? [
-            ...$headers, __('Fingerprint of the previous entry', 'grcmanager'), __('Fingerprint', 'grcmanager'),
-        ] : $headers;
+        $hashes = self::isWholeLogVisible()
+            ? [__('Fingerprint of the previous entry', 'grcmanager'), __('Fingerprint', 'grcmanager')]
+            : [];
+
+        return [
+            ...$headers, ...$hashes, __('Action code', 'grcmanager'), __('Item type code', 'grcmanager'),
+            __('Result code', 'grcmanager'),
+        ];
     }
 
     /** Libellés gardés par langue : l'export en demande un par ligne. */
@@ -497,7 +505,7 @@ class AuditLog extends CommonGLPI
             self::objectLabel((string) $row['itemtype'], 0), $row['items_id'],
             $row['plugin_grcmanager_securityincidents_id'], $presented['ip_label'],
             $row['result'] === 'denied' ? __('Denied', 'grcmanager') : __('Allowed', 'grcmanager'),
-            $row['details'], ...$hashes,
+            $row['details'], ...$hashes, $row['action'], $row['itemtype'], $row['result'],
         ]);
     }
 

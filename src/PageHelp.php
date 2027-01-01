@@ -1057,7 +1057,11 @@ class PageHelp
                     'Filter the entries, export them for an audit or a court, and check the integrity regularly: '
                         . 'each entry is sealed with the previous one.',
                     'grcmanager'
-                ) . ' ' . AuditLog::exportNotice(),
+                ) . ' ' . AuditLog::exportNotice() . ' ' . __(
+                    'The last three columns hold the recorded codes, identical in every language: use them in a '
+                        . 'script or a SIEM.',
+                    'grcmanager'
+                ),
             ],
             'securityincidentedrimport' => [
                 'purpose'  => __(

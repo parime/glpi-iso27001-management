@@ -175,3 +175,21 @@ msgstr "Brotkrümelnavigation"
 
 msgid "Updates the CVE data of the security incidents from the NVD"
 msgstr "Aktualisiert die CVE-Daten der Sicherheitsvorfälle aus der NVD"
+
+msgid "Action code"
+msgstr "Code der Aktion"
+
+msgid "Item type code"
+msgstr "Code des Elementtyps"
+
+msgid "Result code"
+msgstr "Code des Ergebnisses"
+
+msgid "Severity code"
+msgstr "Code des Schweregrads"
+
+msgid "Source codes"
+msgstr "Codes der Quellen"
+
+msgid "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."
+msgstr "Die letzten drei Spalten enthalten die gespeicherten Codes, die in allen Sprachen gleich sind: Verwenden Sie diese in einem Skript oder SIEM."

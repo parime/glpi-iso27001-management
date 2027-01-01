@@ -195,6 +195,7 @@ final class AuditLogFiltersTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('denied', $line[10], 'Résultat en clair, pas son code.');
         $this->assertSame($ip, $line[9]);
         $this->assertSame((string) $rows[0]['hash'], $line[13]);
+        $this->assertSame(['export', AuditLog::class, 'denied'], array_slice($line, 14), 'Codes après les empreintes.');
         $this->assertNotSame('', $line[2], 'Nom de l\'utilisateur connecté.');
     }
 

@@ -175,3 +175,21 @@ msgstr "Ścieżka nawigacji"
 
 msgid "Updates the CVE data of the security incidents from the NVD"
 msgstr "Aktualizuje dane CVE incydentów bezpieczeństwa z NVD"
+
+msgid "Action code"
+msgstr "Kod akcji"
+
+msgid "Item type code"
+msgstr "Kod typu elementu"
+
+msgid "Result code"
+msgstr "Kod wyniku"
+
+msgid "Severity code"
+msgstr "Kod ważności"
+
+msgid "Source codes"
+msgstr "Kody źródeł"
+
+msgid "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."
+msgstr "Trzy ostatnie kolumny zawierają zapisane kody, takie same we wszystkich językach: używaj ich w skrypcie lub systemie SIEM."

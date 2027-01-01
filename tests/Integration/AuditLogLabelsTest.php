@@ -119,7 +119,7 @@ final class AuditLogLabelsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame([], $missing, 'Objets du journal sans getTypeName().');
     }
 
-    public function testTheExportShowsNoInternalName(): void
+    public function testTheExportNamesEverythingAndEndsWithTheCodes(): void
     {
         $line = AuditLog::csvRow([
             'id' => 1, 'date' => '2026-01-02 03:04:05', 'users_id' => 0, 'users_id_real' => 0, 'profiles_id' => 0,
@@ -127,6 +127,8 @@ final class AuditLogLabelsTest extends GrcmanagerIntegrationTestCase
             'plugin_grcmanager_securityincidents_id' => 0, 'ip' => 'cli', 'result' => 'denied', 'details' => '',
             'prev_hash' => '', 'hash' => '',
         ], false);
+        $codes = ['config_change', \GlpiPlugin\Grcmanager\AdAttackPath::class, 'denied'];
+        $this->assertSame($codes, array_splice($line, -3), 'Codes enregistrés, sans traduction, en fin de ligne.');
         $this->assertSame('7', $line[7]);
         foreach (['config_change', 'denied', 'cli'] as $code) {
             $this->assertNotContains($code, $line);

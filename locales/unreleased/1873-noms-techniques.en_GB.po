@@ -175,3 +175,21 @@ msgstr "Breadcrumb"
 
 msgid "Updates the CVE data of the security incidents from the NVD"
 msgstr "Updates the CVE data of the security incidents from the NVD"
+
+msgid "Action code"
+msgstr "Action code"
+
+msgid "Item type code"
+msgstr "Item type code"
+
+msgid "Result code"
+msgstr "Result code"
+
+msgid "Severity code"
+msgstr "Severity code"
+
+msgid "Source codes"
+msgstr "Source codes"
+
+msgid "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."
+msgstr "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."

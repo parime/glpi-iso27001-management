@@ -175,3 +175,21 @@ msgstr "Ruta de navegación"
 
 msgid "Updates the CVE data of the security incidents from the NVD"
 msgstr "Actualiza los datos CVE de los incidentes de seguridad desde la NVD"
+
+msgid "Action code"
+msgstr "Código de la acción"
+
+msgid "Item type code"
+msgstr "Código del tipo de elemento"
+
+msgid "Result code"
+msgstr "Código del resultado"
+
+msgid "Severity code"
+msgstr "Código de la gravedad"
+
+msgid "Source codes"
+msgstr "Códigos de las fuentes"
+
+msgid "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."
+msgstr "Las tres últimas columnas contienen los códigos registrados, idénticos en todos los idiomas: utilícelos en un script o un SIEM."

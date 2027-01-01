@@ -175,3 +175,21 @@ msgstr "Fil d'Ariane"
 
 msgid "Updates the CVE data of the security incidents from the NVD"
 msgstr "Met à jour les données des CVE des incidents de sécurité depuis la NVD"
+
+msgid "Action code"
+msgstr "Code de l'action"
+
+msgid "Item type code"
+msgstr "Code du type d'élément"
+
+msgid "Result code"
+msgstr "Code du résultat"
+
+msgid "Severity code"
+msgstr "Code de la gravité"
+
+msgid "Source codes"
+msgstr "Codes des sources"
+
+msgid "The last three columns hold the recorded codes, identical in every language: use them in a script or a SIEM."
+msgstr "Les trois dernières colonnes contiennent les codes enregistrés, les mêmes dans toutes les langues : utilisez-les dans un script ou un SIEM."
