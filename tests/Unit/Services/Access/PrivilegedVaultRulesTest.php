@@ -191,4 +191,26 @@ final class PrivilegedVaultRulesTest extends TestCase
         self::assertFalse(Rules::hasEntry('root', ['srv-app01', '', ''], $entries));
         self::assertFalse(Rules::hasEntry('admin', ['', '', ''], $entries));
     }
+
+    public function testFrenchHeadersOfSecretsAreRefused(): void
+    {
+        $refused = [
+            'Clé API', 'Clé privée', 'Clé SSH', 'Code PIN', 'Numéro de carte', 'Jeton', 'Jeton d\'accès', 'Remarques',
+            'Champs personnalisés', 'Phrase de passe', 'Mot de passe', 'Mot de passe modifié', 'MDP',
+        ];
+        foreach ($refused as $header) {
+            self::assertTrue(Rules::isSecretHeader($header), $header);
+        }
+        foreach (['Nom', 'Hôte', 'Accès', 'Date de modification', 'Dernier changement'] as $header) {
+            self::assertFalse(Rules::isSecretHeader($header), $header);
+        }
+    }
+
+    public function testAccentedFrenchHeadersAreRecognized(): void
+    {
+        self::assertSame(
+            ['name' => 0, 'uri' => 1, 'date' => 3, 'holders' => 2],
+            Rules::mapping(['Nom', 'Hôte', 'Accès', 'Dernière rotation'], Rules::ENTRY_FIELDS)
+        );
+    }
 }

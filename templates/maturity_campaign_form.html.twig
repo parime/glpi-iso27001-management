@@ -40,6 +40,7 @@
    {% endif %}
 
    {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': item.fields['id'] > 0,
       'add_field_html': hints.hint(__('For example "2026 assessment". Left empty, the date is used.', 'grcmanager')),
    }) }}
    {{ fields.dateField('campaign_date', item.fields['campaign_date'], __('Assessment date', 'grcmanager'), {

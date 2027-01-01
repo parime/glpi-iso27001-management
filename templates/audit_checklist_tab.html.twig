@@ -129,7 +129,7 @@
                                  {{ fields.textField('label', row.label, __('Title', 'grcmanager'), v|merge({'field_class': 'col-md-9'})) }}
                               {% endif %}
                               {{ fields.textareaField('question', row.question, __('Question asked', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'rows': 2})) }}
-                              {{ fields.dropdownField('User', 'users_id_auditee', row.auditee_id, __('Auditee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'rand': 'grcckuser' ~ row.id, 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
+                              {{ fields.dropdownField('User', 'users_id_auditee', row.auditee_id, __('Auditee', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'right': 'all', 'entity': user_entity, 'entity_sons': user_entity_sons})) }}
                               {{ fields.textareaField('evidence', row.evidence, __('Evidence examined', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'rows': 2})) }}
                               {% if documents is not empty %}
                                  {{ fields.dropdownArrayField('documents', null, documents, __('Documents of the audit', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'multiple': true, 'values': row.document_ids, 'rand': 'grcckdoc' ~ row.id})) }}

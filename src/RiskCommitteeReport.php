@@ -141,92 +141,157 @@ class RiskCommitteeReport extends CommonGLPI
      */
     public static function collect(int $entitiesId, string $today): array
     {
-        $perimeter = RiskIndicator::perimeter($entitiesId);
-        $quarter = Rules::quarterOf($today);
-        $bounds = Rules::bounds($quarter);
-
-        return [
-            'risks'          => self::registerData(Risk::getTable(), $perimeter, $bounds),
-            'supplier_risks' => self::registerData(SupplierRisk::getTable(), $perimeter, $bounds),
-            'overdue_actions' => self::overdueActions($perimeter, $today),
-            'kris'           => self::kris($perimeter),
-        ];
+        return self::collectAll([$entitiesId], $today)[$entitiesId];
     }
 
     /**
-     * Registre de risques (SI ou fournisseurs) : risques ouverts, par niveau, carte et nouveaux du
-     * trimestre.
+     * collect() pour plusieurs entités (issue #2042) : chaque registre est compté une fois par entité, puis
+     * additionné sur le périmètre de chacune, au lieu d'être relu pour chaque périmètre.
      *
-     * @param list<int> $perimeter
-     * @param array{start: string, end: string}|null $bounds
-     * @return array{open: int, by_level: array<string, int>, heatmap: array<string, array<string, int>>,
-     *     identified: int}
+     * @param list<int> $entities
+     * @return array<int, array<string, mixed>> par entité
      */
-    private static function registerData(string $table, array $perimeter, ?array $bounds): array
+    private static function collectAll(array $entities, string $today): array
     {
-        global $DB;
-
-        $byLevel = array_fill_keys(array_keys(Risk::getRiskLevels()), 0);
-        $heatmap = [];
-        $open = 0;
-        foreach (
-            $DB->request([
-                'SELECT' => ['probability', 'impact', 'risk_level'],
-                'FROM'   => $table,
-                'WHERE'  => ['entities_id' => $perimeter, 'status' => self::OPEN_STATUSES],
-            ]) as $row
-        ) {
-            $open++;
-            $level = (string) $row['risk_level'];
-            if (isset($byLevel[$level])) {
-                $byLevel[$level]++;
-            }
-            $probability = (string) $row['probability'];
-            $impact = (string) $row['impact'];
-            $heatmap[$probability][$impact] = ($heatmap[$probability][$impact] ?? 0) + 1;
+        $perimeters = [];
+        foreach ($entities as $entity) {
+            $perimeters[$entity] = array_fill_keys(RiskIndicator::perimeter($entity), true);
         }
-        $identified = $bounds === null ? 0 : countElementsInTable($table, [
-            'entities_id' => $perimeter,
-            ['date_creation' => ['>=', $bounds['start'] . ' 00:00:00']],
-            ['date_creation' => ['<=', $bounds['end'] . ' 23:59:59']],
-        ]);
-
-        return ['open' => $open, 'by_level' => $byLevel, 'heatmap' => $heatmap, 'identified' => $identified];
-    }
-
-    /**
-     * @param list<int> $perimeter
-     */
-    private static function overdueActions(array $perimeter, string $today): int
-    {
-        return countElementsInTable(RiskTreatmentAction::getTable(), [
-            'entities_id' => $perimeter,
+        // Les périmètres se recouvrent : chaque entité n'est lue qu'une fois.
+        $scope = array_keys(array_replace([], ...$perimeters));
+        $bounds = Rules::bounds(Rules::quarterOf($today));
+        $risks = self::registerCounts(Risk::getTable(), $scope, $bounds);
+        $supplierRisks = self::registerCounts(SupplierRisk::getTable(), $scope, $bounds);
+        $overdue = self::countByEntity(RiskTreatmentAction::getTable(), $scope, [
             ['NOT' => ['status' => 'done']],
             ['NOT' => ['due_date' => null]],
             ['due_date' => ['<', $today]],
         ]);
+        $kris = self::kris($scope);
+
+        return array_map(static fn (array $perimeter): array => [
+            'risks'          => self::registerData($risks, $perimeter),
+            'supplier_risks' => self::registerData($supplierRisks, $perimeter),
+            'overdue_actions' => array_sum(array_intersect_key($overdue, $perimeter)),
+            'kris'           => array_values(array_map(
+                static fn (array $kri): array => array_diff_key($kri, ['entities_id' => 0]),
+                array_filter($kris, static fn (array $kri): bool => isset($perimeter[$kri['entities_id']]))
+            )),
+        ], $perimeters);
     }
 
     /**
-     * KRI actifs du périmètre : valeur et statut du jour.
+     * Registre de risques (SI ou fournisseurs) compté par entité : risques ouverts par probabilité, impact et
+     * niveau, et nouveaux du trimestre.
      *
-     * @param list<int> $perimeter
-     * @return list<array{id: int, name: string, unit: string, direction: string, value: float|null, status: string}>
+     * @param list<int> $scope
+     * @param array{start: string, end: string}|null $bounds
+     * @return array{open: list<array<string, mixed>>, identified: array<int, int>}
      */
-    private static function kris(array $perimeter): array
+    private static function registerCounts(string $table, array $scope, ?array $bounds): array
+    {
+        global $DB;
+
+        $fields = ['entities_id', 'probability', 'impact', 'risk_level'];
+
+        return [
+            'open' => iterator_to_array($DB->request([
+                'SELECT'  => $fields,
+                'COUNT'   => 'cpt',
+                'FROM'    => $table,
+                'WHERE'   => ['entities_id' => $scope, 'status' => self::OPEN_STATUSES],
+                'GROUPBY' => $fields,
+            ]), false),
+            'identified' => $bounds === null ? [] : self::countByEntity($table, $scope, [
+                ['date_creation' => ['>=', $bounds['start'] . ' 00:00:00']],
+                ['date_creation' => ['<=', $bounds['end'] . ' 23:59:59']],
+            ]),
+        ];
+    }
+
+    /**
+     * @param list<int> $scope
+     * @param list<array<string, mixed>> $where
+     * @return array<int, int> entité => nombre de lignes
+     */
+    private static function countByEntity(string $table, array $scope, array $where): array
+    {
+        global $DB;
+
+        $counts = [];
+        foreach (
+            $DB->request([
+                'SELECT'  => ['entities_id'],
+                'COUNT'   => 'cpt',
+                'FROM'    => $table,
+                'WHERE'   => ['entities_id' => $scope, ...$where],
+                'GROUPBY' => ['entities_id'],
+            ]) as $row
+        ) {
+            $counts[(int) $row['entities_id']] = (int) $row['cpt'];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * Registre sur un périmètre : risques ouverts, par niveau, carte et nouveaux du trimestre.
+     *
+     * @param array{open: list<array<string, mixed>>, identified: array<int, int>} $counts
+     * @param array<int, true> $perimeter
+     * @return array{open: int, by_level: array<string, int>, heatmap: array<string, array<string, int>>,
+     *     identified: int}
+     */
+    private static function registerData(array $counts, array $perimeter): array
+    {
+        $byLevel = array_fill_keys(array_keys(Risk::getRiskLevels()), 0);
+        $heatmap = [];
+        $open = 0;
+        foreach ($counts['open'] as $row) {
+            if (!isset($perimeter[(int) $row['entities_id']])) {
+                continue;
+            }
+            $number = (int) $row['cpt'];
+            $open += $number;
+            $level = (string) $row['risk_level'];
+            if (isset($byLevel[$level])) {
+                $byLevel[$level] += $number;
+            }
+            $probability = (string) $row['probability'];
+            $impact = (string) $row['impact'];
+            $heatmap[$probability][$impact] = ($heatmap[$probability][$impact] ?? 0) + $number;
+        }
+
+        return [
+            'open'       => $open,
+            'by_level'   => $byLevel,
+            'heatmap'    => $heatmap,
+            'identified' => array_sum(array_intersect_key($counts['identified'], $perimeter)),
+        ];
+    }
+
+    /**
+     * KRI actifs : valeur et statut du jour.
+     *
+     * @param list<int> $scope
+     * @return list<array{entities_id: int, id: int, name: string, unit: string, direction: string,
+     *     value: float|null, status: string}>
+     */
+    private static function kris(array $scope): array
     {
         global $DB;
 
         $kris = [];
         foreach (
             $DB->request([
-                'SELECT' => ['id', 'name', 'unit', 'direction', 'last_value', 'status'],
+                'SELECT' => ['id', 'entities_id', 'name', 'unit', 'direction', 'last_value', 'status'],
                 'FROM'   => RiskIndicator::getTable(),
-                'WHERE'  => ['is_active' => 1, 'entities_id' => $perimeter],
+                'WHERE'  => ['is_active' => 1, 'entities_id' => $scope],
                 'ORDER'  => 'name',
             ]) as $row
         ) {
             $kris[] = [
+                'entities_id' => (int) $row['entities_id'],
                 'id'        => (int) $row['id'],
                 'name'      => (string) $row['name'],
                 'unit'      => (string) $row['unit'],
@@ -246,19 +311,37 @@ class RiskCommitteeReport extends CommonGLPI
      */
     public static function snapshot(int $entitiesId, string $today): void
     {
+        self::storeSnapshots([$entitiesId], $today);
+    }
+
+    /** @param list<int> $entities */
+    private static function storeSnapshots(array $entities, string $today): void
+    {
         global $DB;
 
         $quarter = Rules::quarterOf($today);
-        $row = [
-            'snapshot_date' => $today,
-            'data'          => json_encode(self::collect($entitiesId, $today), JSON_THROW_ON_ERROR),
-            'date_mod'      => date('Y-m-d H:i:s'),
-        ];
-        $where = ['entities_id' => $entitiesId, 'quarter' => $quarter];
-        if (countElementsInTable(RiskCommitteeTables::SNAPSHOTS, $where) > 0) {
-            $DB->update(RiskCommitteeTables::SNAPSHOTS, $row, $where);
-        } else {
-            $DB->insert(RiskCommitteeTables::SNAPSHOTS, $row + $where + ['date_creation' => date('Y-m-d H:i:s')]);
+        $stored = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['entities_id'],
+                'FROM'   => RiskCommitteeTables::SNAPSHOTS,
+                'WHERE'  => ['quarter' => $quarter],
+            ]) as $row
+        ) {
+            $stored[(int) $row['entities_id']] = true;
+        }
+        foreach (self::collectAll($entities, $today) as $entitiesId => $data) {
+            $row = [
+                'snapshot_date' => $today,
+                'data'          => json_encode($data, JSON_THROW_ON_ERROR),
+                'date_mod'      => date('Y-m-d H:i:s'),
+            ];
+            $where = ['entities_id' => $entitiesId, 'quarter' => $quarter];
+            if (isset($stored[$entitiesId])) {
+                $DB->update(RiskCommitteeTables::SNAPSHOTS, $row, $where);
+            } else {
+                $DB->insert(RiskCommitteeTables::SNAPSHOTS, $row + $where + ['date_creation' => date('Y-m-d H:i:s')]);
+            }
         }
     }
 
@@ -338,13 +421,12 @@ class RiskCommitteeReport extends CommonGLPI
      */
     public static function snapshotAll(string $today): int
     {
-        $done = 0;
-        foreach (self::entitiesWithData() as $entitiesId) {
-            self::snapshot($entitiesId, $today);
-            $done++;
+        $entities = self::entitiesWithData();
+        if ($entities !== []) {
+            self::storeSnapshots($entities, $today);
         }
 
-        return $done;
+        return count($entities);
     }
 
     /**

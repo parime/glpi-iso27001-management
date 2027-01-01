@@ -131,11 +131,11 @@ review prepared with figures.
 1. **GRC & Compliance > Risks**, **Add** button: category, probability, impact (the level is
    computed), owner, review date. Example: "Administrator leaves without handover", category People,
    owner Bruno Petit.
-2. To get started quickly: **Catalog of typical risks** (above the list) to import common risks, or
-   **Import / export CSV** to take over a register kept in a spreadsheet (dry run before import).
+2. To get started quickly: **Catalog of typical risks** tab to import common risks, or
+   **Import and export** tab to take over a register kept in a spreadsheet (dry run before import).
 3. On the risk form, choose the treatment decision (accept, mitigate, transfer, avoid) and fill in
    the **Risk treatment plan**: one action, one owner, one due date.
-4. **Risk heatmap** (above the list) to present the matrix; **Risk appetite and tolerance** tab of
+4. **Risk heatmap** tab to present the matrix; **Risk appetite and tolerance** tab of
    the section to see the risks above the threshold.
 
 **SoA by entity**
@@ -194,8 +194,9 @@ Goal: know what is expected of you and do it, without browsing the whole ISMS.
    API), expires after the lifetime set by the administrator and can be regenerated or revoked from
    the same window. Older links based on the personal GLPI token no longer work: create a new one.
 
-Shortcut: on **GRC & Compliance > Risks**, the **My risks** button filters the list on the risks
-you own.
+Shortcut: on **GRC & Compliance > Risks**, the **My risks** view, above the list, shows the risks
+you own. The other registers (treatment plan, controls, evidence, audits, nonconformities) have their
+own views too: overdue, to be reviewed, mine.
 
 ## Auditor
 

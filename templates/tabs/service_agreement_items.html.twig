@@ -37,7 +37,7 @@
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ agreement.getID() }}">
-                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                            </form>
                         </td>
                      {% endif %}
@@ -78,7 +78,7 @@
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ agreement.getID() }}">
-                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                              <button type="submit" name="delete_link" value="{{ link.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the agreement', 'grcmanager') }}" aria-label="{{ __('Remove from the agreement', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                            </form>
                         </td>
                      {% endif %}

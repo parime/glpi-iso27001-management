@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
 use Computer;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\EndpointComplianceTables;
@@ -389,7 +388,7 @@ class EdrFleetCoverage extends CommonGLPI
                 'id'        => $id,
                 'name'      => (string) $computer['name'] !== '' ? (string) $computer['name'] : '(' . $id . ')',
                 'url'       => Computer::getFormURLWithID($id),
-                'entity'    => (string) Dropdown::getDropdownName('glpi_entities', (int) $computer['entities_id']),
+                'entity'    => EntityPerimeter::entityName((int) $computer['entities_id']),
                 'state'     => $gap['state'],
                 'sources'   => array_map(
                     static fn (string $source): string => $labels[$source] ?? $source,

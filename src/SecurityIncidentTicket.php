@@ -254,7 +254,10 @@ class SecurityIncidentTicket extends CommonGLPI
         }
 
         $input = [
-            'name'        => (string) $ticket->fields['name'],
+            'name'        => RequiredField::orPlaceholder(
+                (string) $ticket->fields['name'],
+                PluginGrcmanagerSecurityIncident::class
+            ),
             'content'     => (string) $ticket->fields['content'],
             'date'        => (string) $ticket->fields['date'],
             'entities_id' => (int) $ticket->fields['entities_id'],

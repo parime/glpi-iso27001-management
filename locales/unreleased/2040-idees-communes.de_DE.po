@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Anonymize this account? This cannot be undone."
+msgstr "Dieses Konto anonymisieren? Das lässt sich nicht rückgängig machen."
+
+msgid "Automatic reading"
+msgstr "Automatisches Lesen"
+
+msgid "Correct the settings, then test the connection."
+msgstr "Korrigieren Sie die Einstellungen und testen Sie dann die Verbindung."
+
+msgid "Delete the import and its archived report?"
+msgstr "Den Import und seinen archivierten Bericht löschen?"
+
+msgid "Delete the readings? Everything already read is deleted, history included. The connection settings are kept."
+msgstr "Die gelesenen Daten löschen? Alles bereits Gelesene wird gelöscht, auch der Verlauf. Die Verbindungseinstellungen bleiben erhalten."
+
+msgid "Delete this SBOM? Its components and licences are deleted with it."
+msgstr "Diese SBOM löschen? Ihre Komponenten und Lizenzen werden mit gelöscht."
+
+msgid "Delete this copy? It cannot be recovered."
+msgstr "Diese Kopie löschen? Sie kann nicht wiederhergestellt werden."
+
+msgid "Delete this import? Its data leaves this page until a file is imported again."
+msgstr "Diesen Import löschen? Seine Daten verschwinden von dieser Seite, bis wieder eine Datei importiert wird."
+
+msgid "Delete this item? It cannot be recovered."
+msgstr "Dieses Element löschen? Es kann nicht wiederhergestellt werden."
+
+msgid "Delete this report and its messages permanently?"
+msgstr "Diese Meldung und ihre Nachrichten endgültig löschen?"
+
+msgid "Delete this resource and all its measures?"
+msgstr "Diese Ressource und alle ihre Messwerte löschen?"
+
+msgid "Detach the waiver? The waiver itself is kept."
+msgstr "Die Ausnahmegenehmigung lösen? Sie selbst bleibt erhalten."
+
+msgid "Failure"
+msgstr "Fehlgeschlagen"
+
+msgid "French column names are accepted too, with or without accents."
+msgstr "Französische Spaltennamen werden auch akzeptiert, mit oder ohne Akzente."
+
+msgid "Last read failed: the data shown may be out of date."
+msgstr "Letztes Lesen fehlgeschlagen: Die angezeigten Daten können veraltet sein."
+
+msgid "Last read of each connector set up. The name leads to its settings, further down in this tab."
+msgstr "Letztes Lesen jedes eingerichteten Konnektors. Der Name führt zu seinen Einstellungen weiter unten in dieser Registerkarte."
+
+msgid "No connector is set up yet. Choose a tool below, enter its address and its key, save, then test the connection."
+msgstr "Noch kein Konnektor eingerichtet. Wählen Sie unten ein Werkzeug, geben Sie Adresse und Schlüssel ein, speichern Sie und testen Sie dann die Verbindung."
+
+msgid "On click only"
+msgstr "Nur auf Klick"
+
+msgid "Remove the validity date? The document itself is kept."
+msgstr "Das Gültigkeitsdatum entfernen? Das Dokument selbst bleibt erhalten."
+
+msgid "Remove this exception? The rule of the schedule applies again."
+msgstr "Diese Ausnahme entfernen? Die Regel des Zeitplans gilt wieder."
+
+msgid "Remove this file from your answer?"
+msgstr "Diese Datei aus Ihrer Antwort entfernen?"
+
+msgid "Remove this item from the page?"
+msgstr "Dieses Element von der Seite entfernen?"
+
+msgid "Remove this line?"
+msgstr "Diese Zeile entfernen?"
+
+msgid "Remove this link? The nonconformity itself is kept."
+msgstr "Diese Verknüpfung entfernen? Die Nichtkonformität selbst bleibt erhalten."
+
+msgid "Remove this person from the team?"
+msgstr "Diese Person aus dem Team entfernen?"
+
+msgid "Restore the default values? Your own values are lost."
+msgstr "Die Standardwerte wiederherstellen? Ihre eigenen Werte gehen verloren."
+
+msgid "Status of the connectors"
+msgstr "Status der Konnektoren"
+
+msgid "Test the connection, then start a first read from the page \"%s\"."
+msgstr "Testen Sie die Verbindung und starten Sie dann ein erstes Lesen auf der Seite „%s“."
+
+msgid "The applicability and implementation_status headers are accepted too."
+msgstr "Die Spaltenköpfe applicability und implementation_status werden auch akzeptiert."

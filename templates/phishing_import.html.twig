@@ -27,6 +27,7 @@
 
          <h4>{{ __('Column of each field', 'grcmanager') }}</h4>
          <p class="text-secondary small">{{ __('The usual columns are recognised automatically. Only the email address (or login) is required: without a "received" or status column, each line is a person who received the email.', 'grcmanager') }}</p>
+         {{ include('@grcmanager/_import_columns.html.twig') }}
          <div class="row g-2 mb-3">
             {% for field, label in labels %}
                <div class="col-md-3">
@@ -56,6 +57,7 @@
          {% endif %}
 
          <div class="alert alert-info small"><i class="ti ti-shield-lock me-1"></i>{{ __('The results replace those of the campaign. People are matched with the active GLPI users of the entity of the campaign; the address is kept only for the lines not matched. Nothing is sent to anyone.', 'grcmanager') }}</div>
+         {{ include('@grcmanager/_import_columns_keep.html.twig') }}
          <div class="d-flex gap-2">
             <button type="submit" name="import" class="btn btn-primary"><i class="ti ti-check me-1"></i>{{ __('Import', 'grcmanager') }}</button>
             <button type="submit" name="cancel" class="btn btn-ghost-secondary" formnovalidate>{{ __('Cancel') }}</button>

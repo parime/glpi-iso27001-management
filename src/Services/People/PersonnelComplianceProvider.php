@@ -150,6 +150,9 @@ final class PersonnelComplianceProvider
     {
         global $DB;
 
+        if ($ids === []) {
+            return [];
+        }
         $records = [];
         foreach ($DB->request(['FROM' => self::RECORDS_TABLE, 'WHERE' => ['users_id' => $ids]]) as $row) {
             $records[(int) $row['users_id']] = $row;

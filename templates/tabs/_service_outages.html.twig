@@ -62,7 +62,7 @@
                                  <form method="post" action="{{ action }}">
                                     <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
                                     <input type="hidden" name="id" value="{{ o.id }}">
-                                    <button type="submit" name="delete_outage" value="1" class="btn btn-sm btn-outline-danger mt-1"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete') }}</button>
+                                    <button type="submit" name="delete_outage" value="1" class="btn btn-sm btn-outline-danger mt-1" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete') }}</button>
                                  </form>
                               {% endif %}
                            </td>

@@ -75,6 +75,10 @@ final class ConsistencyRules
         'control_without_approved_policy'      => [
             'area' => 'policies', 'clause' => 'A.5.1', 'severity' => self::SEVERITY_MEDIUM, 'threshold' => null,
         ],
+        // Fiche enregistrée sans titre avant que le titre ne soit exigé.
+        'record_without_title'                 => [
+            'area' => 'policies', 'clause' => '7.5.2', 'severity' => self::SEVERITY_LOW, 'threshold' => null,
+        ],
         'risk_without_owner'                   => [
             'area' => 'risk_assessment', 'clause' => '6.1.2 c)', 'severity' => self::SEVERITY_HIGH, 'threshold' => null,
         ],

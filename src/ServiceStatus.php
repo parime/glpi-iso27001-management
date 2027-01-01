@@ -476,7 +476,7 @@ class ServiceStatus extends ServiceStatusBase
 
     private static function entityName(int $id): string
     {
-        return (string) \Dropdown::getDropdownName('glpi_entities', $id);
+        return EntityPerimeter::entityName($id);
     }
 
     /**

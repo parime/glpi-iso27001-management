@@ -1,0 +1,6 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Enter the passwords, keys and tokens again: they are never kept."
+msgstr "Saisissez de nouveau les mots de passe, clés et jetons : ils ne sont jamais conservés."

@@ -30,6 +30,7 @@ use Html;
 use KnowbaseItem;
 use KnowbaseItem_Item;
 use Session;
+use User;
 
 /**
  * Issue #775 : procédures d'exploitation documentées (ISO 27001, A.5.37).
@@ -236,9 +237,28 @@ class OperatingProcedure extends CommonGLPI
      */
     public static function present(array $row, string $today): array
     {
+        return self::presentAll([$row], $today)[0];
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     * @param array{campaign: array<string, mixed>, progress: array<string, mixed>}|null $acknowledgement
+     * @param list<array<string, mixed>> $reviews entrées du journal d'audit
+     * @param list<int> $articles articles liés
+     * @return array<string, mixed>
+     */
+    private static function presentRow(
+        array $row,
+        string $today,
+        LinkedItems $linked,
+        ?array $acknowledgement,
+        array $reviews,
+        array $articles,
+        int $documents
+    ): array {
         $policyId = (int) $row['id'];
-        $campaign = PolicyAcknowledgement::getCurrentCampaign($policyId);
-        $progress = $campaign === null ? null : PolicyAcknowledgement::summarize($campaign)['progress'];
+        $campaign = $acknowledgement['campaign'] ?? null;
+        $progress = $acknowledgement['progress'] ?? null;
         $statuses = Policy::getStatuses();
 
         return [
@@ -255,18 +275,17 @@ class OperatingProcedure extends CommonGLPI
             ),
             'approval_date' => (string) ($row['approval_date'] ?? ''),
             'next_review'   => (string) ($row['next_review_date'] ?? ''),
-            'owner'         => (int) $row['users_id'] > 0 ? (string) getUserName((int) $row['users_id']) : '',
+            'owner'         => $linked->userName((int) $row['users_id']),
             'ack_version'   => $campaign === null ? '' : (string) $campaign['version'],
             'ack_rate'      => $progress === null ? null : $progress['rate'],
             'ack_done'      => $progress === null ? 0 : $progress['done'],
             'ack_total'     => $progress === null ? 0 : $progress['total'],
             // Issue #775, lot 2 : dernière revue tracée et contenu de la procédure.
             'last_review'   => (string) ($row['last_review_date'] ?? ''),
-            'last_reviewer' => (int) ($row['users_id_lastreviewer'] ?? 0) > 0
-                ? (string) getUserName((int) $row['users_id_lastreviewer']) : '',
+            'last_reviewer' => $linked->userName((int) ($row['users_id_lastreviewer'] ?? 0)),
             // Issue #775, lot 3 : historique complet des revues (PDF du registre).
-            'reviews'       => self::reviewHistory($policyId),
-        ] + self::content($policyId);
+            'reviews'       => self::historyLines($reviews, $linked),
+        ] + self::contentOf($articles, $documents, $linked);
     }
 
     /**
@@ -279,32 +298,41 @@ class OperatingProcedure extends CommonGLPI
      */
     public static function reviewHistory(int $policyId): array
     {
+        return self::historyLines(self::reviewEntries([$policyId])[$policyId] ?? [], new LinkedItems());
+    }
+
+    /**
+     * @param list<int> $policyIds
+     * @return array<int, list<array<string, mixed>>> entrées du journal par procédure
+     */
+    private static function reviewEntries(array $policyIds): array
+    {
         global $DB;
 
-        if ($policyId <= 0 || !$DB->tableExists(AuditLog::getTable())) {
+        if (!$DB->tableExists(AuditLog::getTable())) {
             return [];
         }
-        $names = [];
+
+        return LinkedItems::rowsBy(AuditLog::getTable(), 'items_id', $policyIds, [
+            'action'   => 'review',
+            'itemtype' => Policy::class,
+            'result'   => 'success',
+        ], ['id DESC']);
+    }
+
+    /**
+     * @param list<array<string, mixed>> $entries
+     * @return list<array{date: string, reviewer: string, next_review: string}>
+     */
+    private static function historyLines(array $entries, LinkedItems $linked): array
+    {
         $history = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['date', 'users_id', 'details'],
-                'FROM'   => AuditLog::getTable(),
-                'WHERE'  => [
-                    'action'   => 'review',
-                    'itemtype' => Policy::class,
-                    'items_id' => $policyId,
-                    'result'   => 'success',
-                ],
-                'ORDER'  => ['id DESC'],
-            ]) as $entry
-        ) {
+        foreach ($entries as $entry) {
             $details = json_decode((string) $entry['details'], true);
             $details = is_array($details) ? $details : [];
-            $userId = (int) $entry['users_id'];
             $history[] = [
                 'date'        => (string) ($details['last_review_date'] ?? substr((string) $entry['date'], 0, 10)),
-                'reviewer'    => $userId > 0 ? ($names[$userId] ??= (string) getUserName($userId)) : '',
+                'reviewer'    => $linked->userName((int) $entry['users_id']),
                 'next_review' => (string) ($details['next_review_date'] ?? ''),
             ];
         }
@@ -327,20 +355,43 @@ class OperatingProcedure extends CommonGLPI
      */
     public static function content(int $policyId): array
     {
-        global $DB;
+        return self::contentOf(
+            self::articleIds([$policyId])[$policyId] ?? [],
+            count(PolicyVersion::policyDocuments($policyId)),
+            new LinkedItems()
+        );
+    }
 
+    /**
+     * @param list<int> $policyIds
+     * @return array<int, list<int>> articles liés, par procédure
+     */
+    private static function articleIds(array $policyIds): array
+    {
+        return array_map(
+            static fn (array $links): array => array_map('intval', array_column($links, 'knowbaseitems_id')),
+            LinkedItems::rowsBy(
+                KnowbaseItem_Item::getTable(),
+                'items_id',
+                $policyIds,
+                ['itemtype' => Policy::class],
+                ['knowbaseitems_id']
+            )
+        );
+    }
+
+    /**
+     * @param list<int> $articleIds
+     * @return array{articles: list<array{name: string, url: string}>, hidden_articles: int, documents: int,
+     *     has_content: bool}
+     */
+    private static function contentOf(array $articleIds, int $documents, LinkedItems $linked): array
+    {
         $articles = [];
         $hidden = 0;
-        foreach (
-            $DB->request([
-                'SELECT' => ['knowbaseitems_id'],
-                'FROM'   => KnowbaseItem_Item::getTable(),
-                'WHERE'  => ['itemtype' => Policy::class, 'items_id' => $policyId],
-                'ORDER'  => ['knowbaseitems_id'],
-            ]) as $link
-        ) {
-            $article = new KnowbaseItem();
-            if (!$article->getFromDB((int) $link['knowbaseitems_id'])) {
+        foreach ($articleIds as $articleId) {
+            $article = $linked->get(KnowbaseItem::class, $articleId);
+            if ($article === null) {
                 continue;
             }
             if (!$article->can($article->getID(), READ)) {
@@ -349,8 +400,6 @@ class OperatingProcedure extends CommonGLPI
             }
             $articles[] = ['name' => (string) $article->getName(), 'url' => (string) $article->getLinkURL()];
         }
-        $documents = count(PolicyVersion::policyDocuments($policyId));
-
         return [
             'articles'        => $articles,
             'hidden_articles' => $hidden,
@@ -410,7 +459,28 @@ class OperatingProcedure extends CommonGLPI
      */
     private static function presentAll(array $rows, string $today): array
     {
-        return array_map(static fn (array $row): array => self::present($row, $today), $rows);
+        $ids = array_map(static fn (array $row): int => (int) $row['id'], $rows);
+        $acknowledgements = PolicyAcknowledgement::currentProgress($ids);
+        $reviews = self::reviewEntries($ids);
+        $articles = self::articleIds($ids);
+        $documents = PolicyVersion::countPolicyDocuments($ids);
+        $linked = (new LinkedItems())
+            ->load(User::class, array_merge(
+                array_column($rows, 'users_id'),
+                array_column($rows, 'users_id_lastreviewer'),
+                array_column(array_merge([], ...array_values($reviews)), 'users_id')
+            ))
+            ->load(KnowbaseItem::class, array_merge([], ...array_values($articles)));
+
+        return array_map(static fn (array $row): array => self::presentRow(
+            $row,
+            $today,
+            $linked,
+            $acknowledgements[(int) $row['id']] ?? null,
+            $reviews[(int) $row['id']] ?? [],
+            $articles[(int) $row['id']] ?? [],
+            $documents[(int) $row['id']] ?? 0
+        ), $rows);
     }
 
     /** Page du registre : couverture par domaine, boutons, liste des procédures. */

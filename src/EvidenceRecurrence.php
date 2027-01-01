@@ -289,8 +289,9 @@ class EvidenceRecurrence extends CommonDBTM
      * Rappel au responsable du renouvellement, une fois par échéance, par la notification
      * existante des preuves (Evidence::EXPIRING_EVENT). Aucun ticket, aucune preuve modifiée.
      */
-    public static function runReminders(string $today): int
+    public static function runReminders(string $today, ?TaskQuota $quota = null): int
     {
+        $quota ??= new TaskQuota();
         $sent = 0;
         foreach (self::activeRows(false) as $row) {
             $state = self::describe($row, $row['document_date'] ?? null, $today);
@@ -306,6 +307,7 @@ class EvidenceRecurrence extends CommonDBTM
                     (int) $row['items_id'],
                     (int) $row['documents_id']
                 )
+                || !$quota->take()
             ) {
                 continue;
             }

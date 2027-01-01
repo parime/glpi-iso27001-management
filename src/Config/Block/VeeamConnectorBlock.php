@@ -145,14 +145,7 @@ final class VeeamConnectorBlock extends ConfigBlock
             'can_edit'      => (bool) Session::haveRight(Config::$rightname, UPDATE)
                 && (bool) Session::haveRight(BackupCoverage::RIGHTNAME, UPDATE),
             'last_date'     => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
-            'last_error'    => match ($last['error']) {
-                ''       => '',
-                'entity' => __(
-                    'The entity of the scheduled reading no longer exists: save the settings again.',
-                    'grcmanager'
-                ),
-                default  => BackupCoverage::veeamErrorMessage($last['error']),
-            },
+            'last_error'    => self::scheduleError($last['error']),
             'last_imported' => $last['imported'],
             'cron_url'      => $cronUrl,
         ];
@@ -253,5 +246,18 @@ final class VeeamConnectorBlock extends ConfigBlock
             return;
         }
         Session::addMessageAfterRedirect(htmlescape(__('Connection to Veeam succeeded.', 'grcmanager')));
+    }
+
+    /** Raison de l'échec de la dernière lecture planifiée (vide : réussie). */
+    public static function scheduleError(string $code): string
+    {
+        return match ($code) {
+            ''       => '',
+            'entity' => __(
+                'The entity of the scheduled reading no longer exists: save the settings again.',
+                'grcmanager'
+            ),
+            default  => BackupCoverage::veeamErrorMessage($code),
+        };
     }
 }

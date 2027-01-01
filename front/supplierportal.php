@@ -110,6 +110,12 @@ $errors = array_map(
     ),
     $collected['errors']
 );
+// Issue #663 : message relié à son champ (« answer-12 », « evidence-12 »).
+$answerIds = array_column($rows, 'id', 'code');
+$fieldErrors = [];
+foreach ($collected['errors'] as $index => $code) {
+    $fieldErrors['answer-' . (int) ($answerIds[$code] ?? 0)] = $errors[$index];
+}
 $files = [];
 $upload = $_FILES['evidence'] ?? null;
 $codes = array_column($rows, 'code', 'id');
@@ -125,6 +131,7 @@ if (is_array($upload) && is_array($upload['error'] ?? null)) {
             : SupplierEvaluationLink::evidenceError((int) $phpError, is_string($tmp) ? $tmp : '', $name);
         if ($error !== null) {
             $errors[] = sprintf(__('Question %1$s: %2$s', 'grcmanager'), (string) $codes[(int) $answerId], $error);
+            $fieldErrors['evidence-' . (int) $answerId] = $error;
             continue;
         }
         $files[(int) $answerId] = ['tmp' => (string) $tmp, 'name' => (string) $name];
@@ -134,7 +141,8 @@ if ($errors === [] && $collected['answers'] === [] && $files === []) {
     $errors[] = __('Nothing was sent: answer at least one question.', 'grcmanager');
 }
 if ($errors !== []) {
-    $render(422, SupplierEvaluationLink::portalData($link, $evaluation, $token, $collected['answers'], $errors));
+    $render(422, SupplierEvaluationLink::portalData($link, $evaluation, $token, $collected['answers'], $errors)
+        + ['field_errors' => $fieldErrors]);
 
     return;
 }

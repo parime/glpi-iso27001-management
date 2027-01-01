@@ -41,7 +41,7 @@
                if (chart.critical !== null) {
                   lines.push({yAxis: chart.critical, name: chart.labels.critical, lineStyle: {color: '#d63939', type: 'dashed'}, label: {formatter: '{b}', color: '#d63939'}});
                }
-               window.echarts.init(node).setOption({
+               window.GrcManagerA11y.chart(node).setOption({
                   grid: {left: 50, right: 90, top: 20, bottom: 30},
                   tooltip: {trigger: 'axis'},
                   xAxis: {type: 'category', data: chart.points.map(function (p) { return p.date; })},
@@ -53,14 +53,7 @@
                   }]
                });
             };
-            if (typeof window.echarts === 'undefined') {
-               const script = document.createElement('script');
-               script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-               script.onload = draw;
-               document.head.appendChild(script);
-            } else {
-               draw();
-            }
+            {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
          })();
       </script>
    {% endif %}
@@ -136,4 +129,3 @@
       </tbody>
    </table>
 </div></div>
-{% include '@grcmanager/_confirm_forms.html.twig' %}

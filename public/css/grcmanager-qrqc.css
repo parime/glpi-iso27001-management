@@ -38,6 +38,11 @@
     cursor: default;
 }
 
+.grc-qrqc-day-icon {
+    margin-left: 1px;
+    font-size: 0.75rem;
+}
+
 button.grc-qrqc-day {
     cursor: pointer;
 }

@@ -26,7 +26,7 @@
       }
       const draw = function () {
          const data = JSON.parse(node.dataset.chart);
-         window.echarts.init(node).setOption({
+         window.GrcManagerA11y.chart(node).setOption({
             grid: {left: 80, right: 30, top: 30, bottom: 60},
             legend: {bottom: 0, data: [data.initial_label, data.residual_label]},
             tooltip: {trigger: 'axis'},
@@ -47,13 +47,6 @@
             ]
          });
       };
-      if (typeof window.echarts === 'undefined') {
-         const script = document.createElement('script');
-         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-         script.onload = draw;
-         document.head.appendChild(script);
-      } else {
-         draw();
-      }
+      {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
    })();
 </script>

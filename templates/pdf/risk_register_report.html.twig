@@ -38,16 +38,6 @@
 
 {# Issue #1234 : couleurs des niveaux et des positions, mêmes teintes que les badges du registre. #}
 <style>
-  table.grcmanager-pdf-register th,
-  table.grcmanager-pdf-register td {
-    font-size: 7.5px;
-    padding: 2px 3px;
-  }
-
-  table.grcmanager-pdf-register th.grcmanager-pdf-group {
-    text-align: center;
-  }
-
   .grcmanager-pdf-level-low,
   .grcmanager-pdf-position-within { background-color: #d3f9d8; }
   .grcmanager-pdf-level-medium { background-color: #fff3bf; }
@@ -63,10 +53,6 @@
   table.grcmanager-pdf-legend td {
     padding: 2px 6px 2px 0;
     font-size: 8px;
-  }
-
-  .grcmanager-pdf-section {
-    page-break-before: always;
   }
 
   .grcmanager-pdf-chip {
@@ -92,8 +78,11 @@
 </table>
 <p class="grcmanager-pdf-muted">{{ __('The position compares the residual risk level (or the initial level while the residual risk is not assessed) with the appetite and the tolerance that apply to the category of the risk.', 'grcmanager') }}</p>
 
+{# Issue #2042 : tableaux écrits par LongTables, qui répète leur en-tête à chaque page. #}
+<!-- pdf-tables -->
 <h2>{{ __('Risk details', 'grcmanager') }}</h2>
-<table class="grcmanager-pdf-table grcmanager-pdf-register">
+
+<table class="grcmanager-pdf-table" data-font="7.5" data-padding="2 3">
   <thead>
     <tr>
       <th rowspan="2">{{ __('Title', 'grcmanager') }}</th>
@@ -151,7 +140,7 @@
 {% if accepted is empty %}
   <p class="grcmanager-pdf-muted">{{ __('No risk is accepted in the register.', 'grcmanager') }}</p>
 {% else %}
-  <table class="grcmanager-pdf-table grcmanager-pdf-register">
+  <table class="grcmanager-pdf-table" data-font="7.5" data-padding="2 3">
     <thead>
       <tr>
         <th>{{ __('Title', 'grcmanager') }}</th>
@@ -183,8 +172,9 @@
     </tbody>
   </table>
 {% endif %}
+<!-- /pdf-tables -->
 
 {# Issue #541 : exposition financière estimée par catégorie de risque, si l'estimation est activée. #}
-{% if financial_exposure %}
+{% if financial_exposure|default(null) %}
   {{ include('@grcmanager/pdf/_risk_financial_exposure.html.twig') }}
 {% endif %}

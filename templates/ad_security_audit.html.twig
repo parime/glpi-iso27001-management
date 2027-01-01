@@ -257,7 +257,7 @@
                            <form method="post" action="{{ action }}" class="d-inline grc-ad-clear">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="audit_id" value="{{ h.id }}">
-                              <button type="submit" class="btn btn-sm btn-ghost-danger" name="clear_ad_audit" value="1" title="{{ __('Delete the import and its archived report', 'grcmanager') }}" aria-label="{{ __('Delete the import and its archived report', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                              <button type="submit" class="btn btn-sm btn-ghost-danger" name="clear_ad_audit" value="1" title="{{ __('Delete the import and its archived report', 'grcmanager') }}" aria-label="{{ __('Delete the import and its archived report', 'grcmanager') }}" data-grc-confirm="{{ __('Delete the import and its archived report?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
                         {% endif %}
                      </td>

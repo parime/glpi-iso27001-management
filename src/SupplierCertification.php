@@ -390,10 +390,11 @@ class SupplierCertification extends SupplierCertificationBase
      *
      * @return int nombre de tickets ouverts
      */
-    public static function runReminders(string $today): int
+    public static function runReminders(string $today, ?TaskQuota $quota = null): int
     {
         global $DB;
 
+        $quota ??= new TaskQuota();
         $limit = date('Y-m-d', (int) strtotime($today . ' +' . EvidenceValidity::WARNING_DAYS . ' days'));
         $count = 0;
         $rows = iterator_to_array($DB->request([
@@ -411,6 +412,7 @@ class SupplierCertification extends SupplierCertificationBase
                 !$certification->getFromDB((int) $row['id'])
                 || !$supplier->getFromDB((int) $row['suppliers_id'])
                 || (int) ($supplier->fields['is_deleted'] ?? 0) === 1
+                || !$quota->take()
             ) {
                 continue;
             }

@@ -116,7 +116,7 @@
                                     <input type="hidden" name="audience" value="public">
                                     <button type="submit" name="set_audience" value="1" class="btn btn-sm btn-outline-secondary"><i class="ti ti-world me-1"></i>{{ __('Make public', 'grcmanager') }}</button>
                                  {% endif %}
-                                 <button type="submit" name="purge_item" value="1" class="btn btn-sm btn-outline-danger" title="{{ __('Remove from the page', 'grcmanager') }}"><i class="ti ti-trash"></i><span class="visually-hidden">{{ __('Remove from the page', 'grcmanager') }}</span></button>
+                                 <button type="submit" name="purge_item" value="1" data-grc-confirm="{{ __('Remove this item from the page?', 'grcmanager') }}" class="btn btn-sm btn-outline-danger" title="{{ __('Remove from the page', 'grcmanager') }}"><i class="ti ti-trash"></i><span class="visually-hidden">{{ __('Remove from the page', 'grcmanager') }}</span></button>
                               </form>
                            {% endif %}
                         </td>
@@ -140,7 +140,7 @@
                <form method="post" action="{{ action }}" class="row g-2 mt-1">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="kind" value="certificate">
-                  <div class="col-md-6"><label class="form-label" for="grc-tc-cert-name">{{ __('Certificate', 'grcmanager') }}</label>
+                  <div class="col-md-6"><label class="form-label required" for="grc-tc-cert-name">{{ __('Certificate', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-tc-cert-name" name="name" maxlength="255" required placeholder="ISO/IEC 27001:2022"></div>
                   <div class="col-md-3"><label class="form-label" for="grc-tc-cert-issuer">{{ __('Certification body', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-tc-cert-issuer" name="issuer" maxlength="255"></div>
@@ -242,7 +242,7 @@
          {% if can_manage %}
             <form method="post" action="{{ action }}" class="row g-2 align-items-end mb-3" id="grc-trust-center-grant">
                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-               <div class="col-md-4"><label class="form-label" for="grc-tc-token-name">{{ __('Recipient (person or company)', 'grcmanager') }}</label>
+               <div class="col-md-4"><label class="form-label required" for="grc-tc-token-name">{{ __('Recipient (person or company)', 'grcmanager') }}</label>
                   <input type="text" class="form-control" id="grc-tc-token-name" name="name" maxlength="255" required></div>
                <div class="col-md-4"><label class="form-label" for="grc-tc-token-nda">{{ __('Reference of the signed NDA', 'grcmanager') }}</label>
                   <input type="text" class="form-control" id="grc-tc-token-nda" name="nda_reference" maxlength="255"></div>

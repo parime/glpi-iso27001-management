@@ -90,7 +90,7 @@
                 <form method="post" action="{{ path('/plugins/grcmanager/front/securityincidentcve.form.php') }}">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="id" value="{{ cve.id }}">
-                  <button type="submit" name="refresh_nvd" class="btn btn-sm btn-ghost-secondary" title="{{ __('Refresh from the NVD', 'grcmanager') }}">
+                  <button type="submit" name="refresh_nvd" class="btn btn-sm btn-ghost-secondary" title="{{ __('Refresh from the NVD', 'grcmanager') }}" aria-label="{{ __('Refresh from the NVD', 'grcmanager') }}">
                     <i class="ti ti-refresh"></i>
                   </button>
                 </form>

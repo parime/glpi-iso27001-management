@@ -87,6 +87,17 @@
    </script>
    {# Issue #610 : attributs ISO/IEC 27002:2022 livrés avec le catalogue, modifiables. #}
    <input type="hidden" name="_grcmanager_attributes" value="1">
+   {# Attributs du catalogue, rarement modifiés : repliés, les valeurs restent visibles dans le titre et sont envoyées. #}
+   {% set attribute_values = [] %}
+   {% for attribute in attributes %}
+      {% for value in attribute.values %}
+         {% set attribute_values = attribute_values|merge([attribute.options[value] ?? value]) %}
+      {% endfor %}
+   {% endfor %}
+   <details class="col-12 mt-2 mb-2" id="grc-control-attributes">
+   <summary class="fw-bold py-1">{{ __('Attributes of the control', 'grcmanager') }}
+      <span class="fw-normal text-muted">{{ attribute_values|join(', ') }}</span></summary>
+   <div class="row pt-2">
    {% for attribute in attributes %}
    {{ fields.dropdownArrayField(attribute.field, null, attribute.options, attribute.label, {
       'multiple': true,
@@ -94,6 +105,8 @@
       'add_field_html': loop.first ? hints.hint(__('Attributes delivered with the catalogue: they filter the SoA and feed the summary by attribute. You can adjust them.', 'grcmanager')) : '',
    }) }}
    {% endfor %}
+   </div>
+   </details>
    {# Registre sensible : champ absent sans son droit (les liens existants sont conservés). #}
    {% if can_view_risks %}
    {{ fields.dropdownArrayField('linked_risks', null, risks, __('Linked risks', 'grcmanager'), {
@@ -274,6 +287,12 @@
       {% set framework_rows = framework_rows|merge({'cis_controls': fields.htmlField('', cis_html, __('CIS Controls v8', 'grcmanager'), {'full_width': true})}) %}
    {% endif %}
 
+   {# Lecture seule et longues : les correspondances sont repliées, les preuves restent en vue dessous. #}
+   {% if framework_rows is not empty %}
+   <details class="col-12 mt-2 mb-2" id="grc-control-frameworks">
+   <summary class="fw-bold py-1">{{ __('Links with other frameworks', 'grcmanager') }}
+      <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ framework_rows|length }}</span></summary>
+   <div class="row pt-2">
    {% for family in framework_families %}
       {% set family_rows = family.keys|filter(k => framework_rows[k] is defined) %}
       {% if family_rows is not empty %}
@@ -283,6 +302,9 @@
          {% for k in family_rows %}{{ framework_rows[k] }}{% endfor %}
       {% endif %}
    {% endfor %}
+   </div>
+   </details>
+   {% endif %}
 
    {# Issue #109 et assetsign #204 : preuves issues d'assetsign, ligne absente si le plugin n'est pas actif. #}
    {% if assetsign_sheets is not empty or assetsign_charter is not null %}
