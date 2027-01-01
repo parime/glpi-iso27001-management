@@ -19,7 +19,7 @@
    <div class="card-body">
       {% if campaigns is empty %}
          <p class="text-muted mb-2"><i class="ti ti-user-check me-1"></i>{{ __('No access review campaign is linked to this control.', 'grcmanager') }}</p>
-         <a class="btn btn-sm btn-outline-primary" href="{{ new_url }}"><i class="ti ti-plus me-1"></i>{{ __('Prepare a campaign', 'grcmanager') }}</a>
+         {% if new_url %}<a class="btn btn-sm btn-outline-primary" href="{{ new_url }}"><i class="ti ti-plus me-1"></i>{{ __('Prepare a campaign', 'grcmanager') }}</a>{% endif %}
       {% else %}
          <table class="table table-sm table-vcenter mb-0">
             <thead><tr>

@@ -135,6 +135,15 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
         return \GlpiPlugin\Grcmanager\Menu::withSubPages(self::class, parent::getMenuContent());
     }
 
+    /** Sans le bouton « Kanban » de GLPI : le plugin n'a pas cette vue, il ouvrait un formulaire d'ajout vide. */
+    public static function getAdditionalMenuLinks()
+    {
+        $links = parent::getAdditionalMenuLinks();
+        unset($links['summary_kanban']);
+
+        return $links;
+    }
+
     /**
      * Issue #370 : libellés des phases de réponse (NIST SP 800-61).
      *

@@ -1015,7 +1015,7 @@ class AccessReview extends AccessReviewBase
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/control_access_reviews.html.twig', [
             'campaigns' => $campaigns,
-            'new_url'   => self::getFormURL(),
+            'new_url'   => self::canCreate() ? self::getFormURL() : '',
         ]);
     }
 

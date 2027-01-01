@@ -56,6 +56,16 @@ final class ReadableLink
             : '';
     }
 
+    /**
+     * Type d'une colonne de liste : lien, ou simple texte si le profil n'ouvre aucune fiche de ce type.
+     *
+     * @param class-string<CommonDBTM> $itemtype
+     */
+    public static function datatype(string $itemtype): string
+    {
+        return $itemtype::canView() ? 'itemlink' : 'string';
+    }
+
     /** Oublie les réponses gardées (droits changés au cours de la requête : tests, tâches). */
     public static function reset(): void
     {

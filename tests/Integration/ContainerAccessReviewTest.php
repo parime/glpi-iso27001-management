@@ -106,7 +106,7 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
             'platform' => 'portainer', 'source' => 'portainer-demo', 'connections_id' => 7, 'kind' => 'user',
             'privileged' => false, 'role' => 'Standard user', 'scope' => 'production', 'findings' => [],
             'severity' => '', 'glpi_users_id' => 0, 'glpi_user_active' => null,
-            'url' => '/plugins/dockerinventory/front/portaineraccess.php',
+            'url' => 'https://portainer.example/users',
         ];
 
         return [
@@ -185,7 +185,7 @@ final class ContainerAccessReviewTest extends GrcmanagerIntegrationTestCase
         $html = $this->renderTab($campaign);
         $this->assertStringContainsString('id="grc-arcont-stale"', $html);
         $this->assertStringContainsString('demo-admin', $html);
-        $this->assertStringContainsString('/plugins/dockerinventory/front/portaineraccess.php', $html);
+        $this->assertStringContainsString('https://portainer.example/users', $html);
 
         $actor = (int) \Session::getLoginUserID();
         $leaver = $lines['demo-leaver']['id'];

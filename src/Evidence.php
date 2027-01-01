@@ -437,7 +437,7 @@ class Evidence extends EvidenceBase
             'table'         => 'glpi_documents',
             'field'         => 'name',
             'name'          => __('Document', 'grcmanager'),
-            'datatype'      => 'itemlink',
+            'datatype'      => ReadableLink::datatype(Document::class),
             'massiveaction' => false,
         ];
         $tab[] = [
@@ -470,7 +470,7 @@ class Evidence extends EvidenceBase
             'table'         => 'glpi_tickets',
             'field'         => 'name',
             'name'          => __('Renewal ticket', 'grcmanager'),
-            'datatype'      => 'itemlink',
+            'datatype'      => ReadableLink::datatype(Ticket::class),
             'massiveaction' => false,
         ];
         $tab[] = [

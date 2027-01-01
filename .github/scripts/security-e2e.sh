@@ -20,7 +20,7 @@
 #            nouvelle place (tests/security/old-urls.py, liste old-urls.txt, issue #1050)
 #   everyday : usage courant (tests/security/everyday-use.py) : aucun lien propose a un compte limite ne
 #            mene a un refus, aucun formulaire mal rempli (texte trop long, nombre enorme, date impossible)
-#            ne finit en page d'erreur. Sans navigateur, les deux controles en parallele.
+#            ne finit en page d'erreur. Sans navigateur, les trois controles en parallele.
 #   purge  : purge du jeu de donnees (tests/security/purge.php), puis nouvelle creation
 # Variables : GLPI_CONTAINER (conteneur GLPI, par defaut « glpi ») ; BROWSER_SHARDS (js, a11y et
 # old-urls : nombre de navigateurs lances en parallele, chacun sur sa tranche de pages, 3 par defaut).
@@ -197,7 +197,7 @@ case $STEP in
   everyday)
     setup > /dev/null
     everyday() { python3 tests/security/everyday-use.py "$BASE" "${1%% *}" "${1#* }"; }
-    parallel everyday 'links iso-gestionnaire:Secrev#2026' 'forms glpi:glpi'
+    parallel everyday 'links iso-gestionnaire:Secrev#2026' 'links iso-lecteur:Secrev#2026' 'forms glpi:glpi'
     ;;
   purge)
     # Issue #1002 : la purge retire le jeu de donnees (entites, comptes, profils), puis setup.php le

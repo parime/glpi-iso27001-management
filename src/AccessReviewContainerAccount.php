@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Access\AccessReviewSuggestionRules;
 use GlpiPlugin\Grcmanager\Services\Access\ContainerAccountReviewRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Control\DockerInventoryEvidenceProvider;
 use Html;
+use Plugin;
 use User;
 
 /**
@@ -52,6 +53,16 @@ final class AccessReviewContainerAccount extends CommonGLPI
     public static function getIcon()
     {
         return 'ti ti-brand-docker';
+    }
+
+    /** Adresse de la plateforme ; aucune si elle mène à l'Inventaire Docker et que ce plugin est désactivé. */
+    public static function platformUrl(string $url): string
+    {
+        $url = Rules::safeUrl($url);
+
+        return str_contains($url, '/plugins/dockerinventory/') && !Plugin::isPluginActive('dockerinventory')
+            ? ''
+            : $url;
     }
 
     public static function getFormURL($full = true)
@@ -314,7 +325,7 @@ final class AccessReviewContainerAccount extends CommonGLPI
                     'url'  => User::getFormURLWithID($userId),
                 ] : null,
                 'user_inactive'   => (string) $row['user_state'] === Rules::USER_INACTIVE,
-                'url'             => Rules::safeUrl((string) $row['url']),
+                'url'             => self::platformUrl((string) $row['url']),
                 'suggestion'      => $infos[(string) $row['suggestion']] ?? null,
                 'suggestion_code' => (string) $row['suggestion'],
                 'reasons'         => array_map(

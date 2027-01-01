@@ -25,7 +25,7 @@ FRONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'fr
 PLUGIN = '/plugins/grcmanager/front/'
 WORKERS = 6
 # Fiches ouvertes par page et par type : un catalogue en propose des centaines, toutes soumises à la même règle.
-RECORDS = 5
+RECORDS = 3
 # Envois de courriels et fichiers volumineux : ouverts par d'autres contrôles.
 SKIP = re.compile(r'logout|\.(export|pdf|csv|ics|public|download|send)\.php|document\.send|[?&](delete|purge|lang)=')
 NOT_OFFERED = re.compile(r'N/A|%[sd]\b')

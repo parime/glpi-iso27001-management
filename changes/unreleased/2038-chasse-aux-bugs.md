@@ -15,6 +15,7 @@
 - **Actions énergie** : trier ou filtrer la liste par lieu n'affiche plus une page d'erreur (une action n'a pas de
   lieu).
 - **Produit canonique** : un nom trop long saisi deux fois est signalé comme doublon, sans page d'erreur.
+- **Incidents de sécurité** : le bouton « Kanban » est retiré, il ouvrait un formulaire vide au lieu d'une vue.
 - **Liens vers une page refusée** : un ticket, un incident, un document, une mesure ou un réglage n'est plus proposé
   en lien à une personne qui n'a pas le droit de l'ouvrir ; son numéro reste affiché.
 - **Boutons sans réponse** : les enregistrements qui rechargeaient la page sans rien dire confirment maintenant

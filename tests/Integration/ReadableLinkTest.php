@@ -20,9 +20,14 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\AccessReview;
+use GlpiPlugin\Grcmanager\AccessReviewContainerAccount;
 use GlpiPlugin\Grcmanager\Control;
 use GlpiPlugin\Grcmanager\ControlTest;
+use GlpiPlugin\Grcmanager\Evidence;
 use GlpiPlugin\Grcmanager\ReadableLink;
+use Plugin;
+use PluginGrcmanagerSecurityIncident;
 use Search;
 use Ticket;
 
@@ -96,6 +101,46 @@ final class ReadableLinkTest extends GrcmanagerIntegrationTestCase
         } finally {
             $_SESSION = $session;
         }
+    }
+
+    public function testAReaderIsNotOfferedWhatTheProfileRefuses(): void
+    {
+        $control = new Control();
+        $id = (int) $control->add(['code' => 'PU.98.1', 'theme' => 'organizational', 'entities_id' => 0]);
+        $this->assertTrue($control->getFromDB($id));
+        $type = static fn (): string => (string) array_column((new Evidence())->rawSearchOptions(), 'datatype', 'id')[2];
+        $tab = static function () use ($control): string {
+            ob_start();
+            AccessReview::displayTabContentForItem($control);
+
+            return (string) ob_get_clean();
+        };
+        $url = basename(AccessReview::getFormURL());
+        $this->assertSame('itemlink', $type());
+        $this->assertStringContainsString($url, $tab());
+
+        $profile = $_SESSION['glpiactiveprofile'];
+        $_SESSION['glpiactiveprofile']['document'] = 0;
+        $_SESSION['glpiactiveprofile'][AccessReview::$rightname] = READ;
+        try {
+            $this->assertSame('string', $type());
+            $this->assertStringNotContainsString($url, $tab());
+        } finally {
+            $_SESSION['glpiactiveprofile'] = $profile;
+        }
+    }
+
+    public function testThePlatformLinkNeedsItsPlugin(): void
+    {
+        $url = '/plugins/dockerinventory/front/portaineraccess.php';
+        $expected = Plugin::isPluginActive('dockerinventory') ? $url : '';
+        $this->assertSame($expected, AccessReviewContainerAccount::platformUrl($url));
+        $this->assertSame('https://a.example', AccessReviewContainerAccount::platformUrl('https://a.example'));
+    }
+
+    public function testNoKanbanButtonWithoutKanban(): void
+    {
+        $this->assertArrayNotHasKey('summary_kanban', PluginGrcmanagerSecurityIncident::getAdditionalMenuLinks());
     }
 
     public function testNothingToOpen(): void
