@@ -116,10 +116,8 @@ final class ControlTestReminder
         foreach (ControlTest::getSchedule() as $entry) {
             $controlsId = (int) $entry['control']['id'];
             $next = $entry['next'];
-            $control = new Control();
-            if (!$control->getFromDB($controlsId)) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier par getSchedule().
+            $control = LinkedItems::fromRow(Control::class, $entry['control']);
 
             $withdrawn = false;
             $current = (string) $control->fields['implementation_status'];

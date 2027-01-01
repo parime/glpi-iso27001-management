@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use Appliance;
 use CommonDBTM;
 use CommonGLPI;
-use CommonITILObject;
 use CronTask;
 use Document_Item;
 use Dropdown;
@@ -801,7 +800,8 @@ class AiSystem extends AiSystemBase
 
     public static function cronAisystemreview(CronTask $task): int
     {
-        $result = self::openReviewTickets(date('Y-m-d'));
+        $quota = new TaskQuota();
+        $result = self::openReviewTickets(date('Y-m-d'), $quota);
         $task->addVolume($result['opened']);
         $task->log(sprintf(
             __('%1$d AI system(s) to review, %2$d ticket(s) opened.', 'grcmanager'),
@@ -809,7 +809,7 @@ class AiSystem extends AiSystemBase
             $result['opened']
         ));
 
-        return $result['due'] > 0 ? 1 : 0;
+        return $quota->finish($task, $result['due']);
     }
 
     /**
@@ -820,11 +820,10 @@ class AiSystem extends AiSystemBase
      *
      * @return array{due: int, opened: int}
      */
-    public static function openReviewTickets(string $today): array
+    public static function openReviewTickets(string $today, ?TaskQuota $quota = null): array
     {
         global $DB;
 
-        $due = 0;
         $opened = 0;
         if (!self::isModuleEnabled() || !$DB->tableExists(self::getTable())) {
             return ['due' => 0, 'opened' => 0];
@@ -833,22 +832,20 @@ class AiSystem extends AiSystemBase
             'FROM'  => self::getTable(),
             'WHERE' => ['NOT' => ['status' => Rules::STATUS_REFUSED]],
         ]);
+        // Issue #2042 : tickets déjà ouverts lus ensemble, revues les plus en retard d'abord.
+        $quota ??= new TaskQuota();
+        $overdue = [];
         foreach ($rows as $row) {
             $next = Rules::nextReview($row, $today);
-            if (Rules::reviewState($next, $today) !== ApprovedApplicationRules::REVIEW_OVERDUE) {
-                continue;
+            if (Rules::reviewState($next, $today) === ApprovedApplicationRules::REVIEW_OVERDUE) {
+                $overdue[] = [(string) $next, (int) $row['id'], $row];
             }
-            $due++;
-            $ticketsId = (int) ($row['review_tickets_id'] ?? 0);
-            $existing = new Ticket();
-            if (
-                $ticketsId > 0 && $existing->getFromDB($ticketsId)
-                && !in_array(
-                    (int) $existing->fields['status'],
-                    [CommonITILObject::SOLVED, CommonITILObject::CLOSED],
-                    true
-                )
-            ) {
+        }
+        $due = count($overdue);
+        sort($overdue);
+        $open = TaskQuota::openTicketIds(array_column(array_column($overdue, 2), 'review_tickets_id'));
+        foreach ($overdue as [$next, , $row]) {
+            if (isset($open[(int) $row['review_tickets_id']]) || !$quota->take()) {
                 continue;
             }
             $name = (string) $row['name'];
@@ -859,7 +856,7 @@ class AiSystem extends AiSystemBase
                         sprintf(
                             __('The periodic review of the AI system "%1$s" was due on %2$s.', 'grcmanager'),
                             $name,
-                            Html::convDate((string) $next)
+                            Html::convDate($next)
                         ),
                         __(
                             'Check that the role, the risk category, the data used and the human oversight are '

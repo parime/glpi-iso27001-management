@@ -1171,21 +1171,22 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
 
         $labels = self::getRegulatoryLabels();
         $count = 0;
-        $rows = $DB->request([
+        $rows = array_values(iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => [
                 'is_deleted' => 0,
                 'NOT'        => ['status' => self::getClosedStatusArray()],
                 'OR'         => self::regulatedCriteria(),
             ],
-        ]);
+        ])));
+        $fields = self::regulatoryFieldsList($rows);
         $due = [];
-        foreach ($rows as $row) {
+        foreach ($rows as $index => $row) {
             $alerted = json_decode((string) ($row['regulatory_alerts'] ?? ''), true);
             $alerted = is_array($alerted) ? array_values(array_map('strval', $alerted)) : [];
             // Issue #620 : pas d'alerte RGPD quand le registre porte la décision motivée de ne pas notifier.
             // Issue #600 : DORA et CRA seulement si leur référentiel ou leur option est activé.
-            $toAlert = RegulatoryDeadlines::toAlert(self::regulatoryFields($row), $alerted);
+            $toAlert = RegulatoryDeadlines::toAlert($fields[$index], $alerted);
             if ($toAlert !== []) {
                 $due[] = [$row, $alerted, $toAlert];
             }

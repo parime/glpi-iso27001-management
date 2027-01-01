@@ -121,10 +121,8 @@ class CertificationReminder extends CommonGLPI
                 ],
             ]) as $row
         ) {
-            $audit = new Audit();
-            if (!$audit->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier.
+            $audit = LinkedItems::fromRow(Audit::class, $row);
             foreach (array_keys(self::DUE_FIELDS) as $kind) {
                 $sent += self::remind($audit, $kind, $today) ? 1 : 0;
             }

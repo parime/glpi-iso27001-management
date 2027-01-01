@@ -26,6 +26,7 @@ use Config;
 use CronTask;
 use Document;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QuerySubQuery;
 use GlpiPlugin\Grcmanager\Install\ControlAutoTestTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Services\Audit\AuditEntity;
@@ -598,16 +599,17 @@ class ControlAutoTest extends CommonDBTM
         $failed = 0;
         foreach (
             $DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => self::getTable(),
-                'WHERE'  => ['is_active' => 1],
+                'FROM'  => self::getTable(),
+                // Issue #2042 : lignes lues en entier, mesures supprimées écartées par la requête.
+                'WHERE' => [
+                    'is_active'                     => 1,
+                    'plugin_grcmanager_controls_id' => new QuerySubQuery([
+                        'SELECT' => ['id'], 'FROM' => Control::getTable(),
+                    ]),
+                ],
             ]) as $row
         ) {
-            $test = new self();
-            if (!$test->getFromDB((int) $row['id']) || $test->getControl() === null) {
-                continue;
-            }
-            if ($test->evaluate(true) === Rules::FAILED) {
+            if (LinkedItems::fromRow(self::class, $row)->evaluate(true) === Rules::FAILED) {
                 $failed++;
             }
             $done++;

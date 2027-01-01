@@ -500,13 +500,11 @@ class DoraTlpt extends DoraTlptBase
         $today = CalibrationPlan::today();
         $sent = 0;
         foreach (self::cyclesByEntity([]) as $cycle) {
-            $tlpt = new self();
-            if (
-                $cycle['last'] === null || $cycle['ongoing'] !== null
-                || !$tlpt->getFromDB((int) $cycle['last']['id'])
-            ) {
+            if ($cycle['last'] === null || $cycle['ongoing'] !== null) {
                 continue;
             }
+            // Issue #2042 : ligne déjà lue en entier.
+            $tlpt = LinkedItems::fromRow(self::class, $cycle['last']);
             $status = $tlpt->currentStatus();
             $alert = Rules::shouldAlert(
                 $status,

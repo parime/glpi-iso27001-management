@@ -94,10 +94,21 @@ final class LinkedItems
     public function get(string $itemtype, int $id): ?CommonDBTM
     {
         $row = $this->load($itemtype, [$id])->rows[$itemtype][$id] ?? null;
-        $item = $row === null ? false : getItemForItemtype($itemtype);
-        if ($row === null || !$item instanceof $itemtype) {
-            return null;
-        }
+
+        return $row === null ? null : self::fromRow($itemtype, $row);
+    }
+
+    /**
+     * L'objet d'une ligne déjà lue en entier (« SELECT * »), comme après getFromDB() mais sans la relire.
+     *
+     * @template T of CommonDBTM
+     * @param class-string<T> $itemtype
+     * @param array<string, mixed> $row
+     * @return T
+     */
+    public static function fromRow(string $itemtype, array $row): CommonDBTM
+    {
+        $item = new $itemtype();
         $item->getFromResultSet($row);
         $item->post_getFromDB();
 

@@ -611,10 +611,8 @@ class OfficialContact extends CommonGLPI
             if (!Rules::shouldRemind($verified, $reminder, $today)) {
                 continue;
             }
-            $item = new ContextItem();
-            if (!$item->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier.
+            $item = LinkedItems::fromRow(ContextItem::class, $row);
             if (NotificationEvent::raiseEvent(ContextItem::CONTACT_VERIFICATION_EVENT, $item)) {
                 $notified++;
             }

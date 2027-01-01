@@ -228,7 +228,8 @@ class BusinessProcess extends BusinessProcessBase
      */
     public static function cronBusinessprocessreminder(CronTask $task): int
     {
-        $result = BusinessProcessReminder::run(date('Y-m-d'));
+        $quota = new TaskQuota();
+        $result = BusinessProcessReminder::run(date('Y-m-d'), true, $quota);
         $total = array_sum($result);
         $task->addVolume($total);
         $task->log(sprintf(
@@ -237,7 +238,7 @@ class BusinessProcess extends BusinessProcessBase
             $result[BusinessProcessReminder::EVENT_RECOVERY]
         ));
 
-        return $total > 0 ? 1 : 0;
+        return $quota->finish($task, $total);
     }
 
     /**

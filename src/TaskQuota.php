@@ -19,7 +19,9 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
+use CommonITILObject;
 use CronTask;
+use Ticket;
 
 /**
  * Issue #2042 : plafond d'un passage pour une action automatique qui crée des tickets ou envoie des rappels.
@@ -56,6 +58,39 @@ final class TaskQuota
         $this->left--;
 
         return true;
+    }
+
+    /**
+     * Parmi des tickets de rappel, ceux qui existent et ne sont ni résolus ni clos, lus en une requête : tant
+     * qu'un tel ticket est ouvert, l'action n'en crée pas d'autre.
+     *
+     * @param iterable<int|string|null> $ids
+     * @return array<int, int> identifiants, en clé et en valeur
+     */
+    public static function openTicketIds(iterable $ids): array
+    {
+        global $DB;
+
+        $wanted = [];
+        foreach ($ids as $id) {
+            $wanted[(int) $id] = (int) $id;
+        }
+        unset($wanted[0]);
+        $open = [];
+        foreach (
+            $wanted === [] ? [] : $DB->request([
+                'SELECT' => ['id'],
+                'FROM'   => Ticket::getTable(),
+                'WHERE'  => [
+                    'id'  => $wanted,
+                    'NOT' => ['status' => [CommonITILObject::SOLVED, CommonITILObject::CLOSED]],
+                ],
+            ]) as $ticket
+        ) {
+            $open[(int) $ticket['id']] = (int) $ticket['id'];
+        }
+
+        return $open;
     }
 
     public function postponed(): int

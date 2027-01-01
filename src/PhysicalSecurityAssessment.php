@@ -625,10 +625,8 @@ class PhysicalSecurityAssessment extends PhysicalSecurityAssessmentBase
             if (!Rules::shouldRemind($next, $last, $today) || (int) $row['users_id'] <= 0) {
                 continue;
             }
-            $assessment = new self();
-            if (!$assessment->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier.
+            $assessment = LinkedItems::fromRow(self::class, $row);
             if (NotificationEvent::raiseEvent(self::REMINDER_EVENT, $assessment)) {
                 $notified++;
             }
