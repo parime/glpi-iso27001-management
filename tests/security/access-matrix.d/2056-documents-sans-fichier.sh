@@ -32,17 +32,19 @@ case $ROLE in
       "$(code "$send2056?policies_id=$(id policy_ack)&$gone2056")"
     ;;
 esac
-# Ouverture generale : memes droits que front/document.send.php, et 403 pour un document inexistant.
-if [ "$ROLE" = none ]; then
-  expect "front/document.open.php : lien web sans droit" 403 "$(code "$P/document.open.php?docid=$(id policy_link_document)")"
-  expect "front/document.open.php : document absent sans droit" 403 \
-    "$(code "$P/document.open.php?docid=$(id policy_missing_document)")"
-fi
+# Ouverture generale : memes droits que front/document.send.php (le profil sans droit sur le plugin a le droit
+# Documents de GLPI), et 403 pour un document reserve ou inexistant.
+case $ROLE in
+  none|admin)
+    expect "front/document.open.php : lien web" "302 https://politiques.exemple.test/2056" \
+      "$(target2056 "$P/document.open.php?docid=$(id policy_link_document)")"
+    expect "front/document.open.php : document absent" 404 \
+      "$(code "$P/document.open.php?docid=$(id policy_missing_document)")"
+    ;;
+esac
+[ "$ROLE" = none ] && expect "front/document.open.php : document reserve a l'equipe d'un audit" 403 \
+  "$(code "$P/document.open.php?docid=$(id audit_document)")"
 if [ "$ROLE" = admin ]; then
-  expect "front/document.open.php : lien web" "302 https://politiques.exemple.test/2056" \
-    "$(target2056 "$P/document.open.php?docid=$(id policy_link_document)")"
-  expect "front/document.open.php : document absent" 404 \
-    "$(code "$P/document.open.php?docid=$(id policy_missing_document)")"
   contains "fiche de la politique : document absent signale au gestionnaire" 'id="grc-policy-missing-documents"' oui \
     "$(body "$P/policy.form.php?id=$(id policy_ack)")$(tab GlpiPlugin%5CGrcmanager%5CPolicy 'GlpiPlugin%5CGrcmanager%5CPolicy$main' "$(id policy_ack)")"
 fi
