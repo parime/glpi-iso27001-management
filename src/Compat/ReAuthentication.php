@@ -34,6 +34,29 @@ final class ReAuthentication
     }
 
     /**
+     * Le droit est-il donné, mot de passe à ressaisir ou non ? Pour afficher un nom, un lien ou un bouton ;
+     * avant d'écrire, check() puis le contrôle habituel, can().
+     *
+     * @param object                    $item  objet de GLPI (CommonDBTM)
+     * @param array<string, mixed>|null $input création : valeurs du nouvel élément
+     */
+    public static function allows(object $item, int $id, int $right, ?array $input = null): bool
+    {
+        $method = [$item, 'can'];
+        $needed = null;
+        // GLPI 12 répond dans le quatrième paramètre ; GLPI 11 ne l'a pas et l'ignore.
+        $allowed = is_callable($method) && call_user_func_array($method, [$id, $right, &$input, &$needed]) === true;
+
+        return $allowed || self::isTrue($needed);
+    }
+
+    /** Valeur écrite par référence, que l'analyse statique ne suit pas. */
+    private static function isTrue(mixed $value): bool
+    {
+        return $value === true;
+    }
+
+    /**
      * Envoie vers la page de GLPI si besoin. GLPI rejoue ensuite la même requête, formulaire compris : à
      * appeler avant toute lecture ou écriture, pour que la première requête n'ait rien fait.
      *

@@ -38,8 +38,8 @@
 {% if s.late or s.not_cli %}
   <div class="alert alert-warning py-2 mt-2 mb-0" data-pack-schedule-late>
     <i class="ti ti-clock-exclamation me-1"></i>{{ s.not_cli
-      ? __('The automatic action "evidencepack" must be in CLI mode: from a page, GLPI does not generate the pack.', 'grcmanager')
-      : __('The automatic action "evidencepack" has not run for several days: check that the system scheduler (cron) runs the automatic actions of GLPI.', 'grcmanager') }}
+      ? __('The automatic action "%s" must be in CLI mode: from a page, GLPI does not generate the pack.', 'grcmanager')|format(s.task_label)
+      : __('The automatic action "%s" has not run for several days: check that the system scheduler (cron) runs the automatic actions of GLPI.', 'grcmanager')|format(s.task_label) }}
     {% if s.cron_url %}<a href="{{ s.cron_url }}" class="text-decoration-underline">{{ __('Open the automatic action', 'grcmanager') }}</a>{% endif %}
   </div>
 {% endif %}

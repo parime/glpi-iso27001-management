@@ -34,6 +34,7 @@ use Override;
 class NotificationTargetIsmsChange extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_APPROVERS = 1864;
@@ -48,11 +49,13 @@ class NotificationTargetIsmsChange extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_APPROVERS, __('Approvers of the ISMS changes', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         if ((int) ($data['items_id'] ?? 0) !== self::TARGET_APPROVERS) {
             return;
         }
@@ -64,6 +67,9 @@ class NotificationTargetIsmsChange extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         $usersId = (int) ($infos['users_id'] ?? 0);
         $fields = $this->obj->fields ?? [];
         if ($usersId === (int) ($fields['users_id_requester'] ?? 0) || !IsmsChange::canApproveIn($usersId, $fields)) {

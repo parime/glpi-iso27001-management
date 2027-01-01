@@ -20,8 +20,14 @@ et le RGPD aussi dès que son registre contient une fiche.
 Quand le RGPD n'est pas actif, la rubrique **Vie privée (RGPD)** disparaît du menu, avec ses écrans
 et ses onglets sur les autres fiches ; une ancienne adresse d'une de ses pages affiche un message
 qui nomme la norme et indique où l'activer. Le droit **Protection des données personnelles** n'est
-plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Les autres personnes
-voient le nouveau menu à leur prochaine connexion.
+plus affiché dans l'onglet **GRC Manager** des profils, sans être modifié. Chacun voit le nouveau
+menu à la page suivante qu'il ouvre, sans se reconnecter.
+
+Le **Tableau de bord** et la page **Référentiels** nomment les **Autres normes disponibles**, celles
+qui ne sont pas actives. Avec le droit de modifier la configuration du plugin, le bouton **Activer
+une norme** mène au réglage ; sinon, la ligne invite à demander à l'administrateur. **Masquer** la
+retire sur votre navigateur, jusqu'à ce que la liste change. Pour la masquer à tout le monde,
+décochez **Citer les normes inactives** dans l'encadré **Normes actives**.
 
 Sans ISO/IEC 27001 (ISO 9001 seule, par exemple), le cadrage et les approbations de la Déclaration
 d'applicabilité ne sont plus proposés, la liste de démarrage ne demande plus de cadrer la SoA, et

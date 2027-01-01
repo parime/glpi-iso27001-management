@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Automatic reading of a connector failed"
+msgstr "Lectura automática de un conector con error"
+
+msgid "Automatic reading of a connector restored"
+msgstr "Lectura automática de un conector restablecida"
+
+msgid "Back"
+msgstr "Volver"
+
+msgid "Be warned when a connector fails"
+msgstr "Recibir un aviso cuando falla un conector"
+
+msgid "Certificate check"
+msgstr "Comprobación del certificado"
+
+msgid "Color of the notifications"
+msgstr "Color de las notificaciones"
+
+msgid "Columns of that import not found in this file: %s"
+msgstr "Columnas de esa importación que no están en este archivo: %s"
+
+msgid "Columns taken from the import of %s. Check them, change them if needed."
+msgstr "Columnas tomadas de la importación del %s. Compruébelas y cámbielas si es necesario."
+
+msgid "Connector failure alert settings saved."
+msgstr "Ajustes de la alerta de conectores guardados."
+
+msgid "Connectors: warns once when an automatic reading fails"
+msgstr "Conectores: avisa una vez cuando falla una lectura automática"
+
+msgid "Data read"
+msgstr "Datos leídos"
+
+msgid "Failure noticed on"
+msgstr "Error detectado el"
+
+msgid "ID %d"
+msgstr "ID %d"
+
+msgid "Keep everything"
+msgstr "Conservar todo"
+
+msgid "Keep these columns for the next import"
+msgstr "Conservar estas columnas para la próxima importación"
+
+msgid "Labels"
+msgstr "Etiquetas"
+
+msgid "Latest imports"
+msgstr "Últimas importaciones"
+
+msgid "Maximum wait (seconds)"
+msgstr "Espera máxima (segundos)"
+
+msgid "Modified since the import"
+msgstr "Modificado desde la importación"
+
+msgid "Nothing to do: the data is up to date again."
+msgstr "No hay nada que hacer: los datos vuelven a estar actualizados."
+
+msgid "Nothing to undo"
+msgstr "Nada que deshacer"
+
+msgid "Notifications are disabled in GLPI (Setup > Notifications): no message is sent. A failure in progress is reported as soon as they are enabled."
+msgstr "Las notificaciones están desactivadas en GLPI (Configuración > Notificaciones): no se envía ningún mensaje. Un fallo en curso se comunica en cuanto se activan."
+
+msgid "One message at the first failed automatic reading of a connector, one when it works again. Nothing is repeated in between."
+msgstr "Un mensaje en el primer error de la lectura automática de un conector y otro cuando vuelve a funcionar. No se repite nada entre ambos."
+
+msgid "Only the names of the columns are kept, for everyone who does this import."
+msgstr "Solo se conservan los nombres de las columnas, para todas las personas que hacen esta importación."
+
+msgid "Open the page of the connector"
+msgstr "Abrir la página del conector"
+
+msgid "Page of the connector"
+msgstr "Página del conector"
+
+msgid "Reading restored on"
+msgstr "Lectura restablecida el"
+
+msgid "Reading restored"
+msgstr "Lectura restablecida"
+
+msgid "Reason of the failure"
+msgstr "Motivo del error"
+
+msgid "Recipients and text: %s"
+msgstr "Destinatarios y texto: %s"
+
+msgid "Recipients: by default the CISO group of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinatarios: por defecto el grupo CISO de GRC Manager; añada perfiles, grupos o usuarios en la notificación de GLPI. Cada destinatario debe poder leer la página del conector en su entidad."
+
+msgid "Recipients: by default the group with access to all audits of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinatarios: por defecto el grupo con acceso a todas las auditorías de GRC Manager; añada perfiles, grupos o usuarios en la notificación de GLPI. Cada destinatario debe poder leer la página del conector en su entidad."
+
+msgid "Report frequency"
+msgstr "Frecuencia del informe"
+
+msgid "See what can be undone"
+msgstr "Ver lo que se puede deshacer"
+
+msgid "Something was added to it or removed from it since the import"
+msgstr "Se le ha añadido o quitado algo desde la importación"
+
+msgid "The \"Failure\" notification is inactive in GLPI: no message is sent."
+msgstr "La notificación «Error» está inactiva en GLPI: no se envía ningún mensaje."
+
+msgid "The default group of recipients is not set in GRC Manager: choose recipients in the notification, or nobody is warned."
+msgstr "El grupo de destinatarios por defecto no está definido en GRC Manager: elija destinatarios en la notificación o no se avisará a nadie."
+
+msgid "Undo the import of \"%1$s\" (%2$s)"
+msgstr "Deshacer la importación de «%1$s» (%2$s)"
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Unencrypted connection allowed"
+msgstr "Conexión sin cifrar permitida"
+
+msgid "Until the reading works again, the page keeps the old data. Correct the settings of the connector (Connectors tab of the plugin configuration), then test the connection. This failure is reported only once; another message is sent when the reading works again."
+msgstr "Hasta que la lectura vuelva a funcionar, la página conserva los datos antiguos. Corrija los ajustes del conector (pestaña Conectores de la configuración del complemento) y pruebe la conexión. Este fallo se comunica una sola vez; se envía otro mensaje cuando la lectura vuelve a funcionar."
+
+msgid "Use automatic recognition instead"
+msgstr "Usar en su lugar el reconocimiento automático"
+
+msgid "Validity of a link (days)"
+msgstr "Validez de un enlace (días)"
+
+msgid "Warn at the first failed automatic reading"
+msgstr "Avisar en el primer error de una lectura automática"
+
+msgid "Warning (days before)"
+msgstr "Aviso (días antes)"
+
+msgid "Whistleblowing channel"
+msgstr "Canal de denuncias"
+
+msgid "Will be deleted: %d"
+msgstr "Se eliminarán: %d"
+
+msgid "You are not allowed to delete it"
+msgstr "No tiene permiso para eliminarlo"
+
+msgid "Connector failure alert"
+msgid_plural "Connector failure alerts"
+msgstr[0] "Alerta de error de conector"
+msgstr[1] "Alertas de error de conector"

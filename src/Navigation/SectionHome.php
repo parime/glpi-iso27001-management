@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Navigation;
 use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\MySpace;
 use GlpiPlugin\Grcmanager\Services\Workspace\MySpaceProvider;
+use GlpiPlugin\Grcmanager\StandardManagers;
 use Html;
 
 /**
@@ -91,6 +92,10 @@ final class SectionHome
             'icon'        => (string) ($menu['icon'] ?? ''),
             'description' => $section::description(),
             'groups'      => self::groups($cards),
+            // Issue #2058 : responsable de la norme de la rubrique.
+            'contacts'    => is_a($section, AbstractSection::class, true) && $section::standards() !== []
+                ? StandardManagers::contactsData($section::standards())
+                : null,
             'has_todo'    => $section::todoSources() !== [],
             'todo'        => array_slice($todo, 0, self::MAX_TODO),
             'todo_total'  => count($todo),

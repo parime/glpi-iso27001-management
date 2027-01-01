@@ -184,12 +184,15 @@ class BackupAlert extends CommonDBTM
         }
         $now ??= Session::getCurrentTime() ?? date('Y-m-d H:i:s');
         $overdue = Rules::overdue(BackupProfiles::annotate($rows, $profiles, $now));
-        $plan = Rules::plan($overdue, self::signaled());
-        if ($plan['resolved'] !== []) {
-            foreach ($plan['resolved'] as $key) {
-                [$itemtype, $id] = self::splitKey($key);
-                $DB->delete(BackupAlertTables::STATES, ['itemtype' => $itemtype, 'items_id' => $id]);
-            }
+        $signaled = self::signaled();
+        $plan = Rules::plan($overdue, $signaled);
+        $resolved = [];
+        foreach ($plan['resolved'] as $key) {
+            [$itemtype, $id] = self::splitKey($key);
+            $resolved[$itemtype][] = $id;
+        }
+        foreach ($resolved as $itemtype => $ids) {
+            $DB->delete(BackupAlertTables::STATES, ['itemtype' => $itemtype, 'items_id' => $ids]);
         }
         if ($plan['new'] === []) {
             return 0;
@@ -217,12 +220,18 @@ class BackupAlert extends CommonDBTM
             $raised = NotificationEvent::raiseEvent(self::EVENT, $alert);
             $DB->update(self::getTable(), ['is_sent' => (int) $raised], ['id' => $id]);
             foreach ($assets as $asset) {
-                $DB->updateOrInsert(BackupAlertTables::STATES, [
+                $key = ['itemtype' => $asset['itemtype'], 'items_id' => $asset['id']];
+                $state = [
                     'entities_id'  => $entity,
                     'last_success' => $asset['last_success'] !== '' ? $asset['last_success'] : null,
                     'gap'          => $asset['gap'],
                     'date_alerted' => $now,
-                ], ['itemtype' => $asset['itemtype'], 'items_id' => $asset['id']]);
+                ];
+                if (isset($signaled[$asset['itemtype'] . ':' . (int) $asset['id']])) {
+                    $DB->update(BackupAlertTables::STATES, $state, $key);
+                } else {
+                    $DB->insert(BackupAlertTables::STATES, $state + $key);
+                }
             }
             $alerted += count($assets);
         }

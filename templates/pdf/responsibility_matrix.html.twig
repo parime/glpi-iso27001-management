@@ -60,6 +60,14 @@
         <td>{{ role.email ?: __('Not set', 'grcmanager') }}{% if role.note is not empty %} ({{ __('%1$s: %2$s')|format(__('To be reworked', 'grcmanager'), role.note) }}){% endif %}</td>
       </tr>
     {% endfor %}
+    {% for row in standard_contacts %}
+      <tr>
+        <td>{{ __('Manager of %s', 'grcmanager')|format(row.label) }}</td>
+        <td>{{ row.group_name ?: __('Not set', 'grcmanager') }}</td>
+        <td>{{ row.members|join(', ') }}</td>
+        <td>{{ row.email ?: __('Not set', 'grcmanager') }}</td>
+      </tr>
+    {% endfor %}
   </tbody>
 </table>
 

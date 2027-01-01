@@ -1,0 +1,21 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Catalog"
+msgstr "Katalog"
+
+msgid "IT-Grundschutz verification: %s"
+msgstr "IT-Grundschutz-Check: %s"
+
+msgid "In the \"Active standards\" box, tick the management systems you manage with the plugin, then save: the next steps, the menus and the dashboard follow this choice."
+msgstr "Kreuzen Sie im Kasten „Aktive Normen“ die Managementsysteme an, die Sie mit dem Plugin verwalten, und speichern Sie: Die nächsten Schritte, die Menüs und das Dashboard richten sich nach dieser Auswahl."
+
+msgid "Summaries are not sent on this GLPI yet: ask your GLPI administrator to enable email notifications and the automatic action \"%s\". Your choice is kept in the meantime."
+msgstr "Zusammenfassungen werden in diesem GLPI noch nicht gesendet: Bitten Sie Ihren GLPI-Administrator, die E-Mail-Benachrichtigungen und die automatische Aktion „%s“ zu aktivieren. Ihre Auswahl bleibt bis dahin gespeichert."
+
+msgid "The main settings to make before using the plugin. Each step is checked from what is already set up; nothing is changed from here."
+msgstr "Die wichtigsten Einstellungen vor der Nutzung des Plugins. Jeder Schritt wird anhand der bestehenden Einrichtung geprüft; hier wird nichts geändert."
+
+msgid "This item is part of these records. Links are managed from each record."
+msgstr "Dieses Element gehört zu diesen Einträgen. Die Verknüpfungen werden in jedem Eintrag verwaltet."

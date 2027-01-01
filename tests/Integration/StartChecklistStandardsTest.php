@@ -30,8 +30,8 @@ use GlpiPlugin\Grcmanager\Install\ActiveStandardsTables;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 
 /**
- * Issue #1568 : choix des normes dans la liste de démarrage de l'administrateur (première étape),
- * enregistré par le réglage « Normes actives ». Données fictives ; aucun libellé comparé.
+ * Issue #1568 : choix des normes, première étape de la liste de démarrage de l'administrateur, fait dans
+ * l'encadré « Normes actives ». Données fictives ; aucun libellé comparé.
  */
 final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
 {
@@ -60,22 +60,21 @@ final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
     }
 
     /**
-     * Envoi du formulaire de la liste de démarrage.
+     * Envoi du formulaire de l'encadré « Normes actives ».
      *
      * @param list<string> $standards
      */
-    private function submitFromChecklist(array $standards): void
+    private function submitStandards(array $standards): void
     {
         $_POST = [
-            ActiveStandardsBlock::SUBMIT         => '1',
-            ActiveStandardsBlock::FROM_CHECKLIST => '1',
-            ActiveStandardsBlock::FIELD          => $standards,
+            ActiveStandardsBlock::SUBMIT => '1',
+            ActiveStandardsBlock::FIELD  => $standards,
         ];
         try {
             ActiveStandardsBlock::handle();
             $this->fail('The form redirects after saving.');
         } catch (RedirectException) {
-            // Retour à la liste de démarrage.
+            // Retour à l'encadré.
         }
         ActiveStandards::reset();
     }
@@ -86,11 +85,12 @@ final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
         return array_column(StartChecklist::build()['steps'], 'key');
     }
 
-    private function render(): string
+    /** @param class-string<\GlpiPlugin\Grcmanager\Config\ConfigBlock> $block */
+    private function render(string $block): string
     {
         return TemplateRenderer::getInstance()->render(
-            StartChecklistBlock::template(),
-            StartChecklistBlock::data() + ['csrf_token' => 'token', 'can_edit_config' => true]
+            $block::template(),
+            $block::data() + ['csrf_token' => 'token', 'can_edit_config' => true]
         );
     }
 
@@ -102,12 +102,16 @@ final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('standards', $checklist['steps'][0]['key']);
         $this->assertFalse($checklist['steps'][0]['done']);
 
-        $html = $this->render();
-        $this->assertStringContainsString('data-grc-start-standards', $html);
-        $this->assertStringContainsString('name="' . ActiveStandardsBlock::FROM_CHECKLIST . '"', $html);
+        // Un seul endroit pour choisir : la liste mène à l'encadré « Normes actives », sans reprendre ses cases.
+        $list = $this->render(StartChecklistBlock::class);
+        $this->assertStringNotContainsString('<form', $list);
+        $this->assertStringNotContainsString('type="checkbox"', $list);
+        $this->assertStringContainsString('#' . ActiveStandardsBlock::ANCHOR, html_entity_decode($list));
+
+        $html = $this->render(ActiveStandardsBlock::class);
         $this->assertStringContainsString('name="' . ActiveStandardsBlock::SUBMIT . '"', $html);
         foreach (StandardRules::KNOWN as $key) {
-            $this->assertStringContainsString('id="grc-start-standard-' . $key . '"', $html);
+            $this->assertStringContainsString('id="grc-standard-' . $key . '"', $html);
         }
         $this->assertMatchesRegularExpression('/value="iso27001"\s+checked/', $html);
     }
@@ -115,24 +119,19 @@ final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
     public function testChoosingIso9001AloneAdaptsTheNextSteps(): void
     {
         $this->freshInstall();
-        $this->submitFromChecklist([StandardRules::ISO9001]);
+        $this->submitStandards([StandardRules::ISO9001]);
 
         $this->assertTrue(ActiveStandards::isConfirmed());
         $this->assertSame([StandardRules::ISO9001], ActiveStandards::all());
         $keys = $this->stepKeys();
         $this->assertSame(['standards', 'frameworks', 'risk_matrix', 'profiles', 'roles'], $keys);
         $this->assertTrue(StartChecklist::build()['steps'][0]['done']);
-
-        // Étape faite : plus de formulaire, un bouton vers l'encadré « Normes actives ».
-        $html = $this->render();
-        $this->assertStringNotContainsString('data-grc-start-standards', $html);
-        $this->assertStringContainsString('#' . ActiveStandardsBlock::ANCHOR, html_entity_decode($html));
     }
 
     public function testAnEmptyChoiceIsRefusedAndNothingChanges(): void
     {
         $this->freshInstall();
-        $this->submitFromChecklist([]);
+        $this->submitStandards([]);
 
         $this->assertFalse(ActiveStandards::isConfirmed());
         $this->assertSame([StandardRules::ISO27001], ActiveStandards::all());
@@ -142,8 +141,8 @@ final class StartChecklistStandardsTest extends GrcmanagerIntegrationTestCase
     public function testRunningTheStepAgainKeepsTheChoice(): void
     {
         $this->freshInstall();
-        $this->submitFromChecklist([StandardRules::ISO27001, StandardRules::GDPR]);
-        $this->submitFromChecklist([StandardRules::ISO27001, StandardRules::GDPR]);
+        $this->submitStandards([StandardRules::ISO27001, StandardRules::GDPR]);
+        $this->submitStandards([StandardRules::ISO27001, StandardRules::GDPR]);
 
         $this->assertTrue(ActiveStandards::isConfirmed());
         $this->assertSame([StandardRules::ISO27001, StandardRules::GDPR], ActiveStandards::all());

@@ -105,11 +105,13 @@ final class BackupEvidenceReport
     {
         $processes = [];
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
-        foreach ((new BusinessProcess())->find($criteria, ['name ASC', 'id ASC']) as $row) {
+        $item = new BusinessProcess();
+        $rows = $item->find($criteria, ['name ASC', 'id ASC']);
+        foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
             $process = new BusinessProcess();
-            if ($process->getFromDB((int) $row['id']) && $process->can($process->getID(), READ)) {
-                $processes[] = $process;
-            }
+            $process->getFromResultSet($row);
+            $process->post_getFromDB();
+            $processes[] = $process;
         }
 
         return $processes;
@@ -152,7 +154,16 @@ final class BackupEvidenceReport
         $names = BusinessProcessCategory::names();
         $sheets = [];
         $testIds = array_map(static fn (array $row): int => (int) ($row['restore_test_id'] ?? 0), $assets);
-        foreach (self::processes() as $process) {
+        $processes = self::processes();
+        // Issue 2042 : tests de tous les processus lus en une requête.
+        $allTests = LinkedItems::rowsBy(
+            BusinessProcessRecovery::getTable(),
+            'plugin_grcmanager_businessprocesses_id',
+            array_map(static fn (BusinessProcess $process): int => (int) $process->getID(), $processes),
+            [],
+            ['test_date DESC', 'id DESC']
+        );
+        foreach ($processes as $process) {
             $id = (int) $process->getID();
             $processCategory = (int) ($process->fields[BusinessProcessCategory::PROCESS_FIELD] ?? 0);
             if (!isset($names[$processCategory])) {
@@ -162,7 +173,10 @@ final class BackupEvidenceReport
                 continue;
             }
             // Dernier test de reprise du processus (le plus récent) et ses preuves (#1647).
-            $last = BusinessProcessRecovery::getForProcess($process)[0] ?? null;
+            $last = BusinessProcessRecovery::getForProcess(
+                $process,
+                array_slice($allTests[$id] ?? [], 0, 1)
+            )[0] ?? null;
             if ($last !== null) {
                 $testIds[] = (int) $last['id'];
             }

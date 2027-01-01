@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
+use GlpiPlugin\Grcmanager\AvailableStandards;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
@@ -37,8 +38,6 @@ final class ActiveStandardsBlock extends ConfigBlock
     /** Nom du champ des cases (liste) et du bouton d'envoi. */
     public const FIELD = 'active_standards';
     public const SUBMIT = 'update_active_standards';
-    /** Issue #1568 : envoi depuis la liste de démarrage, qui reprend ces cases ; retour à la liste. */
-    public const FROM_CHECKLIST = 'active_standards_from_checklist';
 
     public static function tab(): string
     {
@@ -67,6 +66,8 @@ final class ActiveStandardsBlock extends ConfigBlock
                 'rows'   => ActiveStandards::describe(),
                 'field'  => self::FIELD,
                 'submit' => self::SUBMIT,
+                // Issue #2057 : ligne « Autres normes disponibles ».
+                'line_shown' => !AvailableStandards::isHidden(),
             ],
         ];
     }
@@ -78,6 +79,9 @@ final class ActiveStandardsBlock extends ConfigBlock
         }
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
         if (ActiveStandards::save($_POST[self::FIELD] ?? [])) {
+            if (isset($_POST['available_standards_sent'])) {
+                AvailableStandards::hide(empty($_POST['available_standards_line']));
+            }
             // Issue #1563 : cartes des normes nouvellement actives placées sur les tableaux de bord.
             DefaultDashboardService::seed();
             Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));
@@ -88,7 +92,7 @@ final class ActiveStandardsBlock extends ConfigBlock
                 ERROR
             );
         }
-        MovedSettings::redirect(isset($_POST[self::FROM_CHECKLIST]) ? StartChecklistBlock::ANCHOR : self::ANCHOR);
+        MovedSettings::redirect(self::ANCHOR);
 
         return true;
     }

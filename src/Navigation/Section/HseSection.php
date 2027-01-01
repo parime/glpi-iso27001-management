@@ -76,4 +76,10 @@ final class HseSection extends AbstractSection
     {
         return ActiveStandards::isActive(StandardRules::ISO45001);
     }
+
+    /** Issue #2058 : norme dont le responsable est affiché en tête de la rubrique. */
+    public static function standards(): array
+    {
+        return [StandardRules::ISO45001];
+    }
 }

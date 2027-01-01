@@ -414,10 +414,16 @@
     const isDate = function (field) {
         return field.closest('.flatpickr') !== null;
     };
+    // Champ confidentiel, ou formulaire marqué par son gabarit : jamais gardé.
+    const noDraft = '[data-grcmanager-no-draft]';
+    const isConfidential = function (field) {
+        return field.type === 'password' || field.closest(noDraft) !== null;
+    };
     const draftFields = function (form) {
         return Array.prototype.filter.call(form.elements, function (field) {
             return field.name !== '' && !field.disabled
-                && ['submit', 'button', 'image', 'reset', 'password', 'fieldset'].indexOf(field.type) === -1
+                && ['submit', 'button', 'image', 'reset', 'fieldset'].indexOf(field.type) === -1
+                && !isConfidential(field)
                 && (field.type !== 'hidden' || isDate(field));
         });
     };
@@ -454,12 +460,16 @@
         const form = event.target;
         const button = event.submitter ? event.submitter.name : '';
         if (event.defaultPrevented || !(form instanceof HTMLFormElement) || form.method !== 'post' || !isOurs(form)
-            || ['delete', 'purge', 'restore'].indexOf(button) !== -1) {
+            || form.closest(noDraft) !== null || ['delete', 'purge', 'restore'].indexOf(button) !== -1) {
             return;
         }
         try {
             window.sessionStorage.setItem(draftKey, JSON.stringify({
                 page: pageKey(), form: formKey(form), at: Date.now(), fields: draftFields(form).map(readDraft),
+                // Seulement le fait qu'il y en avait, pour le rappeler.
+                secrets: Array.prototype.some.call(form.elements, function (field) {
+                    return isConfidential(field) && field.value !== '';
+                }),
             }));
         } catch (ignore) {
             // Stockage refusé ou plein : la page se comporte comme avant.
@@ -596,7 +606,10 @@
             if (files && typeof window.__ === 'function') {
                 texts.push(window.__('Choose the files again: the browser does not keep them.', domain));
             }
-            const target = fields.length > 0 && !files ? fields[0] : summarize(form, texts);
+            if (draft.secrets && typeof window.__ === 'function') {
+                texts.push(window.__('Enter the passwords, keys and tokens again: they are never kept.', domain));
+            }
+            const target = fields.length > 0 && !files && !draft.secrets ? fields[0] : summarize(form, texts);
             if (form.getClientRects().length > 0) {
                 focusTargets(target).pop().focus();
             }
@@ -614,7 +627,7 @@
         }
     };
 
-    const focusable = 'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, [tabindex="0"]';
+    const focusable = 'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, summary, [tabindex="0"]';
     const nameScroller = function (box) {
         const added = box.hasAttribute('data-grc-scroller');
         const scrolls = box.scrollWidth > box.clientWidth + 1 && box.clientWidth > 0;

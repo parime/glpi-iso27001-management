@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\PersonalDigestTables;
 use GlpiPlugin\Grcmanager\NotificationTargetPersonalDigest;
 use GlpiPlugin\Grcmanager\PersonalDigest;
@@ -252,6 +253,16 @@ final class PersonalDigestTest extends GrcmanagerIntegrationTestCase
         $this->assertNotContains($refused, $candidates);
         $this->assertNotContains($checked, $candidates);
         $this->assertNotContains($noMail, $candidates, 'Sans adresse e-mail, rien à envoyer.');
+    }
+
+    public function testTheNoticeNamesTheActionInPlainWords(): void
+    {
+        $html = TemplateRenderer::getInstance()->render('@grcmanager/_personal_digest_preference.html.twig', [
+            'action' => '/x', 'frequencies' => PersonalDigest::getFrequencies(), 'frequency' => 'weekly',
+            'last_sent' => '', 'can_be_sent' => false, 'task_label' => 'PHPUnit libellé',
+        ]);
+        $this->assertStringContainsString('PHPUnit libellé', $html);
+        $this->assertStringNotContainsString(PersonalDigest::CRON_NAME, $html);
     }
 
     public function testUninstallRemovesTheNotificationAndItsTemplate(): void

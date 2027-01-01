@@ -105,7 +105,6 @@ $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/processing_regi
     'columns'            => $columns,
     'rows'               => $rows,
 ]);
-
 $pdf = PdfRenderer::renderHtmlToPdf($html);
 
 header('Content-Type: application/pdf');

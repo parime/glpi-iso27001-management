@@ -29,6 +29,10 @@
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% if can_edit_config %}
+        {# Touche Entrée dans un champ : enregistrer, pas créer le premier groupe proposé plus bas. #}
+        <button type="submit" name="update_isms_roles" value="1" class="d-none" tabindex="-1" aria-hidden="true">{{ __('Save') }}</button>
+      {% endif %}
       <div class="row g-3">
         {% for role in isms_roles %}
           <div class="col-12 col-lg-6">
@@ -36,12 +40,13 @@
               <h3 class="h5 d-flex align-items-center">
                 <i class="ti {{ role.key == 'dpo' ? 'ti-shield-lock' : (role.key == 'system_manager' ? 'ti-briefcase' : 'ti-shield-check') }} me-2"></i>{{ role.label }}
                 {% if role.group_id > 0 %}
-                  <span class="badge bg-success-subtle text-success-emphasis ms-2"><i class="ti ti-check me-1"></i>{{ _n('%d member', '%d members', role.members|length, 'grcmanager')|format(role.members|length) }}</span>
+                  <span class="badge {{ role.members is empty ? 'bg-warning-subtle text-warning-emphasis' : 'bg-success-subtle text-success-emphasis' }} ms-2"><i class="ti {{ role.members is empty ? 'ti-alert-triangle' : 'ti-check' }} me-1" aria-hidden="true"></i>{{ _n('%d member', '%d members', role.members|length, 'grcmanager')|format(role.members|length) }}</span>
                 {% else %}
                   <span class="badge bg-warning-subtle text-warning-emphasis ms-2"><i class="ti ti-alert-triangle me-1"></i>{{ __('No group', 'grcmanager') }}</span>
                 {% endif %}
               </h3>
               {{ fields.dropdownField('Group', role.key ~ '_groups_id', role.group_id, _n('Group', 'Groups', 1), {'entity': -1, 'readonly': not can_edit_config, 'full_width': true}) }}
+              {{ include('@grcmanager/config/_manager_group.html.twig', {'slot': manager_groups.missing['role:' ~ role.key]|default(null), 'empty': role.group_id > 0 and role.members is empty, 'members_url': role.members_url}) }}
               <label class="form-label" for="grc-isms-role-{{ role.key }}-email">{{ __('Generic e-mail address', 'grcmanager') }}</label>
               <input type="email" class="form-control" id="grc-isms-role-{{ role.key }}-email" name="{{ role.key }}_email" maxlength="255" value="{{ role.email }}" placeholder="{{ role.key }}@example.org" {{ can_edit_config ? '' : 'disabled' }}>
               <div class="form-hint">{{ __('A shared mailbox or a list, not a personal address.', 'grcmanager') }}</div>
@@ -62,12 +67,37 @@
           </div>
         {% endfor %}
       </div>
+      {% if standard_managers.rows is not empty %}
+        {# Issue #2058 : responsable propre à chaque norme ; vide, le responsable commun ci-dessus. #}
+        <h3 class="h5 mt-4" id="grc-standard-managers"><i class="ti ti-certificate me-2" aria-hidden="true"></i>{{ __('A different manager for each standard', 'grcmanager') }}</h3>
+        <p class="text-muted">{{ __('Optional. Quality, environment or supply chain security are often followed by different people. Leave a field empty to keep the management system manager above.', 'grcmanager') }}</p>
+        <div class="row g-3">
+          {% for row in standard_managers.rows %}
+            <div class="col-12 col-lg-6">
+              <div class="border rounded p-3 h-100" data-standard="{{ row.key }}">
+                <h4 class="h5"><i class="ti {{ row.icon }} me-2" aria-hidden="true"></i>{{ row.label }}</h4>
+                {{ fields.dropdownField('Group', 'standard_managers[' ~ row.key ~ '][groups_id]', row.groups_id, _n('Group', 'Groups', 1), {'entity': -1, 'readonly': not can_edit_config, 'full_width': true}) }}
+                {% if row.groups_id == 0 and row.common_group is not empty %}
+                  <div class="form-hint mb-2">{{ __('Empty: %s', 'grcmanager')|format(row.common_group) }}</div>
+                {% endif %}
+                {{ include('@grcmanager/config/_manager_group.html.twig', {'slot': manager_groups.missing['standard:' ~ row.key]|default(null), 'empty': row.groups_id > 0 and row.members == 0, 'members_url': row.members_url}) }}
+                <label class="form-label" for="grc-standard-{{ row.key }}-email">{{ __('Generic e-mail address', 'grcmanager') }}</label>
+                <input type="email" class="form-control" id="grc-standard-{{ row.key }}-email" name="standard_managers[{{ row.key }}][email]" maxlength="255" value="{{ row.email }}" {{ can_edit_config ? '' : 'disabled' }}>
+                {% if row.email is empty and row.common_email is not empty %}
+                  <div class="form-hint">{{ __('Empty: %s', 'grcmanager')|format(row.common_email) }}</div>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% if can_edit_config %}
         <div class="d-flex gap-2 mt-3">
           <button type="submit" name="update_isms_roles" value="1" class="btn btn-primary">{{ __('Save') }}</button>
         </div>
       {% endif %}
     </form>
+    {{ include('@grcmanager/config/_standard_managers.html.twig') }}
     {% if dpo_notifications|default([]) is not empty %}
       {# Issue #2026 : proposition, jamais imposée. Formulaire séparé des rôles. #}
       <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php" class="border rounded p-3 mt-3" id="grc-dpo-notifications">

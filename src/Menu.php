@@ -270,6 +270,13 @@ class Menu extends CommonGLPI
         $section = Sections::sectionOf($parent);
         if ($section !== null && is_a($section, AbstractSection::class, true)) {
             $section::showPageNotice($page);
+            // Issue #2058 : responsable de la norme, sur la page principale d'une rubrique sans accueil.
+            if ($page === $parent && !$section::hub() && $section::standards() !== []) {
+                TemplateRenderer::getInstance()->display(
+                    '@grcmanager/_standard_contacts.html.twig',
+                    StandardManagers::contactsData($section::standards())
+                );
+            }
         }
     }
 

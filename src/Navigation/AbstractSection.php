@@ -102,6 +102,17 @@ abstract class AbstractSection implements MenuSection
         return [];
     }
 
+    /**
+     * Issue #2058 : normes de la rubrique, dont le responsable (groupe, adresse générique) est affiché sur
+     * la page d'accueil de la rubrique, ou sur sa page principale si elle n'en a pas. Aucune par défaut.
+     *
+     * @return list<string> clés de StandardRules
+     */
+    public static function standards(): array
+    {
+        return [];
+    }
+
     public static function todoSources(): array
     {
         return [];

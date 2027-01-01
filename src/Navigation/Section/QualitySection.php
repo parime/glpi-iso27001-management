@@ -96,4 +96,10 @@ final class QualitySection extends AbstractSection
             SupplierQualityEvaluation::class => _x('tab', 'Supplier quality', 'grcmanager'),
         ];
     }
+
+    /** Issue #2058 : norme dont le responsable est affiché en tête de la rubrique. */
+    public static function standards(): array
+    {
+        return [StandardRules::ISO9001];
+    }
 }

@@ -83,6 +83,7 @@ final class ScanFolderBlock extends ConfigBlock
                 'after_read'  => ScanFolder::afterReadLabels(),
                 'entity'      => (int) Session::getActiveEntity(),
                 'can_edit'    => $canEdit,
+                'task_label'  => ScanFolder::cronInfo(ScanFolder::CRON_NAME)['description'] ?? '',
                 'extensions'  => '.' . implode(', .', ScanFolderAccess::EXTENSIONS),
                 'max_mb'      => intdiv(ScannerReports::MAX_BYTES, 1048576),
                 'quiet'       => intdiv(ScanFolderAccess::QUIET, 60),

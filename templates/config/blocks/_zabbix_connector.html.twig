@@ -202,7 +202,8 @@
       <div class="col-md-6">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-zabbix-enabled" name="zabbix_enabled" value="1" {{ z.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-zabbix-enabled">{{ __('Read automatically every day (automatic action "zabbix")', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-zabbix-enabled">{{ __('Read automatically every day', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(z.task_label) }}</div>
         </div>
       </div>
       {% if can_edit_config %}

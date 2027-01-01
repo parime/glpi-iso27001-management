@@ -306,6 +306,8 @@ class PersonalDigest extends CommonDBTM
             'frequency'   => self::frequencyFor($usersId),
             'last_sent'   => $last !== '' ? (string) Html::convDateTime($last) : '',
             'can_be_sent' => self::canBeSent(),
+            // Libellé montré par GLPI dans la liste des actions automatiques, pas le nom technique.
+            'task_label'  => self::cronInfo(self::CRON_NAME)['description'],
         ]);
     }
 }

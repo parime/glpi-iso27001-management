@@ -449,10 +449,12 @@ class RiskTreatmentItem extends CommonGLPI
     /**
      * Résumé du plan d'un risque pour l'export du registre : avancement, puis chaque élément lié
      * avec son état. Vide sans plan.
+     *
+     * @param list<array<string, mixed>>|null $actions actions du risque déjà lues, null pour les lire
      */
-    public static function planSummary(int $riskId): string
+    public static function planSummary(int $riskId, ?array $actions = null): string
     {
-        $actions = RiskTreatmentAction::getActionsForRisk($riskId);
+        $actions ??= RiskTreatmentAction::getActionsForRisk($riskId);
         if ($actions === []) {
             return '';
         }

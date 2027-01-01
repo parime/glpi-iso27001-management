@@ -149,4 +149,39 @@ final class AccessibilityTemplatesTest extends TestCase
         self::assertSame(['name', 'description', 'contact'], array_map($field, $tooLong));
         self::assertSame('', SupplierReportRules::errorField('unknown'));
     }
+
+    /** Une suppression demande toujours confirmation : question sur le bouton ou sur son formulaire. */
+    public function testDeletionsAskForConfirmation(): void
+    {
+        $attributes = '(?:\{%.*?%\}|\{\{.*?\}\}|"[^"]*"|\'[^\']*\'|[^>"\'])*?';
+        $asks = static fn (string $tag): bool
+            => str_contains($tag, 'data-grc-confirm=') || str_contains($tag, 'confirm(');
+        $silent = [];
+        $found = 0;
+        foreach (self::screens() as $file) {
+            $html = (string) file_get_contents($file);
+            preg_match_all('#<button\b' . $attributes . '>#s', $html, $buttons, PREG_OFFSET_CAPTURE);
+            foreach ($buttons[0] as [$button, $offset]) {
+                $verbs = 'purge|delete|remove|unlink|detach|clear|reset|erase';
+                if (preg_match('/\bname="[^"]*(?:' . $verbs . ')/', $button) !== 1) {
+                    continue;
+                }
+                $found++;
+                $before = substr($html, 0, $offset);
+                $start = strrpos($before, '<form');
+                $form = '';
+                if ($start !== false && strrpos($before, '</form>') < $start) {
+                    preg_match('#<form\b' . $attributes . '>#s', $html, $match, 0, $start);
+                    $form = $match[0] ?? '';
+                }
+                if (!$asks($button) && !$asks($form)) {
+                    $silent[] = basename($file) . ' : ' . $button;
+                }
+            }
+        }
+
+        self::assertGreaterThan(50, $found);
+        self::assertSame([], $silent);
+        self::assertStringContainsString("'js/grcmanager-actions.js'", self::read('setup.php'));
+    }
 }

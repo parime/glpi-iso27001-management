@@ -1,0 +1,65 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Derniers imports d'une page et lien vers leur annulation. « journal » : ImportJournal::latest(). Rien sans import. #}
+{% if journal.runs|default([]) is not empty %}
+<div class="card my-3" id="grc-import-journal">
+  <div class="card-header">
+    <h2 class="card-title mb-0"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Latest imports', 'grcmanager') }}</h2>
+  </div>
+  <div class="card-body">
+    <p>{{ __('Wrong file? Undo its import: what it added is deleted, and the values it changed are put back as before, unless someone has touched them since. You see the list first, nothing happens before you confirm.', 'grcmanager') }}</p>
+    <div class="table-responsive">
+      <table class="table table-sm table-vcenter mb-0">
+        <thead>
+          <tr>
+            <th scope="col">{{ __('Date') }}</th>
+            <th scope="col">{{ __('File', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Imported by', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Added', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Updated', 'grcmanager') }}</th>
+            <th scope="col">{{ __('Undo', 'grcmanager') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for run in journal.runs %}
+            <tr data-grc-import="{{ run.id }}">
+              <td class="text-nowrap">{{ run.date|formatted_datetime }}</td>
+              <td class="text-break">{{ run.file }}</td>
+              <td>{{ run.user }}</td>
+              <td>{{ run.created }}</td>
+              <td>{{ run.updated }}</td>
+              <td>
+                {% if run.date_undo %}
+                  <div class="small">{{ __('Undone on %1$s. Deleted: %2$d, put back as before: %3$d.', 'grcmanager')|format(run.date_undo|formatted_datetime, run.deleted, run.restored) }}</div>
+                {% endif %}
+                {% if run.left > 0 and journal.can_undo %}
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ run.url }}"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('See what can be undone', 'grcmanager') }}</a>
+                {% elseif run.left > 0 %}
+                  <span class="text-secondary small">{{ __('You are not allowed to undo this import', 'grcmanager') }}</span>
+                {% elseif not run.date_undo %}
+                  <span class="text-secondary small">{{ __('Nothing to undo', 'grcmanager') }}</span>
+                {% endif %}
+                {% if run.note %}
+                  <div class="text-secondary small">{{ run.note }}</div>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endif %}

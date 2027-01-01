@@ -980,6 +980,8 @@ function plugin_grcmanager_forget_business_process_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\BusinessDataItem::forgetItem($item);
     // Issue #1871 : ni un équipement d'une zone ou d'un conduit IEC 62443.
     \GlpiPlugin\Grcmanager\Iec62443ZoneItem::forgetItem($item);
+    // Issue #1873 : ni un élément d'un objet cible d'IT-Grundschutz.
+    \GlpiPlugin\Grcmanager\GrundschutzObjectItem::forgetItem($item);
     // Issue #1896 : ni une ressource de reprise d'un processus métier.
     \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
     // Issue #1507 : et son plan d'étalonnage, ou son lien vers un élément de sortie non conforme.
@@ -1009,6 +1011,8 @@ function plugin_grcmanager_forget_user(CommonDBTM $item): void
 function plugin_grcmanager_forget_recovery_resource(CommonDBTM $item): void
 {
     \GlpiPlugin\Grcmanager\RecoveryResource::forgetItem($item);
+    // Issue #1873 : ni un lieu d'un objet cible d'IT-Grundschutz.
+    \GlpiPlugin\Grcmanager\GrundschutzObjectItem::forgetItem($item);
 }
 
 /**
@@ -1176,6 +1180,18 @@ function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\DesignProject::forgetProject($item);
     // Issue #1868 : qualification, visas et liens des tâches de sécurité du projet.
     \GlpiPlugin\Grcmanager\ProjectSecurity::forgetItem($item);
+}
+
+/** Issue #2058 : responsables de norme propres à une entité supprimée. */
+function plugin_grcmanager_forget_entity(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\StandardManagers::forgetEntity((int) $item->getID());
+}
+
+/** Issue #2058 : une adresse générique ne reçoit qu'un message court, quel que soit le modèle choisi. */
+function plugin_grcmanager_generic_address_message(QueuedNotification $item): void
+{
+    \GlpiPlugin\Grcmanager\Services\Notification\GenericAddressMessage::replaceQueued($item);
 }
 
 function plugin_grcmanager_install(): bool

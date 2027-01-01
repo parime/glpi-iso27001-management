@@ -8,7 +8,9 @@ profile, each physical security assessment of a site has a **TAPA FSR** tab.
    row. Add an optional **levels** column to the file with the levels to which each requirement
    applies (for example "A B"; empty: all levels). These levels are shown on each requirement of the
    framework.
-2. Open **Assets > Asset security > Physical security**, then the assessment of the site, **TAPA
+2. Open **GRC & Compliance > Supply chain security (TAPA)**: the page gathers the sites, their level,
+   their certificate and their next deadline. Click a site to open the **TAPA FSR** tab of its
+   assessment. You can also open **Assets > Asset security > Physical security**, then the assessment of the site, **TAPA
    FSR** tab. Choose the **target level** (A, B or C), the **certification scheme** (single-site or
    multi-site, audited by a certification body; self-certification, possible at level C only), the
    version of the standard, the date and number of the certificate, and the framework where you

@@ -85,4 +85,10 @@ final class EnvironmentSection extends AbstractSection
             EnvironmentalEmergency::class => _x('tab', 'Emergency preparedness', 'grcmanager'),
         ];
     }
+
+    /** Issue #2058 : norme dont le responsable est affiché en tête de la rubrique. */
+    public static function standards(): array
+    {
+        return [StandardRules::ISO14001];
+    }
 }

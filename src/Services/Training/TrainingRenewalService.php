@@ -69,12 +69,15 @@ final class TrainingRenewalService
 
         $due      = 0;
         $notified = 0;
+        $ids      = array_column(iterator_to_array($rows, false), 'id');
+        // Issue #2042 : formations lues ensemble.
+        $linked   = (new \GlpiPlugin\Grcmanager\LinkedItems())->load(\GlpiPlugin\Grcmanager\Training::class, $ids);
 
-        foreach ($rows as $row) {
+        foreach ($ids as $id) {
             $due++;
 
-            $item = new \GlpiPlugin\Grcmanager\Training();
-            if (!$item->getFromDB((int) $row['id'])) {
+            $item = $linked->get(\GlpiPlugin\Grcmanager\Training::class, (int) $id);
+            if ($item === null) {
                 continue;
             }
 

@@ -15,6 +15,6 @@
 {# Issue #1441 : récapitulatif quotidien arrêté (réglages du canal et liste des signalements). #}
 <div class="alert alert-warning" id="grc-whistleblowing-task-stopped">
   <i class="ti ti-clock-off me-1" aria-hidden="true"></i>
-  <div>{{ __('The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action "whistleblowdigest" is enabled and that the scheduled tasks of GLPI are running.', 'grcmanager') }}
+  <div>{{ __('The daily summary has not run for a day: the people in charge are not informed of new reports. Check that the automatic action "%s" is enabled and that the scheduled tasks of GLPI are running.', 'grcmanager')|format(task.label) }}
   {% if task.url %}<a href="{{ task.url }}" class="ms-1 text-decoration-underline">{{ __('Open the automatic action', 'grcmanager') }}</a>{% endif %}</div>
 </div>

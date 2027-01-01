@@ -135,4 +135,10 @@ final class EnergySection extends AbstractSection
     {
         return ActiveStandards::isActive(StandardRules::ISO50001);
     }
+
+    /** Issue #2058 : norme dont le responsable est affiché en tête de la rubrique. */
+    public static function standards(): array
+    {
+        return [StandardRules::ISO50001];
+    }
 }

@@ -305,6 +305,8 @@ function plugin_init_grcmanager(): void
         'js/grcmanager-a11y.js',
         'js/grcmanager-tabs.js',
         'js/grcmanager-config.js',
+        // Question posée avant une suppression (attribut data-grc-confirm).
+        'js/grcmanager-actions.js',
     ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
@@ -573,6 +575,11 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
     ]);
 
+    // Issue #1873 : objets cibles d'IT-Grundschutz où figure l'élément (onglet montré seulement s'il y en a).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\GrundschutzObjectItem::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\GrundschutzObjectItem::itemtypes(),
+    ]);
+
     // Issue #1896 : onglet « Ressources de reprise » du processus (niveau minimal d'activité, ressources).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RecoveryResource::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
@@ -792,6 +799,7 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
             // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
             \GlpiPlugin\Grcmanager\ScanFolder::class,
+            \GlpiPlugin\Grcmanager\ConnectorAlert::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);
@@ -874,6 +882,11 @@ function plugin_init_grcmanager(): void
     foreach (\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES as $entrustedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$entrustedItemtype] ??= 'plugin_grcmanager_forget_quality_item';
     }
+    // Issue #2058 : une entité supprimée emporte ses responsables de norme.
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Entity'] ??= 'plugin_grcmanager_forget_entity';
+    // Issue #2058 : message court des adresses génériques, à la place de celui du modèle.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_ADD]['grcmanager']['QueuedNotification']
+        = 'plugin_grcmanager_generic_address_message';
     // Issue #1896 : une équipe ou un site de repli supprimé définitivement n'est plus une ressource de reprise.
     foreach (['Group', 'Location'] as $recoveryItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$recoveryItemtype]

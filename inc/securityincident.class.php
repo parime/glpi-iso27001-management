@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentParameters;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentRules;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use GlpiPlugin\Grcmanager\TaskQuota;
 
 /**
  * A security incident (unauthorized access, data leak, malware, phishing...), as its own native
@@ -1151,28 +1152,63 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
      */
     public static function cronRegulatorydeadlines(CronTask $task): int
     {
+        $quota = new TaskQuota();
+        $count = self::runRegulatoryAlerts($quota);
+        $task->addVolume($count);
+
+        return $quota->finish($task, $count);
+    }
+
+    /**
+     * Issue #2042 : au-delà du plafond, l'alerte attend le passage suivant ; les échéances qui peuvent encore être
+     * tenues d'abord, la plus proche en premier.
+     *
+     * @return int nombre d'alertes ajoutées
+     */
+    public static function runRegulatoryAlerts(TaskQuota $quota): int
+    {
         global $DB;
 
         $labels = self::getRegulatoryLabels();
         $count = 0;
-        $rows = $DB->request([
+        $rows = array_values(iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => [
                 'is_deleted' => 0,
                 'NOT'        => ['status' => self::getClosedStatusArray()],
                 'OR'         => self::regulatedCriteria(),
             ],
-        ]);
-        foreach ($rows as $row) {
+        ])));
+        $fields = self::regulatoryFieldsList($rows);
+        $due = [];
+        foreach ($rows as $index => $row) {
             $alerted = json_decode((string) ($row['regulatory_alerts'] ?? ''), true);
             $alerted = is_array($alerted) ? array_values(array_map('strval', $alerted)) : [];
             // Issue #620 : pas d'alerte RGPD quand le registre porte la décision motivée de ne pas notifier.
             // Issue #600 : DORA et CRA seulement si leur référentiel ou leur option est activé.
-            $toAlert = RegulatoryDeadlines::toAlert(self::regulatoryFields($row), $alerted);
-            if ($toAlert === []) {
-                continue;
+            $toAlert = RegulatoryDeadlines::toAlert($fields[$index], $alerted);
+            if ($toAlert !== []) {
+                $due[] = [$row, $alerted, $toAlert];
             }
+        }
+        $rank = static fn (array $entry): array => min(array_map(
+            static fn (array $deadline): array => [
+                $deadline['status'] === RegulatoryDeadlines::STATUS_OVERDUE ? 1 : 0,
+                (string) $deadline['due'],
+            ],
+            $entry[2]
+        ));
+        usort($due, static fn (array $a, array $b): int => $rank($a) <=> $rank($b));
+        $soon = date('Y-m-d H:i:s', time() + HOUR_TIMESTAMP);
+        foreach ($due as [$row, $alerted, $toAlert]) {
+            $before = $count;
             foreach ($toAlert as $deadline) {
+                // Échue avant le passage suivant : l'alerte « bientôt due » n'aurait plus lieu d'être.
+                $isLastCall = $deadline['status'] !== RegulatoryDeadlines::STATUS_OVERDUE
+                    && (string) $deadline['due'] <= $soon;
+                if (!$quota->take($isLastCall)) {
+                    continue;
+                }
                 $message = match ($deadline['status']) {
                     RegulatoryDeadlines::STATUS_OVERDUE   => __(
                         'Deadline passed: “%1$s” was due no later than %2$s.',
@@ -1208,11 +1244,16 @@ class PluginGrcmanagerSecurityIncident extends SecurityIncidentBase
                 $alerted[] = $deadline['key'] . ':' . $deadline['status'];
                 $count++;
             }
-            $DB->update(self::getTable(), ['regulatory_alerts' => json_encode($alerted)], ['id' => (int) $row['id']]);
+            if ($count > $before) {
+                $DB->update(
+                    self::getTable(),
+                    ['regulatory_alerts' => json_encode($alerted)],
+                    ['id' => (int) $row['id']]
+                );
+            }
         }
-        $task->addVolume($count);
 
-        return $count > 0 ? 1 : 0;
+        return $count;
     }
 
     /**

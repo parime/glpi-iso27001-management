@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2057 : sites suivis pour la certification TAPA FSR (GlpiPlugin\\Grcmanager\\TapaSites::data()). #}
+<div class="container-fluid" id="grc-tapa-sites">
+  <div class="d-flex flex-wrap justify-content-end gap-2 mb-3">
+    <a href="{{ sites_url }}" class="btn btn-outline-secondary btn-sm"><i class="ti ti-building me-1" aria-hidden="true"></i>{{ __('Physical security of all the sites', 'grcmanager') }}</a>
+    {% if can_create %}
+      <a href="{{ add_url }}" class="btn btn-primary btn-sm"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Assess a site', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+  <div class="card mb-3">
+    {% if rows is empty %}
+      <div class="card-body">
+        <p class="mb-0" id="grc-tapa-empty">
+          {% if others is empty %}
+            {{ __('No site is followed yet. Start by assessing the physical security of a site, then choose its level in the TAPA FSR tab.', 'grcmanager') }}
+          {% else %}
+            {{ __('No assessed site has a TAPA level yet. Open a site below and choose its level in the TAPA FSR tab.', 'grcmanager') }}
+          {% endif %}
+        </p>
+      </div>
+    {% else %}
+      <div class="table-responsive">
+        <table class="table table-vcenter card-table">
+          <thead>
+            <tr>
+              <th>{{ __('Site', 'grcmanager') }}</th>
+              <th>{{ __('Level', 'grcmanager') }}</th>
+              <th>{{ __('Certificate', 'grcmanager') }}</th>
+              <th>{{ __('End of validity', 'grcmanager') }}</th>
+              <th>{{ __('Next deadline', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td>
+                  <a href="{{ row.url }}" class="fw-bold">{{ row.site }}</a>
+                  {% if multi %}<div class="small text-secondary">{{ row.entity }}</div>{% endif %}
+                </td>
+                <td>{{ row.level }}{% if row.scheme %}<div class="small text-secondary">{{ row.scheme }}</div>{% endif %}</td>
+                <td>{{ row.certificate ?: '-' }}</td>
+                <td class="text-nowrap">{{ row.expiry ?: '-' }}</td>
+                <td>
+                  {% if row.next is not null %}
+                    {{ row.next.label }}, <span class="text-nowrap">{{ row.next.date }}</span> <span class="badge {{ row.next.badge }}">{{ row.next.state }}</span>
+                  {% else %}-{% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+  {% if others is not empty %}
+    <p id="grc-tapa-others">{{ __('Assessed sites without a TAPA level:', 'grcmanager') }}
+      {% for site in others %}<a href="{{ site.url }}" class="text-decoration-underline">{{ site.site }}</a>{{ loop.last ? '' : ', ' }}{% endfor %}
+    </p>
+  {% endif %}
+</div>

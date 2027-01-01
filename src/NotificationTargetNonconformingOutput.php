@@ -35,6 +35,7 @@ use Override;
 class NotificationTargetNonconformingOutput extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_DECIDER = 1841;
@@ -49,11 +50,13 @@ class NotificationTargetNonconformingOutput extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_DECIDER, __('Person authorised to decide', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $usersId = (int) ($this->obj->fields['users_id_decision'] ?? 0);
         if ((int) ($data['items_id'] ?? 0) === self::TARGET_DECIDER && $usersId > 0) {
             $this->addToRecipientsList(['users_id' => $usersId] + NotificationSupport::userInfo($usersId));
@@ -63,6 +66,9 @@ class NotificationTargetNonconformingOutput extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if (!self::canReceive((int) ($infos['users_id'] ?? 0), $this->obj->fields ?? [])) {
             return false;
         }

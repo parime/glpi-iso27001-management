@@ -31,6 +31,7 @@ use User;
 class NotificationTargetPolicyVersion extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
     use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     /** Identifiants des cibles propres (hors plage des constantes de Notification). */
@@ -53,11 +54,13 @@ class NotificationTargetPolicyVersion extends NotificationTarget
         $this->addTarget(self::APPROVERS_TARGET, __('Designated approvers', 'grcmanager'));
         $this->addTarget(self::REQUESTER_TARGET, __('Person who submitted the version', 'grcmanager'));
         $this->addTarget(self::OWNER_TARGET, __('Policy owner', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $this->addChannelRecipient($data);
         $versionId = (int) ($this->obj->fields['id'] ?? 0);
         $users = [];
@@ -98,6 +101,9 @@ class NotificationTargetPolicyVersion extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         return $this->isChannelRecipient($infos)
             ? $this->channelAccepts((string) $event)
             : parent::validateSendTo($event, $infos, $notify_me, $emitter);

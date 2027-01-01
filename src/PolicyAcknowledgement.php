@@ -71,6 +71,9 @@ class PolicyAcknowledgement extends CommonGLPI
     public const REQUEST_EVENT = 'policy_acknowledgement_request';
     public const REMINDER_EVENT = 'policy_acknowledgement_reminder';
 
+    /** Campagnes dont le public et les lignes sont lus ensemble par sendReminders(). */
+    private const CAMPAIGNS_PER_READ = 50;
+
     /** Mesure de l'Annexe A où le rapport de clôture est archivé. */
     public const CONTROL_CODE = 'A.5.1';
 
@@ -224,22 +227,40 @@ class PolicyAcknowledgement extends CommonGLPI
      */
     public static function audienceDefinition(int $policyId): array
     {
-        $definition = ['groups' => [], 'profiles' => [], 'entities' => []];
-        foreach (self::getAudience($policyId) as $row) {
-            if ($row['itemtype'] === AcknowledgementRules::AUDIENCE_GROUP) {
-                $definition['groups'][] = $row['items_id'];
-            } elseif ($row['itemtype'] === AcknowledgementRules::AUDIENCE_PROFILE) {
-                $definition['profiles'][] = $row['items_id'];
-            } else {
-                $entities = $row['is_recursive'] === 1
-                    ? array_values(array_map('intval', getSonsOf(Entity::getTable(), $row['items_id'])))
-                    : [$row['items_id']];
-                $definition['entities'] = array_merge($definition['entities'], $entities);
-            }
-        }
-        $definition['entities'] = array_values(array_unique($definition['entities']));
+        return self::audienceDefinitions([$policyId])[$policyId];
+    }
 
-        return $definition;
+    /**
+     * @param list<int> $policyIds
+     * @return array<int, array{groups: list<int>, profiles: list<int>, entities: list<int>}> par politique
+     */
+    private static function audienceDefinitions(array $policyIds): array
+    {
+        $definitions = array_fill_keys($policyIds, ['groups' => [], 'profiles' => [], 'entities' => []]);
+        $rows = LinkedItems::rowsBy(
+            self::AUDIENCE_TABLE,
+            'plugin_grcmanager_policies_id',
+            $policyIds,
+            [],
+            ['itemtype', 'id']
+        );
+        foreach (array_merge([], ...array_values($rows)) as $row) {
+            $definition = &$definitions[(int) $row['plugin_grcmanager_policies_id']];
+            $itemsId = (int) $row['items_id'];
+            if ($row['itemtype'] === AcknowledgementRules::AUDIENCE_GROUP) {
+                $definition['groups'][] = $itemsId;
+            } elseif ($row['itemtype'] === AcknowledgementRules::AUDIENCE_PROFILE) {
+                $definition['profiles'][] = $itemsId;
+            } elseif ($row['itemtype'] === AcknowledgementRules::AUDIENCE_ENTITY) {
+                $entities = (int) $row['is_recursive'] === 1
+                    ? array_values(array_map('intval', getSonsOf(Entity::getTable(), $itemsId)))
+                    : [$itemsId];
+                $definition['entities'] = array_values(array_unique(array_merge($definition['entities'], $entities)));
+            }
+            unset($definition);
+        }
+
+        return $definitions;
     }
 
     /**
@@ -249,9 +270,41 @@ class PolicyAcknowledgement extends CommonGLPI
      */
     public static function resolveMembers(int $policyId): array
     {
+        return self::resolveMembersOf([$policyId])[$policyId];
+    }
+
+    /**
+     * resolveMembers() pour plusieurs politiques : les personnes de tous les publics sont lues ensemble.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, array<int, int>> par politique
+     */
+    private static function resolveMembersOf(array $policyIds): array
+    {
+        $definitions = self::audienceDefinitions($policyIds);
+        $users = self::audienceUsers([
+            'groups'   => array_values(array_unique(array_merge([], ...array_column($definitions, 'groups')))),
+            'profiles' => array_values(array_unique(array_merge([], ...array_column($definitions, 'profiles')))),
+            'entities' => array_values(array_unique(array_merge([], ...array_column($definitions, 'entities')))),
+        ]);
+
+        return array_map(
+            static fn (array $definition): array => AcknowledgementRules::members($definition, $users),
+            $definitions
+        );
+    }
+
+    /**
+     * Comptes actifs d'un public, avec leurs groupes et leurs habilitations (AcknowledgementRules::members()).
+     *
+     * @param array{groups: list<int>, profiles: list<int>, entities: list<int>} $definition
+     * @return array<int, array{default_entity: int|null, groups: list<int>,
+     *     authorizations: list<array{profiles_id: int, entities_id: int}>}>
+     */
+    private static function audienceUsers(array $definition): array
+    {
         global $DB;
 
-        $definition = self::audienceDefinition($policyId);
         $candidates = [];
         if ($definition['groups'] !== []) {
             foreach (
@@ -326,7 +379,7 @@ class PolicyAcknowledgement extends CommonGLPI
             ];
         }
 
-        return AcknowledgementRules::members($definition, $users);
+        return $users;
     }
 
     /**
@@ -598,18 +651,49 @@ class PolicyAcknowledgement extends CommonGLPI
     /** Le public d'une campagne est suivi tant qu'elle est ouverte, en vigueur et la politique non retirée. */
     private static function followsAudience(array $campaign): bool
     {
+        return self::followed([$campaign]) !== [];
+    }
+
+    /**
+     * Campagnes de la liste dont le public est suivi (followsAudience()), en deux requêtes.
+     *
+     * @param list<array<string, mixed>> $campaigns
+     * @return list<array<string, mixed>>
+     */
+    private static function followed(array $campaigns): array
+    {
         global $DB;
 
-        if ($campaign['status'] !== AcknowledgementRules::STATUS_OPEN || !self::isCurrent($campaign)) {
-            return false;
+        $open = array_filter(
+            $campaigns,
+            static fn (array $campaign): bool => $campaign['status'] === AcknowledgementRules::STATUS_OPEN
+        );
+        if ($open === []) {
+            return [];
         }
-        $policy = $DB->request([
-            'SELECT' => ['status'],
-            'FROM'   => Policy::getTable(),
-            'WHERE'  => ['id' => (int) $campaign['plugin_grcmanager_policies_id']],
-        ])->current();
+        $policyIds = array_values(array_unique(
+            array_map('intval', array_column($open, 'plugin_grcmanager_policies_id'))
+        ));
+        $current = self::getCurrentCampaigns($policyIds);
+        $live = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'status'],
+                'FROM'   => Policy::getTable(),
+                'WHERE'  => ['id' => $policyIds],
+            ]) as $policy
+        ) {
+            $live[(int) $policy['id']] = !PolicyLifecycle::isWithdrawn((string) $policy['status']);
+        }
 
-        return $policy !== null && !PolicyLifecycle::isWithdrawn((string) $policy['status']);
+        return array_values(array_filter(
+            $open,
+            static function (array $campaign) use ($current, $live): bool {
+                $policyId = (int) $campaign['plugin_grcmanager_policies_id'];
+
+                return ($live[$policyId] ?? false) && (int) ($current[$policyId]['id'] ?? 0) === (int) $campaign['id'];
+            }
+        ));
     }
 
     /**
@@ -618,27 +702,39 @@ class PolicyAcknowledgement extends CommonGLPI
      * elle revient). Aucune ligne n'est supprimée, aucune confirmation n'est modifiée.
      *
      * @param array<string, mixed> $campaign
-     * @param bool $restrict n'ajouter que les personnes des entités de la session
      * @return list<int> personnes ajoutées
      */
-    private static function syncAudience(array $campaign, bool $restrict = false): array
+    private static function syncAudience(array $campaign): array
     {
-        global $DB;
-
         if (!self::followsAudience($campaign)) {
             return [];
         }
         $campaignId = (int) $campaign['id'];
-        $members = self::resolveMembers((int) $campaign['plugin_grcmanager_policies_id']);
+
+        return self::syncLines(
+            $campaignId,
+            self::resolveMembers((int) $campaign['plugin_grcmanager_policies_id']),
+            LinkedItems::rowsBy(self::LINES_TABLE, 'plugin_grcmanager_policycampaigns_id', [$campaignId])[$campaignId]
+                ?? [],
+            false
+        );
+    }
+
+    /**
+     * syncAudience() pour un public et des lignes déjà lus.
+     *
+     * @param array<int, int> $members public du moment (resolveMembers())
+     * @param list<array<string, mixed>> $lines toutes les lignes enregistrées de la campagne
+     * @param bool $restrict n'ajouter que les personnes des entités de la session
+     * @return list<int> personnes ajoutées
+     */
+    private static function syncLines(int $campaignId, array $members, array $lines, bool $restrict): array
+    {
+        global $DB;
+
         $now = date('Y-m-d H:i:s');
         $left = $back = $known = [];
-        foreach (
-            $DB->request([
-                'SELECT' => ['id', 'users_id', 'date_acknowledged', PolicyAudienceTables::DATE_LEFT],
-                'FROM'   => self::LINES_TABLE,
-                'WHERE'  => ['plugin_grcmanager_policycampaigns_id' => $campaignId],
-            ]) as $line
-        ) {
+        foreach ($lines as $line) {
             $usersId = (int) $line['users_id'];
             $known[$usersId] = true;
             $isMarked = !empty($line[PolicyAudienceTables::DATE_LEFT]);
@@ -711,40 +807,54 @@ class PolicyAcknowledgement extends CommonGLPI
         if ($follows) {
             $members ??= self::resolveMembers((int) $campaign['plugin_grcmanager_policies_id']);
         }
-        $where = ['plugin_grcmanager_policycampaigns_id' => $campaignId];
-        if ($restrict) {
-            $where[] = getEntitiesRestrictCriteria(self::LINES_TABLE, 'entities_id', '', false);
+        $rows = iterator_to_array($DB->request([
+            'FROM'  => self::LINES_TABLE,
+            'WHERE' => ['plugin_grcmanager_policycampaigns_id' => $campaignId],
+            'ORDER' => ['id'],
+        ]), false);
+        $lines = self::expectedLines($campaign, $rows, $follows ? $members ?? [] : null, $restrict);
+        $linked = (new LinkedItems())->load(User::class, array_column($lines, 'users_id'));
+        foreach ($lines as $index => $line) {
+            $lines[$index]['user_name'] = $linked->userName($line['users_id']);
+            $lines[$index]['entity'] = EntityPerimeter::entityName($line['entities_id']);
         }
-        $rows = array_values(iterator_to_array(
-            $DB->request(['FROM' => self::LINES_TABLE, 'WHERE' => $where, 'ORDER' => ['id']]),
-            false
-        ));
+        usort(
+            $lines,
+            static fn (array $a, array $b): int => [$a['entity'], $a['user_name']] <=> [$b['entity'], $b['user_name']]
+        );
+
+        return $lines;
+    }
+
+    /**
+     * Lignes d'une campagne, sans les noms : celles qui sont enregistrées, et les personnes du public
+     * arrivées depuis.
+     *
+     * @param array<string, mixed> $campaign
+     * @param list<array<string, mixed>> $rows toutes les lignes enregistrées de la campagne
+     * @param array<int, int>|null $members public du moment, null si la campagne ne le suit plus
+     * @return list<array{id: int, users_id: int, entities_id: int, user_name: string, entity: string,
+     *     date_acknowledged: string|null, date_reminder: string|null, due_date: string, left: bool, late: bool}>
+     */
+    private static function expectedLines(array $campaign, array $rows, ?array $members, bool $restrict): array
+    {
+        $known = array_fill_keys(array_map('intval', array_column($rows, 'users_id')), true);
         $now = date('Y-m-d H:i:s');
-        if ($follows) {
-            $known = [];
-            foreach (
-                $DB->request([
-                    'SELECT' => ['users_id'],
-                    'FROM'   => self::LINES_TABLE,
-                    'WHERE'  => ['plugin_grcmanager_policycampaigns_id' => $campaignId],
-                ]) as $row
-            ) {
-                $known[(int) $row['users_id']] = true;
-            }
-            foreach (array_diff_key($members ?? [], $known) as $usersId => $entityId) {
-                if (!$restrict || self::isEntityVisible($entityId)) {
-                    $rows[] = [
-                        'id' => 0, 'users_id' => $usersId, 'entities_id' => $entityId, 'date_creation' => $now,
-                        'date_acknowledged' => null, 'date_reminder' => null, PolicyAudienceTables::DATE_LEFT => null,
-                    ];
-                }
-            }
+        foreach (array_diff_key($members ?? [], $known) as $usersId => $entityId) {
+            $rows[] = [
+                'id' => 0, 'users_id' => $usersId, 'entities_id' => $entityId, 'date_creation' => $now,
+                'date_acknowledged' => null, 'date_reminder' => null, PolicyAudienceTables::DATE_LEFT => null,
+            ];
         }
         $today = date('Y-m-d');
         $lines = [];
         foreach ($rows as $row) {
+            // Entités actives de la session, comme getEntitiesRestrictCriteria() sans récursivité.
+            if ($restrict && !self::isEntityVisible((int) $row['entities_id'])) {
+                continue;
+            }
             $acknowledged = $row['date_acknowledged'] ?: null;
-            $left = $acknowledged === null && ($follows
+            $left = $acknowledged === null && ($members !== null
                 ? !isset($members[(int) $row['users_id']])
                 : !empty($row[PolicyAudienceTables::DATE_LEFT]));
             $due = AcknowledgementRules::lineDueDate(
@@ -756,11 +866,8 @@ class PolicyAcknowledgement extends CommonGLPI
                 'id'                => (int) $row['id'],
                 'users_id'          => (int) $row['users_id'],
                 'entities_id'       => (int) $row['entities_id'],
-                'user_name'         => (string) getUserName((int) $row['users_id']),
-                'entity'            => (string) Dropdown::getDropdownName(
-                    Entity::getTable(),
-                    (int) $row['entities_id']
-                ),
+                'user_name'         => '',
+                'entity'            => '',
                 'date_acknowledged' => $acknowledged,
                 'date_reminder'     => $row['date_reminder'] ?: null,
                 'due_date'          => $due,
@@ -768,12 +875,69 @@ class PolicyAcknowledgement extends CommonGLPI
                 'late'              => !$left && AcknowledgementRules::isLate($acknowledged, $due, $today),
             ];
         }
-        usort(
-            $lines,
-            static fn (array $a, array $b): int => [$a['entity'], $a['user_name']] <=> [$b['entity'], $b['user_name']]
-        );
 
         return $lines;
+    }
+
+    /**
+     * Issue 2042 : campagne en cours et avancement de plusieurs politiques, comme getCurrentCampaign()
+     * puis summarize() sur chacune, en un nombre fixe de requêtes.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, array{campaign: array<string, mixed>, progress: array<string, mixed>}> par
+     *     politique ; une politique sans campagne est absente
+     */
+    public static function currentProgress(array $policyIds): array
+    {
+        global $DB;
+
+        $campaigns = self::getCurrentCampaigns($policyIds);
+        if ($campaigns === []) {
+            return [];
+        }
+        $followed = [];
+        foreach (
+            $DB->request([
+                'SELECT' => ['id', 'status'],
+                'FROM'   => Policy::getTable(),
+                'WHERE'  => ['id' => array_keys($campaigns)],
+            ]) as $policy
+        ) {
+            $campaign = $campaigns[(int) $policy['id']];
+            if (
+                $campaign['status'] === AcknowledgementRules::STATUS_OPEN
+                && !PolicyLifecycle::isWithdrawn((string) $policy['status'])
+            ) {
+                $followed[] = (int) $policy['id'];
+            }
+        }
+        $members = self::resolveMembersOf($followed);
+        $lines = LinkedItems::rowsBy(
+            self::LINES_TABLE,
+            'plugin_grcmanager_policycampaigns_id',
+            array_column($campaigns, 'id'),
+            [],
+            ['id']
+        );
+        $today = date('Y-m-d');
+        $progress = [];
+        foreach ($campaigns as $policyId => $campaign) {
+            $progress[$policyId] = [
+                'campaign' => $campaign,
+                'progress' => AcknowledgementRules::progress(
+                    self::expectedLines(
+                        $campaign,
+                        $lines[(int) $campaign['id']] ?? [],
+                        $members[$policyId] ?? null,
+                        true
+                    ),
+                    (string) $campaign['due_date'],
+                    $today
+                ),
+            ];
+        }
+
+        return $progress;
     }
 
     /**
@@ -936,76 +1100,109 @@ class PolicyAcknowledgement extends CommonGLPI
         if ($campaignId > 0) {
             $where['id'] = $campaignId;
         }
+        $campaigns = iterator_to_array($DB->request(['FROM' => self::CAMPAIGNS_TABLE, 'WHERE' => $where]), false);
         $count = 0;
-        foreach ($DB->request(['FROM' => self::CAMPAIGNS_TABLE, 'WHERE' => $where]) as $campaign) {
+        // Issue #2042 : publics et lignes lus par lots de campagnes, au lieu d'une campagne à la fois.
+        foreach (array_chunk($campaigns, self::CAMPAIGNS_PER_READ) as $chunk) {
             // Remplacée, ou politique retirée : plus rien n'est attendu.
-            if (!self::followsAudience($campaign)) {
-                continue;
-            }
-            $policy = new Policy();
-            if (!$policy->getFromDB((int) $campaign['plugin_grcmanager_policies_id'])) {
-                continue;
-            }
-            $added = self::syncAudience($campaign, $campaignId > 0);
-            if ($added !== []) {
-                NotificationEvent::raiseEvent(self::REQUEST_EVENT, $policy, [
-                    'entities_id' => 0,
-                    'users'       => $added,
-                    'due_date'    => AcknowledgementRules::lineDueDate(
-                        $campaign['date_launch'],
-                        (string) $campaign['due_date'],
-                        date('Y-m-d')
-                    ),
-                ]);
-                $count += count($added);
-            }
-            $lineWhere = [
-                'plugin_grcmanager_policycampaigns_id' => (int) $campaign['id'],
-                'date_acknowledged'                    => null,
-                PolicyAudienceTables::DATE_LEFT        => null,
-            ];
-            if ($campaignId > 0) {
-                $lineWhere[] = getEntitiesRestrictCriteria(self::LINES_TABLE, 'entities_id', '', false);
-            }
-            // Une échéance propre aux personnes arrivées depuis : une notification par échéance.
-            $usersByDue = [];
-            $lineIds = [];
-            $justAsked = array_fill_keys($added, true);
-            foreach ($DB->request(['FROM' => self::LINES_TABLE, 'WHERE' => $lineWhere]) as $line) {
-                if (isset($justAsked[(int) $line['users_id']])) {
-                    continue;
-                }
-                $dueDate = AcknowledgementRules::lineDueDate(
-                    $campaign['date_launch'],
-                    (string) $campaign['due_date'],
-                    $line['date_creation']
-                );
-                $isDue = $campaignId > 0 || AcknowledgementRules::isReminderDue(
-                    null,
-                    $dueDate,
-                    $line['date_reminder'] ?: null,
-                    $today
-                );
-                if ($isDue) {
-                    $usersByDue[$dueDate][] = (int) $line['users_id'];
-                    $lineIds[] = (int) $line['id'];
+            $followed = self::followed($chunk);
+            $policyIds = array_map(
+                static fn (array $campaign): int => (int) $campaign['plugin_grcmanager_policies_id'],
+                $followed
+            );
+            $policies = (new LinkedItems())->load(Policy::class, $policyIds);
+            $members = self::resolveMembersOf($policyIds);
+            $lines = LinkedItems::rowsBy(
+                self::LINES_TABLE,
+                'plugin_grcmanager_policycampaigns_id',
+                array_column($followed, 'id'),
+                [],
+                ['id']
+            );
+            foreach ($followed as $campaign) {
+                $policy = $policies->get(Policy::class, (int) $campaign['plugin_grcmanager_policies_id']);
+                if ($policy !== null) {
+                    $count += self::remindCampaign(
+                        $campaign,
+                        $policy,
+                        $members[$policy->getID()] ?? [],
+                        $lines[(int) $campaign['id']] ?? [],
+                        $campaignId > 0,
+                        $today
+                    );
                 }
             }
-            if ($lineIds === []) {
-                continue;
-            }
-            foreach ($usersByDue as $dueDate => $users) {
-                NotificationEvent::raiseEvent(self::REMINDER_EVENT, $policy, [
-                    'entities_id' => 0,
-                    'users'       => $users,
-                    'due_date'    => (string) $dueDate,
-                ]);
-            }
-            $DB->update(self::LINES_TABLE, ['date_reminder' => date('Y-m-d H:i:s')], ['id' => $lineIds]);
-            $count += count($lineIds);
         }
 
         return $count;
+    }
+
+    /**
+     * sendReminders() pour une campagne dont le public est suivi.
+     *
+     * @param array<string, mixed> $campaign
+     * @param array<int, int> $members public du moment
+     * @param list<array<string, mixed>> $lines lignes enregistrées, avant la mise à jour du public
+     * @param bool $manual relance à la demande
+     */
+    private static function remindCampaign(
+        array $campaign,
+        Policy $policy,
+        array $members,
+        array $lines,
+        bool $manual,
+        string $today
+    ): int {
+        global $DB;
+
+        $added = self::syncLines((int) $campaign['id'], $members, $lines, $manual);
+        if ($added !== []) {
+            NotificationEvent::raiseEvent(self::REQUEST_EVENT, $policy, [
+                'entities_id' => 0,
+                'users'       => $added,
+                'due_date'    => AcknowledgementRules::lineDueDate(
+                    $campaign['date_launch'],
+                    (string) $campaign['due_date'],
+                    date('Y-m-d')
+                ),
+            ]);
+        }
+        // Une échéance propre aux personnes arrivées depuis : une notification par échéance.
+        $usersByDue = [];
+        $lineIds = [];
+        foreach ($lines as $line) {
+            // Déjà confirmé, ou sorti du public.
+            if (
+                !empty($line['date_acknowledged']) || !isset($members[(int) $line['users_id']])
+                || ($manual && !self::isEntityVisible((int) $line['entities_id']))
+            ) {
+                continue;
+            }
+            $dueDate = AcknowledgementRules::lineDueDate(
+                $campaign['date_launch'],
+                (string) $campaign['due_date'],
+                $line['date_creation']
+            );
+            if (
+                $manual
+                || AcknowledgementRules::isReminderDue(null, $dueDate, $line['date_reminder'] ?: null, $today)
+            ) {
+                $usersByDue[$dueDate][] = (int) $line['users_id'];
+                $lineIds[] = (int) $line['id'];
+            }
+        }
+        foreach ($usersByDue as $dueDate => $users) {
+            NotificationEvent::raiseEvent(self::REMINDER_EVENT, $policy, [
+                'entities_id' => 0,
+                'users'       => $users,
+                'due_date'    => (string) $dueDate,
+            ]);
+        }
+        if ($lineIds !== []) {
+            $DB->update(self::LINES_TABLE, ['date_reminder' => date('Y-m-d H:i:s')], ['id' => $lineIds]);
+        }
+
+        return count($added) + count($lineIds);
     }
 
     /**

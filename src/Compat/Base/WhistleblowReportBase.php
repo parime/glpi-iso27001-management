@@ -34,10 +34,14 @@ if (GlpiVersion::isAtLeast12()) {
     abstract class WhistleblowReportBase extends CommonDBTM
     {
         public static string $rightname = \GlpiPlugin\Grcmanager\WhistleblowReport::RIGHTNAME;
+
+        public static array $undisclosedFields = ['code_hash'];
     }
 } else {
     abstract class WhistleblowReportBase extends CommonDBTM
     {
         public static $rightname = \GlpiPlugin\Grcmanager\WhistleblowReport::RIGHTNAME;
+
+        public static $undisclosedFields = ['code_hash'];
     }
 }

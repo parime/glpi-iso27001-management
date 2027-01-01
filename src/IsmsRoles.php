@@ -25,6 +25,7 @@ use Group;
 use Group_User;
 use GlpiPlugin\Grcmanager\Services\Competence\DefaultCompetences;
 use GlpiPlugin\Grcmanager\Services\People\IsmsRoleRules;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Session;
 use User;
 
@@ -253,12 +254,14 @@ final class IsmsRoles
      */
     public static function dpoContactText(): string
     {
-        $groupsId = self::groupId(self::ROLE_DPO);
+        // Issue #2058 : DPO de l'entité active, s'il diffère de celui de l'installation.
+        $dpo = StandardManagers::contact(StandardRules::GDPR, EntityPerimeter::activeEntity());
+        $groupsId = $dpo['group_id'];
 
         return IsmsRoleRules::contactText(
             $groupsId > 0 ? (string) Dropdown::getDropdownName(Group::getTable(), $groupsId) : '',
             self::members($groupsId),
-            self::email(self::ROLE_DPO),
+            $dpo['email'],
             self::dpoNote()
         );
     }

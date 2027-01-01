@@ -58,6 +58,8 @@
   </table>
 {% endif %}
 
+{# Issue #2042 : tableaux écrits par LongTables, qui répète leur en-tête à chaque page. #}
+<!-- pdf-tables -->
 <h2>{{ __('Operating procedures', 'grcmanager') }}</h2>
 {% if procedures is empty %}
   <p>{{ __('No item recorded.', 'grcmanager') }}</p>
@@ -128,3 +130,4 @@
     </tbody>
   </table>
 {% endif %}
+<!-- /pdf-tables -->

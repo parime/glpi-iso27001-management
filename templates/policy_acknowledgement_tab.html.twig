@@ -42,7 +42,7 @@
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="policies_id" value="{{ policy_id }}">
                               <input type="hidden" name="audience_id" value="{{ row.id }}">
-                              <button type="submit" name="remove_audience" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                              <button type="submit" name="remove_audience" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                            </form>
                         {% endif %}
                      </li>

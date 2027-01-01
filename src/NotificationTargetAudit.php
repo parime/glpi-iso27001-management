@@ -33,6 +33,7 @@ use Override;
 class NotificationTargetAudit extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_OWNER = 2005;
@@ -63,11 +64,13 @@ class NotificationTargetAudit extends NotificationTarget
             );
             $this->addTarget(self::TARGET_DELIVERY_RECIPIENT, __('Recipient of the report', 'grcmanager'));
         }
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $users = match ((int) ($data['items_id'] ?? 0)) {
             self::TARGET_OWNER          => [(int) ($this->obj->fields['users_id_responsible'] ?? 0)],
             self::TARGET_FINDING_OWNERS => array_map('intval', (array) ($options['owners'] ?? [])),
@@ -87,6 +90,9 @@ class NotificationTargetAudit extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if (!self::canReceive((int) ($infos['users_id'] ?? 0), $this->obj->fields ?? [], (string) $event)) {
             return false;
         }

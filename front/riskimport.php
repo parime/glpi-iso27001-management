@@ -17,6 +17,8 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
+use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRegisterImport;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
@@ -86,7 +88,12 @@ if (isset($_POST['confirm_import'])) {
     // Plan recalculé sur l'état présent de la base (une autre saisie a pu passer entre-temps).
     RiskRegisterImport::lookups(true);
     $plan = $filterRights(RiskRegisterSync::plan(RiskRegisterImport::existing(), $pending['rows']));
+    $updates = array_values(array_filter(array_column($plan['steps'], 'id')));
+    $recorder = new ImportRecorder(Risk::class);
+    $recorder->watch(Risk::class, $updates);
     $result = RiskRegisterImport::apply($plan['steps']);
+    $recorder->collect(Risk::class, array_merge($updates, $result['created_ids']));
+    $recorder->save((string) $pending['file']);
     AuditLog::record('import', Risk::class, 0, 0, 'success', [
         'file'      => (string) $pending['file'],
         'created'   => $result['create'],
@@ -209,6 +216,7 @@ $title = __('Import or export the risk register', 'grcmanager');
 \GlpiPlugin\Grcmanager\PageHelp::show('riskimport');
 TemplateRenderer::getInstance()->display('@grcmanager/risk_import.html.twig', [
     'analysis'     => $analysis,
+    'journal'      => $analysis === null ? ImportJournal::latest(Risk::class) : null,
     'page_url'     => $pageUrl,
     'list_url'     => Risk::getSearchURL(),
     'template_url' => $pageUrl . '?template=1',

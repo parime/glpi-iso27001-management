@@ -74,11 +74,9 @@ class ContinuityPlanReminder extends CommonGLPI
         $days = ContinuityPlan::settings()['reminder_days'];
         $table = ContinuityPlan::getTable();
         $sent = 0;
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => $table, 'WHERE' => ['is_deleted' => 0]]) as $row) {
-            $plan = new ContinuityPlan();
-            if (!$plan->getFromDB((int) $row['id'])) {
-                continue;
-            }
+        foreach ($DB->request(['FROM' => $table, 'WHERE' => ['is_deleted' => 0]]) as $row) {
+            // Issue #2042 : ligne déjà lue en entier.
+            $plan = LinkedItems::fromRow(ContinuityPlan::class, $row);
             $due = (string) ($plan->fields['next_review_date'] ?? '');
             $state = Rules::reviewStatus($due, $today, $days);
             $key = in_array($state, [Rules::REVIEW_SOON, Rules::REVIEW_OVERDUE], true) ? $state . ':' . $due : '';

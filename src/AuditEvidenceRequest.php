@@ -860,7 +860,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
         $count = 0;
         foreach (
             $DB->request([
-                'SELECT'     => ['r.id', 'r.status', 'r.due_date', 'r.date_reminder'],
+                'SELECT'     => ['r.*'],
                 'FROM'       => self::getTable() . ' AS r',
                 'INNER JOIN' => [
                     Audit::getTable() . ' AS a' => ['FKEY' => ['r' => 'plugin_grcmanager_audits_id', 'a' => 'id']],
@@ -874,11 +874,11 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                 $row['date_reminder'] ?: null,
                 $today
             );
-            $request = new self();
-            if (!$due || !$request->getFromDB((int) $row['id'])) {
+            if (!$due) {
                 continue;
             }
-            $request->raise(self::REMINDER_EVENT);
+            // Issue #2042 : ligne déjà lue en entier.
+            LinkedItems::fromRow(self::class, $row)->raise(self::REMINDER_EVENT);
             $DB->update(self::getTable(), ['date_reminder' => date('Y-m-d H:i:s')], ['id' => (int) $row['id']]);
             $count++;
         }

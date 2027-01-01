@@ -87,6 +87,25 @@
                {% endif %}
             </div>
          {% endfor %}
+         {# Issue #2058 : responsable propre à une norme, dans l'entité active. #}
+         {% for row in standard_contacts %}
+            <div class="col-12 col-md-6" data-standard="{{ row.standard }}">
+               <div class="fw-bold mb-1"><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ __('Manager of %s', 'grcmanager')|format(row.label) }}</div>
+               <div>
+                  {% if row.group_id > 0 %}
+                     <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{% if row.group_url is not empty %}<a href="{{ row.group_url }}" class="text-reset">{{ row.group_name }}</a>{% else %}{{ row.group_name }}{% endif %}</span>
+                  {% endif %}
+                  {% if row.email is not empty %}
+                     <span class="badge bg-info-subtle text-info-emphasis"><i class="ti ti-mail me-1" aria-hidden="true"></i>{{ row.email }}</span>
+                  {% endif %}
+               </div>
+               {% if row.members is not empty %}
+                  <div class="text-secondary small mt-1">{{ __('%1$s: %2$s')|format(_n('Member', 'Members', 2), row.members|join(', ')) }}</div>
+               {% elseif row.group_id > 0 %}
+                  <div class="text-warning-emphasis small mt-1">{{ __('The group has no active member.', 'grcmanager') }}</div>
+               {% endif %}
+            </div>
+         {% endfor %}
       </div>
    </div>
 </div>

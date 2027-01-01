@@ -24,6 +24,7 @@ use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Compat\Base\TrustCenterTokenBase;
 use GlpiPlugin\Grcmanager\Install\TrustCenterTables as Tables;
 use GlpiPlugin\Grcmanager\Services\TrustCenter\TrustCenterRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\ConfidentialFieldsTrait;
 use Session;
 
 /**
@@ -36,6 +37,8 @@ use Session;
  */
 class TrustCenterToken extends TrustCenterTokenBase
 {
+    use ConfidentialFieldsTrait;
+
     public const RIGHTNAME = SectionRights::ORGANISATION;
 
     public const EVENT_VIEW = 'view';

@@ -24,6 +24,8 @@ use Entity;
 use GlpiPlugin\Grcmanager\IsmsRoles;
 use GlpiPlugin\Grcmanager\NotificationSupport;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
+use GlpiPlugin\Grcmanager\StandardManagers;
 use NotificationTarget;
 use Override;
 
@@ -31,17 +33,21 @@ use Override;
  * Issue #2026 : base des notifications d'un dossier de vie privée (demande de droits, violation de
  * données), désactivées à l'installation.
  *
- * Destinataires proposés : groupe DPO, personne chargée du dossier, groupe chargé. Quelle que soit la
- * cible, validateSendTo() n'accepte qu'un compte qui lit le registre dans l'entité de la fiche. Contenu
+ * Destinataires proposés : groupe DPO, personne chargée du dossier, groupe chargé. validateSendTo()
+ * n'accepte qu'un compte qui lit le registre dans l'entité de la fiche ; seule exception, la boîte du DPO,
+ * au choix de l'administrateur, qui ne reçoit que le message court (GenericAddressMessage). Contenu
  * minimal : numéro, entité, échéance et lien, jamais l'identité d'une personne ni un texte libre, car un
  * courriel est lu et conservé hors de GLPI.
  */
 abstract class PrivacyCaseNotificationTarget extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_DPO_GROUP = IsmsRoles::TARGET_DPO_GROUP;
+    /** Issue #2058 : boîte du DPO, message court seulement (jamais ajoutée d'elle-même). */
+    public const TARGET_DPO_EMAIL = IsmsRoles::TARGET_DPO_EMAIL;
     public const TARGET_HANDLER = 2030;
     public const TARGET_HANDLER_GROUP = 2031;
 
@@ -62,6 +68,7 @@ abstract class PrivacyCaseNotificationTarget extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_DPO_GROUP, __('DPO group (GRC Manager)', 'grcmanager'));
+        $this->addTarget(self::TARGET_DPO_EMAIL, __('DPO generic address (GRC Manager)', 'grcmanager'));
         $this->addTarget(self::TARGET_HANDLER, __('Person handling the record', 'grcmanager'));
         $this->addTarget(self::TARGET_HANDLER_GROUP, __('Group handling the record', 'grcmanager'));
     }
@@ -78,8 +85,15 @@ abstract class PrivacyCaseNotificationTarget extends NotificationTarget
 
             return;
         }
+        // Issue #2058 : DPO de l'entité de la fiche, s'il diffère de celui de l'installation.
+        $dpo = StandardManagers::contact(StandardRules::GDPR, (int) ($this->obj->fields['entities_id'] ?? 0));
+        if ($target === self::TARGET_DPO_EMAIL) {
+            $this->addGenericAddress($dpo['email']);
+
+            return;
+        }
         $groupsId = match ($target) {
-            self::TARGET_DPO_GROUP     => IsmsRoles::groupId(IsmsRoles::ROLE_DPO),
+            self::TARGET_DPO_GROUP     => $dpo['group_id'],
             self::TARGET_HANDLER_GROUP => (int) ($this->obj->fields['groups_id'] ?? 0),
             default                    => 0,
         };
@@ -91,6 +105,10 @@ abstract class PrivacyCaseNotificationTarget extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
+
         return NotificationSupport::canReceive(
             (int) ($infos['users_id'] ?? 0),
             (int) ($this->obj->fields['entities_id'] ?? 0),

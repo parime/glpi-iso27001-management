@@ -103,13 +103,12 @@ class RiskTargetAlert extends CommonGLPI
         $sent = 0;
         foreach (
             $DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => $table,
-                'WHERE'  => ['id' => $alerting, self::FIELD => null],
+                'FROM'  => $table,
+                'WHERE' => ['id' => $alerting, self::FIELD => null],
             ]) as $row
         ) {
-            $risk = new Risk();
-            if (!$risk->getFromDB((int) $row['id']) || !NotificationEvent::raiseEvent(self::EVENT, $risk)) {
+            // Issue #2042 : ligne déjà lue en entier.
+            if (!NotificationEvent::raiseEvent(self::EVENT, LinkedItems::fromRow(Risk::class, $row))) {
                 continue;
             }
             $DB->update(

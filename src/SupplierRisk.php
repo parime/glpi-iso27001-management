@@ -401,7 +401,8 @@ class SupplierRisk extends SupplierRiskBase
     public static function cronReviewreminder(CronTask $task): int
     {
         $result = (new ReviewReminderService(self::class))->notify();
-        $tickets = self::openReviewTickets();
+        $quota = new TaskQuota();
+        $tickets = self::openReviewTickets($quota);
 
         $task->addVolume($result->getNotified() + $tickets);
         $task->log(sprintf(
@@ -410,7 +411,20 @@ class SupplierRisk extends SupplierRiskBase
             $result->getNotified()
         ));
 
-        return $result->getDue() > 0 ? 1 : 0;
+        return $quota->finish($task, $result->getDue());
+    }
+
+    /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'reviewreminder'
+            ? ['description' => __('Reminds the owner of each supplier risk whose review is due', 'grcmanager')]
+            : [];
     }
 
     /**
@@ -420,30 +434,31 @@ class SupplierRisk extends SupplierRiskBase
      *
      * @return int nombre de tickets ouverts
      */
-    public static function openReviewTickets(): int
+    public static function openReviewTickets(?TaskQuota $quota = null): int
     {
         global $DB;
 
+        $quota ??= new TaskQuota();
         $count = 0;
-        $rows = $DB->request([
+        $rows = iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => [
                 'review_date' => ['<=', date('Y-m-d')],
                 'NOT'         => ['status' => 'closed'],
             ],
-        ]);
+            // La revue la plus en retard d'abord.
+            'ORDER' => ['review_date', 'id'],
+        ]), false);
+        // Issue #2042 : tickets déjà ouverts lus ensemble.
+        $tickets = LinkedItems::rowsBy(Ticket::getTable(), 'id', array_column($rows, 'review_tickets_id'));
         foreach ($rows as $row) {
-            $existing = new Ticket();
-            $ticketsId = (int) ($row['review_tickets_id'] ?? 0);
-            if (
-                $ticketsId > 0
-                && $existing->getFromDB($ticketsId)
-                && !in_array(
-                    (int) $existing->fields['status'],
-                    [CommonITILObject::SOLVED, CommonITILObject::CLOSED],
-                    true
-                )
-            ) {
+            $existing = $tickets[(int) ($row['review_tickets_id'] ?? 0)][0] ?? null;
+            $isOpen = $existing !== null && !in_array(
+                (int) $existing['status'],
+                [CommonITILObject::SOLVED, CommonITILObject::CLOSED],
+                true
+            );
+            if ($isOpen || !$quota->take()) {
                 continue;
             }
             $supplier = Dropdown::getDropdownName(Supplier::getTable(), (int) $row['suppliers_id']);

@@ -45,7 +45,7 @@
                         <td><span class="badge bg-{{ row.open ? 'blue' : 'green' }}-subtle text-{{ row.open ? 'blue' : 'green' }}-emphasis">{{ statuses[row.status] ?? '' }}</span></td>
                         <td>{{ row.owner ?: '-' }}</td>
                         <td>{% if row.overdue %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ row.due }}</span>{% else %}{{ row.due ?: '-' }}{% endif %}</td>
-                        {% if can_unlink %}<td class="text-end"><button type="submit" name="unlink_finding" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" title="{{ __('The nonconformity itself is kept.', 'grcmanager') }}"><i class="ti ti-unlink me-1" aria-hidden="true"></i>{{ __('Unlink', 'grcmanager') }}</button></td>{% endif %}
+                        {% if can_unlink %}<td class="text-end"><button type="submit" name="unlink_finding" value="{{ row.id }}" class="btn btn-sm btn-outline-secondary" title="{{ __('The nonconformity itself is kept.', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link? The nonconformity itself is kept.', 'grcmanager') }}"><i class="ti ti-unlink me-1" aria-hidden="true"></i>{{ __('Unlink', 'grcmanager') }}</button></td>{% endif %}
                      </tr>
                   {% endfor %}
                </tbody>

@@ -458,10 +458,7 @@ class ConfigurationCompliance extends CommonGLPI
     public static function cronInfo($name): array
     {
         return $name === self::CRON_NAME
-            ? ['description' => __(
-                'Configuration compliance: imports the scan results dropped in the watched folder',
-                'grcmanager'
-            )]
+            ? ['description' => ConfigScanWatchSettings::taskLabel()]
             : [];
     }
 

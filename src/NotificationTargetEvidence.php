@@ -31,6 +31,7 @@ use UserEmail;
 class NotificationTargetEvidence extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
     use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     // Hors de la plage des cibles du cœur (1 = administrateur global) : sinon GLPI envoie à
@@ -50,11 +51,13 @@ class NotificationTargetEvidence extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::TARGET_RESPONSIBLE, __('Renewal owner', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $this->addChannelRecipient($data);
         if ((int) ($data['items_id'] ?? 0) !== self::TARGET_RESPONSIBLE) {
             return;
@@ -85,6 +88,9 @@ class NotificationTargetEvidence extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if ($this->isChannelRecipient($infos)) {
             return $this->channelAccepts((string) $event);
         }

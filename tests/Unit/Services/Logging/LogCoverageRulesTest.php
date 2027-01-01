@@ -154,4 +154,14 @@ final class LogCoverageRulesTest extends TestCase
         $this->assertSame('2026-01-01 00:00:00', R::latest('2026-01-01 00:00:00', null));
         $this->assertNull(R::latest(null, ''));
     }
+
+    public function testAccentedFrenchHeadersAreRecognized(): void
+    {
+        $parsed = R::parseCsv("Hôte;Adresse IP;Dernier événement\nsrv-01;192.0.2.10;2026-05-04 10:00:00\n");
+
+        self::assertSame([], $parsed['errors']);
+        self::assertCount(1, $parsed['rows']);
+        self::assertStringContainsString('192.0.2.10', (string) json_encode($parsed['rows']));
+        self::assertStringContainsString('2026-05-04', (string) json_encode($parsed['rows']));
+    }
 }

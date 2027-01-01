@@ -61,6 +61,7 @@ final class TrainingRemindersBlock extends ConfigBlock
             'training_reminders' => TrainingCycle::defaultReminders() + [
                 'max_delay' => CycleRules::MAX_REMINDER_DELAY,
                 'max_count' => CycleRules::MAX_REMINDER_COUNT,
+                'task_label' => TrainingCycle::cronInfo(TrainingCycle::CRON_NAME)['description'] ?? '',
             ],
         ];
     }

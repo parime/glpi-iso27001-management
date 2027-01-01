@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Pdf\RiskRegisterReport;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
@@ -38,29 +39,26 @@ foreach ($byLevel['data'] as &$entry) {
 }
 unset($entry);
 
-$html = \Glpi\Application\View\TemplateRenderer::getInstance()->render(
-    '@grcmanager/pdf/risk_register_report.html.twig',
-    [
-        'report_title'       => __('Risk register', 'grcmanager'),
-        'generated_at_label' => sprintf(
-            __('Generated on %s', 'grcmanager'),
-            Html::convDateTime(date('Y-m-d H:i:s'))
-        ),
-        'risks'              => $risks,
-        'accepted'           => $register['accepted'],
-        // Légende : libellés des niveaux et des positions, ceux des écrans du registre.
-        'levels'             => $levels,
-        'positions'          => \GlpiPlugin\Grcmanager\RiskAppetite::getPositions(),
-        'by_level'           => $byLevel,
-        'matrix_size'        => \GlpiPlugin\Grcmanager\RiskScaleChange::sizeName(
-            \GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig::size()
-        ),
-        'open_count'         => DashboardCardService::openRisksCount(),
-        'total_count'        => count($risks),
-        // Issue #541 : exposition financière estimée par catégorie (null si l'estimation est désactivée).
-        'financial_exposure' => \GlpiPlugin\Grcmanager\RiskFinancialEstimate::reportData(),
-    ]
-);
+$html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/risk_register_report.html.twig', [
+    'report_title'       => __('Risk register', 'grcmanager'),
+    'generated_at_label' => sprintf(
+        __('Generated on %s', 'grcmanager'),
+        Html::convDateTime(date('Y-m-d H:i:s'))
+    ),
+    'risks'              => $risks,
+    'accepted'           => $register['accepted'],
+    // Légende : libellés des niveaux et des positions, ceux des écrans du registre.
+    'levels'             => $levels,
+    'positions'          => \GlpiPlugin\Grcmanager\RiskAppetite::getPositions(),
+    'by_level'           => $byLevel,
+    'matrix_size'        => \GlpiPlugin\Grcmanager\RiskScaleChange::sizeName(
+        \GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig::size()
+    ),
+    'open_count'         => DashboardCardService::openRisksCount(),
+    'total_count'        => count($risks),
+    // Issue #541 : exposition financière estimée par catégorie (null si l'estimation est désactivée).
+    'financial_exposure' => \GlpiPlugin\Grcmanager\RiskFinancialEstimate::reportData(),
+]);
 
 // Issue #1234 : paysage, le tableau détaillé compte seize colonnes.
 $pdf = PdfRenderer::renderHtmlToPdf($html, 'landscape');

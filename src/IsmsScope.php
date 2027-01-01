@@ -282,13 +282,14 @@ class IsmsScope extends CommonDBTM
     /**
      * Objet GLPI d'un élément, s'il existe et si la personne peut le lire.
      */
-    private static function readableObject(string $itemtype, int $itemsId): ?CommonDBTM
+    private static function readableObject(string $itemtype, int $itemsId, ?LinkedItems $linked = null): ?CommonDBTM
     {
         if (!in_array($itemtype, Rules::ITEMTYPES, true) || $itemsId <= 0 || !class_exists($itemtype)) {
             return null;
         }
-        $object = getItemForItemtype($itemtype);
-        if (!$object instanceof CommonDBTM || !$object->getFromDB($itemsId)) {
+        $linked ??= new LinkedItems();
+        $object = $linked->get($itemtype, $itemsId);
+        if ($object === null) {
             return null;
         }
         // Le nom d'une entité de la session est connu de tous (sélecteur d'entité de GLPI). Pour le
@@ -297,7 +298,7 @@ class IsmsScope extends CommonDBTM
         $readable = $object instanceof Entity
             // nosemgrep: glpi-item-method-without-can, glpi-item-right-without-can
             ? $object->canViewItem()
-            : FormPreset::readableId($itemtype, $itemsId) > 0;
+            : $linked->canRead($itemtype, $itemsId);
         if (!$readable) {
             return null;
         }
@@ -390,16 +391,25 @@ class IsmsScope extends CommonDBTM
         $types = self::getItemtypes();
         $items = [];
         $approved = null;
-        foreach (
-            $DB->request([
-                'FROM'  => Tables::ITEMS,
-                'WHERE' => ['entities_id' => $entityId],
-                'ORDER' => ['kind', 'id'],
-            ]) as $row
-        ) {
+        $rows = iterator_to_array($DB->request([
+            'FROM'  => Tables::ITEMS,
+            'WHERE' => ['entities_id' => $entityId],
+            'ORDER' => ['kind', 'id'],
+        ]), false);
+        // Issue 2042 : objets du périmètre lus par type.
+        $linked = new LinkedItems();
+        foreach (array_unique(array_column($rows, 'itemtype')) as $itemtype) {
+            if (in_array($itemtype, Rules::ITEMTYPES, true)) {
+                $linked->load($itemtype, array_column(array_filter(
+                    $rows,
+                    static fn (array $row): bool => $row['itemtype'] === $itemtype
+                ), 'items_id'));
+            }
+        }
+        foreach ($rows as $row) {
             $itemtype = (string) $row['itemtype'];
             $itemsId = (int) $row['items_id'];
-            $object = $itemtype !== '' ? self::readableObject($itemtype, $itemsId) : null;
+            $object = $itemtype !== '' ? self::readableObject($itemtype, $itemsId, $linked) : null;
             $storedName = '';
             if ($object === null && $itemtype !== '') {
                 $approved ??= self::approvedNames($entityId);
@@ -536,8 +546,9 @@ class IsmsScope extends CommonDBTM
                 $critical,
                 Rules::objectIds($snapshot, Rules::KIND_INTERFACE, 'Supplier')
             );
+            $linked = (new LinkedItems())->load(\Supplier::class, $missing);
             foreach ($missing as $supplierId) {
-                $supplier = self::readableObject('Supplier', $supplierId);
+                $supplier = self::readableObject('Supplier', $supplierId, $linked);
                 if ($supplier !== null) {
                     $warnings[] = [
                         'type'  => 'supplier',
@@ -561,8 +572,9 @@ class IsmsScope extends CommonDBTM
                 $processId = (int) $row['plugin_grcmanager_businessprocesses_id'];
                 $counts[$processId] = ($counts[$processId] ?? 0) + 1;
             }
+            $linked = (new LinkedItems())->load(BusinessProcess::class, array_keys($counts));
             foreach ($counts as $processId => $count) {
-                $process = self::readableObject(BusinessProcess::class, $processId);
+                $process = self::readableObject(BusinessProcess::class, $processId, $linked);
                 if ($process !== null) {
                     $warnings[] = [
                         'type'  => 'excluded_process',

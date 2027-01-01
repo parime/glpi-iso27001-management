@@ -55,7 +55,7 @@ class Audit extends AuditBase
 
     public const RIGHTNAME = SectionRights::AUDIT;
 
-    private const LINK_TABLE = 'glpi_plugin_grcmanager_audits_controls';
+    public const LINK_TABLE = 'glpi_plugin_grcmanager_audits_controls';
 
     public static function getTable($classname = null)
     {

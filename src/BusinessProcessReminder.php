@@ -183,11 +183,15 @@ final class BusinessProcessReminder
     /**
      * Rappelle chaque échéance proche ou dépassée, une fois par échéance et par état.
      *
+     * Issue #2042 : plafond de rappels par passage ; les échéances encore tenables d'abord, puis les
+     * dépassées, des plus proches aux plus lointaines. Un rappel remis garde son ancienne clé : le passage
+     * suivant le retrouve.
+     *
      * @param bool $notify faux : enregistre seulement l'état actuel (mise à jour du plugin, pour ne
      *                     pas envoyer d'un coup les rappels d'échéances déjà passées)
      * @return array<string, int> événement => nombre de rappels
      */
-    public static function run(string $today, bool $notify = true): array
+    public static function run(string $today, bool $notify = true, ?TaskQuota $quota = null): array
     {
         global $DB;
 
@@ -195,32 +199,48 @@ final class BusinessProcessReminder
         $biaMonths = self::frequency(self::BIA_REVIEW);
         $recoveryMonths = self::frequency(self::RECOVERY_REVIEW);
         $lastTests = self::lastTests();
-        $process = new BusinessProcess();
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => BusinessProcess::getTable()]) as $row) {
+        $reminders = $silent = [];
+        foreach ($DB->request(['FROM' => BusinessProcess::getTable()]) as $row) {
             $processId = (int) $row['id'];
-            if (!$process->getFromDB($processId)) {
-                continue;
-            }
-            $dueDates = self::dueDates($process->fields, $lastTests[$processId] ?? null, $biaMonths, $recoveryMonths);
+            $dueDates = self::dueDates($row, $lastTests[$processId] ?? null, $biaMonths, $recoveryMonths);
             foreach ($dueDates as $event => $due) {
                 $field = self::KEY_FIELDS[$event];
                 $key = ControlTestRules::reminderKey($due, $today) ?? '';
-                if ($key === (string) ($process->fields[$field] ?? '')) {
+                if ($key === (string) ($row[$field] ?? '')) {
                     continue;
                 }
-                if ($key !== '' && $notify) {
-                    NotificationEvent::raiseEvent($event, $process, [
-                        'due_status' => ControlTestRules::dueStatus($due, $today),
-                        'due_date'   => $due,
-                    ]);
-                    $result[$event]++;
+                if ($key === '' || !$notify) {
+                    $silent[$field][$key][] = $processId;
+                    continue;
                 }
-                // Écriture directe : un rappel n'est pas une modification du processus (ni historique,
-                // ni date de modification). Une échéance repoussée (nouvelle BIA, nouveau test) vide la
-                // clé et réarme le rappel suivant.
-                $DB->update(BusinessProcess::getTable(), [$field => $key], ['id' => $processId]);
-                $process->fields[$field] = $key;
+                $status = ControlTestRules::dueStatus($due, $today);
+                $reminders[] = [
+                    $status === ControlTestRules::DUE_OVERDUE ? 1 : 0, (string) $due, $processId, $event, $status, $key,
+                    $row,
+                ];
             }
+        }
+        // Écriture directe : un rappel n'est pas une modification du processus (ni historique, ni date de
+        // modification). Une échéance repoussée (nouvelle BIA, nouveau test) vide la clé et réarme le
+        // rappel suivant.
+        foreach ($silent as $field => $keys) {
+            foreach ($keys as $key => $ids) {
+                $DB->update(BusinessProcess::getTable(), [$field => (string) $key], ['id' => $ids]);
+            }
+        }
+        $quota ??= new TaskQuota();
+        sort($reminders);
+        foreach ($reminders as [$overdue, $due, $processId, $event, $status, $key, $row]) {
+            // Dernier jour avant l'échéance : au passage suivant, le rappel « à venir » n'existerait plus.
+            if (!$quota->take($overdue === 0 && $due <= $today)) {
+                continue;
+            }
+            NotificationEvent::raiseEvent($event, LinkedItems::fromRow(BusinessProcess::class, $row), [
+                'due_status' => $status,
+                'due_date'   => $due,
+            ]);
+            $result[$event]++;
+            $DB->update(BusinessProcess::getTable(), [self::KEY_FIELDS[$event] => $key], ['id' => $processId]);
         }
 
         return $result;

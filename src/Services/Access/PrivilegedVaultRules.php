@@ -88,14 +88,14 @@ final class PrivilegedVaultRules
             'collectionids', 'collections', 'collection', 'collectionid', 'safe', 'vault', 'folder', 'coffre',
         ],
         'username'    => ['loginusername', 'username', 'login', 'user', 'utilisateur'],
-        'uri'         => ['loginuri', 'uri', 'url', 'address', 'host', 'hostname', 'adresse'],
+        'uri'         => ['loginuri', 'uri', 'url', 'address', 'host', 'hostname', 'adresse', 'hote'],
         'date'        => [
             'passwordrevisiondate', 'passwordchanged', 'passwordlastchanged', 'lastpasswordchange',
             'lastrotation', 'rotationdate', 'lastchanged', 'datechanged', 'revisiondate', 'lastmodified',
-            'modified', 'datemodification', 'dernierchangement',
-            'creationdate', 'created', 'creationtime', 'datecreation',
+            'modified', 'datemodification', 'datedemodification', 'dernierchangement', 'derniererotation',
+            'creationdate', 'created', 'creationtime', 'datecreation', 'datedecreation',
         ],
-        'holders'     => ['holders', 'access', 'members', 'users', 'acces', 'membres'],
+        'holders'     => ['holders', 'access', 'members', 'users', 'acces', 'membres', 'utilisateurs'],
     ];
 
     /** @var array<string, list<string>> */
@@ -106,17 +106,19 @@ final class PrivilegedVaultRules
         'role'        => ['type', 'role', 'usertype'],
         'status'      => ['status', 'statut', 'state'],
         'collections' => ['collections', 'collectionids', 'collection', 'safes'],
-        'two_factor'  => ['twofactorenabled', 'twofactor', '2fa', 'mfa', 'twostep'],
+        'two_factor'  => ['twofactorenabled', 'twofactor', '2fa', 'mfa', 'twostep', 'doubleauthentification'],
     ];
 
     /** En-têtes refusés tels quels (secrets, ou texte libre où l'on range souvent un secret). */
     private const SECRET_HEADERS = [
         'notes', 'note', 'fields', 'customfields', 'privatekey', 'sshkey', 'passphrase', 'pin', 'cvv', 'code',
-        'cardnumber', 'number',
+        'cardnumber', 'number', 'remarques', 'remarque', 'champs', 'champspersonnalises', 'cleprivee', 'clessh',
+        'codepin', 'cryptogramme', 'numerodecarte', 'numero',
     ];
 
     /** Mots qui désignent un secret dans un en-tête... */
-    private const SECRET_WORDS = '/password|passwd|motdepasse|secret|totp|otp|token|apikey|privatekey/';
+    private const SECRET_WORDS = '/password|passwd|motdepasse|secret|totp|otp|token|apikey|privatekey'
+        . '|mdp|phrasedepasse|cleapi|cledapi|cleprivee|jeton/';
 
     /** ...sauf s'il s'agit d'une date ou d'un âge (passwordRevisionDate, password_age). */
     private const METADATA_WORDS = '/date|change|age$|rotation|revision|modified|expir/';

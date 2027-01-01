@@ -18,7 +18,6 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CronTask;
-use Document;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
@@ -31,6 +30,7 @@ use NotificationEvent;
 use Planning;
 use Session;
 use Supplier;
+use User;
 
 /**
  * Issue #142 : calendrier de conformité. Deux choses à la fois :
@@ -318,7 +318,7 @@ class ComplianceEvent extends ComplianceEventBase
             self::periodicReviewDeadlines(),
             self::policyDeadlines(),
             self::obligationDeadlines(),
-            self::evidenceDeadlines(),
+            self::evidenceDeadlines($begin, $end, $usersId),
             self::controlTestDeadlines(),
             self::dataSubjectRequestDeadlines(),
             // Issue #761 : échéances conseillées de la préparation à la certification.
@@ -653,9 +653,12 @@ class ComplianceEvent extends ComplianceEventBase
     }
 
     /**
+     * Preuves qui expirent dans la période seulement (et de $usersId, s'il est donné) : le droit de lire
+     * chacune, son élément et son document se vérifie ensuite, par lots.
+     *
      * @return list<array<string, mixed>>
      */
-    private static function evidenceDeadlines(): array
+    private static function evidenceDeadlines(string $begin, string $end, ?int $usersId): array
     {
         global $DB, $CFG_GLPI;
 
@@ -664,18 +667,19 @@ class ComplianceEvent extends ComplianceEventBase
         }
         $table = Evidence::getTable();
         $list = [];
-        $rows = $DB->request(['FROM' => $table, 'WHERE' => getEntitiesRestrictCriteria($table, '', '', true)]);
-        foreach ($rows as $row) {
-            // Issue #1149 : ligne déjà lue en entier, sans relire la preuve en base.
-            $evidence = new Evidence();
-            $evidence->fields = $row;
-            if (!$evidence->can($evidence->getID(), READ)) {
-                continue;
-            }
+        $where = getEntitiesRestrictCriteria($table, '', '', true);
+        $where[] = ['valid_until' => ['>=', substr($begin, 0, 10)]];
+        $where[] = ['valid_until' => ['<=', substr($end, 0, 10)]];
+        if ($usersId !== null) {
+            $where[] = ['users_id' => $usersId];
+        }
+        $batch = new EvidenceBatch();
+        $rows = iterator_to_array($DB->request(['FROM' => $table, 'WHERE' => $where]), false);
+        foreach ($batch->readableRows($rows) as $row) {
             $list[] = self::deadline(
                 'evidence',
                 (int) $row['id'],
-                FormPreset::linkName(Document::class, (int) $row['documents_id']),
+                $batch->documentName((int) $row['documents_id']),
                 ComplianceCalendarRules::dayRange($row['valid_until']),
                 (int) $row['users_id'],
                 $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/evidence.php'
@@ -771,7 +775,9 @@ class ComplianceEvent extends ComplianceEventBase
         $sources = self::getSources();
         $today = date('Y-m-d');
         $months = [];
-        foreach (self::collect($begin, $end, $mine ? Session::getLoginUserID() : null) as $event) {
+        $events = self::collect($begin, $end, $mine ? Session::getLoginUserID() : null);
+        $linked = (new LinkedItems())->load(User::class, array_column($events, 'users_id'));
+        foreach ($events as $event) {
             $month = substr($event['begin'], 0, 7);
             $months[$month] ??= ['label' => self::monthLabel($month), 'events' => []];
             $months[$month]['events'][] = [
@@ -783,7 +789,7 @@ class ComplianceEvent extends ComplianceEventBase
                 'done'  => $event['done'],
                 // Une échéance d'un registre non réalisée et dépassée ; un événement saisi n'est jamais « en retard ».
                 'late'  => !$event['done'] && substr($event['end'], 0, 10) <= $today && $event['source'] !== 'event',
-                'owner' => $event['users_id'] > 0 ? (string) getUserName($event['users_id']) : '',
+                'owner' => $linked->userName((int) $event['users_id']),
             ];
         }
 
@@ -916,10 +922,8 @@ class ComplianceEvent extends ComplianceEventBase
             if (!ComplianceCalendarRules::reminderDue('planned', $dateBegin, (int) $row['users_id'], null, $today)) {
                 continue;
             }
-            $event = new self();
-            if (!$event->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier.
+            $event = LinkedItems::fromRow(self::class, $row);
             NotificationEvent::raiseEvent(self::REMINDER_EVENT, $event);
             $DB->update(self::getTable(), ['date_notified' => date('Y-m-d H:i:s')], ['id' => $event->getID()]);
             $notified++;

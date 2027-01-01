@@ -28,6 +28,9 @@ use ProfileRight;
  * - tout de suite, si un droit connu du plugin (rubrique, norme) manque à la session ;
  * - sinon au plus une fois toutes les 5 minutes par session.
  *
+ * Issue #2057 : GLPI garde aussi le menu en session. Il est refait à la page suivante, pour tout le monde,
+ * quand les normes actives ou les droits du plugin ont changé depuis son calcul ; sinon il n'est pas touché.
+ *
  * Seule la valeur réglée par l'administrateur est reprise : un droit retiré disparaît de la session
  * comme un droit ajouté y apparaît. Les droits de GLPI et des autres plugins ne sont pas touchés.
  */
@@ -39,6 +42,9 @@ final class SessionRightsRefresh
     /** Clé de session de l'heure de la dernière relecture. */
     public const SESSION_KEY = 'plugin_grcmanager_rights_read_at';
 
+    /** Clé de session des normes actives au dernier calcul du menu. */
+    public const STANDARDS_KEY = 'plugin_grcmanager_menu_standards';
+
     private const PREFIX = 'plugin_grcmanager';
 
     public static function apply(?int $now = null): void
@@ -46,6 +52,11 @@ final class SessionRightsRefresh
         $profile = $_SESSION['glpiactiveprofile'] ?? null;
         if (!is_array($profile) || (int) ($profile['id'] ?? 0) <= 0) {
             return;
+        }
+        $standards = implode(',', ActiveStandards::all());
+        if (($_SESSION[self::STANDARDS_KEY] ?? null) !== $standards) {
+            $_SESSION[self::STANDARDS_KEY] = $standards;
+            unset($_SESSION['glpimenu']);
         }
         $now ??= time();
         $known = [...SectionRights::names(), ...StandardRights::names()];
@@ -67,7 +78,11 @@ final class SessionRightsRefresh
         );
         // Droit absent en base : aucun accès (0), pour ne pas relire à chaque requête.
         foreach (array_keys($current + $stored + array_fill_keys($known, 0)) as $name) {
-            $_SESSION['glpiactiveprofile'][$name] = (int) ($stored[$name] ?? 0);
+            $value = (int) ($stored[$name] ?? 0);
+            if ($value !== (int) ($profile[$name] ?? 0)) {
+                unset($_SESSION['glpimenu']);
+            }
+            $_SESSION['glpiactiveprofile'][$name] = $value;
         }
         $_SESSION[self::SESSION_KEY] = $now;
     }

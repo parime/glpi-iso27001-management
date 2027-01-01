@@ -1,0 +1,265 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "%1$d %%, %2$d assessed of %3$d"
+msgstr "%1$d %%, %2$d evaluados de %3$d"
+
+#, php-format
+msgid "%1$d assessed of %2$d"
+msgstr "%1$d evaluados de %2$d"
+
+#, php-format
+msgid "%1$d of %2$d assessed"
+msgstr "%1$d de %2$d evaluados"
+
+#, php-format
+msgid "%1$s: %2$d requirements name no category. They concern the whole organisation and no target object carries them yet."
+msgstr "%1$s: %2$d requisitos no citan ninguna categoría. Afectan a toda la organización y ningún objeto los lleva todavía."
+
+msgid "Add a target object"
+msgstr "Añadir un objeto"
+
+#, php-format
+msgid "Add a target object: %s"
+msgstr "Añadir un objeto: %s"
+
+msgid "Also tick the more general categories: a mail server is a mail application, an application and a host system. The number is that of the requirements of the category."
+msgstr "Marque también las categorías más generales: un servidor de correo es una aplicación de correo, una aplicación y un sistema anfitrión. El número es el de los requisitos de la categoría."
+
+msgid "Applications, business processes, devices, locations or suppliers that this target object stands for. Group similar items: ten identical workstations are checked once."
+msgstr "Aplicaciones, procesos de negocio, equipos, ubicaciones o proveedores que este objeto representa. Agrupe los elementos similares: diez puestos idénticos se comprueban una sola vez."
+
+msgid "Applies the BSI IT-Grundschutz requirements to what you really operate: each target object stands for one or more similar applications, processes, devices or locations, and gets the requirements of its categories."
+msgstr "Aplica los requisitos IT-Grundschutz del BSI a lo que realmente explota: cada objeto representa una o varias aplicaciones, procesos, equipos o ubicaciones similares y recibe los requisitos de sus categorías."
+
+msgid "Apply to the ticked requirements"
+msgstr "Aplicar a los requisitos marcados"
+
+msgid "BSI catalog (IT-Grundschutz)"
+msgstr "Catálogo del BSI (IT-Grundschutz)"
+
+msgid "BSI list of the categories and of their parents"
+msgstr "Lista del BSI de las categorías y de sus categorías superiores"
+
+msgid "Back to the requirements"
+msgstr "Volver a los requisitos"
+
+msgid "Back to the target objects"
+msgstr "Volver a los objetos"
+
+msgid "Categories that describe the object"
+msgstr "Categorías que describen el objeto"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Check by target object"
+msgstr "Comprobar por objeto"
+
+msgid "Choose an enabled BSI catalog."
+msgstr "Elija un catálogo del BSI activado."
+
+msgid "Choose an item that is not in this target object yet."
+msgstr "Elija un elemento que aún no esté en este objeto."
+
+msgid "Choose at least one category, or the requirements without category: no requirement would apply."
+msgstr "Elija al menos una categoría, o los requisitos sin categoría: no se aplicaría ningún requisito."
+
+msgid "Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable requirements are left out, and an optional requirement (KANN) only counts once assessed."
+msgstr "Conforme cuenta 1, parcialmente conforme 0,5, no evaluado 0. Los requisitos no aplicables se excluyen, y un requisito opcional (KANN) solo cuenta una vez evaluado."
+
+msgid "Compliant or not applicable"
+msgstr "Conforme o no aplicable"
+
+msgid "Create one object for the whole organisation (requirements without category), then one for each group of similar items. On its Verification tab, give each requirement a status, an owner, a due date and the evidence. The Risk analysis tab links the gaps to the risk register."
+msgstr "Cree un objeto para toda la organización (requisitos sin categoría) y luego uno por grupo de elementos similares. En su pestaña Verificación, dé a cada requisito un estado, un responsable, un plazo y la prueba. La pestaña Análisis de riesgos vincula las desviaciones al registro de riesgos."
+
+msgid "Create the risk of this object"
+msgstr "Crear el riesgo de este objeto"
+
+msgid "Create the target object of the whole organisation"
+msgstr "Crear el objeto de toda la organización"
+
+msgid "Expected (SOLLTE)"
+msgstr "Esperado (SOLLTE)"
+
+msgid "Fill in at least one field to apply."
+msgstr "Rellene al menos un campo para aplicar."
+
+msgid "GLPI items"
+msgstr "Elementos de GLPI"
+
+msgid "High (erhöht)"
+msgstr "Alto (erhöht)"
+
+msgid "High security level: applying the requirements is not enough, the BSI also asks for a risk analysis of the object."
+msgstr "Nivel de seguridad alto: aplicar los requisitos no basta, el BSI pide también un análisis de riesgos del objeto."
+
+msgid "High: the requirements of the high level are added, and the risks of the object must be looked at."
+msgstr "Alto: se añaden los requisitos del nivel alto y deben estudiarse los riesgos del objeto."
+
+msgid "IT-Grundschutz target object"
+msgid_plural "IT-Grundschutz target objects"
+msgstr[0] "Objeto IT-Grundschutz"
+msgstr[1] "Objetos IT-Grundschutz"
+
+msgid "IT-Grundschutz: compliance of the target objects (%)"
+msgstr "IT-Grundschutz: conformidad de los objetos (%)"
+
+msgid "Linked target objects"
+msgstr "Objetos vinculados"
+
+msgid "Mandatory (MUSS)"
+msgstr "Obligatorio (MUSS)"
+
+#, php-format
+msgid "Mandatory not met: %d"
+msgstr "Obligatorios no cumplidos: %d"
+
+msgid "Mandatory requirements not met"
+msgstr "Requisitos obligatorios no cumplidos"
+
+msgid "No gap found so far. Only the requirements already assessed on the Verification tab are counted."
+msgstr "Ninguna desviación por ahora. Solo se cuentan los requisitos ya evaluados en la pestaña Verificación."
+
+msgid "No item to show."
+msgstr "Ningún elemento que mostrar."
+
+msgid "No requirement applies to this object: check its categories."
+msgstr "Ningún requisito se aplica a este objeto: compruebe sus categorías."
+
+msgid "No requirement applies"
+msgstr "Ningún requisito aplicable"
+
+msgid "No requirement matches this filter."
+msgstr "Ningún requisito corresponde a este filtro."
+
+msgid "No risk that you can see is linked to this object."
+msgstr "Ningún riesgo que usted pueda ver está vinculado a este objeto."
+
+msgid "No target object yet. Start with your most important application or server, then group similar items."
+msgstr "Todavía no hay objetos. Empiece por su aplicación o servidor más importante y luego agrupe los elementos similares."
+
+msgid "Normal (normal-SdT)"
+msgstr "Normal (normal-SdT)"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "One item, or a group of similar items, e.g. \"Payroll application\" or \"Office workstations\"."
+msgstr "Un elemento, o un grupo de elementos similares, p. ej. «Aplicación de nóminas» o «Puestos de oficina»."
+
+msgid "Only some modules (optional)"
+msgstr "Solo algunos módulos (opcional)"
+
+msgid "Only the fields you fill in are changed."
+msgstr "Solo se modifican los campos que rellene."
+
+#, php-format
+msgid "Open the check of %s"
+msgstr "Abrir la comprobación de %s"
+
+msgid "Open the check"
+msgstr "Abrir la comprobación"
+
+msgid "Optional (KANN)"
+msgstr "Opcional (KANN)"
+
+msgid "Pages of requirements"
+msgstr "Páginas de requisitos"
+
+msgid "Required for \"Not applicable\". Also explain why an expected requirement (SOLLTE) is not met."
+msgstr "Obligatorio para «No aplicable». Explique también por qué no se cumple un requisito esperado (SOLLTE)."
+
+msgid "Requirements not met"
+msgstr "Requisitos no cumplidos"
+
+msgid "Requirements to apply"
+msgstr "Requisitos por aplicar"
+
+msgid "Requirements without category: the object stands for the whole organisation"
+msgstr "Requisitos sin categoría: el objeto representa a toda la organización"
+
+#, php-format
+msgid "Risk analysis: %s (IT-Grundschutz)"
+msgstr "Análisis de riesgos: %s (IT-Grundschutz)"
+
+msgid "Security level"
+msgstr "Nivel de seguridad"
+
+msgid "Some items are not shown: you do not have the right to see them."
+msgstr "Algunos elementos no se muestran: no tiene derecho a verlos."
+
+msgid "Source and licence:"
+msgstr "Fuente y licencia:"
+
+msgid "Target object with the high security level."
+msgstr "Objeto con nivel de seguridad alto."
+
+msgid "Target objects are checked against this framework: delete them first, or only disable the framework."
+msgstr "Hay objetos comprobados con este marco: elimínelos primero, o solo desactive el marco."
+
+msgid "Target objects"
+msgstr "Objetos"
+
+msgid "The German BSI method: apply the requirements of the catalog to your applications, processes, devices and locations, then check them object by object."
+msgstr "El método del BSI alemán: aplique los requisitos del catálogo a sus aplicaciones, procesos, equipos y ubicaciones, y compruébelos objeto por objeto."
+
+msgid "The due date is not valid."
+msgstr "El plazo no es válido."
+
+msgid "The new risk lists the gaps; its likelihood and impact remain to be assessed. To link a risk that already exists, open it and choose this target object in its form."
+msgstr "El nuevo riesgo recoge las desviaciones; su probabilidad y su impacto quedan por evaluar. Para vincular un riesgo existente, ábralo y elija este objeto en su ficha."
+
+msgid "The obligation, the security level and the target object categories are kept. Once the framework is enabled, GRC & Compliance > Regulations > IT-Grundschutz lets you check each requirement on your applications, processes, devices and locations."
+msgstr "Se conservan la obligación, el nivel de seguridad y las categorías de objetos. Una vez activado el marco, GRC y cumplimiento > Normativas > IT-Grundschutz permite comprobar cada requisito en sus aplicaciones, procesos, equipos y ubicaciones."
+
+msgid "The risk also appears in the Risk analysis tab of each linked target object."
+msgstr "El riesgo aparece también en la pestaña Análisis de riesgos de cada objeto vinculado."
+
+#, php-format
+msgid "Tick %s"
+msgstr "Marcar %s"
+
+msgid "Tick at least one requirement."
+msgstr "Marque al menos un requisito."
+
+msgid "Tick every requirement of this page"
+msgstr "Marcar todos los requisitos de esta página"
+
+msgid "To assess"
+msgstr "Por evaluar"
+
+msgid "To handle"
+msgstr "Por tratar"
+
+#, php-format
+msgid "Use the catalog \"%s\" instead"
+msgstr "Usar en su lugar el catálogo «%s»"
+
+msgid "Without a choice, every module of the catalog applies. Tick modules only to share the work between several target objects."
+msgstr "Sin elección, se aplican todos los módulos del catálogo. Marque módulos solo para repartir el trabajo entre varios objetos."
+
+msgid "licence text"
+msgstr "texto de la licencia"
+
+#, php-format
+msgid "%d requirement applies to this object"
+msgid_plural "%d requirements apply to this object"
+msgstr[0] "%d requisito se aplica a este objeto"
+msgstr[1] "%d requisitos se aplican a este objeto"
+
+#, php-format
+msgid "And %d other gap."
+msgid_plural "And %d other gaps."
+msgstr[0] "Y %d desviación más."
+msgstr[1] "Y %d desviaciones más."
+
+#, php-format
+msgid "%d requirement updated."
+msgid_plural "%d requirements updated."
+msgstr[0] "%d requisito actualizado."
+msgstr[1] "%d requisitos actualizados."

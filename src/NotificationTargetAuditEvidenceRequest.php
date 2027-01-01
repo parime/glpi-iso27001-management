@@ -31,6 +31,7 @@ use UserEmail;
 class NotificationTargetAuditEvidenceRequest extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur (voir NotificationTargetEvidence::TARGET_RESPONSIBLE).
     public const TARGET_ASSIGNEE = 1200;
@@ -52,6 +53,7 @@ class NotificationTargetAuditEvidenceRequest extends NotificationTarget
     {
         $this->addTarget(self::TARGET_ASSIGNEE, __('Person who provides the evidence', 'grcmanager'));
         $this->addTarget(self::TARGET_AUDIT_LEADS, __('Auditor and owner of the audit', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     /**
@@ -74,6 +76,7 @@ class NotificationTargetAuditEvidenceRequest extends NotificationTarget
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $target = (int) ($data['items_id'] ?? 0);
         $users = [];
         if ($target === self::TARGET_ASSIGNEE) {
@@ -118,6 +121,9 @@ class NotificationTargetAuditEvidenceRequest extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if (
             $event === AuditEvidenceRequest::SUBMITTED_EVENT
             && !ItemStandard::canReceive(

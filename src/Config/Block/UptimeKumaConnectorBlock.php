@@ -82,6 +82,7 @@ final class UptimeKumaConnectorBlock extends ConfigBlock
                 'configured'    => UptimeKumaConfig::isConfigured(),
                 'entity'        => UptimeKumaConfig::entity(),
                 'enabled'       => UptimeKumaConfig::isEnabled(),
+                'task_label'    => UptimeKumaMonitoring::cronInfo(UptimeKumaMonitoring::CRON_NAME)['description'] ?? '',
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'settings'      => UptimeKumaConfig::settings(),
                 'last_read'     => $lastRead['date'] !== '' ? (string) Html::convDateTime($lastRead['date']) : '',

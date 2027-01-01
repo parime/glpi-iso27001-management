@@ -536,7 +536,7 @@
                            </div>
                         {% endif %}
                      </td>
-                     <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (row.severity ?: __('n/a', 'grcmanager')) : row.score|number_format(1, ',') }}</span></td>
+                     <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (wazuh.severities[row.severity|lower] ?? (row.severity ?: __('n/a', 'grcmanager'))) : row.score|number_format(1, ',') }}</span></td>
                      <td class="text-nowrap">{{ row.epss is null ? '-' : (row.epss * 100)|number_format(1, ',') ~ ' %' }}</td>
                      <td class="text-nowrap">
                         {% if row.is_kev %}

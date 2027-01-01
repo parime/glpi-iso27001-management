@@ -140,7 +140,7 @@
                   <form method="post" action="{{ form_url }}">
                     <input type="hidden" name="_glpi_csrf_token" value="{{ token }}">
                     <input type="hidden" name="id" value="{{ row.link_id }}">
-                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }} - {{ row.name }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                   </form>
                 </td>
               {% endif %}

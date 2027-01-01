@@ -370,9 +370,22 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
      */
     public static function statusByDate(int $communicationId): array
     {
+        return self::statusesByDate([$communicationId])[$communicationId] ?? [];
+    }
+
+    /**
+     * Même réponse pour plusieurs communications, en une requête.
+     *
+     * @param array<int|string> $communicationIds
+     * @return array<int, array<string, string>> communication => date => état
+     */
+    public static function statusesByDate(array $communicationIds): array
+    {
         $status = [];
-        foreach (self::rows([self::getTable() . '.' . self::FK => $communicationId]) as $row) {
-            $status[(string) $row['date_due']] = (string) $row['status'];
+        if ($communicationIds !== []) {
+            foreach (self::rows([self::getTable() . '.' . self::FK => array_values($communicationIds)]) as $row) {
+                $status[(int) $row[self::FK]][(string) $row['date_due']] = (string) $row['status'];
+            }
         }
 
         return $status;
