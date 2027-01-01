@@ -331,6 +331,19 @@ final class CustomerFeedbackTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('criteria', CustomerFeedback::listUrl());
     }
 
+    /** Le nombre d'une carte ne compte que la période choisie : sa liste aussi. */
+    public function testEachCardOpensTheListOfItsPeriod(): void
+    {
+        ob_start();
+        CustomerFeedback::showOverview(3);
+        $html = html_entity_decode((string) ob_get_clean());
+        $before = date('Y-m-d', (int) strtotime(Rules::periodStart(CalibrationPlan::today(), 3) . ' -1 day'));
+        $this->assertSame(
+            count(Rules::TYPES),
+            substr_count($html, http_build_query(['criteria' => [1 => ['searchtype' => 'morethan', 'value' => $before]]]))
+        );
+    }
+
     public function testTicketSurveysAreReadFromGlpi(): void
     {
         $this->freezeClock((int) strtotime('2026-03-10 09:00:00'));

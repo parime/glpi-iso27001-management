@@ -192,7 +192,7 @@
                               <a href="{{ finding_url }}?adauditrule={{ row.id }}" class="btn btn-sm btn-outline-danger mb-1 grc-ad-raise"><i class="ti ti-alert-hexagon me-1"></i>{{ __('Propose an action', 'grcmanager') }}</a>
                            {% endif %}
                            {% if row.ticket_id > 0 %}
-                              <div><a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.ticket_id) }}</a></div>
+                              <div>{{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: row.ticket_id, label: __('Ticket %d', 'grcmanager')|format(row.ticket_id)}, with_context = false) }}</div>
                            {% elseif can_ticket %}
                               <form method="post" action="{{ action }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

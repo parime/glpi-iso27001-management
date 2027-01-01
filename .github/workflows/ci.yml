@@ -384,11 +384,13 @@ jobs:
           #   l'accueil et les pages du plugin. Image Docker Playwright epinglee (#980) : Playwright
           #   n'installe pas Chromium sur Ubuntu 26.04 ;
           # - a11y (issue #663) : accessibilite (axe-core) de pages cles, themes clair et sombre ;
+          # - everyday : liens proposes a un compte limite, et formulaires mal remplis (texte trop long, nombre
+          #   enorme, date impossible) ; apres js et a11y, car il cree des fiches ;
           # - purge (issue #1002) : purge du jeu de donnees, puis nouvelle creation.
           # Ordre et job communs voulus : js et a11y lisent des pages remplies par les etapes precedentes
           # (registres, historiques, dossiers de preuves, charges piegees), sinon des tableaux seraient vides.
           - nom: super-admin, edition, XSS, JavaScript, accessibilite, purge
-            etapes: matrix-admin edit xss js a11y purge
+            etapes: matrix-admin edit xss js a11y everyday purge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
@@ -534,7 +536,7 @@ jobs:
           - nom: anciennes adresses, profils limites
             etapes: old-urls matrix-limited
           - nom: super-admin, edition, XSS, JavaScript, accessibilite, purge
-            etapes: matrix-admin edit xss js a11y purge
+            etapes: matrix-admin edit xss js a11y everyday purge
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:

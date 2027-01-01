@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+msgstr "%s: introduzca solo un número, por ejemplo 1250 o 12,5. No se ha guardado nada."
+
+#, php-format
+msgid "%s: this number is too large or this date does not exist. Nothing was saved."
+msgstr "%s: este número es demasiado grande o esta fecha no existe. No se ha guardado nada."
+
+#, php-format
+msgid "%1$s: %2$d characters at most, the end of the text was cut."
+msgstr "%1$s: %2$d caracteres como máximo, se ha cortado el final del texto."
+
+msgid "Choose the person to add to the response team."
+msgstr "Elija la persona que desea añadir al equipo de respuesta."
+
+msgid "This person is already in the response team."
+msgstr "Esta persona ya está en el equipo de respuesta."
+
+msgid "Tick at least one item to add."
+msgstr "Marque al menos un elemento para añadir."
+
+msgid "Choose the function to add."
+msgstr "Elija la función que desea añadir."
+
+msgid "This function is already linked to the contract."
+msgstr "Esta función ya está vinculada al contrato."
+
+msgid "Choose the supplier to add."
+msgstr "Elija el proveedor que desea añadir."
+
+msgid "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+msgstr "Sistema de gestión de la calidad: satisfacción de los clientes, evaluación de proveedores, proyectos de diseño, calibración de los equipos de medición y salidas no conformes."
+
+msgid "Occupational health and safety management system: occupational risks and work incidents."
+msgstr "Sistema de gestión de la seguridad y salud en el trabajo: riesgos laborales e incidentes de trabajo."
+
+msgid "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."
+msgstr "Seguridad de las mercancías en almacén y en transporte: nivel, certificado y plazos de cada sitio, en su evaluación de seguridad física."

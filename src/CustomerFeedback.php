@@ -67,6 +67,7 @@ class CustomerFeedback extends CustomerFeedbackBase
     /** Options de recherche des filtres (liste, cartes des indicateurs). */
     public const SEARCH_STATUS = 3;
     public const SEARCH_TYPE = 4;
+    public const SEARCH_DATE = 5;
 
     public static function getTable($classname = null)
     {
@@ -544,7 +545,7 @@ class CustomerFeedback extends CustomerFeedbackBase
             'searchtype' => ['equals', 'notequals'], 'massiveaction' => false,
         ];
         $tab[] = [
-            'id' => 5, 'table' => $table, 'field' => 'feedback_date',
+            'id' => self::SEARCH_DATE, 'table' => $table, 'field' => 'feedback_date',
             'name' => __('Date of the feedback', 'grcmanager'), 'datatype' => 'date',
         ];
         $tab[] = [
@@ -688,8 +689,8 @@ class CustomerFeedback extends CustomerFeedbackBase
     }
 
     /**
-     * Adresse de la liste filtrée (critères : option de recherche, valeur, 'equals' par défaut ou
-     * 'notequals'), ou de toute la liste.
+     * Adresse de la liste filtrée (critères : option de recherche, valeur, 'equals' par défaut,
+     * 'notequals' ou 'morethan'), ou de toute la liste.
      *
      * @param list<array{field: int, value: string, searchtype?: string}> $criteria
      */
@@ -716,13 +717,19 @@ class CustomerFeedback extends CustomerFeedbackBase
     {
         $months = Rules::months($months);
         $register = self::registerIndicators($months);
+        $start = Rules::periodStart(CalibrationPlan::today(), $months);
+        $before = date('Y-m-d', (int) strtotime($start . ' -1 day'));
         $cards = [];
         foreach (Rules::TYPES as $type) {
             $cards[] = [
                 'label' => self::typeLabels()[$type],
                 'count' => $register['types'][$type],
                 'style' => Rules::typeStyle($type),
-                'url'   => self::listUrl([['field' => self::SEARCH_TYPE, 'value' => $type]]),
+                // Même période que le nombre affiché (« après » la veille du premier jour).
+                'url'   => self::listUrl([
+                    ['field' => self::SEARCH_TYPE, 'value' => $type],
+                    ['field' => self::SEARCH_DATE, 'value' => $before, 'searchtype' => 'morethan'],
+                ]),
             ];
         }
         $tickets = self::ticketIndicators($months);
@@ -730,7 +737,7 @@ class CustomerFeedback extends CustomerFeedbackBase
         TemplateRenderer::getInstance()->display('@grcmanager/customer_feedback_overview.html.twig', [
             'months'          => $months,
             'periods'         => Rules::PERIODS,
-            'start'           => Html::convDate(Rules::periodStart(CalibrationPlan::today(), $months)),
+            'start'           => Html::convDate($start),
             'action'          => self::getSearchURL(),
             'cards'           => $cards,
             'average'         => $register['average'],

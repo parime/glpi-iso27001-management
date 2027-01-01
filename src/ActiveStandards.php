@@ -316,7 +316,11 @@ final class ActiveStandards
             ],
             StandardRules::ISO9001 => [
                 __('ISO 9001: quality', 'grcmanager'),
-                __('Quality management system. Its own registers will come in later versions.', 'grcmanager'),
+                __(
+                    'Quality management system: customer satisfaction, supplier evaluation, design projects, '
+                        . 'calibration of measuring equipment and nonconforming outputs.',
+                    'grcmanager'
+                ),
                 'ti-rosette',
             ],
             StandardRules::ISO14001 => [
@@ -342,8 +346,7 @@ final class ActiveStandards
             StandardRules::ISO45001 => [
                 __('ISO 45001: occupational health and safety', 'grcmanager'),
                 __(
-                    'Occupational health and safety management system. Its own registers will come in later '
-                        . 'versions.',
+                    'Occupational health and safety management system: occupational risks and work incidents.',
                     'grcmanager'
                 ),
                 'ti-helmet',
@@ -371,7 +374,8 @@ final class ActiveStandards
             StandardRules::TAPA => [
                 __('TAPA: supply chain security', 'grcmanager'),
                 __(
-                    'Security of goods in storage and transport. Its own requirements will come in later versions.',
+                    'Security of goods in storage and transport: level, certificate and deadlines of each site, in '
+                        . 'its physical security assessment.',
                     'grcmanager'
                 ),
                 'ti-truck',

@@ -180,6 +180,35 @@
         });
     };
 
+    // Mois et jours de l'axe des dates dans la langue de la page : echarts ne connaît que l'anglais et le
+    // chinois, et affichait « Dec » ou « Feb » au milieu d'une page en français.
+    const chartLocale = function () {
+        const lang = (document.documentElement.lang || 'en').replace('_', '-');
+        const key = 'GRC-' + lang.toUpperCase();
+        const names = function (options, count, step) {
+            const format = new Intl.DateTimeFormat(lang, Object.assign({timeZone: 'UTC'}, options));
+
+            return Array.from({length: count}, function (_, index) {
+                // Le 1er janvier 2023 était un dimanche, premier jour attendu par echarts.
+                const date = step === 'month' ? Date.UTC(2023, index, 1) : Date.UTC(2023, 0, 1 + index);
+
+                return format.format(new Date(date));
+            });
+        };
+        try {
+            window.echarts.registerLocale(key, {time: {
+                month: names({month: 'long'}, 12, 'month'),
+                monthAbbr: names({month: 'short'}, 12, 'month'),
+                dayOfWeek: names({weekday: 'long'}, 7, 'day'),
+                dayOfWeekAbbr: names({weekday: 'short'}, 7, 'day'),
+            }});
+        } catch (error) {
+            return 'EN';
+        }
+
+        return key;
+    };
+
     // Couleurs du texte de la page, pour que les graphiques restent lisibles avec toutes les palettes.
     const chart = function (node) {
         const color = window.getComputedStyle(node).color;
@@ -198,7 +227,7 @@
             categoryAxis: axis,
             valueAxis: axis,
             timeAxis: axis,
-        });
+        }, {locale: chartLocale()});
         // Zoom, écran étroit, onglet ouvert après coup : le dessin suit la largeur de son cadre.
         node.style.overflow = 'hidden';
         if (typeof window.ResizeObserver === 'function') {

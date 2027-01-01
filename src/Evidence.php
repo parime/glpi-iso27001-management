@@ -398,7 +398,7 @@ class Evidence extends EvidenceBase
             $documents[] = $doc + [
                 'rhythm'       => $rhythm + ['class' => $rhythmClass, 'label' => $rhythmLabel],
                 'url'          => Document::getFormURLWithID($doc['documents_id']),
-                'ticket_url'   => $doc['tickets_id'] > 0 ? Ticket::getFormURLWithID($doc['tickets_id']) : '',
+                'ticket_url'   => ReadableLink::url(Ticket::class, $doc['tickets_id']),
                 'status_class' => $class,
                 'status_label' => $label,
                 'user_name'    => $doc['users_id'] > 0 ? getUserName($doc['users_id']) : '',

@@ -428,7 +428,7 @@ class ApprovedApplication extends ApprovedApplicationBase
             'can_supplier'    => FormPreset::canChoose(Supplier::class, (int) ($sheet['suppliers_id'] ?? 0)),
             'software_name'   => FormPreset::linkName(Software::class, (int) ($sheet['softwares_id'] ?? 0)),
             'can_software'    => FormPreset::canChoose(Software::class, (int) ($sheet['softwares_id'] ?? 0)),
-            'ticket_url'      => $ticketId > 0 ? Ticket::getFormURLWithID($ticketId) : '',
+            'ticket_url'      => ReadableLink::url(Ticket::class, $ticketId),
             'ticket_id'       => $ticketId,
             'default_months'  => Rules::DEFAULT_REVIEW_MONTHS,
             'max_months'      => Rules::MAX_REVIEW_MONTHS,

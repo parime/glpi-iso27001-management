@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+msgstr "%s : saisissez seulement un nombre, par exemple 1250 ou 12,5. Rien n'a été enregistré."
+
+#, php-format
+msgid "%s: this number is too large or this date does not exist. Nothing was saved."
+msgstr "%s : ce nombre est trop grand ou cette date n'existe pas. Rien n'a été enregistré."
+
+#, php-format
+msgid "%1$s: %2$d characters at most, the end of the text was cut."
+msgstr "%1$s : %2$d caractères au plus, la fin du texte a été coupée."
+
+msgid "Choose the person to add to the response team."
+msgstr "Choisissez la personne à ajouter à l'équipe d'intervention."
+
+msgid "This person is already in the response team."
+msgstr "Cette personne est déjà dans l'équipe d'intervention."
+
+msgid "Tick at least one item to add."
+msgstr "Cochez au moins un élément à ajouter."
+
+msgid "Choose the function to add."
+msgstr "Choisissez la fonction à ajouter."
+
+msgid "This function is already linked to the contract."
+msgstr "Cette fonction est déjà reliée au contrat."
+
+msgid "Choose the supplier to add."
+msgstr "Choisissez le fournisseur à ajouter."
+
+msgid "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+msgstr "Système de management de la qualité : satisfaction des clients, évaluation des fournisseurs, projets de conception, étalonnage des équipements de mesure et éléments de sortie non conformes."
+
+msgid "Occupational health and safety management system: occupational risks and work incidents."
+msgstr "Système de management de la santé et de la sécurité au travail : risques professionnels et incidents du travail."
+
+msgid "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."
+msgstr "Sûreté des marchandises en entrepôt et en transport : niveau, certificat et échéances de chaque site, dans son évaluation de sécurité physique."

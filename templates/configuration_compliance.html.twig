@@ -143,7 +143,7 @@
                      <td class="text-end">{{ cc.failed(row) }}</td>
                      <td>
                         {% if row.ticket_url %}
-                           <a href="{{ row.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %d', 'grcmanager')|format(row.tickets_id) }}</a>
+                           {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: row.tickets_id, label: __('Ticket %d', 'grcmanager')|format(row.tickets_id)}, with_context = false) }}
                         {% elseif can_ticket and (row.fail_count + row.error_count) > 0 %}
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

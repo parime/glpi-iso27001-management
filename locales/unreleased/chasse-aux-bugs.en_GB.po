@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+msgstr "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+
+#, php-format
+msgid "%s: this number is too large or this date does not exist. Nothing was saved."
+msgstr "%s: this number is too large or this date does not exist. Nothing was saved."
+
+#, php-format
+msgid "%1$s: %2$d characters at most, the end of the text was cut."
+msgstr "%1$s: %2$d characters at most, the end of the text was cut."
+
+msgid "Choose the person to add to the response team."
+msgstr "Choose the person to add to the response team."
+
+msgid "This person is already in the response team."
+msgstr "This person is already in the response team."
+
+msgid "Tick at least one item to add."
+msgstr "Tick at least one item to add."
+
+msgid "Choose the function to add."
+msgstr "Choose the function to add."
+
+msgid "This function is already linked to the contract."
+msgstr "This function is already linked to the contract."
+
+msgid "Choose the supplier to add."
+msgstr "Choose the supplier to add."
+
+msgid "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+msgstr "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+
+msgid "Occupational health and safety management system: occupational risks and work incidents."
+msgstr "Occupational health and safety management system: occupational risks and work incidents."
+
+msgid "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."
+msgstr "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."

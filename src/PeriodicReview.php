@@ -544,9 +544,9 @@ class PeriodicReview extends PeriodicReviewBase
             'state'           => $state,
             'last_review'     => (string) ($this->fields['last_review_date'] ?? ''),
             'tickets_id'      => $ticketsId,
-            'ticket_url'      => $ticketsId > 0 ? Ticket::getFormURLWithID($ticketsId) : '',
+            'ticket_url'      => ReadableLink::url(Ticket::class, $ticketsId),
             'next'            => (string) ($this->getNextCreationDate() ?? ''),
-            'recurrent_url'   => $recurrentsId > 0 ? TicketRecurrent::getFormURLWithID($recurrentsId) : '',
+            'recurrent_url'   => ReadableLink::url(TicketRecurrent::class, $recurrentsId),
             'owner'           => trim(getUserName((int) $this->fields['users_id_assign']) . ' '
                 . Dropdown::getDropdownName('glpi_groups', (int) $this->fields['groups_id_assign'])),
             // Listes natives de GLPI, rattachées au formulaire de la ligne (attribut form).

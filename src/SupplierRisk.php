@@ -388,7 +388,7 @@ class SupplierRisk extends SupplierRiskBase
             'statuses'          => self::getStatuses(),
             'risk_level_badge'  => self::riskLevelBadge($this->fields['risk_level'] ?? null),
             'review_ticket_id'  => $reviewTicket,
-            'review_ticket_url' => $reviewTicket > 0 ? Ticket::getFormURLWithID($reviewTicket) : '',
+            'review_ticket_url' => ReadableLink::url(Ticket::class, $reviewTicket),
         ]);
 
         return true;

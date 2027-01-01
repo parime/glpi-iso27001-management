@@ -81,7 +81,7 @@
                         <span class="badge bg-purple-subtle text-purple-emphasis me-1 mb-1"><i class="ti {{ source == 'wazuh' ? 'ti-heartbeat' : (source == 'watch' ? 'ti-apps' : (source == 'defender' ? 'ti-brand-windows' : 'ti-shield-search')) }} me-1"></i>{{ endpoint.source_labels[source] ?? source }}</span>
                      {% endfor %}
                   </td>
-                  <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (row.severity ?: __('n/a', 'grcmanager')) : row.score|number_format(1, ',') }}</span></td>
+                  <td><span class="badge {{ cvss_class }}">{{ row.score is null ? (endpoint.severity_labels[row.severity|lower] ?? (row.severity ?: __('n/a', 'grcmanager'))) : row.score|number_format(1, ',') }}</span></td>
                   <td class="text-nowrap">{{ row.epss is null ? '-' : (row.epss * 100)|number_format(1, ',') ~ ' %' }}</td>
                   <td class="text-nowrap">
                      {% if row.is_kev %}
@@ -105,7 +105,7 @@
                   </td>
                   <td class="text-nowrap">
                      {% if row.ticket_url %}
-                        <a href="{{ row.ticket_url }}" class="badge bg-green-subtle text-green-emphasis"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
+                        {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: row.ticket_id, label: __('Open the ticket', 'grcmanager'), class: 'badge bg-green-subtle text-green-emphasis', fallback: __('Ticket #%d', 'grcmanager')|format(row.ticket_id)}, with_context = false) }}
                      {% elseif row.can_ticket %}
                         <form method="post" action="{{ action }}" class="d-inline">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

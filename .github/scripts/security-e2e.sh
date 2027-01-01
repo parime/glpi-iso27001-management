@@ -2,7 +2,7 @@
 # Tests de securite de bout en bout, communs aux jobs GLPI 11 et GLPI 12 (issue #980) : avant, la
 # matrice d'acces et le test XSS ne tournaient que sur GLPI 11.
 #
-# Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|purge [url GLPI]
+# Usage : security-e2e.sh matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|everyday|purge [url GLPI]
 #   matrix : matrice de controle d'acces (profils limites a une entite, puis super-admin). La CI la lance
 #            en deux moities, dans deux jobs, chacun sur sa propre instance :
 #   matrix-limited : gestionnaire de l'entite A, puis profils sans droit, lecteur et general, en
@@ -18,6 +18,9 @@
 #   edit   : scenarios d'edition dans Chromium (tests/security/edit-scenarios.py), sur le jeu de donnees
 #   old-urls : anciennes adresses et anciennes ancres de la configuration redirigees vers leur
 #            nouvelle place (tests/security/old-urls.py, liste old-urls.txt, issue #1050)
+#   everyday : usage courant (tests/security/everyday-use.py) : aucun lien propose a un compte limite ne
+#            mene a un refus, aucun formulaire mal rempli (texte trop long, nombre enorme, date impossible)
+#            ne finit en page d'erreur. Sans navigateur, les deux controles en parallele.
 #   purge  : purge du jeu de donnees (tests/security/purge.php), puis nouvelle creation
 # Variables : GLPI_CONTAINER (conteneur GLPI, par defaut « glpi ») ; BROWSER_SHARDS (js, a11y et
 # old-urls : nombre de navigateurs lances en parallele, chacun sur sa tranche de pages, 3 par defaut).
@@ -191,6 +194,11 @@ case $STEP in
     palette default
     exit $st
     ;;
+  everyday)
+    setup > /dev/null
+    everyday() { python3 tests/security/everyday-use.py "$BASE" "${1%% *}" "${1#* }"; }
+    parallel everyday 'links iso-gestionnaire:Secrev#2026' 'forms glpi:glpi'
+    ;;
   purge)
     # Issue #1002 : la purge retire le jeu de donnees (entites, comptes, profils), puis setup.php le
     # recree sans erreur.
@@ -201,5 +209,5 @@ case $STEP in
     setup > /dev/null || { echo "::error::setup.php echoue apres la purge"; exit 1; }
     echo "OK  jeu de donnees purge puis recree"
     ;;
-  *) echo "usage : $0 matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|purge [url]" >&2; exit 2 ;;
+  *) echo "usage : $0 matrix|matrix-limited|matrix-admin|xss|js|edit|old-urls|a11y|everyday|purge [url]" >&2; exit 2 ;;
 esac

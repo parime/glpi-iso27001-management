@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+msgstr "%s: digite apenas um número, por exemplo 1250 ou 12,5. Nada foi salvo."
+
+#, php-format
+msgid "%s: this number is too large or this date does not exist. Nothing was saved."
+msgstr "%s: este número é grande demais ou esta data não existe. Nada foi salvo."
+
+#, php-format
+msgid "%1$s: %2$d characters at most, the end of the text was cut."
+msgstr "%1$s: no máximo %2$d caracteres, o fim do texto foi cortado."
+
+msgid "Choose the person to add to the response team."
+msgstr "Escolha a pessoa a adicionar à equipe de resposta."
+
+msgid "This person is already in the response team."
+msgstr "Esta pessoa já está na equipe de resposta."
+
+msgid "Tick at least one item to add."
+msgstr "Marque pelo menos um item para adicionar."
+
+msgid "Choose the function to add."
+msgstr "Escolha a função a adicionar."
+
+msgid "This function is already linked to the contract."
+msgstr "Esta função já está vinculada ao contrato."
+
+msgid "Choose the supplier to add."
+msgstr "Escolha o fornecedor a adicionar."
+
+msgid "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+msgstr "Sistema de gestão da qualidade: satisfação dos clientes, avaliação de fornecedores, projetos de concepção, calibração dos equipamentos de medição e saídas não conformes."
+
+msgid "Occupational health and safety management system: occupational risks and work incidents."
+msgstr "Sistema de gestão de saúde e segurança ocupacional: riscos ocupacionais e incidentes de trabalho."
+
+msgid "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."
+msgstr "Segurança das mercadorias em armazém e em transporte: nível, certificado e prazos de cada local, em sua avaliação de segurança física."

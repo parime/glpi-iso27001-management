@@ -1,0 +1,21 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Lien vers une fiche citée par la page (ticket, incident), texte simple si la personne ne peut pas l'ouvrir.
+   Variables : itemtype, id, label ; facultatives : icon, class, title, fallback (texte sans lien). #}
+{% set url = call('GlpiPlugin\\Grcmanager\\ReadableLink::url', [itemtype, id]) %}
+{% set icon = icon|default('ti-ticket') %}
+{% if url %}<a href="{{ url }}"{% if class|default('') %} class="{{ class }}"{% endif %}{% if title|default('') %} title="{{ title }}"{% endif %}>{% if icon != 'none' %}<i class="ti {{ icon }} me-1" aria-hidden="true"></i>{% endif %}{{ label }}</a>
+{% else %}<span class="text-muted">{% if icon != 'none' %}<i class="ti {{ icon }} me-1" aria-hidden="true"></i>{% endif %}{{ fallback|default(label) }}</span>
+{% endif %}

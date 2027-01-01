@@ -1,0 +1,42 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "%s: enter a number only, for example 1250 or 12.5. Nothing was saved."
+msgstr "%s: Geben Sie nur eine Zahl ein, zum Beispiel 1250 oder 12,5. Es wurde nichts gespeichert."
+
+#, php-format
+msgid "%s: this number is too large or this date does not exist. Nothing was saved."
+msgstr "%s: Diese Zahl ist zu groß oder dieses Datum existiert nicht. Es wurde nichts gespeichert."
+
+#, php-format
+msgid "%1$s: %2$d characters at most, the end of the text was cut."
+msgstr "%1$s: höchstens %2$d Zeichen, das Ende des Textes wurde abgeschnitten."
+
+msgid "Choose the person to add to the response team."
+msgstr "Wählen Sie die Person aus, die dem Einsatzteam hinzugefügt werden soll."
+
+msgid "This person is already in the response team."
+msgstr "Diese Person gehört bereits zum Einsatzteam."
+
+msgid "Tick at least one item to add."
+msgstr "Markieren Sie mindestens ein Element zum Hinzufügen."
+
+msgid "Choose the function to add."
+msgstr "Wählen Sie die hinzuzufügende Funktion aus."
+
+msgid "This function is already linked to the contract."
+msgstr "Diese Funktion ist bereits mit dem Vertrag verknüpft."
+
+msgid "Choose the supplier to add."
+msgstr "Wählen Sie den hinzuzufügenden Lieferanten aus."
+
+msgid "Quality management system: customer satisfaction, supplier evaluation, design projects, calibration of measuring equipment and nonconforming outputs."
+msgstr "Qualitätsmanagementsystem: Kundenzufriedenheit, Lieferantenbewertung, Entwicklungsprojekte, Kalibrierung der Messmittel und nichtkonforme Ergebnisse."
+
+msgid "Occupational health and safety management system: occupational risks and work incidents."
+msgstr "Managementsystem für Sicherheit und Gesundheit bei der Arbeit: berufliche Risiken und Arbeitsunfälle."
+
+msgid "Security of goods in storage and transport: level, certificate and deadlines of each site, in its physical security assessment."
+msgstr "Sicherheit von Waren bei Lagerung und Transport: Stufe, Zertifikat und Fristen jedes Standorts, in dessen Bewertung der physischen Sicherheit."

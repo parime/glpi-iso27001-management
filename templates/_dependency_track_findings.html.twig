@@ -66,7 +66,7 @@
             {% if can_ticket %}
                <td>
                   {% if f.ticket_url %}
-                     <a href="{{ f.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Open the ticket', 'grcmanager') }}</a>
+                     {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: f.tickets_id, label: __('Open the ticket', 'grcmanager'), fallback: __('Ticket #%d', 'grcmanager')|format(f.tickets_id)}, with_context = false) }}
                   {% elseif f.is_open %}
                      <form method="post" action="{{ action }}">
                         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

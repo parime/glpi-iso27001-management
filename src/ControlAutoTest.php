@@ -1058,6 +1058,7 @@ class ControlAutoTest extends CommonDBTM
                 'kri_editable'  => $kriVisible && $kri->can($kriId, UPDATE),
                 'history'       => $history,
                 'summary'       => Rules::summarize($history),
+                'ticket_id'     => $ticket !== null ? $ticket->getID() : 0,
                 'ticket_url'    => $ticket !== null ? Ticket::getFormURLWithID($ticket->getID()) : '',
                 'nc_url'        => $ncReadable ? Nonconformity::getFormURLWithID($ncId) : '',
                 // Issue #2012 : historique archivé en preuve, test d'efficacité proposé.

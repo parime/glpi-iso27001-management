@@ -518,7 +518,7 @@ class AccessReview extends AccessReviewBase
         if (!empty($row['is_delegated']) && (int) $row['decided_by'] > 0) {
             $row['decided_by_name'] = Delegation::onBehalfLabel((int) $row['decided_by'], (int) $row['reviewers_id']);
         }
-        $row['ticket_url'] = (int) $row['tickets_id'] > 0 ? Ticket::getFormURLWithID((int) $row['tickets_id']) : '';
+        $row['ticket_url'] = ReadableLink::url(Ticket::class, (int) $row['tickets_id']);
 
         return AccessReviewSuggestion::decorate($row) + $row;
     }

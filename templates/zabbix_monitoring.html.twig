@@ -188,8 +188,8 @@
                      <td class="small">{{ problem.date_label }}</td>
                      <td class="small">{{ problem.duration_label ?: '-' }}</td>
                      <td>
-                        {% if problem.incident_url %}<a class="badge bg-purple-subtle text-purple-emphasis me-1" href="{{ problem.incident_url }}"><i class="ti ti-shield-exclamation me-1"></i>{{ __('Security incident', 'grcmanager') }}</a>{% endif %}
-                        {% if problem.ticket_url %}<a class="badge bg-blue-subtle text-blue-emphasis me-1" href="{{ problem.ticket_url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket', 'grcmanager') }}</a>{% endif %}
+                        {% if problem.incident_url %}{{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'PluginGrcmanagerSecurityIncident', id: problem.incident_id, label: __('Security incident', 'grcmanager'), icon: 'ti-shield-exclamation', class: 'badge bg-purple-subtle text-purple-emphasis me-1'}, with_context = false) }}{% endif %}
+                        {% if problem.ticket_url %}{{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: problem.ticket_id, label: __('Ticket', 'grcmanager'), class: 'badge bg-blue-subtle text-blue-emphasis me-1'}, with_context = false) }}{% endif %}
                         {% if problem.high and ((can_incident and not problem.incident_url) or (can_ticket and not problem.ticket_url)) %}
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

@@ -45,7 +45,7 @@
                <td>{{ r.cvss is null ? '-' : r.cvss|number_format(1, ',') }}</td>
                <td>{{ r.epss is null ? '-' : (r.epss * 100)|number_format(1, ',') ~ ' %' }}</td>
                <td>{% if r.is_kev %}<span class="badge bg-red text-white">KEV</span>{% else %}-{% endif %}</td>
-               <td>{% if r.tickets_id %}<a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ r.tickets_id }}">#{{ r.tickets_id }}</a>{% endif %}</td>
+               <td>{% if r.tickets_id %}{{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: r.tickets_id, label: '#' ~ r.tickets_id, icon: 'none'}, with_context = false) }}{% endif %}</td>
             </tr>
          {% endfor %}
          </tbody>

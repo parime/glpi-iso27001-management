@@ -114,13 +114,20 @@ final class EntityPerimeter
      * Critère d'entité standard de GLPI, sous forme de liste à fusionner dans un WHERE
      * (array_merge) ; liste vide hors session.
      *
+     * Une table sans « sous-entités » (les tickets) n'a pas de colonne is_recursive : pour une personne
+     * rattachée à une entité fille, la page finissait en erreur SQL.
+     *
      * @return list<array<mixed>>
      */
     public static function criteria(string $table, bool $recursive = true): array
     {
+        global $DB;
+
         if (!self::hasSession()) {
             return [];
         }
+
+        $recursive = $recursive && $DB->fieldExists($table, 'is_recursive');
 
         return [getEntitiesRestrictCriteria($table, '', '', $recursive)];
     }

@@ -62,7 +62,7 @@
          <i class="ti ti-alert-octagon me-2"></i>
          <div class="flex-grow-1">{{ __('This indicator is in the red: open a ticket so that the team handles it.', 'grcmanager') }}</div>
          {% if ticket_url %}
-            <a href="{{ ticket_url }}" class="btn btn-sm btn-outline-danger">{{ __('Open ticket #%d', 'grcmanager')|format(ticket_id) }}</a>
+            {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: ticket_id, label: __('Open ticket #%d', 'grcmanager')|format(ticket_id), class: 'btn btn-sm btn-outline-danger', fallback: __('Ticket #%d', 'grcmanager')|format(ticket_id)}, with_context = false) }}
          {% elseif can_ticket %}
             <form method="post" action="{{ path('/plugins/grcmanager/front/riskindicator.form.php') }}">
                <input type="hidden" name="id" value="{{ kri_id }}">

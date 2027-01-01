@@ -206,7 +206,7 @@ class SupplierSecNumCloud extends CommonGLPI
             'state'        => $state,
             'states'       => self::stateInfos(),
             'warn_days'    => Rules::WARN_DAYS,
-            'ticket_url'   => $ticket > 0 ? Ticket::getFormURLWithID($ticket) : '',
+            'ticket_url'   => ReadableLink::url(Ticket::class, $ticket),
             'source'       => SecNumCloudCatalogDefaults::SOURCE_URL,
             'referentials' => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/referentiels.php'
                 . '#grcmanager-secnumcloud-body',

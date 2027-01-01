@@ -38,7 +38,6 @@ final class FieldLimits
 {
     /** Types sans titre à vérifier (absents de RequiredField), dont des textes sont saisis ou reçus. */
     public const OTHER_TYPES = [
-        AiModelVersion::class,
         AiSystemImpact::class,
         ApplicationSecurity::class,
         AuditEvidenceRequest::class,

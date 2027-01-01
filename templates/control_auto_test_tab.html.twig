@@ -90,7 +90,7 @@
             </form>
           {% endif %}
           {% if test.ticket_url %}
-            <a href="{{ test.ticket_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-ticket me-1" aria-hidden="true"></i>{{ __('Open ticket', 'grcmanager') }}</a>
+            {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: test.ticket_id, label: __('Open ticket', 'grcmanager'), class: 'btn btn-sm btn-outline-secondary', fallback: __('Ticket #%d', 'grcmanager')|format(test.ticket_id)}, with_context = false) }}
           {% elseif test.is_failed and can_ticket %}
             <form method="post" action="{{ form_url }}">
               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

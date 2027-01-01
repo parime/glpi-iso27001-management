@@ -95,7 +95,7 @@
                {% if c.key == 'accounts' %}
                   <a href="{{ hygiene_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-user-search me-1"></i>{{ __('Review these accounts (account hygiene)', 'grcmanager') }}</a>
                {% elseif c.ticket_url %}
-                  <a href="{{ c.ticket_url }}" class="btn btn-outline-primary btn-sm"><i class="ti ti-ticket me-1"></i>{{ __('Remediation ticket in progress (#%d)', 'grcmanager')|format(c.ticket_id) }}</a>
+                  {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: c.ticket_id, label: __('Remediation ticket in progress (#%d)', 'grcmanager')|format(c.ticket_id), class: 'btn btn-outline-primary btn-sm'}, with_context = false) }}
                {% elseif can_ticket %}
                   <form method="post" action="{{ action }}" class="d-inline">
                      <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

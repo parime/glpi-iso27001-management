@@ -86,7 +86,7 @@
                               <td class="text-end"><strong>{{ product.machines }}</strong></td>
                               <td class="text-nowrap">
                                  {% if product.tickets_id %}
-                                    <a href="{{ config('root_doc') }}/front/ticket.form.php?id={{ product.tickets_id }}" title="{{ __('Open the ticket', 'grcmanager') }}">#{{ product.tickets_id }}</a>
+                                    {{ include('@grcmanager/_readable_link.html.twig', {itemtype: 'Ticket', id: product.tickets_id, label: '#' ~ product.tickets_id, icon: 'none', title: __('Open the ticket', 'grcmanager')}, with_context = false) }}
                                  {% endif %}
                                  {# Issue #1963 : tickets de la CVE par entité, et leur création. #}
                                  {{ include('@grcmanager/_park_cve_entity_tickets.html.twig', {tickets: product.entity_tickets, cve_id: result.cve_id, can_create: can_ticket and ticket_per_entity}) }}

@@ -265,7 +265,7 @@ class SupplierCertification extends SupplierCertificationBase
             'supplier_name' => $supplier !== null ? (string) $supplier->getName() : '',
             'supplier_url'  => $supplier !== null ? self::supplierTabUrl($supplier->getID()) : '',
             'ticket_id'     => $ticket,
-            'ticket_url'    => $ticket > 0 ? Ticket::getFormURLWithID($ticket) : '',
+            'ticket_url'    => ReadableLink::url(Ticket::class, $ticket),
         ]);
 
         return true;
@@ -366,7 +366,7 @@ class SupplierCertification extends SupplierCertificationBase
                     Document_Item::getTable(),
                     ['itemtype' => self::class, 'items_id' => $id]
                 ) : null,
-                'ticket_url'  => $ticket > 0 ? Ticket::getFormURLWithID($ticket) : '',
+                'ticket_url'  => ReadableLink::url(Ticket::class, $ticket),
             ];
         }
         $canAdd = SupplierCriticality::canWriteIn($supplier) && (bool) self::canCreate();
