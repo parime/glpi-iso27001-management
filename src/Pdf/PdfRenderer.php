@@ -23,6 +23,7 @@ use Dompdf\Canvas;
 use Dompdf\Dompdf;
 use Dompdf\Frame;
 use Dompdf\Options;
+use Glpi\Application\View\TemplateRenderer;
 
 /**
  * Rendu HTML -> PDF réutilisable par les 3 rapports d'audit externe (SoA, registre de risques,
@@ -42,6 +43,8 @@ final class PdfRenderer
     /** Longs tableaux d'un gabarit, écrits par LongTables. */
     private const TABLES_START = '<!-- pdf-tables -->';
     private const TABLES_END = '<!-- /pdf-tables -->';
+    /** Début des textes de l'en-tête et du pied de page communs (_pdf_style.html.twig). */
+    public const HEAD_START = '<!-- pdf-head -->';
     /** Fin du style, de l'en-tête et du pied de page communs (_pdf_style.html.twig). */
     public const HEAD_END = '<!-- /pdf-head -->';
 
@@ -115,7 +118,9 @@ final class PdfRenderer
         $options->set('chroot', GLPI_DOC_DIR);
         $dompdf = new Dompdf($options);
         if ($end !== null) {
-            $html .= '<div class="' . self::MARK . '" style="margin-top: 20px;"></div>';
+            $html .= TemplateRenderer::getInstance()->render('@grcmanager/pdf/_part_end.html.twig', [
+                'mark' => self::MARK,
+            ]);
             $dompdf->setCallbacks([['event' => 'end_frame', 'f' => static function (Frame $frame) use (&$end): void {
                 $node = $frame->get_node();
                 if ($node instanceof \DOMElement && $node->getAttribute('class') === self::MARK) {

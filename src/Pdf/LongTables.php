@@ -545,7 +545,7 @@ final class LongTables
     private static function frame(string $html): array
     {
         $frame = ['title' => '', 'meta' => [], 'footer' => ''];
-        $start = strpos($html, '<div class="grcmanager-pdf-header">');
+        $start = strpos($html, PdfRenderer::HEAD_START);
         $end = strpos($html, PdfRenderer::HEAD_END);
         if ($start === false || $end === false) {
             return $frame;

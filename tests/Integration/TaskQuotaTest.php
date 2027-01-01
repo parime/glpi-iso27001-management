@@ -250,13 +250,14 @@ final class TaskQuotaTest extends GrcmanagerIntegrationTestCase
     /** @return list<int> */
     private function committeeData(int $entities): array
     {
+        $risks = [['identified', 'high'], ['closed', 'low'], ['in_treatment', 'medium'], ['accepted', 'high']];
         $created = [];
         for ($i = 0; $i < $entities; $i++) {
             // Une entité sur deux est sous la précédente : les périmètres se recouvrent.
             $parent = $i % 2 === 1 ? $created[$i - 1] : 0;
             $entity = $created[] = $this->createTestEntity($parent, "PHPU comité $i " . uniqid());
             $values = ['entities_id' => $entity, 'date_creation' => self::TODAY . ' 10:00:00'];
-            foreach ([['identified', 'high'], ['closed', 'low'], ['in_treatment', 'medium'], ['accepted', 'high']] as $risk) {
+            foreach ($risks as $risk) {
                 foreach ([Risk::getTable(), SupplierRisk::getTable()] as $table) {
                     self::insert($table, [
                         'title' => 'PHPU', 'status' => $risk[0], 'risk_level' => $risk[1], 'probability' => 'likely',

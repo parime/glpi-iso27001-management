@@ -68,7 +68,8 @@ final class LongTablesTest extends TestCase
         );
         $metrics = $this->createStub(FontMetrics::class);
         $metrics->method('getFont')->willReturnCallback(static fn (string $family, string $type): string => $type);
-        $head = '<div class="grcmanager-pdf-header"><h1>Titre é</h1><div class="grcmanager-pdf-meta">Date</div></div>'
+        $head = PdfRenderer::HEAD_START
+            . '<div class="grcmanager-pdf-header"><h1>Titre é</h1><div class="grcmanager-pdf-meta">Date</div></div>'
             . '<div class="grcmanager-pdf-footer"><span>Pied</span><span class="page-number"></span></div>'
             . PdfRenderer::HEAD_END;
         (new LongTables($canvas, $metrics, $head . $style, $y))->draw($html);
@@ -150,7 +151,8 @@ final class LongTablesTest extends TestCase
 
     public function testTheHeaderKeepsItsGroupsAndTheCellsTheirStyle(): void
     {
-        $style = '<style>.niveau-haut, .position-haute { background-color: #ff0000; } .autre { color: #00ff00; }</style>';
+        $style = '<style>.niveau-haut, .position-haute { background-color: #ff0000; }'
+            . ' .autre { color: #00ff00; }</style>';
         $this->draw(
             '<table data-font="8" data-padding="2 3"><thead>'
             . '<tr><th rowspan="2">Nom</th><th colspan="2" class="grcmanager-pdf-group">Groupe</th></tr>'
@@ -183,7 +185,8 @@ final class LongTablesTest extends TestCase
         $table = '<table><tbody><tr><th style="width: 30%;">Clé</th><td>Valeur</td></tr></tbody></table>';
         $this->draw('<h2>Un</h2>' . $table . '<p>Texte</p><h2 class="grcmanager-pdf-section">Deux</h2>' . $table);
 
-        $this->assertEqualsWithDelta(0.3 * (self::WIDTH - 60), $this->first('Valeur')['x'] - $this->first('Clé')['x'], 1);
+        $gap = $this->first('Valeur')['x'] - $this->first('Clé')['x'];
+        $this->assertEqualsWithDelta(0.3 * (self::WIDTH - 60), $gap, 1);
         $this->assertSame(1, $this->first('Texte')['page']);
         $this->assertSame(2, $this->first('Deux')['page']);
         // Un titre ne reste pas seul en bas de page.
