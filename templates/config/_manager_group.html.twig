@@ -1,0 +1,45 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2058 : sous le choix d'un groupe, dans le formulaire des rôles. Sans groupe : en créer un, ou
+   reprendre celui du même nom. Groupe sans membre actif : le dire, avec le lien pour en ajouter. #}
+{% if empty %}
+  <div class="alert alert-warning py-2 mb-2">
+    <i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('This group has no active member: nobody would be warned.', 'grcmanager') }}
+    {% if members_url is not empty %}
+      <a href="{{ members_url }}" class="text-decoration-underline">{{ __('Add members', 'grcmanager') }}</a>
+    {% endif %}
+  </div>
+{% elseif slot is not null and can_edit_config and manager_groups.can_create %}
+  <details class="mb-2">
+    <summary class="text-decoration-underline">{{ slot.existing_id > 0 ? __('Use the existing group', 'grcmanager') : __('Create the group', 'grcmanager') }}</summary>
+    <div class="d-flex flex-wrap gap-2 align-items-end mt-2">
+      <div class="flex-fill">
+        <label class="form-label" for="grc-group-name-{{ slot.slot|replace({':': '-'}) }}">{{ __('Name of the group', 'grcmanager') }}</label>
+        <input type="text" class="form-control" id="grc-group-name-{{ slot.slot|replace({':': '-'}) }}" name="group_names[{{ slot.slot }}]" maxlength="255" value="{{ slot.existing_name ?: slot.name }}">
+      </div>
+      {% if slot.existing_id > 0 %}
+        <input type="hidden" name="existing_groups[{{ slot.slot }}]" value="{{ slot.existing_id }}">
+      {% endif %}
+      <button type="submit" name="create_manager_group" value="{{ slot.slot }}" class="btn btn-outline-primary"><i class="ti {{ slot.existing_id > 0 ? 'ti-check' : 'ti-plus' }} me-1" aria-hidden="true"></i>{{ slot.existing_id > 0 ? __('Use this group', 'grcmanager') : __('Create the group', 'grcmanager') }}</button>
+    </div>
+    <div class="form-hint">
+      {% if slot.existing_id > 0 %}
+        {{ __('A group with this name already exists in the entity "%s".', 'grcmanager')|format(manager_groups.entity) }}
+      {% else %}
+        {{ __('Created empty in the entity "%s" and its sub-entities. You add its members next.', 'grcmanager')|format(manager_groups.entity) }}
+      {% endif %}
+    </div>
+  </details>
+{% endif %}

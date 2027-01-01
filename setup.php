@@ -882,6 +882,11 @@ function plugin_init_grcmanager(): void
     foreach (\GlpiPlugin\Grcmanager\EntrustedProperty::ITEMTYPES as $entrustedItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$entrustedItemtype] ??= 'plugin_grcmanager_forget_quality_item';
     }
+    // Issue #2058 : une entité supprimée emporte ses responsables de norme.
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager']['Entity'] ??= 'plugin_grcmanager_forget_entity';
+    // Issue #2058 : message court des adresses génériques, à la place de celui du modèle.
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_ADD]['grcmanager']['QueuedNotification']
+        = 'plugin_grcmanager_generic_address_message';
     // Issue #1896 : une équipe ou un site de repli supprimé définitivement n'est plus une ressource de reprise.
     foreach (['Group', 'Location'] as $recoveryItemtype) {
         $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['grcmanager'][$recoveryItemtype]

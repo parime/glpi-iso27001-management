@@ -31,6 +31,7 @@ use User;
 class NotificationTargetSoaVersion extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
     use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     /** Identifiant de la cible « Approbateurs désignés » (hors plage des constantes de Notification). */
@@ -48,11 +49,13 @@ class NotificationTargetSoaVersion extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(self::APPROVERS_TARGET, __('Designated approvers', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $this->addChannelRecipient($data);
         if ((int) ($data['items_id'] ?? 0) !== self::APPROVERS_TARGET) {
             return;
@@ -78,6 +81,9 @@ class NotificationTargetSoaVersion extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         return $this->isChannelRecipient($infos)
             ? $this->channelAccepts((string) $event)
             : parent::validateSendTo($event, $infos, $notify_me, $emitter);

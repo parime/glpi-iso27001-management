@@ -35,6 +35,7 @@ use Override;
 class NotificationTargetComplianceObligation extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     #[Override]
     public function getEvents()
@@ -52,6 +53,13 @@ class NotificationTargetComplianceObligation extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(Notification::ITEM_USER, __('Obligation owner', 'grcmanager'));
+        $this->addStandardManagerTargets();
+    }
+
+    #[Override]
+    public function addSpecificTargets($data, $options)
+    {
+        $this->addStandardManagerRecipients((array) $data);
     }
 
     /**
@@ -61,6 +69,9 @@ class NotificationTargetComplianceObligation extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         $usersId = (int) ($infos['users_id'] ?? 0);
         if (!ItemStandard::canReceiveItem(ComplianceObligation::class, $this->obj->fields ?? [], $usersId)) {
             return false;

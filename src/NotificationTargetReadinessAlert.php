@@ -32,6 +32,7 @@ use Override;
 class NotificationTargetReadinessAlert extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     #[Override]
     public function getEvents()
@@ -45,6 +46,22 @@ class NotificationTargetReadinessAlert extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(Notification::ITEM_USER, __('Owner of the certification readiness', 'grcmanager'));
+        $this->addStandardManagerTargets();
+    }
+
+    #[Override]
+    public function addSpecificTargets($data, $options)
+    {
+        $this->addStandardManagerRecipients((array) $data);
+    }
+
+    /** Issue #2058 : une adresse générique n'est pas un compte, elle ne reçoit que son message court. */
+    #[Override]
+    public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
+    {
+        return $this->isGenericAddress($infos)
+            ? $this->acceptGenericAddress((string) $event, $infos)
+            : parent::validateSendTo($event, $infos, $notify_me, $emitter);
     }
 
     #[Override]

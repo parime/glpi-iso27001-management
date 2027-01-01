@@ -29,6 +29,7 @@ use Override;
 class NotificationTargetContextItem extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Issue #771, lot 2 : interlocuteur interne habilité d'un contact officiel (personne et groupe).
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
@@ -53,11 +54,13 @@ class NotificationTargetContextItem extends NotificationTarget
             $this->addTarget(self::TARGET_INTERNAL_USER, __('Authorised internal contact', 'grcmanager'));
             $this->addTarget(self::TARGET_INTERNAL_GROUP, __('Authorised internal group', 'grcmanager'));
         }
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         switch ((int) ($data['items_id'] ?? 0)) {
             case self::TARGET_INTERNAL_USER:
                 $usersId = (int) ($this->obj->fields['users_id_internal'] ?? 0);
@@ -82,6 +85,9 @@ class NotificationTargetContextItem extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         // Issue #1505 : une fiche rattachée à des normes ne prévient que les personnes qui ont accès
         // à l'une d'elles dans son entité (ItemStandard::canReceive()), pour les deux rappels.
         $usersId = (int) ($infos['users_id'] ?? 0);

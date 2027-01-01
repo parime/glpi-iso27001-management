@@ -34,6 +34,7 @@ use Override;
 class NotificationTargetNonconformity extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
     use \GlpiPlugin\Grcmanager\Traits\ChannelNotificationTargetTrait;
 
     #[Override]
@@ -56,11 +57,13 @@ class NotificationTargetNonconformity extends NotificationTarget
     public function addAdditionalTargets($event = '')
     {
         $this->addTarget(Notification::ITEM_USER, __('Non-conformity owner', 'grcmanager'));
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         $this->addChannelRecipient($data);
     }
 
@@ -71,6 +74,9 @@ class NotificationTargetNonconformity extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if ($this->isChannelRecipient($infos)) {
             return $this->channelAccepts((string) $event);
         }

@@ -1182,6 +1182,18 @@ function plugin_grcmanager_forget_treatment_item(CommonDBTM $item): void
     \GlpiPlugin\Grcmanager\ProjectSecurity::forgetItem($item);
 }
 
+/** Issue #2058 : responsables de norme propres à une entité supprimée. */
+function plugin_grcmanager_forget_entity(CommonDBTM $item): void
+{
+    \GlpiPlugin\Grcmanager\StandardManagers::forgetEntity((int) $item->getID());
+}
+
+/** Issue #2058 : une adresse générique ne reçoit qu'un message court, quel que soit le modèle choisi. */
+function plugin_grcmanager_generic_address_message(QueuedNotification $item): void
+{
+    \GlpiPlugin\Grcmanager\Services\Notification\GenericAddressMessage::replaceQueued($item);
+}
+
 function plugin_grcmanager_install(): bool
 {
     $migration = new Migration(PLUGIN_GRCMANAGER_VERSION);

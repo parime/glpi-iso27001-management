@@ -35,6 +35,7 @@ use User;
 class NotificationTargetPolicy extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     /**
      * Issue #535 : personnes du public cible qui n'ont pas encore pris connaissance de la politique
@@ -67,11 +68,18 @@ class NotificationTargetPolicy extends NotificationTarget
             self::TARGET_AUDIENCE,
             __('Audience members who have not acknowledged the policy', 'grcmanager')
         );
+        // Les demandes de lecture s'adressent au public de la politique, pas au responsable de la norme.
+        if ($event === '' || $event === Policy::REVIEW_DUE_EVENT) {
+            $this->addStandardManagerTargets();
+        }
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        if ($this->raiseevent === Policy::REVIEW_DUE_EVENT) {
+            $this->addStandardManagerRecipients((array) $data);
+        }
         if ((int) ($data['items_id'] ?? 0) !== self::TARGET_AUDIENCE) {
             return;
         }
@@ -100,6 +108,9 @@ class NotificationTargetPolicy extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         if (
             $event === Policy::REVIEW_DUE_EVENT
             && !ItemStandard::canReceiveItem(Policy::class, $this->obj->fields ?? [], (int) ($infos['users_id'] ?? 0))

@@ -37,6 +37,7 @@ use Override;
 class NotificationTargetControl extends NotificationTarget
 {
     use \GlpiPlugin\Grcmanager\Traits\CoreNotificationTargetFormTrait;
+    use \GlpiPlugin\Grcmanager\Services\Notification\StandardManagerTargets;
 
     // Hors de la plage des cibles du cœur : sinon GLPI n'appelle jamais addSpecificTargets().
     public const TARGET_TESTER = 1180;
@@ -60,11 +61,13 @@ class NotificationTargetControl extends NotificationTarget
     {
         $this->addTarget(self::TARGET_TESTER, __('Test plan owner', 'grcmanager'));
         $this->addTarget(self::TARGET_CISO_GROUP, \GlpiPlugin\Grcmanager\CisoGroupWording::notificationTarget());
+        $this->addStandardManagerTargets();
     }
 
     #[Override]
     public function addSpecificTargets($data, $options)
     {
+        $this->addStandardManagerRecipients((array) $data);
         switch ((int) ($data['items_id'] ?? 0)) {
             case self::TARGET_TESTER:
                 $usersId = (int) ($this->obj->fields['users_id_tester'] ?? 0);
@@ -98,6 +101,9 @@ class NotificationTargetControl extends NotificationTarget
     #[Override]
     public function validateSendTo($event, array $infos, $notify_me = false, $emitter = null)
     {
+        if ($this->isGenericAddress($infos)) {
+            return $this->acceptGenericAddress((string) $event, $infos);
+        }
         $usersId = (int) ($infos['users_id'] ?? 0);
         if (!ControlTestReminder::canReceive($usersId, $this->getEntity(), $this->isTargetItemRecursive())) {
             return false;
