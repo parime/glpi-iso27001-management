@@ -56,6 +56,12 @@ class CanonicalProduct extends CanonicalProductBase
         return 'ti ti-package';
     }
 
+    /** « Éditeur Produit » : sans champ de nom, l'en-tête et les messages affichaient « N/A ». */
+    protected function computeFriendlyName()
+    {
+        return trim(($this->fields['manufacturer'] ?? '') . ' ' . ($this->fields['product'] ?? ''));
+    }
+
     /**
      * `UNIQUE(manufacturer, product)` in the database (Installer.php): without this check, a
      * duplicate submission reaches CommonDBTM::add()'s raw INSERT and surfaces as an uncaught

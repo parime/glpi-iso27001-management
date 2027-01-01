@@ -147,7 +147,7 @@ class Objective extends ObjectiveBase
             return false;
         }
 
-        return $this->sanitizeStatus($input);
+        return self::cleanTarget($this->sanitizeStatus($input));
     }
 
     /**
@@ -159,7 +159,18 @@ class Objective extends ObjectiveBase
         // Issue #536, lot 3 : changement d'entité vers une entité de la session seulement.
         $input = EntityPerimeter::guardUpdate($input);
 
-        return $this->sanitizeStatus($input);
+        return self::cleanTarget($this->sanitizeStatus($input));
+    }
+
+    /**
+     * Valeur cible saisie à la française (« 12,5 ») : sans conversion, MariaDB n'en gardait que 12.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>|false
+     */
+    private static function cleanTarget(array $input): array|false
+    {
+        return NumberInput::clean($input, ['target_value' => __('Target value', 'grcmanager')]);
     }
 
     /**

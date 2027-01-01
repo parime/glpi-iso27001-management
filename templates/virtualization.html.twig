@@ -126,7 +126,7 @@
                </tbody>
             </table>
          </div>
-         {% if can_manage %}
+         {% if can_manage and computer_add_url %}
             <div class="card-body pt-2"><a class="btn btn-sm btn-outline-primary" href="{{ computer_add_url }}"><i class="ti ti-plus me-1"></i>{{ __('Declare a computer', 'grcmanager') }}</a></div>
          {% endif %}
       {% endif %}

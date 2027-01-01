@@ -187,6 +187,13 @@ class EnergyConsumption extends EnergyConsumptionBase
      */
     private function checkInput(array $input, bool $isAdd): array|false
     {
+        $input = NumberInput::clean($input, [
+            'quantity' => __('Quantity', 'grcmanager'),
+            'kwh' => __('Equivalent in kWh', 'grcmanager'),
+        ]);
+        if ($input === false) {
+            return false;
+        }
         $input = self::cleanInput($input, $isAdd);
         $merged = $input + ($isAdd ? [] : $this->fields);
         $error = Rules::error($merged, CalibrationPlan::today());

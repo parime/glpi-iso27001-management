@@ -81,6 +81,12 @@ class BreachExposure extends BreachExposureBase
         return 'ti ti-spy';
     }
 
+    /** Nom de la fuite : sans champ de nom, l'en-tête et les messages affichaient « N/A ». */
+    protected function computeFriendlyName()
+    {
+        return (string) (($this->fields['breach_title'] ?? '') ?: ($this->fields['breach_name'] ?? ''));
+    }
+
     /** Créées par la tâche planifiée uniquement. */
     public static function canCreate(): bool
     {

@@ -164,6 +164,14 @@ class IsmsRequirement extends IsmsRequirementBase
         return self::getClauseTitles()[$code] ?? $code;
     }
 
+    /** « 6.1.2 Appréciation des risques » : sans champ de nom, l'en-tête affichait « N/A ». */
+    protected function computeFriendlyName()
+    {
+        $code = (string) ($this->fields['code'] ?? '');
+
+        return $code === '' ? '' : $code . ' ' . self::getClauseTitle($code);
+    }
+
     /**
      * @return array<string, string>
      */

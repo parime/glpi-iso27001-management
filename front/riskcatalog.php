@@ -54,10 +54,8 @@ if (isset($_POST['import'])) {
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('riskcatalog');
 
-$controlIds = [];
-foreach ((new \GlpiPlugin\Grcmanager\Control())->find() as $control) {
-    $controlIds[(string) $control['code']] = (int) $control['id'];
-}
+// Mesures de la SoA suivie par l'entité active : un lien vers celle d'une autre entité répondait « Accès refusé ».
+$controlIds = \GlpiPlugin\Grcmanager\EntityPerimeter::controlIdsByCode();
 $controls = [];
 foreach (InfrastructureRiskCatalog::keys() as $key) {
     foreach (InfrastructureRiskCatalog::controls($key) as $code) {

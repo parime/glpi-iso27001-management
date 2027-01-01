@@ -179,6 +179,14 @@ class EnvironmentalIndicator extends EnvironmentalIndicatorBase
     private function checkInput(array $input, bool $isAdd): array|false
     {
         $this->newMeasure = false;
+        $input = NumberInput::clean($input, [
+            'baseline_value' => __('Baseline value', 'grcmanager'),
+            'target_value' => __('Target value', 'grcmanager'),
+            'last_value' => __('Last value', 'grcmanager'),
+        ]);
+        if ($input === false) {
+            return false;
+        }
         $input = self::cleanInput($input, $isAdd);
         if (($isAdd || array_key_exists('name', $input)) && ($input['name'] ?? '') === '') {
             return self::refuse(__('Name the indicator.', 'grcmanager'));

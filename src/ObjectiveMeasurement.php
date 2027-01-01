@@ -86,9 +86,12 @@ class ObjectiveMeasurement extends ObjectiveMeasurementBase
             return false;
         }
 
-        $rawValue = $input['value'] ?? null;
-        $value    = ($rawValue === null || $rawValue === '') ? null : (float) $rawValue;
-        $comment  = (string) ($input['comment'] ?? '');
+        $input = NumberInput::clean($input, ['value' => __('Value', 'grcmanager')]);
+        if ($input === false) {
+            return false;
+        }
+        $value   = $input['value'] ?? null;
+        $comment = (string) ($input['comment'] ?? '');
 
         if (!ObjectiveMeasurementValidator::isValid($objective->hasNumericTarget(), $value, $comment)) {
             Session::addMessageAfterRedirect(

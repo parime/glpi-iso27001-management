@@ -216,14 +216,20 @@ class SecurityIncidentEvidence extends CommonGLPI
         }
         $rows = self::getForIncident((int) $item->getID());
         $users = [];
+        $links = [];
         foreach ($rows as $row) {
             $users[(int) $row['users_id']] ??= getUserName((int) $row['users_id']);
+            $documentId = (int) $row['documents_id'];
+            if ($row['status'] === 'present' && (new Document())->can($documentId, READ)) {
+                $links[$documentId] = Document::getFormURLWithID($documentId);
+            }
         }
 
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/incident_evidence.html.twig', [
             'item'     => $item,
             'rows'     => $rows,
             'users'    => $users,
+            'links'    => $links,
             'can_edit' => $item->can($item->getID(), UPDATE),
             'form_url' => self::getFormURL(),
         ]);

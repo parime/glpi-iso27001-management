@@ -129,6 +129,13 @@ class EnergyAction extends EnergyActionBase
      */
     private function checkInput(array $input, bool $isAdd): array|false
     {
+        $input = NumberInput::clean($input, [
+            'expected_savings' => __('Expected savings (kWh per year)', 'grcmanager'),
+            'verified_savings' => __('Verified savings (kWh per year)', 'grcmanager'),
+        ]);
+        if ($input === false) {
+            return false;
+        }
         $input = self::cleanInput($input, $isAdd);
         if (($isAdd || array_key_exists('name', $input)) && ($input['name'] ?? '') === '') {
             return self::refuse(__('Name the action.', 'grcmanager'));

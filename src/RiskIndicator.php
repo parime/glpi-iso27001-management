@@ -564,10 +564,13 @@ class RiskIndicator extends RiskIndicatorBase
             $riskId = (int) $input['plugin_grcmanager_risks_id'];
             $input['plugin_grcmanager_risks_id'] = $riskId > 0 && (new Risk())->can($riskId, READ) ? $riskId : 0;
         }
-        foreach (['threshold_warning', 'threshold_critical'] as $field) {
-            if (array_key_exists($field, $input)) {
-                $input[$field] = self::toNumber($input[$field]);
-            }
+        // Un seuil illisible était effacé sans message : l'indicateur ne changeait alors plus de couleur.
+        $input = NumberInput::clean($input, [
+            'threshold_warning'  => __('Orange threshold', 'grcmanager'),
+            'threshold_critical' => __('Red threshold', 'grcmanager'),
+        ]);
+        if ($input === false) {
+            return false;
         }
         $direction = (string) ($input['direction'] ?? ($this->fields['direction'] ?? KriRules::HIGHER_IS_WORSE));
         $warning = array_key_exists('threshold_warning', $input)

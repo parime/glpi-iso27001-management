@@ -201,6 +201,12 @@ class EnergyUse extends EnergyUseBase
      */
     private function checkInput(array $input, bool $isAdd): array|false
     {
+        $input = NumberInput::clean($input, [
+            'annual_consumption' => __('Estimated annual consumption (kWh)', 'grcmanager'),
+        ]);
+        if ($input === false) {
+            return false;
+        }
         $input = self::cleanInput($input, $isAdd);
         if (($isAdd || array_key_exists('name', $input)) && ($input['name'] ?? '') === '') {
             return self::refuse(__('Name the energy use.', 'grcmanager'));

@@ -974,7 +974,7 @@ class Virtualization extends CommonGLPI
             'can_manage'     => self::canManage(),
             'action'         => self::getSearchURL(),
             'connector_url'  => ConfigTabs::anchorUrl(VirtualizationConnectorBlock::ANCHOR),
-            'computer_add_url' => Computer::getFormURL(),
+            'computer_add_url' => Computer::canCreate() ? Computer::getFormURL() : '',
         ];
     }
 

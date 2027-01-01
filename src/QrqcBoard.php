@@ -149,6 +149,10 @@ class QrqcBoard extends QrqcBoardBase
      */
     private function checkInput(array $input, bool $isAdd): array|false
     {
+        $input = NumberInput::clean($input, ['perf_target' => __('Target', 'grcmanager')]);
+        if ($input === false) {
+            return false;
+        }
         foreach (['name' => 255, 'work_unit' => 255, 'perf_name' => 255, 'perf_unit' => 64] as $field => $length) {
             if (array_key_exists($field, $input)) {
                 $input[$field] = mb_substr(trim((string) $input[$field]), 0, $length);

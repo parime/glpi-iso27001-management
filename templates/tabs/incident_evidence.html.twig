@@ -62,7 +62,7 @@
       {% for row in rows %}
         {% set s = status_badges[row.status]|default(status_badges['present']) %}
         <tr>
-          <td>{% if row.status == 'present' %}<a href="{{ path('/front/document.form.php') }}?id={{ row.documents_id }}">{{ row.file_name }}</a>{% else %}{{ row.file_name }}{% endif %}</td>
+          <td>{% if links[row.documents_id] is defined %}<a href="{{ links[row.documents_id] }}">{{ row.file_name }}</a>{% else %}{{ row.file_name }}{% endif %}</td>
           <td><code class="small text-break">{{ row.sha256 }}</code></td>
           <td class="text-nowrap small">{{ (row.size / 1024)|number_format(1, ',', ' ') }} Ko</td>
           <td class="small">{{ users[row.users_id]|default('') }}<br><span class="text-muted">{{ row.date_creation|formatted_datetime }}</span></td>
