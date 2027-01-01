@@ -150,6 +150,12 @@ final class ConfigScanWatchSettings
         };
     }
 
+    /** Libellé de l'action automatique, dans la liste de GLPI comme dans les réglages. */
+    public static function taskLabel(): string
+    {
+        return __('Configuration compliance: imports the scan results dropped in the watched folder', 'grcmanager');
+    }
+
     /** L'action automatique suit l'interrupteur (désactivée par défaut). */
     public static function syncCronState(bool $enabled): void
     {

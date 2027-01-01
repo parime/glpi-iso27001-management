@@ -60,7 +60,7 @@ par défaut. Logiciel libre (GPL), auto-hébergé, sans abonnement par utilisate
 
 **Risques**
 - **Registre de risques génériques** : catégorie (humain/processus/physique/tiers/technique),
-  probabilité, impact, niveau de risque calculé, décision de traitement (accepter/mitiger/
+  probabilité, impact, niveau de risque calculé, décision de traitement (accepter/réduire/
   transférer/éviter), propriétaire, justification, date de revue ; matrice probabilité x impact
   administrable et cartographie interactive.
 - **Méthodes de cotation CVSS, OWASP et DREAD** : niveaux proposés sur votre matrice, calcul expliqué,
@@ -360,7 +360,7 @@ nombre d'éléments qui attendent l'utilisateur.
 |---|---|
 | Tableau de bord | Tableau de bord, Score de maturité, Évaluation par référentiel, Calendrier de conformité, Contrôles de cohérence |
 | Risques | Risques, Risques fournisseurs, Analyse d'impact, Effet domino, Dérogations |
-| Conformité | Contrôles Annexe A (SoA), Référentiels, Exigences SMSI, Obligations, Registre des traitements, Registre des violations, Politiques, Preuves, Couverture des preuves, Sécurité physique |
+| Conformité | Mesures de l'Annexe A (SoA), Référentiels, Exigences SMSI, Obligations, Registre des traitements, Registre des violations, Politiques, Preuves, Couverture des preuves, Sécurité physique |
 | Audits et amélioration | Audits internes, Non-conformités, Objectifs ISMS, Revues de direction |
 | Opérations | Revues des accès, Hygiène des comptes, Revues périodiques, Formations, Exercices de crise, Processus métier |
 | Sécurité technique | Contrôles techniques automatiques, Vulnérabilités du parc, Machines les plus exposées, Logiciels à surveiller, Licences logicielles, Produits, Matrice des flux, Fuites de données |
@@ -445,7 +445,7 @@ bord, API, notifications, contrôles de cohérence).
 
 - **Données communes** : les référentiels, le catalogue de l'Annexe A, les exigences des articles 4
   à 10 et les politiques restent communs à toutes les entités. La SoA commune est dans l'entité racine, lisible des sous-entités.
-- **Une SoA par entité** : dans une filiale, la liste des mesures (Conformité > Contrôles Annexe A)
+- **Une SoA par entité** : dans une filiale, la liste des mesures (Conformité > Mesures de l'Annexe A)
   indique la SoA suivie et propose **Créer la SoA de cette entité**. La copie reprend l'applicabilité
   et les justifications ; chaque mesure est à revoir et à mettre en œuvre dans la filiale. Ses
   sous-entités suivent cette SoA. L'approbation par la direction et la numérotation des versions sont
@@ -623,6 +623,10 @@ du dépôt et dans la documentation indique uniquement le référentiel que le p
   les numéros officiels sont repris ; les libellés et la correspondance avec l'Annexe A ISO 27001 sont
   écrits par ce projet, qui n'est affilié ni à l'IEC ni à l'ISA :
   [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
+- **IT-Grundschutz (BSI)** (référentiel facultatif) : aucun texte du BSI n'est livré. Le catalogue Grundschutz++, que
+  vous importez vous-même, est publié par le BSI sous licence CC BY-SA 4.0 ; sa source et sa licence sont affichées
+  dans le plugin. Ce projet n'est pas affilié au BSI :
+  [Stand-der-Technik-Bibliothek](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek).
 - **ISO/IEC 23894:2023** : norme protégée par le droit d'auteur (© ISO/IEC). Seuls des numéros d'articles et
   d'annexes sont repris ; intitulés, résumés et correspondances sont rédigés par ce projet. Ce projet n'est pas
   affilié à l'ISO ni à la CEI : [iso.org](https://www.iso.org/standard/77304.html).

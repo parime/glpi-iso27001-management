@@ -33,7 +33,7 @@
                         <form method="post" action="{{ action }}" class="d-inline">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="id" value="{{ review.getID() }}">
-                           <button type="submit" name="unlink_nonconformity" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the review', 'grcmanager') }}" aria-label="{{ __('Remove from the review', 'grcmanager') }}"><i class="ti ti-unlink" aria-hidden="true"></i></button>
+                           <button type="submit" name="unlink_nonconformity" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the review', 'grcmanager') }}" aria-label="{{ __('Remove from the review', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link? The nonconformity itself is kept.', 'grcmanager') }}"><i class="ti ti-unlink" aria-hidden="true"></i></button>
                         </form>
                      </td>
                   {% endif %}
@@ -48,7 +48,7 @@
          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ review.getID() }}">
          <div class="col-md-6">
-            <label class="form-label" for="grc-service-action-title">{{ __('New action', 'grcmanager') }}</label>
+            <label class="form-label required" for="grc-service-action-title">{{ __('New action', 'grcmanager') }}</label>
             <input type="text" class="form-control" id="grc-service-action-title" name="title" maxlength="255" required>
          </div>
          <div class="col-md-6">

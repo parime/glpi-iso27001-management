@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
@@ -83,7 +82,7 @@ if ($format === 'csv') {
 
 $entity = new Entity();
 $entity->getFromDB(Session::getActiveEntity());
-$html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/processing_register_report.html.twig', [
+$pdf = PdfRenderer::renderListToPdf('@grcmanager/pdf/processing_register_report.html.twig', [
     'report_title'       => __('Record of processing activities', 'grcmanager'),
     'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime(date('Y-m-d H:i:s'))),
     'organisation'       => [
@@ -104,9 +103,7 @@ $html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/processing_regi
     'actor_fields'       => RegisterActorsStore::fieldLabels(),
     'columns'            => $columns,
     'rows'               => $rows,
-]);
-
-$pdf = PdfRenderer::renderHtmlToPdf($html);
+], 'rows');
 
 header('Content-Type: application/pdf');
 header('Content-Disposition: attachment; filename="' . $filename . '.pdf"');

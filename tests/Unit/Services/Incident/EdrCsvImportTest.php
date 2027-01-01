@@ -97,4 +97,24 @@ final class EdrCsvImportTest extends TestCase
         self::assertSame('2026-10-30 08:00:00', EdrCsvImport::parseDate('1793347200000'));
         self::assertNull(EdrCsvImport::parseDate('pas une date'));
     }
+
+    public function testFrenchHeadersAreRecognizedWithTheirAccents(): void
+    {
+        $csv = "Date de détection;Hôte;Gravité;Titre;Utilisateur;Tactique\n"
+            . "2026-05-04 10:00:00;PC-01;Critique;Exécution suspecte;alice;Exécution\n";
+        $parsed = EdrCsvImport::parse((string) mb_convert_encoding($csv, 'Windows-1252', 'UTF-8'));
+
+        self::assertSame(
+            ['detected_at' => 0, 'title' => 3, 'hostname' => 1, 'username' => 4, 'severity' => 2, 'tactic' => 5],
+            EdrCsvImport::guessMapping($parsed['headers'])
+        );
+    }
+
+    public function testAccentsAreFoldedWhetherComposedOrNot(): void
+    {
+        self::assertSame('hote', EdrCsvImport::normalizeHeader('Hôte'));
+        self::assertSame('hote', EdrCsvImport::normalizeHeader("Ho\u{0302}te"));
+        self::assertSame('zrodlo', EdrCsvImport::normalizeHeader('Źródło'));
+        self::assertSame('devicehostname', EdrCsvImport::normalizeHeader('device.hostname'));
+    }
 }

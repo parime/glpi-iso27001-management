@@ -26,6 +26,7 @@
    <span class="grcmanager-governance" hidden></span>
    {{ fields.smallTitle(__('Function', 'grcmanager'), 'ti ti-id-badge-2', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': default_label == '',
       'placeholder': default_label,
       'add_field_html': hints.hint(__('For example "Network administrator" or "Data protection officer".', 'grcmanager')),
    }) }}

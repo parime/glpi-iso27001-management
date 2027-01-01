@@ -116,6 +116,7 @@ final class VirtualizationConnectorBlock extends ConfigBlock
                 'entity'        => VirtualizationConfig::entity(),
                 'entity_name'   => (string) Dropdown::getDropdownName('glpi_entities', VirtualizationConfig::entity()),
                 'enabled'       => VirtualizationConfig::isEnabled(),
+                'task_label'    => Virtualization::cronInfo(Virtualization::CRON_NAME)['description'] ?? '',
                 'allow_private' => Http::allowsPrivateNetworks(),
                 'page_path'     => AssetSecurity::menuPath(Virtualization::getTypeName(2)),
             ],

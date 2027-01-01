@@ -161,7 +161,7 @@
             <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="row g-2 align-items-end">
                <div class="col-md-5">
-                  <label class="form-label" for="grc-review-action-description">{{ __('Action description', 'grcmanager') }}</label>
+                  <label class="form-label required" for="grc-review-action-description">{{ __('Action description', 'grcmanager') }}</label>
                   <input type="text" id="grc-review-action-description" name="description" class="form-control" maxlength="1000" required>
                </div>
                <div class="col-md-3">
@@ -223,4 +223,3 @@
       </div>
    </div>
 </div>
-{% include '@grcmanager/_confirm_forms.html.twig' %}

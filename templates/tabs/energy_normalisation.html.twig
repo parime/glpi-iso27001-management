@@ -149,7 +149,7 @@
             {{ _self.start(action, item_id, false) }}
                <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
                   <div>
-                     <label class="form-label" for="grc-energy-variable-name">{{ __('Name of the variable', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-energy-variable-name">{{ __('Name of the variable', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-energy-variable-name" name="name" maxlength="100" placeholder="{{ __('Heating degree days', 'grcmanager') }}" required>
                   </div>
                   <div>
@@ -217,7 +217,7 @@
                                  {% if can_edit and row.has_value %}
                                     {{ _self.start(action, item_id, false) }}
                                        {% set remove = __('Remove the variable values of %s', 'grcmanager')|format(row.month) %}
-                                       <button type="submit" name="delete_month" value="{{ row.month }}" class="btn btn-sm btn-ghost-danger" title="{{ remove }}" aria-label="{{ remove }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                                       <button type="submit" name="delete_month" value="{{ row.month }}" class="btn btn-sm btn-ghost-danger" title="{{ remove }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}" aria-label="{{ remove }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                                     </form>
                                  {% endif %}
                               </td>

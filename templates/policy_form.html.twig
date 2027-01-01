@@ -28,7 +28,7 @@
          <div>{{ __('The content of this version is frozen by the approval workflow (title, version, description). Use the "Approval" tab to withdraw the request or to prepare a new version.', 'grcmanager') }}</div>
       </div>
    {% endif %}
-   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true, 'readonly': content_locked}) }}
+   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true, 'required': true, 'readonly': content_locked}) }}
    {# Issue #1783 : code court, cherché par les lecteurs dans « Mes politiques ». #}
    {{ fields.textField('code', item.fields['code'] ?? '', __('Code', 'grcmanager'), {
       'additional_attributes': {'maxlength': code_max_length, 'placeholder': 'POL-SI-001'},

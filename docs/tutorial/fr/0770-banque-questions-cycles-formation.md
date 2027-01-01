@@ -23,7 +23,7 @@ gardant la trace des années précédentes.
    répond et envoie ses réponses. Deux personnes ont rarement les mêmes questions ; recharger la page
    garde les siennes. Sa note et son résultat apparaissent aussitôt sur la session.
 7. Pour que les cycles suivants s'ouvrent seuls et que les retardataires soient relancés, un
-   administrateur active la tâche automatique **trainingcycle** (Configuration > Actions
+   administrateur active la tâche automatique **Programmes de formation** (Configuration > Actions
    automatiques). Sinon, cliquez sur **Ouvrir le cycle suivant maintenant** le moment venu.
 
 L'**historique des cycles** montre pour chaque année l'avancement, le taux de réussite et les

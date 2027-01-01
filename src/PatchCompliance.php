@@ -23,7 +23,6 @@ use CommonGLPI;
 use Computer;
 use ComputerType;
 use Config;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
@@ -268,7 +267,7 @@ class PatchCompliance extends CommonGLPI
             $status = Rules::status($age, $targets[$tier]);
             $typeName = $types[(int) ($computer['computertypes_id'] ?? 0)] ?? '';
             $entityId = (int) ($computer['entities_id'] ?? 0);
-            $entities[$entityId] ??= (string) Dropdown::getDropdownName('glpi_entities', $entityId);
+            $entities[$entityId] ??= EntityPerimeter::entityName($entityId);
             $lastInventory = (string) ($computer['last_inventory_update'] ?? '');
             $name = (string) $computer['name'];
             $rows[] = [

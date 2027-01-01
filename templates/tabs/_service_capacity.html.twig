@@ -83,7 +83,7 @@
                      <ul class="mb-0">
                         {% for m in r.measures %}
                            <li>{{ m.date|formatted_date }} : {{ m.used }} / {{ m.capacity }}{% if m.automatic %} <span class="text-muted">({{ __('read in GLPI', 'grcmanager') }})</span>{% endif %}
-                              {% if can_purge %}<button type="submit" name="delete_measure" value="{{ m.id }}" class="btn btn-sm btn-ghost-danger" aria-label="{{ __('Delete the measure of %s', 'grcmanager')|format(m.date|formatted_date) }}"><i class="ti ti-trash" aria-hidden="true"></i></button>{% endif %}
+                              {% if can_purge %}<button type="submit" name="delete_measure" value="{{ m.id }}" class="btn btn-sm btn-ghost-danger" aria-label="{{ __('Delete the measure of %s', 'grcmanager')|format(m.date|formatted_date) }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>{% endif %}
                            </li>
                         {% endfor %}
                      </ul>
@@ -100,7 +100,7 @@
                <form method="post" action="{{ action }}" class="mt-2">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}"><input type="hidden" name="appliances_id" value="{{ appliances_id }}">
                   <input type="hidden" name="id" value="{{ r.id }}">
-                  <button type="submit" name="delete_capacity" value="1" class="btn btn-sm btn-outline-danger"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete the resource and its measures', 'grcmanager') }}</button>
+                  <button type="submit" name="delete_capacity" value="1" class="btn btn-sm btn-outline-danger" data-grc-confirm="{{ __('Delete this resource and all its measures?', 'grcmanager') }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Delete the resource and its measures', 'grcmanager') }}</button>
                </form>
             {% endif %}
          </section>

@@ -141,7 +141,7 @@
                <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                <div class="row g-2 align-items-end">
                   <div class="col-md-5">
-                     <label class="form-label" for="grc-isms-task-name">{{ __('What must be updated', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-isms-task-name">{{ __('What must be updated', 'grcmanager') }}</label>
                      <input type="text" id="grc-isms-task-name" name="name" class="form-control" maxlength="255" required>
                   </div>
                   <div class="col-md-3">
@@ -161,4 +161,3 @@
       </div>
    {% endif %}
 </div>
-{% include '@grcmanager/_confirm_forms.html.twig' %}

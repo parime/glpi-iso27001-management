@@ -157,6 +157,7 @@
          </div>
       {% endif %}
       {{ fields.textField('name', item.fields['name'], __('Name'), {
+         'required': true,
          'add_field_html': hints.hint(__('A short title, e.g. "New cyber security law" or "Growth of remote work".', 'grcmanager')),
       }) }}
       {{ fields.dropdownArrayField('nature', item.fields['nature'] ?: 'internal', natures, __('Internal or external', 'grcmanager')) }}

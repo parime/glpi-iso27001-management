@@ -51,6 +51,7 @@ $render = static function (int $status, array $data) use ($settings): void {
         'max_text'   => Rules::MAX_TEXT,
         'values'     => ['category' => '', 'name' => '', 'content' => ''],
         'errors'     => [],
+        'field_errors' => [],
         'notice'     => '',
         'follow_error' => false,
         'draft'      => '',
@@ -95,7 +96,12 @@ if ($action === 'report') {
         return;
     }
     if ($result['error'] !== null) {
-        $render(422, ['values' => $values, 'errors' => [WhistleblowChannel::errorMessage($result['error'])]]);
+        $message = WhistleblowChannel::errorMessage($result['error']);
+        $render(422, [
+            'values'       => $values,
+            'errors'       => [$message],
+            'field_errors' => [Rules::errorField($result['error']) => $message],
+        ]);
 
         return;
     }
@@ -132,8 +138,10 @@ if ($action === 'follow' || $action === 'message') {
         }
         $error = WhistleblowChannel::addReporterMessage($report, $_POST['content'] ?? '');
         if ($error !== null) {
+            $message = WhistleblowChannel::errorMessage($error);
             $render(422, WhistleblowChannel::followUpData($report, $code) + [
-                'errors'  => [WhistleblowChannel::errorMessage($error)],
+                'errors'  => [$message],
+                'field_errors' => [Rules::errorField($error) => $message],
                 'draft'   => Rules::cleanText($_POST['content'] ?? ''),
             ]);
 

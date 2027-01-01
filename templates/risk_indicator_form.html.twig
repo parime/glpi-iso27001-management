@@ -21,7 +21,7 @@
    {# Issue #1069 : repère de la rubrique « Risques » pour les règles d'accessibilité
       (public/css/grcmanager-a11y.css), le formulaire générique de GLPI n'ayant pas de classe du plugin. #}
    <div class="grcmanager-risks" hidden></div>
-   {{ fields.textField('name', item.fields['name'], __('Name'), {'full_width': true}) }}
+   {{ fields.textField('name', item.fields['name'], __('Name'), {'full_width': true, 'required': true}) }}
    {% if status %}
       {{ fields.htmlField('', include('@grcmanager/_badge.html.twig', status, with_context = false), __('Status', 'grcmanager')) }}
       {{ fields.htmlField('', (item.fields['last_value'] is not null ? (item.fields['last_value'] ~ ' ' ~ item.fields['unit']) : '-')|e, __('Last value', 'grcmanager')) }}

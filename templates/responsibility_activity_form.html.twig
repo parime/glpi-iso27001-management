@@ -44,6 +44,7 @@
 
    {{ fields.smallTitle(__('Activity', 'grcmanager'), 'ti ti-list-check', '', '', 2) }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': default_label == '',
       'placeholder': default_label,
       'add_field_html': default_label
          ? hints.hint(__('Leave empty to keep the default name, shown in the language of each user.', 'grcmanager'))

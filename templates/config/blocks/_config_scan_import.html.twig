@@ -54,7 +54,8 @@
       <div class="col-12">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-configscan-enabled" name="configscan_watch_enabled" value="1" {{ w.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-configscan-enabled">{{ __('Import automatically every hour (automatic action "configscanimport")', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-configscan-enabled">{{ __('Import automatically every hour', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(w.task_label) }}</div>
         </div>
         <div class="form-hint">{{ __('Results not matched to a computer are kept in the root entity: match them on the configuration compliance page.', 'grcmanager') }}</div>
       </div>

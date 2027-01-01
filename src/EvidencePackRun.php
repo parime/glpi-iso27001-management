@@ -661,6 +661,7 @@ class EvidencePackRun extends EvidencePackRunBase
 
         return [
             'active'      => $schedule['is_active'],
+            'task_label'  => self::cronInfo(self::CRON_NAME)['description'] ?? '',
             'perimeter'   => (string) Dropdown::getDropdownName('glpi_entities', $schedule['entities_id']),
             'responsible' => $schedule['users_id'] > 0 ? (string) getUserName($schedule['users_id']) : '',
             'frequency'   => self::getFrequencies()[$schedule['frequency']],

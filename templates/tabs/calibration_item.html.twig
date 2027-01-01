@@ -130,7 +130,7 @@
                                  <form method="post" action="{{ action }}" class="d-inline">
                                     {{ _self.hidden(itemtype, items_id) }}
                                     <input type="hidden" name="records_id" value="{{ record.id }}">
-                                    <button type="submit" name="delete_record" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this calibration', 'grcmanager') }}" aria-label="{{ __('Remove this calibration', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                                    <button type="submit" name="delete_record" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove this calibration', 'grcmanager') }}" aria-label="{{ __('Remove this calibration', 'grcmanager') }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                                  </form>
                               {% endif %}
                            </td>
@@ -228,7 +228,6 @@
                         'right': 'all',
                         'entity': entity,
                         'full_width': true,
-                        'rand': 'calibration',
                      }) }}
                   </div>
                   <div class="col-md-6">

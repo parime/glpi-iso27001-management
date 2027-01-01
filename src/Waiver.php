@@ -598,16 +598,19 @@ class Waiver extends WaiverBase
         $result = ['notified' => 0, 'tickets' => 0];
         $where = ['status' => WaiverRules::STATUS_APPROVED, 'is_deleted' => 0, 'NOT' => ['date_end' => null]];
         foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => $where]) as $row) {
+            // Issue #2042 : seules les dérogations à rappeler sont relues.
+            $reminder = WaiverRules::reminderDue($row['status'], $row['date_end'], $row['date_notified'], $today);
+            $ticket = WaiverRules::ticketDue($row['status'], $row['date_end'], (int) $row['tickets_id'], $today);
             $waiver = new self();
-            if (!$waiver->getFromDB((int) $row['id'])) {
+            if ((!$reminder && !$ticket) || !$waiver->getFromDB((int) $row['id'])) {
                 continue;
             }
-            if (WaiverRules::reminderDue($row['status'], $row['date_end'], $row['date_notified'], $today)) {
+            if ($reminder) {
                 NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $waiver);
                 $waiver->update(['id' => $waiver->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
                 $result['notified']++;
             }
-            if (WaiverRules::ticketDue($row['status'], $row['date_end'], (int) $row['tickets_id'], $today)) {
+            if ($ticket) {
                 $ticketsId = $waiver->openReevaluationTicket();
                 if ($ticketsId > 0) {
                     $waiver->update(['id' => $waiver->getID(), 'tickets_id' => $ticketsId]);

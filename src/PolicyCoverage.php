@@ -194,12 +194,11 @@ class PolicyCoverage extends CommonGLPI
         $where = $controlId !== null ? ['id' => $controlId] : EntityPerimeter::controlCriteria();
         $item = new Control();
         $controls = [];
-        foreach ($DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]) as $row) {
-            if (EntityPerimeter::canRow($item, $row)) {
-                $controls[(int) $row['id']] = [
-                    'control' => $row, 'texts' => [], 'applicable' => false, 'status' => null,
-                ];
-            }
+        $rows = $DB->request(['FROM' => Control::getTable(), 'WHERE' => $where]);
+        foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
+            $controls[(int) $row['id']] = [
+                'control' => $row, 'texts' => [], 'applicable' => false, 'status' => null,
+            ];
         }
         if ($controls === []) {
             return [];
@@ -379,10 +378,9 @@ class PolicyCoverage extends CommonGLPI
         $controls = [];
         if ($controlIds !== []) {
             $item = new Control();
-            foreach ($DB->request(['FROM' => Control::getTable(), 'WHERE' => ['id' => $controlIds]]) as $row) {
-                if (EntityPerimeter::canRow($item, $row)) {
-                    $controls[(int) $row['id']] = $row;
-                }
+            $rows = $DB->request(['FROM' => Control::getTable(), 'WHERE' => ['id' => $controlIds]]);
+            foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
+                $controls[(int) $row['id']] = $row;
             }
         }
         $rows = [];
@@ -399,7 +397,7 @@ class PolicyCoverage extends CommonGLPI
                 'title'      => Control::getControlTitle($code),
                 'url'        => self::getControlTabURL((int) $control['id']),
                 'applicable' => ConsistencyRules::isApplicable($control),
-                'entity'     => (string) \Dropdown::getDropdownName('glpi_entities', (int) $control['entities_id']),
+                'entity'     => EntityPerimeter::entityName((int) $control['entities_id']),
             ];
         }
         usort($rows, static fn (array $x, array $y): int => strcmp($x['section'], $y['section'])
@@ -434,15 +432,9 @@ class PolicyCoverage extends CommonGLPI
 
         $item = new Control();
         $codes = [];
-        foreach (
-            $DB->request([
-                'FROM'   => Control::getTable(),
-                'WHERE'  => EntityPerimeter::controlCriteria(),
-            ]) as $row
-        ) {
-            if (EntityPerimeter::canRow($item, $row)) {
-                $codes[(string) $row['code']] = (int) $row['id'];
-            }
+        $rows = $DB->request(['FROM' => Control::getTable(), 'WHERE' => EntityPerimeter::controlCriteria()]);
+        foreach (EntityPerimeter::readableRows($item, $rows) as $row) {
+            $codes[(string) $row['code']] = (int) $row['id'];
         }
         uksort($codes, 'strnatcmp');
 
@@ -461,10 +453,9 @@ class PolicyCoverage extends CommonGLPI
         $item = new Policy();
         $choices = [];
         $query = ['FROM' => Policy::getTable(), 'ORDER' => 'title'];
-        foreach ($DB->request($query) as $row) {
-            if (EntityPerimeter::canRow($item, $row, UPDATE)) {
-                $choices[(int) $row['id']] = (string) $row['title'];
-            }
+        // Issue 2042 : normes de toutes les politiques lues en une requête, puis contrôle de chacune.
+        foreach (EntityPerimeter::readableRows($item, $DB->request($query), UPDATE) as $row) {
+            $choices[(int) $row['id']] = (string) $row['title'];
         }
 
         return $choices;
@@ -664,7 +655,7 @@ class PolicyCoverage extends CommonGLPI
                 Html::convDateTime(date('Y-m-d H:i:s'))
             ),
             'generated_by'       => getUserName((int) Session::getLoginUserID()),
-            'entity'             => (string) \Dropdown::getDropdownName('glpi_entities', EntityPerimeter::soaEntity()),
+            'entity'             => EntityPerimeter::entityName(EntityPerimeter::soaEntity()),
             'statuses'           => self::getStatusStyles(),
         ] + $report);
     }

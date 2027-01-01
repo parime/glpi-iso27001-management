@@ -74,7 +74,7 @@
                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="plugin_grcmanager_audits_id" value="{{ audit.getID() }}">
                 <input type="hidden" name="members_id" value="{{ row.id }}">
-                <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger">
+                <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger" data-grc-confirm="{{ __('Remove this person from the team?', 'grcmanager') }}">
                   <i class="ti ti-trash me-1"></i>{{ __('Remove', 'grcmanager') }}
                 </button>
               </form>

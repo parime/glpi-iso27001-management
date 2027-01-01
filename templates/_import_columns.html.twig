@@ -1,0 +1,25 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Colonnes reprises du dernier import du même type (ImportColumns) : dit d'où vient la proposition, et permet de
+   revenir à la reconnaissance automatique. À placer dans le formulaire de correspondance ; « saved_columns ». #}
+{% if saved_columns.date %}
+   <div class="alert alert-info" id="grc-saved-columns">
+      <p class="mb-2"><i class="ti ti-history me-1" aria-hidden="true"></i>{{ __('Columns taken from the import of %s. Check them, change them if needed.', 'grcmanager')|format(saved_columns.date|formatted_datetime) }}</p>
+      {% if saved_columns.missing %}
+         <p class="mb-2">{{ __('Columns of that import not found in this file: %s', 'grcmanager')|format(saved_columns.missing|join(', ')) }}</p>
+      {% endif %}
+      <button type="submit" name="automatic_columns" value="1" class="btn btn-sm btn-outline-secondary" formnovalidate><i class="ti ti-wand me-1" aria-hidden="true"></i>{{ __('Use automatic recognition instead', 'grcmanager') }}</button>
+   </div>
+{% endif %}

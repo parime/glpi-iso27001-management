@@ -139,7 +139,7 @@
                                     <option value="{{ id }}" {{ id == monitor.process_id ? 'selected' }}>{{ name }}</option>
                                  {% endfor %}
                               </select>
-                              <button type="submit" class="btn btn-sm btn-outline-primary" name="link_uptimekuma_process" value="1" title="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
+                              <button type="submit" class="btn btn-sm btn-outline-primary" name="link_uptimekuma_process" value="1" title="{{ __('Save', 'grcmanager') }}" aria-label="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
                            </form>
                         {% endif %}
                      </td>
@@ -257,7 +257,7 @@
                      <button type="submit" class="btn btn-primary" name="read_uptimekuma" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                   {% endif %}
                   {% if readings %}
-                     <button type="submit" class="btn btn-outline-danger" name="clear_uptimekuma" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
+                     <button type="submit" class="btn btn-outline-danger" name="clear_uptimekuma" value="1" data-grc-confirm="{{ __('Delete the readings? Everything already read is deleted, history included. The connection settings are kept.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
                   {% endif %}
                </form>
             {% endif %}

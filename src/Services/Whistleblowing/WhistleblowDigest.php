@@ -65,17 +65,19 @@ final class WhistleblowDigest
      * Tâche planifiée de l'avis : arrêtée si elle est désactivée ou n'a pas tourné depuis un jour, les
      * gestionnaires ne seraient alors plus prévenus.
      *
-     * @return array{stopped: bool, url: string}
+     * @return array{stopped: bool, url: string, label: string}
      */
     public static function taskState(?int $time = null): array
     {
+        $label = WhistleblowReport::cronInfo(self::CRON_NAME)['description'] ?? '';
         $task = new CronTask();
         if (!$task->getFromDBbyName(WhistleblowReport::class, self::CRON_NAME)) {
-            return ['stopped' => true, 'url' => ''];
+            return ['stopped' => true, 'url' => '', 'label' => $label];
         }
         $lastRun = (int) strtotime((string) ($task->fields['lastrun'] ?? ''));
 
         return [
+            'label'   => $label,
             'stopped' => (int) $task->fields['state'] === CronTask::STATE_DISABLE
                 || $lastRun < ($time ?? time()) - DAY_TIMESTAMP,
             'url'     => (bool) Session::haveRight('config', READ) ? CronTask::getFormURLWithID($task->getID()) : '',

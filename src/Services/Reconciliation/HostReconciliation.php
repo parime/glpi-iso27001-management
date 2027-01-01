@@ -21,10 +21,10 @@ namespace GlpiPlugin\Grcmanager\Services\Reconciliation;
 
 use Computer;
 use ComputerType;
-use Dropdown;
 use GlpiPlugin\Grcmanager\ActiveFleet;
 use GlpiPlugin\Grcmanager\AssetClassification;
 use GlpiPlugin\Grcmanager\ComplianceAudit;
+use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\NetworkFlow;
 use GlpiPlugin\Grcmanager\Services\Compliance\PatchLagRules;
 use GlpiPlugin\Grcmanager\Services\Cve\OperatingSystemInventory;
@@ -232,7 +232,7 @@ final class HostReconciliation
             $typeName = $typeNames[(int) $asset['type_id']] ?? '';
             $entityId = (int) $asset['entities_id'];
             $entityNames[$entityId] ??= $withLabels
-                ? (string) Dropdown::getDropdownName('glpi_entities', $entityId) : '';
+                ? EntityPerimeter::entityName($entityId) : '';
             /** @var class-string<\CommonDBTM> $itemtype */
             $itemtype = (string) $asset['itemtype'];
             $name = (string) $asset['name'];

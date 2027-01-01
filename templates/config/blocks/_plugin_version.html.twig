@@ -17,7 +17,7 @@
    modèle : la vérification suit l'action automatique « checkupdate » de GLPI (raison « disabled »). #}
 {% set pv = plugin_version %}
 {% set reasons = {
-   'disabled':         __('the check follows the GLPI automatic action "checkupdate", which is turned off (Setup > Automatic actions)', 'grcmanager'),
+   'disabled':         __('the check follows the GLPI automatic action "%s", which is turned off (Setup > Automatic actions)', 'grcmanager')|format(plugin_version_task),
    'unreachable':      __('GitHub cannot be reached from the GLPI server (no Internet access, proxy or firewall)', 'grcmanager'),
    'rate_limited':     __('the GitHub request limit is reached, a new attempt will be made within an hour', 'grcmanager'),
    'timeout':          __('GitHub did not answer within 3 seconds', 'grcmanager'),

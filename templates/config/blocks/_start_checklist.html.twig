@@ -47,7 +47,7 @@
     <ol class="list-group list-group-numbered">
       {% for step in sc.steps %}
         <li class="list-group-item d-flex flex-wrap align-items-start gap-2" data-step="{{ step.key }}">
-          <div class="flex-grow-1">
+          <div style="flex: 1 1 0; min-width: 11rem;">
             <div class="fw-bold"><i class="ti {{ step.icon }} me-1"></i>{{ step.label }}</div>
             <div class="form-hint">{{ step.menu is not empty ? step_help[step.key]|format(step.menu) : step_help[step.key] }}</div>
             {% if step.key == 'standards' and not step.done and can_edit_config|default(false) %}

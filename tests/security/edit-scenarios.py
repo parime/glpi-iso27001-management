@@ -137,6 +137,46 @@ class Run:
                 self.fail(scenario, 'champ %s non enregistré : %s attendu, %s obtenu'
                           % (name, value, got['value'] if got else 'absent'))
 
+    def refused(self, scenario, url, required, texts, selects, button):
+        """Titre vidé malgré le navigateur : refus du serveur, saisie reprise, message relié au champ (#2035)."""
+        try:
+            if not self.open(scenario, url):
+                return
+            self.page.evaluate("""(name) => {
+              const field = document.querySelector('form [name="' + name + '"]');
+              field.required = false;
+              field.form.noValidate = true;
+            }""", required)
+            wanted = {required: ''}
+            for name in selects:
+                got = self.field(name)
+                wanted[name] = [v for v in got['options'] if v not in ('', '0', got['value'])][0]
+            wanted.update(texts)
+            for name, value in wanted.items():
+                self.set(scenario, name, value)
+            if not self.submit(scenario, button):
+                return
+            self.page.wait_for_selector('.grcmanager-field-error', timeout=15000)
+            for name, value in wanted.items():
+                got = self.field(name)
+                if got is None or got['value'] != value:
+                    self.fail(scenario, 'saisie perdue après le refus : %s' % name)
+            state = self.page.evaluate("""(name) => {
+              const field = document.querySelector('form [name="' + name + '"]');
+              const message = (field.getAttribute('aria-describedby') || '').split(' ')
+                .map(id => document.getElementById(id)).find(n => n && n.classList.contains('grcmanager-field-error'));
+              return [field.getAttribute('aria-invalid') === 'true', !!message && message.textContent.trim() !== '',
+                document.activeElement === field];
+            }""", required)
+            if state != [True, True, True]:
+                self.fail(scenario, 'champ refusé (signalé, message relié, focus) : %s' % state)
+            # Page rouverte : ni erreur ni saisie refusée ne restent.
+            self.open(scenario, url)
+            if self.page.locator('.grcmanager-field-error').count() > 0:
+                self.fail(scenario, 'message encore affiché à la page suivante')
+        except Exception as exc:
+            self.fail(scenario, 'exception %s' % str(exc).splitlines()[0][:300])
+
     def template_fields(self, scenario, template_id):
         """#951 : prédéfinir statut, urgence, impact et priorité dans le gabarit d'incident."""
         url = (P + 'securityincidenttemplate.form.php?id=%d&forcetab=' % template_id
@@ -210,6 +250,12 @@ def main():
                      {'audited_process': 'Processus ' + stamp}, {'severity': []})
             run.edit('évaluation fournisseur', P + 'supplierevaluation.form.php?id=%d' % IDS['evaluation_A'],
                      {'comment': 'Commentaire ' + stamp}, {})
+            run.refused('risque sans titre', P + 'risk.form.php?id=%d' % IDS['risk'], 'title',
+                        {'external_ref': 'REFUS-' + stamp}, ['treatment'], 'update')
+            run.refused('création d\'un risque sans titre', P + 'risk.form.php', 'title',
+                        {'external_ref': 'REFUS-' + stamp}, ['probability', 'treatment'], 'add')
+            run.refused('non-conformité sans titre', P + 'nonconformity.form.php?id=%d' % IDS['nc_A'], 'title',
+                        {'audited_process': 'Refus ' + stamp}, ['severity'], 'update')
             failures += run.failures
             context.close()
         browser.close()

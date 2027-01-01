@@ -47,6 +47,12 @@ final class WhistleblowChannel
     public const RECEIVED_EVENT = 'whistleblow_received';
     public const MESSAGE_EVENT = 'whistleblow_message';
 
+    /** Nom affiché dans le journal d'audit. */
+    public static function getTypeName(int $nb = 0): string
+    {
+        return __('Anonymous alert channel', 'grcmanager');
+    }
+
     /**
      * @return array{enabled: bool, entities_id: int, intro: string}
      */

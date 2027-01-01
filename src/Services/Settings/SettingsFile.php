@@ -91,6 +91,8 @@ final class SettingsFile
         '/^park_cna_search_/',
         '/^frameworks_(known|families)$/',
         '/^channel_notification_ids$/',
+        // Colonnes du dernier import CSV de chaque type (ImportColumns).
+        '/^import_columns_/',
     ];
 
     /** Nom d'un secret, en plus des clés déclarées à GLPI (SECURED_CONFIGS). */

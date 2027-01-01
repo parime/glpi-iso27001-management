@@ -68,7 +68,7 @@
                         </fieldset>
                      {% endif %}
                      <div class="mb-3">
-                        <label class="form-label" for="grc-crisis-alert-subject">{{ __('Subject', 'grcmanager') }}</label>
+                        <label class="form-label required" for="grc-crisis-alert-subject">{{ __('Subject', 'grcmanager') }}</label>
                         <input type="text" class="form-control" id="grc-crisis-alert-subject" name="subject" maxlength="255" value="{{ subject }}" required>
                      </div>
                      <div>
@@ -128,6 +128,5 @@
             </div>
          </div>
       </form>
-      {% include '@grcmanager/_confirm_forms.html.twig' %}
    {% endif %}
 </div>

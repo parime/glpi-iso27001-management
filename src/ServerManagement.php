@@ -1326,16 +1326,18 @@ class ServerManagement extends CommonGLPI
      * État de la tâche automatique pour la page : active ou non, lien vers son réglage dans GLPI
      * (réservé à qui peut régler les tâches automatiques).
      *
-     * @return array{enabled: bool, url: string}
+     * @return array{enabled: bool, url: string, label: string}
      */
     public static function cronState(): array
     {
+        $label = self::cronInfo(self::CRON_NAME)['description'] ?? '';
         $task = new CronTask();
         if (!$task->getFromDBbyName(self::class, self::CRON_NAME)) {
-            return ['enabled' => false, 'url' => ''];
+            return ['enabled' => false, 'url' => '', 'label' => $label];
         }
 
         return [
+            'label'   => $label,
             'enabled' => (int) $task->fields['state'] !== CronTask::STATE_DISABLE,
             'url'     => (bool) Session::haveRight('config', UPDATE)
                 ? CronTask::getFormURLWithID((int) $task->getID()) : '',

@@ -54,7 +54,7 @@
                <input type="hidden" name="id" value="{{ retention.editing ? r.id : 0 }}">
                <div class="row g-3">
                   <div class="col-md-6">
-                     <label class="form-label" for="grc-retention-name">{{ __('Category of data', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-retention-name">{{ __('Category of data', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-retention-name" name="name" maxlength="255" required value="{{ r.name }}">
                   </div>
                   <div class="col-md-6">
@@ -121,7 +121,7 @@
                      <button type="submit" name="update_retention_rule" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1" aria-hidden="true"></i>{{ __('Save', 'grcmanager') }}</button>
                      <a href="{{ retention.new_url }}" class="btn btn-outline-secondary">{{ _x('button', 'Cancel') }}</a>
                      {% if retention.can_purge %}
-                        <button type="submit" name="purge_retention_rule" value="1" formnovalidate class="btn btn-outline-danger ms-auto"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove this line from the schedule', 'grcmanager') }}</button>
+                        <button type="submit" name="purge_retention_rule" value="1" formnovalidate class="btn btn-outline-danger ms-auto" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash me-1" aria-hidden="true"></i>{{ __('Remove this line from the schedule', 'grcmanager') }}</button>
                      {% endif %}
                   {% else %}
                      <button type="submit" name="add_retention_rule" value="1" class="btn btn-primary"><i class="ti ti-plus me-1" aria-hidden="true"></i>{{ __('Add', 'grcmanager') }}</button>

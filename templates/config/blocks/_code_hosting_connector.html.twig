@@ -113,7 +113,8 @@
       <div class="col-12">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-cs-enabled" name="codesecurity_enabled" value="1" {{ c.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-cs-enabled">{{ __('Read automatically every day (automatic action "codesecurity")', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-cs-enabled">{{ __('Read automatically every day', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(c.task_label) }}</div>
         </div>
       </div>
       {% if can_edit_config %}

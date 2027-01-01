@@ -19,7 +19,7 @@
 {# Fil d'Ariane : Configuration > Plugins > GRC Manager > <onglet>. Les deux premiers niveaux sont
    ceux de l'en-tête de GLPI (Html::header(..., 'config', 'plugin')) ; les répéter ici les doublait
    à l'écran (issue #1047). Ce fil ne porte donc que la suite : GRC Manager > <onglet>. #}
-<nav aria-label="breadcrumb">
+<nav aria-label="{{ __('Breadcrumb', 'grcmanager') }}">
   <ol class="breadcrumb mb-2" id="grc-config-breadcrumb">
     <li class="breadcrumb-item"><i class="ti ti-settings me-1"></i><a href="{{ tabs[0].url|default('') }}">GRC Manager</a></li>
     <li class="breadcrumb-item active" aria-current="page">{{ current_label }}</li>
@@ -35,9 +35,19 @@
   {% endfor %}
 </ul>
 
-<div role="tabpanel">
+{# Sommaire de l'onglet, rempli par public/js/grcmanager-config.js à partir du titre de chaque bloc. #}
+<nav class="card mb-3" id="grc-config-toc" aria-labelledby="grc-config-toc-title" hidden>
+  <div class="card-body py-2">
+    <div class="fw-bold mb-1" id="grc-config-toc-title">{{ __('Settings of this tab', 'grcmanager') }}</div>
+    <ul class="list-unstyled mb-0"></ul>
+  </div>
+</nav>
+
+<div role="tabpanel" id="grc-config-blocks">
   {% for block in blocks %}
-    {% include block.template with block.data %}
+    <div class="grc-config-block" data-grc-config-block="{{ block.key }}">
+      {% include block.template with block.data %}
+    </div>
   {% endfor %}
 </div>
 
