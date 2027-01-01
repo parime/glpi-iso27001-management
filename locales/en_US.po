@@ -2355,15 +2355,6 @@ msgid "Request"
 msgstr "Request"
 
 #: templates/pdf/internal_audit_report.html.twig
-#: templates/control_test_due.html.twig
-#: templates/framework_assessment.html.twig templates/control_form.html.twig
-#: templates/audit_evidence_requests_tab.html.twig src/Control.php:570
-#: src/ControlTest.php:814 src/NotificationTargetAuditEvidenceRequest.php:156
-#: src/NotificationTargetControl.php:144
-msgid "Control"
-msgstr "Control"
-
-#: templates/pdf/internal_audit_report.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
 msgid "Assignee"
 msgstr "Assignee"
@@ -2396,14 +2387,6 @@ msgstr "Version %d"
 #, php-format
 msgid "Requested on %1$s by %2$s"
 msgstr "Requested on %1$s by %2$s"
-
-#: templates/pdf/soa_report.html.twig src/RiskRegisterImport.php:601
-msgid "Annex A controls"
-msgstr "Annex A controls"
-
-#: templates/pdf/soa_report.html.twig
-msgid "Reviewed controls"
-msgstr "Reviewed controls"
 
 #: templates/pdf/soa_report.html.twig
 msgid "By applicability"
@@ -2449,10 +2432,6 @@ msgstr "Attribute"
 #: src/RiskIndicator.php:876
 msgid "Value"
 msgstr "Value"
-
-#: templates/pdf/soa_report.html.twig
-msgid "Control details"
-msgstr "Control details"
 
 #: templates/pdf/soa_report.html.twig templates/referentiels.html.twig
 #: templates/control_form.html.twig front/customframework.php:156
@@ -4881,11 +4860,6 @@ msgstr ""
 
 #: templates/control_csv.html.twig
 #, php-format
-msgid "%d control(s) updated."
-msgstr "%d control(s) updated."
-
-#: templates/control_csv.html.twig
-#, php-format
 msgid "%d row(s) rejected:"
 msgstr "%d row(s) rejected:"
 
@@ -4896,18 +4870,6 @@ msgstr "(empty row)"
 #: templates/control_csv.html.twig
 msgid "Import a modified CSV"
 msgstr "Import a modified CSV"
-
-#: templates/control_csv.html.twig
-msgid ""
-"Expected file: the one downloaded above, possibly edited (semicolon-"
-"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
-"justification columns are applied, matched by the control's code. No row is "
-"ever created or deleted."
-msgstr ""
-"Expected file: the one downloaded above, possibly edited (semicolon-"
-"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
-"justification columns are applied, matched by the control's code. No row is "
-"ever created or deleted."
 
 #: templates/control_csv.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
@@ -7854,10 +7816,6 @@ msgstr ""
 msgid "Risk categories covered"
 msgstr "Risk categories covered"
 
-#: templates/audit_form.html.twig
-msgid "Annex A controls covered"
-msgstr "Annex A controls covered"
-
 #: templates/training_sessions_tab.html.twig
 msgid ""
 "Each session has its own date, trainer, location, participants and documents "
@@ -8590,10 +8548,6 @@ msgstr ""
 #: templates/risk_list_actions.html.twig
 msgid "Import / export CSV"
 msgstr "Import / export CSV"
-
-#: templates/risk_list_actions.html.twig front/riskheatmap.php:23
-msgid "Risk heatmap"
-msgstr "Risk heatmap"
 
 #: templates/risk_list_actions.html.twig
 msgid "My risks"
@@ -9510,24 +9464,12 @@ msgstr ""
 "score every day for the current month."
 
 #: templates/control_form.html.twig
-msgid "Required if the control is not fully applicable."
-msgstr "Required if the control is not fully applicable."
-
-#: templates/control_form.html.twig
 msgid ""
 "Attributes delivered with the catalogue: they filter the SoA and feed the "
 "summary by attribute. You can adjust them."
 msgstr ""
 "Attributes delivered with the catalogue: they filter the SoA and feed the "
 "summary by attribute. You can adjust them."
-
-#: templates/control_form.html.twig
-msgid ""
-"Risk(s) from the register justifying or driving this control's "
-"implementation."
-msgstr ""
-"Risk(s) from the register justifying or driving this control's "
-"implementation."
 
 #: templates/control_form.html.twig
 msgid "Mapping published by NIST: see"
@@ -10641,12 +10583,6 @@ msgstr ""
 "effective test, below an ineffective test."
 
 #: templates/control_test_tab.html.twig
-msgid ""
-"Select all entities to record it: the control covers the whole organisation."
-msgstr ""
-"Select all entities to record it: the control covers the whole organisation."
-
-#: templates/control_test_tab.html.twig
 msgid "Record a test"
 msgstr "Record a test"
 
@@ -10663,28 +10599,8 @@ msgid "Sample checked, observed gaps, people interviewed..."
 msgstr "Sample checked, observed gaps, people interviewed..."
 
 #: templates/control_test_tab.html.twig
-msgid ""
-"Required if the control is not fully effective. An ineffective control opens "
-"a non-conformity."
-msgstr ""
-"Required if the control is not fully effective. An ineffective control opens "
-"a non-conformity."
-
-#: templates/control_test_tab.html.twig
 msgid "Or send a file"
 msgstr "Or send a file"
-
-#: templates/control_test_tab.html.twig
-msgid ""
-"It becomes a document of the control, readable only by those who read the "
-"control."
-msgstr ""
-"It becomes a document of the control, readable only by those who read the "
-"control."
-
-#: templates/control_test_tab.html.twig
-msgid "A document of the control:"
-msgstr "A document of the control:"
 
 #: templates/control_test_tab.html.twig
 msgid "add it first in the Documents tab"
@@ -10701,16 +10617,6 @@ msgstr "Record the test"
 #: templates/control_test_tab.html.twig
 msgid "No effectiveness test recorded yet"
 msgstr "No effectiveness test recorded yet"
-
-#: templates/control_test_tab.html.twig
-msgid ""
-"A control in place is not yet a control that works: test it (inspection, "
-"sampling, technical test or interview), keep the evidence and schedule the "
-"next test."
-msgstr ""
-"A control in place is not yet a control that works: test it (inspection, "
-"sampling, technical test or interview), keep the evidence and schedule the "
-"next test."
 
 #: templates/control_test_tab.html.twig
 #, php-format
@@ -10772,10 +10678,6 @@ msgstr "No watched software from this supplier has a known vulnerability."
 msgctxt "plural"
 msgid "Exploited"
 msgstr "Exploited"
-
-#: templates/itil_analysis_section.html.twig
-msgid "Controls applied / to apply"
-msgstr "Controls applied / to apply"
 
 #: templates/itil_analysis_section.html.twig
 msgid "Rollback / containment plan"
@@ -12216,10 +12118,6 @@ msgstr "Unrecognized applicability value."
 msgid "Unrecognized implementation status value."
 msgstr "Unrecognized implementation status value."
 
-#: front/control.csv.php:158
-msgid "Justification required: this control is not fully applicable."
-msgstr "Justification required: this control is not fully applicable."
-
 #: front/control.csv.php:179
 msgid "CSV import/export: Annex A"
 msgstr "CSV import/export: Annex A"
@@ -12706,18 +12604,6 @@ msgstr "My GRC to-dos"
 msgid "Expired evidence or evidence to renew"
 msgstr "Expired evidence or evidence to renew"
 
-#: hook.php:93
-msgid "SoA controls reviewed"
-msgstr "SoA controls reviewed"
-
-#: hook.php:99 src/Services/Dashboard/DashboardCardService.php:282
-msgid "SoA controls by applicability"
-msgstr "SoA controls by applicability"
-
-#: hook.php:105 src/Services/Dashboard/DashboardCardService.php:316
-msgid "SoA controls by implementation status"
-msgstr "SoA controls by implementation status"
-
 #: hook.php:118 src/Services/Dashboard/DashboardCardService.php:373
 msgid "Overdue corrective/preventive actions"
 msgstr "Overdue corrective/preventive actions"
@@ -12875,10 +12761,6 @@ msgstr "Security incidents by severity"
 #: src/Services/Dashboard/DashboardCardService.php:848
 msgid "Overdue risk treatment actions"
 msgstr "Overdue risk treatment actions"
-
-#: hook.php:379 src/Services/Dashboard/DashboardCardService.php:884
-msgid "Risks to mitigate/transfer with no treatment plan"
-msgstr "Risks to mitigate/transfer with no treatment plan"
 
 #: hook.php:392 src/RiskIndicator.php:131
 #: src/Services/Dashboard/DashboardCardService.php:959
@@ -14676,12 +14558,6 @@ msgstr "DPIA required, not done"
 msgid "ISMS consistency checks: audit readiness"
 msgstr "ISMS consistency checks: audit readiness"
 
-#: src/Control.php:81
-msgid "Annex A control"
-msgid_plural "Annex A controls"
-msgstr[0] "Annex A control"
-msgstr[1] "Annex A controls"
-
 #: src/Control.php:99
 msgid "Compliance"
 msgstr "Compliance"
@@ -15219,11 +15095,6 @@ msgstr "Test information"
 msgid "Protection of information systems during audit testing"
 msgstr "Protection of information systems during audit testing"
 
-#: src/Control.php:513
-msgid "A justification is required whenever a control is not fully applicable."
-msgstr ""
-"A justification is required whenever a control is not fully applicable."
-
 #: src/Control.php:617
 msgid "Reviewed"
 msgstr "Reviewed"
@@ -15282,17 +15153,9 @@ msgstr "No test plan"
 msgid "No test scheduled"
 msgstr "No test scheduled"
 
-#: src/ControlTest.php:189
-msgid "Control not found."
-msgstr "Control not found."
-
 #: src/ControlTest.php:196
 msgid "Choose the result of the test."
 msgstr "Choose the result of the test."
-
-#: src/ControlTest.php:203
-msgid "Describe what was found when the control is not fully effective."
-msgstr "Describe what was found when the control is not fully effective."
 
 #: src/ControlTest.php:213
 msgid "A test cannot be dated in the future."
@@ -15302,23 +15165,9 @@ msgstr "A test cannot be dated in the future."
 msgid "The next test must be scheduled after the test date."
 msgstr "The next test must be scheduled after the test date."
 
-#: src/ControlTest.php:236
-msgid "The evidence must be a document attached to this control."
-msgstr "The evidence must be a document attached to this control."
-
-#: src/ControlTest.php:295
-#, php-format
-msgid "Implementation status of the control set to \"%s\"."
-msgstr "Implementation status of the control set to \"%s\"."
-
 #: src/ControlTest.php:322
 msgid "No non-conformity was opened: you are not allowed to create one."
 msgstr "No non-conformity was opened: you are not allowed to create one."
-
-#: src/ControlTest.php:334
-#, php-format
-msgid "Ineffective control %1$s: %2$s"
-msgstr "Ineffective control %1$s: %2$s"
 
 #: src/ControlTest.php:339
 #, php-format
@@ -15329,10 +15178,6 @@ msgstr "Effectiveness test of %1$s (%2$s) on %3$s: %4$s"
 #, php-format
 msgid "Non-conformity opened: %s"
 msgstr "Non-conformity opened: %s"
-
-#: src/ControlTest.php:388
-msgid "You are not allowed to add a document to this control."
-msgstr "You are not allowed to add a document to this control."
 
 #: src/ControlTest.php:436
 msgid "The file name is not valid."
@@ -15365,10 +15210,6 @@ msgstr "The file exceeds the maximum size allowed by GLPI (%d MiB)."
 #: src/RiskRegisterImport.php:483
 msgid "The file is empty."
 msgstr "The file is empty."
-
-#: src/ControlTest.php:525
-msgid "This automated check is not related to this control."
-msgstr "This automated check is not related to this control."
 
 #: src/ControlTest.php:528
 msgid "Select all entities to record the result of an automated check."
@@ -17905,14 +17746,6 @@ msgstr ""
 msgid "ISO 27001, 6.1.2 and 8.2"
 msgstr "ISO 27001, 6.1.2 and 8.2"
 
-#: src/PageHelp.php:198
-msgid ""
-"The risk heat map: how risks are spread by likelihood and impact, to see at "
-"a glance where high risks are concentrated."
-msgstr ""
-"The risk heat map: how risks are spread by likelihood and impact, to see at "
-"a glance where high risks are concentrated."
-
 #: src/PageHelp.php:203
 msgid "Use it in management reviews; click a cell to open the matching risks."
 msgstr "Use it in management reviews; click a cell to open the matching risks."
@@ -18408,24 +18241,6 @@ msgid ""
 msgstr ""
 "State how long each piece of evidence is valid; a renewal ticket is opened "
 "when it expires."
-
-#: src/PageHelp.php:523
-msgid ""
-"The effectiveness tests of the Annex A controls: a control in place is "
-"checked to really work, with its method, result and evidence."
-msgstr ""
-"The effectiveness tests of the Annex A controls: a control in place is "
-"checked to really work, with its method, result and evidence."
-
-#: src/PageHelp.php:528
-msgid ""
-"Set a test plan on each control, record each test from the control's "
-"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
-"ineffective control opens a non-conformity."
-msgstr ""
-"Set a test plan on each control, record each test from the control's "
-"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
-"ineffective control opens a non-conformity."
 
 #: src/PageHelp.php:533
 msgid "ISO 27001, 9.1; ISO 27002, 5.35 and 5.36"
@@ -19584,14 +19399,6 @@ msgstr "Personal data protection (GDPR record of processing)"
 #: src/Risk.php:144
 msgid "You cannot create a risk in this entity."
 msgstr "You cannot create a risk in this entity."
-
-#: src/Risk.php:190
-msgid ""
-"A treatment plan (at least one action) is required to close a risk being "
-"mitigated or transferred."
-msgstr ""
-"A treatment plan (at least one action) is required to close a risk being "
-"mitigated or transferred."
 
 #: src/Risk.php:273
 msgid ""
@@ -20991,11 +20798,6 @@ msgstr "Maturity score (out of 100)"
 msgid "ISMS consistency gaps to fix before the audit"
 msgstr "ISMS consistency gaps to fix before the audit"
 
-#: src/Services/Dashboard/DashboardCardService.php:249
-#, php-format
-msgid "SoA controls reviewed (%d total)"
-msgstr "SoA controls reviewed (%d total)"
-
 #: src/Services/Dashboard/DefaultDashboardService.php:90
 msgid "GRC Manager - Management"
 msgstr "GRC Manager - Management"
@@ -21273,10 +21075,6 @@ msgstr "Almost certain"
 #: src/Traits/RiskAssessmentTrait.php:97
 msgid "No decision"
 msgstr "No decision"
-
-#: src/Traits/RiskAssessmentTrait.php:99
-msgid "Mitigate"
-msgstr "Mitigate"
 
 #: src/Traits/RiskAssessmentTrait.php:100
 msgid "Transfer"
@@ -41176,13 +40974,6 @@ msgstr "Choose a risk"
 msgid "Choose the existing risk to link this report to."
 msgstr "Choose the existing risk to link this report to."
 
-msgid ""
-"Creates a new risk with this title and description, to be completed (owner, "
-"likelihood, impact)."
-msgstr ""
-"Creates a new risk with this title and description, to be completed (owner, "
-"likelihood, impact)."
-
 msgid "Decided by %1$s on %2$s"
 msgstr "Decided by %1$s on %2$s"
 
@@ -41309,11 +41100,6 @@ msgstr "Reported by %1$s on %2$s (staff report #%3$d)."
 
 msgid "Reports from staff that created this risk or were linked to it."
 msgstr "Reports from staff that created this risk or were linked to it."
-
-msgid ""
-"Risk created from the report. Complete its owner, likelihood and impact."
-msgstr ""
-"Risk created from the report. Complete its owner, likelihood and impact."
 
 msgid "Serious: could cause major damage"
 msgstr "Serious: could cause major damage"
@@ -93012,6 +92798,368 @@ msgid ""
 msgstr ""
 "Check that the plan still matches the organisation, then have a new version "
 "approved."
+
+msgid "%1$s: the field \"%2$s\" is required. Nothing was saved."
+msgstr "%1$s: the field \"%2$s\" is required. Nothing was saved."
+
+msgid "This field is required."
+msgstr "This field is required."
+
+msgid "%s without a title"
+msgstr "%s without a title"
+
+msgid "Records without a title"
+msgstr "Records without a title"
+
+msgid ""
+"Open the record and give it a title, so that it can be found in the lists."
+msgstr ""
+"Open the record and give it a title, so that it can be found in the lists."
+
+msgid "No title"
+msgstr "No title"
+
+msgid "Choose the files again: the browser does not keep them."
+msgstr "Choose the files again: the browser does not keep them."
+
+msgid ""
+"A few questions about your organisation suggest the answer for each control."
+msgstr ""
+"A few questions about your organisation suggest the answer for each control."
+
+msgid "A title, a date and an auditor are enough to start."
+msgstr "A title, a date and an auditor are enough to start."
+
+msgid "All actions"
+msgstr "All actions"
+
+msgid "All audits"
+msgstr "All audits"
+
+msgid "All risks"
+msgstr "All risks"
+
+msgid ""
+"An action is added at the bottom of a risk, once its treatment is to reduce "
+"or to transfer it. It then appears here with its due date."
+msgstr ""
+"An action is added at the bottom of a risk, once its treatment is to reduce "
+"or to transfer it. It then appears here with its due date."
+
+msgid "Attributes of the control"
+msgstr "Attributes of the control"
+
+msgid "Choose the controls that apply"
+msgstr "Choose the controls that apply"
+
+msgid "Choose typical risks"
+msgstr "Choose typical risks"
+
+msgid "Finish the settings"
+msgstr "Finish the settings"
+
+msgid "Links with other frameworks"
+msgstr "Links with other frameworks"
+
+msgid "My actions"
+msgstr "My actions"
+
+msgid "No audit planned yet"
+msgstr "No audit planned yet"
+
+msgid "No dated evidence yet"
+msgstr "No dated evidence yet"
+
+msgid "No effectiveness test yet"
+msgstr "No effectiveness test yet"
+
+msgid "No nonconformity recorded yet"
+msgstr "No nonconformity recorded yet"
+
+msgid "No risk recorded yet"
+msgstr "No risk recorded yet"
+
+msgid "No treatment action yet"
+msgstr "No treatment action yet"
+
+msgid "Nothing is recorded yet: the cards below will fill in as you go."
+msgstr "Nothing is recorded yet: the cards below will fill in as you go."
+
+msgid ""
+"Open a control already in place, then its \"Effectiveness tests\" tab to "
+"record a first test."
+msgstr ""
+"Open a control already in place, then its \"Effectiveness tests\" tab to "
+"record a first test."
+
+msgid ""
+"Open a control, attach the document in its \"Documents\" tab, then give its "
+"end date in the \"Evidence validities\" tab. A supplier risk, an audit or a "
+"policy works the same way."
+msgstr ""
+"Open a control, attach the document in its \"Documents\" tab, then give its "
+"end date in the \"Evidence validities\" tab. A supplier risk, an audit or a "
+"policy works the same way."
+
+msgid "Open the controls"
+msgstr "Open the controls"
+
+msgid "Plan the first one: a title, a date and an auditor are enough to start."
+msgstr ""
+"Plan the first one: a title, a date and an auditor are enough to start."
+
+msgid "Ready-made views of the list"
+msgstr "Ready-made views of the list"
+
+msgid ""
+"Record a gap found during an audit or in daily work, with a responsible "
+"person and a due date."
+msgstr ""
+"Record a gap found during an audit or in daily work, with a responsible "
+"person and a due date."
+
+msgid "Record a nonconformity"
+msgstr "Record a nonconformity"
+
+msgid "Record the first risks"
+msgstr "Record the first risks"
+
+msgid "Settings of this tab"
+msgstr "Settings of this tab"
+
+msgid ""
+"Start from the typical risks: tick the ones that concern you, then assess "
+"them. You can also write your own risk, or take over a spreadsheet."
+msgstr ""
+"Start from the typical risks: tick the ones that concern you, then assess "
+"them. You can also write your own risk, or take over a spreadsheet."
+
+msgid "Tick the typical risks that concern you, then assess them."
+msgstr "Tick the typical risks that concern you, then assess them."
+
+msgid "To be implemented"
+msgstr "To be implemented"
+
+msgid "To be reviewed"
+msgstr "To be reviewed"
+
+#, php-format
+msgid "To renew within %d days"
+msgstr "To renew within %d days"
+
+msgid "To treat first"
+msgstr "To treat first"
+
+msgid "Where to start?"
+msgstr "Where to start?"
+
+msgid ""
+"Your profile can only read this list: ask the person in charge of the "
+"management system."
+msgstr ""
+"Your profile can only read this list: ask the person in charge of the "
+"management system."
+
+msgctxt "feminine plural"
+msgid "Expired"
+msgstr "Expired"
+
+#, php-format
+msgid "%d applicable control"
+msgid_plural "%d applicable controls"
+msgstr[0] "%d applicable control"
+msgstr[1] "%d applicable controls"
+
+#, php-format
+msgid "%d excluded control"
+msgid_plural "%d excluded controls"
+msgstr[0] "%d excluded control"
+msgstr[1] "%d excluded controls"
+
+#, php-format
+msgid "%d implemented control"
+msgid_plural "%d implemented controls"
+msgstr[0] "%d implemented control"
+msgstr[1] "%d implemented controls"
+
+msgid "Values of the curve"
+msgstr "Values of the curve"
+
+msgid "Curve"
+msgstr "Curve"
+
+msgid "Mitigate"
+msgstr "Mitigate"
+
+msgid "Annex A control"
+msgid_plural "Annex A controls"
+msgstr[0] "Annex A control"
+msgstr[1] "Annex A controls"
+
+msgid "A justification is required whenever a control is not fully applicable."
+msgstr ""
+"A justification is required whenever a control is not fully applicable."
+
+msgid "Control"
+msgstr "Control"
+
+msgid "Required if the control is not fully applicable."
+msgstr "Required if the control is not fully applicable."
+
+msgid ""
+"Risk(s) from the register justifying or driving this control's "
+"implementation."
+msgstr ""
+"Risk(s) from the register justifying or driving this control's "
+"implementation."
+
+#, php-format
+msgid "SoA controls reviewed (%d total)"
+msgstr "SoA controls reviewed (%d total)"
+
+msgid "SoA controls by applicability"
+msgstr "SoA controls by applicability"
+
+msgid "SoA controls by implementation status"
+msgstr "SoA controls by implementation status"
+
+msgid "SoA controls reviewed"
+msgstr "SoA controls reviewed"
+
+msgid "Annex A controls covered"
+msgstr "Annex A controls covered"
+
+msgid ""
+"A treatment plan (at least one action) is required to close a risk being "
+"mitigated or transferred."
+msgstr ""
+"A treatment plan (at least one action) is required to close a risk being "
+"mitigated or transferred."
+
+msgid "Risks to mitigate/transfer with no treatment plan"
+msgstr "Risks to mitigate/transfer with no treatment plan"
+
+msgid "Risk heatmap"
+msgstr "Risk heatmap"
+
+msgid "Controls applied / to apply"
+msgstr "Controls applied / to apply"
+
+msgid "Annex A controls"
+msgstr "Annex A controls"
+
+msgid "Reviewed controls"
+msgstr "Reviewed controls"
+
+msgid "Control details"
+msgstr "Control details"
+
+#, php-format
+msgid "%d control(s) updated."
+msgstr "%d control(s) updated."
+
+msgid "Justification required: this control is not fully applicable."
+msgstr "Justification required: this control is not fully applicable."
+
+msgid ""
+"Expected file: the one downloaded above, possibly edited (semicolon-"
+"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
+"justification columns are applied, matched by the control's code. No row is "
+"ever created or deleted."
+msgstr ""
+"Expected file: the one downloaded above, possibly edited (semicolon-"
+"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
+"justification columns are applied, matched by the control's code. No row is "
+"ever created or deleted."
+
+msgid ""
+"The risk heat map: how risks are spread by likelihood and impact, to see at "
+"a glance where high risks are concentrated."
+msgstr ""
+"The risk heat map: how risks are spread by likelihood and impact, to see at "
+"a glance where high risks are concentrated."
+
+msgid "Control not found."
+msgstr "Control not found."
+
+msgid "Describe what was found when the control is not fully effective."
+msgstr "Describe what was found when the control is not fully effective."
+
+msgid "The evidence must be a document attached to this control."
+msgstr "The evidence must be a document attached to this control."
+
+#, php-format
+msgid "Implementation status of the control set to \"%s\"."
+msgstr "Implementation status of the control set to \"%s\"."
+
+#, php-format
+msgid "Ineffective control %1$s: %2$s"
+msgstr "Ineffective control %1$s: %2$s"
+
+msgid ""
+"Required if the control is not fully effective. An ineffective control opens "
+"a non-conformity."
+msgstr ""
+"Required if the control is not fully effective. An ineffective control opens "
+"a non-conformity."
+
+msgid "A document of the control:"
+msgstr "A document of the control:"
+
+msgid ""
+"A control in place is not yet a control that works: test it (inspection, "
+"sampling, technical test or interview), keep the evidence and schedule the "
+"next test."
+msgstr ""
+"A control in place is not yet a control that works: test it (inspection, "
+"sampling, technical test or interview), keep the evidence and schedule the "
+"next test."
+
+msgid ""
+"The effectiveness tests of the Annex A controls: a control in place is "
+"checked to really work, with its method, result and evidence."
+msgstr ""
+"The effectiveness tests of the Annex A controls: a control in place is "
+"checked to really work, with its method, result and evidence."
+
+msgid ""
+"Set a test plan on each control, record each test from the control's "
+"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
+"ineffective control opens a non-conformity."
+msgstr ""
+"Set a test plan on each control, record each test from the control's "
+"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
+"ineffective control opens a non-conformity."
+
+msgid "You are not allowed to add a document to this control."
+msgstr "You are not allowed to add a document to this control."
+
+msgid "This automated check is not related to this control."
+msgstr "This automated check is not related to this control."
+
+msgid ""
+"Select all entities to record it: the control covers the whole organisation."
+msgstr ""
+"Select all entities to record it: the control covers the whole organisation."
+
+msgid ""
+"It becomes a document of the control, readable only by those who read the "
+"control."
+msgstr ""
+"It becomes a document of the control, readable only by those who read the "
+"control."
+
+msgid ""
+"Creates a new risk with this title and description, to be completed (owner, "
+"likelihood, impact)."
+msgstr ""
+"Creates a new risk with this title and description, to be completed (owner, "
+"likelihood, impact)."
+
+msgid ""
+"Risk created from the report. Complete its owner, likelihood and impact."
+msgstr ""
+"Risk created from the report. Complete its owner, likelihood and impact."
 
 #~ msgid "Participant: %s"
 #~ msgstr "Participant: %s"
