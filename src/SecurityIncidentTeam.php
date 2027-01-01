@@ -224,6 +224,14 @@ class SecurityIncidentTeam extends SecurityIncidentTeamBase
         }
         $input['users_id'] = (int) ($input['users_id'] ?? 0);
         if ($input['users_id'] <= 0 || self::roleOf($incidentId, $input['users_id']) !== null) {
+            Session::addMessageAfterRedirect(
+                htmlescape($input['users_id'] <= 0
+                    ? __('Choose the person to add to the response team.', 'grcmanager')
+                    : __('This person is already in the response team.', 'grcmanager')),
+                false,
+                WARNING
+            );
+
             return false;
         }
         $input['role'] = ($input['role'] ?? '') === self::OBSERVER ? self::OBSERVER : self::RESPONDER;

@@ -906,6 +906,8 @@ function plugin_init_grcmanager(): void
     // Fiche enregistrée sans son titre : refus commun à tous les types (formulaire, action en masse, import, API),
     // et champ en cause transmis à la page affichée après le refus.
     \GlpiPlugin\Grcmanager\RequiredField::register($PLUGIN_HOOKS);
+    // Texte, nombre ou date qui ne tient pas dans sa colonne ; après RequiredField, dont il reprend les rappels.
+    \GlpiPlugin\Grcmanager\FieldLimits::register($PLUGIN_HOOKS);
     $formErrors = \GlpiPlugin\Grcmanager\FormErrors::headerTag($_SERVER);
     if ($formErrors !== null) {
         $PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG]['grcmanager'] = [$formErrors];

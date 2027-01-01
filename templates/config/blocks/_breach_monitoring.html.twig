@@ -34,7 +34,9 @@
       {% else %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('Disabled', 'grcmanager') }}</span>
       {% endif %}
-      <a class="text-decoration-underline ms-1" href="{{ config('root_doc') }}/front/notification.php">{{ __('Open the GLPI notifications', 'grcmanager') }}</a>
+      {% if has_profile_right('notification', constant('READ')) %}
+        <a class="text-decoration-underline ms-1" href="{{ config('root_doc') }}/front/notification.php">{{ __('Open the GLPI notifications', 'grcmanager') }}</a>
+      {% endif %}
       <br>{{ __('Disabled by default. Once enabled, each person receives one message for the new exposures found by the automatic monitoring. Exposures already in the register are sent only with the "Notify the user" action.', 'grcmanager') }}
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">

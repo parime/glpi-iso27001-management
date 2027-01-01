@@ -23,7 +23,7 @@
         {% else %}
           <span class="badge bg-secondary-subtle text-secondary-emphasis">{{ __('disabled', 'grcmanager') }}</span>
         {% endif %}
-        <a href="{{ connector.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>
+        {% if has_profile_right('config', constant('READ')) %}<a href="{{ connector.cron_url }}">{{ __('Open the automatic action', 'grcmanager') }}</a>{% endif %}
       </div>
     {% endif %}
 

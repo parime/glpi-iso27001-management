@@ -43,6 +43,12 @@ class CpeReference extends CpeReferenceBase
         return _n('CPE identifier', 'CPE identifiers', $nb, 'grcmanager');
     }
 
+    /** L'identifiant CPE tient lieu de nom : les messages de GLPI affichaient « N/A ». */
+    public static function getNameField()
+    {
+        return 'cpe';
+    }
+
     /**
      * `cpe` is UNIQUE in the database (one CPE identifier can only ever point to one canonical
      * product, see Installer.php): without this check, a duplicate submission reaches

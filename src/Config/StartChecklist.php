@@ -207,7 +207,7 @@ final class StartChecklist
             'profiles' => [
                 'label' => __('Give the rights to a profile', 'grcmanager'),
                 'icon'  => 'ti-user-check',
-                'url'   => Toolbox::getItemTypeSearchURL(Profile::class),
+                'url'   => (bool) Profile::canView() ? Toolbox::getItemTypeSearchURL(Profile::class) : '',
                 'link'  => __('Open the profiles', 'grcmanager'),
                 'menu'  => '',
             ],

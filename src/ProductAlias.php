@@ -48,6 +48,12 @@ class ProductAlias extends ProductAliasBase
         return _n('Software alias', 'Software aliases', $nb, 'grcmanager');
     }
 
+    /** Le nom du logiciel tient lieu de nom : les messages de GLPI affichaient « N/A ». */
+    public static function getNameField()
+    {
+        return 'alias';
+    }
+
     /**
      * `alias` is UNIQUE in the database (one GLPI software name can only ever point to one
      * canonical product, see Installer.php): without this check, a duplicate submission reaches

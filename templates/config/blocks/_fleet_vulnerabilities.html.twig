@@ -135,7 +135,7 @@
         </li>
         {% if digest.next_date %}<li><i class="ti ti-calendar-time me-1"></i>{{ __('Next report', 'grcmanager') }} : {{ digest.next_date }}</li>{% endif %}
         <li><i class="ti ti-users me-1"></i>{{ call('GlpiPlugin\\Grcmanager\\CisoGroupWording::fleetRecipients') }}
-          {% if digest.notification_url %}<a href="{{ digest.notification_url }}">{{ __('Change the recipients or the text', 'grcmanager') }}</a>{% endif %}
+          {% if digest.notification_url %}{% if has_profile_right('notification', constant('READ')) %}<a href="{{ digest.notification_url }}">{{ __('Change the recipients or the text', 'grcmanager') }}</a>{% endif %}{% endif %}
         </li>
       </ul>
       {% for problem, active in {
