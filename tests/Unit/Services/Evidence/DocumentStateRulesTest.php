@@ -41,10 +41,10 @@ final class DocumentStateRulesTest extends TestCase
     public static function links(): array
     {
         return [
-            'https'                => ['https://Exemple.test/a?b=1#c', 'https://Exemple.test/a?b=1#c', 'exemple.test'],
+            'https'                => ['https://Exemple.test/?b=1#c', 'https://Exemple.test/?b=1#c', 'exemple.test'],
             'http et espaces'      => ['  http://exemple.test ', 'http://exemple.test', 'exemple.test'],
-            'compte avant l’hôte'  => ['https://banque.test@autre.test/', 'https://banque.test@autre.test/', 'autre.test'],
-            'chemin accentué'      => ['https://exemple.test/sécurité', 'https://exemple.test/sécurité', 'exemple.test'],
+            'compte avant l’hôte'  => ['https://a.test@autre.test/', 'https://a.test@autre.test/', 'autre.test'],
+            'chemin accentué'      => ['https://exemple.test/é', 'https://exemple.test/é', 'exemple.test'],
             'vide'                 => ['', '', ''],
             'sans protocole'       => ['www.exemple.test', '', ''],
             'javascript'           => ['javascript:alert(1)', '', ''],

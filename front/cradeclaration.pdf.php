@@ -41,7 +41,7 @@ if ($pdf === null && $version > 0 && CraDeclaration::hasVersion($productId, $ver
     // Issue #2056 : PDF figé absent du disque ou modifié depuis, dit à qui pouvait le lire.
     \GlpiPlugin\Grcmanager\DocumentOpening::showMissing(
         sprintf(__('%1$s, version %2$d', 'grcmanager'), CraDeclaration::getTypeName(1), $version),
-        __('The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup.', 'grcmanager'),
+        \GlpiPlugin\Grcmanager\DocumentOpening::frozenHelp(),
         $product->getLinkURL(),
         $product->getName()
     );

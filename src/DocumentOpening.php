@@ -71,6 +71,16 @@ final class DocumentOpening
         DocumentDownload::recordOpening($documentsId);
     }
 
+    /** Marche à suivre pour un PDF figé à l'approbation, absent ou qui ne correspond plus à son empreinte. */
+    public static function frozenHelp(): string
+    {
+        return __(
+            'The frozen PDF of this version is no longer on the server, or it was changed after the approval. '
+                . 'Ask your GLPI administrator to restore it from a backup.',
+            'grcmanager'
+        );
+    }
+
     /**
      * Page affichée quand l'adresse d'un document absent est quand même ouverte.
      *
