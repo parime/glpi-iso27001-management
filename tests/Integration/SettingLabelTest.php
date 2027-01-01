@@ -33,8 +33,8 @@ final class SettingLabelTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('url', SettingLabel::label('uptimekuma_url'));
         $this->assertNotSame(SettingLabel::label('zabbix_enabled'), SettingLabel::label('zabbix_url'));
         $this->assertStringStartsWith('GitLab', SettingLabel::label('codesecurity_gitlab_url'), 'Le plus précis.');
-        $this->assertStringContainsString('NMS type', SettingLabel::label('zabbix_nms_type'));
-        $this->assertSame('Consistency checks', SettingLabel::label('consistency_rules'));
+        $this->assertStringContainsString(__('NMS type', 'grcmanager'), SettingLabel::label('zabbix_nms_type'));
+        $this->assertSame(__('Consistency checks', 'grcmanager'), SettingLabel::label('consistency_rules'));
         $this->assertStringNotContainsString('_', SettingLabel::label('ciso_groups_id'));
     }
 
