@@ -69,6 +69,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/control_list_header.html.t
 // with $_GET via QueryBuilder::manageParams(), unlike Search::show() which does this internally),
 // see that file's own docblock for the full rationale.
 $params = QueryBuilder::manageParams(\GlpiPlugin\Grcmanager\Control::class, $_GET);
+\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::show(\GlpiPlugin\Grcmanager\Control::class, $params);
 
 \GlpiPlugin\Grcmanager\Services\Ui\SearchPage::show(
     \GlpiPlugin\Grcmanager\Control::class,

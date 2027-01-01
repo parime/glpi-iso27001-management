@@ -107,7 +107,7 @@
                       <form method="post" class="d-inline">
                         <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
                         <input type="hidden" name="sbom_license_key" value="{{ rule.key }}">
-                        <button type="submit" name="delete_sbom_license_rule" value="1" class="btn btn-sm btn-ghost-danger p-0" title="{{ __('Remove the rule %s', 'grcmanager')|format(rule.key) }}" aria-label="{{ __('Remove the rule %s', 'grcmanager')|format(rule.key) }}"><i class="ti ti-x"></i></button>
+                        <button type="submit" name="delete_sbom_license_rule" value="1" class="btn btn-sm btn-ghost-danger p-0" title="{{ __('Remove the rule %s', 'grcmanager')|format(rule.key) }}" aria-label="{{ __('Remove the rule %s', 'grcmanager')|format(rule.key) }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-x"></i></button>
                       </form>
                     {% endif %}
                   </span>

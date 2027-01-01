@@ -266,7 +266,7 @@
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="contracts_id" value="{{ contract_id }}">
                                  <input type="hidden" name="plugin_grcmanager_businessprocesses_id" value="{{ function.id }}">
-                                 <button type="submit" name="remove_function" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                                 <button type="submit" name="remove_function" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this link?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                               </form>
                            {% endif %}
                         </li>
@@ -320,7 +320,7 @@
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="contracts_id" value="{{ contract_id }}">
                                  <input type="hidden" name="suppliers_id" value="{{ sub.id }}">
-                                 <button type="submit" name="remove_subcontractor" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                                 <button type="submit" name="remove_subcontractor" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                               </form>
                            {% endif %}
                         </li>

@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\CrowdStrikeFalconAlert;
 use GlpiPlugin\Grcmanager\EsetProtectAlert;
+use GlpiPlugin\Grcmanager\ImportColumns;
 use GlpiPlugin\Grcmanager\SecurityIncidentEdrImport;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\SophosCentralAlert;
@@ -134,7 +135,7 @@ $pendingPath = is_array($pending) ? (string) $pending['path'] : '';
 $valid = $pendingPath !== '' && str_starts_with(realpath($pendingPath) ?: '', realpath(GLPI_TMP_DIR) ?: '/nonexistent')
     && is_readable($pendingPath);
 
-if ((isset($_POST['upload']) || isset($_POST['import'])) && !$valid) {
+if ((isset($_POST['upload']) || isset($_POST['import']) || isset($_POST['automatic_columns'])) && !$valid) {
     unset($_SESSION[$tmpKey]);
     Session::addMessageAfterRedirect(__('The file could not be received.', 'grcmanager'), false, ERROR);
     Html::redirect($action);
@@ -163,6 +164,9 @@ if (isset($_POST['import']) && $valid) {
         (string) $pending['name'],
         hash('sha256', $raw)
     );
+    if (!empty($_POST['keep_columns']) && $mapping !== []) {
+        ImportColumns::remember(ImportColumns::EDR, $mapping, array_keys(EdrCsvImport::FIELDS), $parsed['headers']);
+    }
     // Chemin créé par le serveur à l'étape « fichier » (nom aléatoire, gardé en session) et vérifié
     // sous GLPI_TMP_DIR ci-dessus : aucune partie ne vient de l'utilisateur.
     // nosemgrep: php.lang.security.unlink-use.unlink-use
@@ -180,8 +184,12 @@ if (isset($_POST['import']) && $valid) {
     }
     $step = 'result';
     $params += $result + ['links' => $links];
-} elseif ($valid && isset($_POST['upload'])) {
+} elseif ($valid && (isset($_POST['upload']) || isset($_POST['automatic_columns']))) {
     $parsed = EdrCsvImport::parse((string) file_get_contents($pendingPath));
+    $guess = EdrCsvImport::guessMapping($parsed['headers']);
+    $savedColumns = isset($_POST['automatic_columns'])
+        ? ImportColumns::merge([], $parsed['headers'], $guess)
+        : ImportColumns::recall(ImportColumns::EDR, $parsed['headers'], $guess);
     $incidents = [];
     $incident = new PluginGrcmanagerSecurityIncident();
     $closed = array_merge(
@@ -199,7 +207,8 @@ if (isset($_POST['import']) && $valid) {
         'row_count'        => count($parsed['rows']),
         'truncated'        => $parsed['truncated'],
         'headers'          => $parsed['headers'],
-        'mapping'          => EdrCsvImport::guessMapping($parsed['headers']),
+        'mapping'          => $savedColumns['mapping'],
+        'saved_columns'    => $savedColumns,
         'preview'          => array_slice($parsed['rows'], 0, 5),
         'field_labels'     => SecurityIncidentEdrImport::getFieldLabels(),
         'groupings'        => SecurityIncidentEdrImport::getGroupingLabels(),

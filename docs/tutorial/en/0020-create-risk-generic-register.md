@@ -1,6 +1,7 @@
 ### Create a risk in the generic register
 
-From **GRC & Conformité > Risques**, the list is empty until a risk has been created.
+From **GRC & Conformité > Risques**, the list is empty until a risk has been created. A box
+then offers to choose **typical risks**, to create a risk or to import a CSV file.
 
 ![Empty risk register](screenshots/tutorial/03-risk-list-empty.png)
 
@@ -22,6 +23,7 @@ a justification.
 ![Saved treatment decision](screenshots/tutorial/07-risk-treatment-saved.png)
 
 The list then shows every risk with colored badges for category, risk level, impact and
-treatment.
+treatment. Above it, ready-made views show in one click the risks **to treat first**, **pending
+review** or your own.
 
 ![Risk register with colored badges](screenshots/tutorial/08-risk-list-with-badges.png)

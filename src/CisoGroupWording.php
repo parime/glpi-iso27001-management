@@ -75,6 +75,24 @@ final class CisoGroupWording
         );
     }
 
+    /** Destinataires de l'alerte d'un connecteur en échec (configuration). */
+    public static function connectorRecipients(): string
+    {
+        return IsmsWording::pick(
+            __(
+                'Recipients: by default the CISO group of GRC Manager; add profiles, groups or users in the GLPI '
+                    . 'notification. Each recipient must be able to read the page of the connector in its entity.',
+                'grcmanager'
+            ),
+            __(
+                'Recipients: by default the group with access to all audits of GRC Manager; add profiles, groups or '
+                    . 'users in the GLPI notification. Each recipient must be able to read the page of the '
+                    . 'connector in its entity.',
+                'grcmanager'
+            )
+        );
+    }
+
     /** Destinataires de l'alerte des licences logicielles arrivant à échéance (configuration). */
     public static function licenseRecipients(): string
     {

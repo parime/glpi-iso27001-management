@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.126.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.127.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -300,7 +300,14 @@ function plugin_init_grcmanager(): void
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
     // Issue #1949 : onglet courant visible dans une barre d'onglets qui défile.
-    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js', 'js/grcmanager-tabs.js'];
+    // Page de configuration : sommaire de l'onglet et retour sur le bloc enregistré.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = [
+        'js/grcmanager-a11y.js',
+        'js/grcmanager-tabs.js',
+        'js/grcmanager-config.js',
+        // Question posée avant une suppression (attribut data-grc-confirm).
+        'js/grcmanager-actions.js',
+    ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir
@@ -787,6 +794,7 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
             // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
             \GlpiPlugin\Grcmanager\ScanFolder::class,
+            \GlpiPlugin\Grcmanager\ConnectorAlert::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

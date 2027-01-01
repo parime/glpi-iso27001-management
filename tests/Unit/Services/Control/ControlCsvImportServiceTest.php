@@ -192,4 +192,21 @@ final class ControlCsvImportServiceTest extends TestCase
             $result['rejected'][0]['reason']
         );
     }
+
+    public function testHeadersAreAcceptedInFrenchAndInEnglish(): void
+    {
+        $expected = ['code', 'applicabilite', 'etat_mise_en_oeuvre', 'justification'];
+
+        self::assertSame($expected, ControlCsvImportService::normalizeHeaders($expected));
+        self::assertSame($expected, ControlCsvImportService::normalizeHeaders(
+            ["\xEF\xBB\xBFcode", 'applicability', 'implementation_status', 'justification']
+        ));
+        self::assertSame($expected, ControlCsvImportService::normalizeHeaders(
+            ['Code', 'Applicabilité', 'État de mise en œuvre', 'Justification']
+        ));
+        self::assertSame(
+            ['code', 'applicabilite', 'Applicable', 'intitule', ''],
+            ControlCsvImportService::normalizeHeaders(['code', 'applicability', 'Applicable', 'intitule', null])
+        );
+    }
 }

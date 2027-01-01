@@ -65,22 +65,13 @@
 {% endif %}
 
 {% if can_view_risks and (lines is not empty or risks is not empty) %}
-  <div class="card">
-    <div class="card-header"><h3 class="card-title mb-0"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Linked risks', 'grcmanager') }}</h3></div>
-    <div class="card-body">
-      {% for risk in risks %}
-        <div class="mb-1"><a class="text-decoration-underline" href="{{ risk.url }}">{{ risk.name }}</a> {{ include('@grcmanager/_badge.html.twig', risk.level, with_context: false) }}</div>
-      {% else %}
-        <p>{{ __('No risk is linked yet: the gap is not explained by the risk register.', 'grcmanager') }}</p>
-      {% endfor %}
-      {% if can_propose and lines is not empty %}
-        <form method="post" action="{{ form_url }}" class="mt-2">
-          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
-          <input type="hidden" name="id" value="{{ zone_id }}">
-          <button type="submit" name="propose_risk" value="1" class="btn btn-outline-secondary"><i class="ti ti-shield-plus me-1" aria-hidden="true"></i>{{ __('Create the risk of this gap', 'grcmanager') }}</button>
-        </form>
-      {% endif %}
-      <div class="form-hint">{{ __('To link a risk that already exists, open it and choose this zone or conduit in its form.', 'grcmanager') }}</div>
-    </div>
-  </div>
+  {{ include('@grcmanager/_linked_risks.html.twig', {
+    risks: risks,
+    can_propose: can_propose and lines is not empty,
+    form_url: form_url,
+    record_id: zone_id,
+    empty: __('No risk is linked yet: the gap is not explained by the risk register.', 'grcmanager'),
+    propose: __('Create the risk of this gap', 'grcmanager'),
+    hint: __('To link a risk that already exists, open it and choose this zone or conduit in its form.', 'grcmanager'),
+  }, with_context: false) }}
 {% endif %}

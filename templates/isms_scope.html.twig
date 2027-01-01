@@ -154,7 +154,7 @@
                                  <form method="post" action="{{ self_url }}" class="d-inline">
                                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                     <input type="hidden" name="items_row_id" value="{{ item.id }}">
-                                    <button type="submit" name="remove_item" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the scope', 'grcmanager') }}" aria-label="{{ __('Remove from the scope', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                                    <button type="submit" name="remove_item" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the scope', 'grcmanager') }}" aria-label="{{ __('Remove from the scope', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                                  </form>
                               </td>
                            {% endif %}

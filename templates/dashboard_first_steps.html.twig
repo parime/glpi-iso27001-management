@@ -1,0 +1,35 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# « Par où commencer ? » : tableau de bord sans aucune donnée (FirstSteps). #}
+{% if steps is not empty %}
+<div class="card mb-3" id="grc-first-steps">
+   <div class="card-body">
+      <h2 class="h3 mb-1">{{ __('Where to start?', 'grcmanager') }}</h2>
+      <p class="text-muted mb-3">{{ __('Nothing is recorded yet: the cards below will fill in as you go.', 'grcmanager') }}</p>
+      <div class="row g-2">
+         {% for step in steps %}
+            <div class="col-12 col-md-6 col-xl-3">
+               <a class="card card-sm card-link h-100 text-reset" href="{{ step.url }}">
+                  <span class="card-body d-flex align-items-start gap-2">
+                     <i class="ti {{ step.icon }} fs-2" aria-hidden="true"></i>
+                     <span><strong class="d-block">{{ step.label }}</strong><span class="text-muted small">{{ step.help }}</span></span>
+                  </span>
+               </a>
+            </div>
+         {% endfor %}
+      </div>
+   </div>
+</div>
+{% endif %}

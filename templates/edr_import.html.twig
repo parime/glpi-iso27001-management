@@ -46,6 +46,7 @@
     <form method="post" action="{{ action }}" enctype="multipart/form-data">
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <p class="text-muted">{{ __('CSV export of the alerts from your EDR or XDR console (Microsoft Defender, CrowdStrike, SentinelOne, Sophos, Wazuh...). The separator and the encoding are detected, the usual columns are recognised automatically: you check them at the next step.', 'grcmanager') }}</p>
+      <p class="text-muted">{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</p>
       <div class="mb-3">
         <label class="form-label" for="grc-edr-file">{{ __('CSV file', 'grcmanager') }}</label>
         <input type="file" id="grc-edr-file" name="edr_file" class="form-control" accept=".csv,.txt,text/csv" required>
@@ -63,6 +64,7 @@
       <p><i class="ti ti-file-text me-1"></i><strong>{{ file_name }}</strong> : {{ row_count }} {{ __('line(s)', 'grcmanager') }}{% if truncated %} <span class="badge bg-orange-lt">{{ __('truncated to the first %d lines', 'grcmanager')|format(max_rows) }}</span>{% endif %}</p>
 
       <h3 class="h4">{{ __('Column of each field', 'grcmanager') }}</h3>
+      {{ include('@grcmanager/_import_columns.html.twig') }}
       <div class="row g-2 mb-3">
         {% for field, label in field_labels %}
           <div class="col-md-3">
@@ -108,6 +110,7 @@
           </tbody>
         </table>
       </div>
+      {{ include('@grcmanager/_import_columns_keep.html.twig') }}
       <div class="d-flex gap-2">
         <button type="submit" name="import" class="btn btn-primary"><i class="ti ti-file-import me-1"></i>{{ __('Import', 'grcmanager') }}</button>
         <a href="{{ action }}" class="btn btn-ghost-secondary">{{ __('Start again', 'grcmanager') }}</a>
