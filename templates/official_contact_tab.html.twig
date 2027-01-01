@@ -144,7 +144,7 @@
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="id" value="{{ trace.id }}">
                               <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger"
-                                 title="{{ __('Remove this recorded contact (entered by mistake). The removal stays in the history.', 'grcmanager') }}"
+                                 title="{{ __('Remove this recorded contact (entered by mistake). The removal stays in the history.', 'grcmanager') }}" aria-label="{{ __('Remove this recorded contact (entered by mistake). The removal stays in the history.', 'grcmanager') }}"
                                  onclick="return confirm('{{ __('Remove this recorded contact?', 'grcmanager')|e('js') }}');">
                                  <i class="ti ti-trash"></i>
                               </button>

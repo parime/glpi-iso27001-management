@@ -12,8 +12,13 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
+{# Grand registre : plusieurs parties d'un même PDF (RiskRegisterReport::parts()) ; risks ou accepted est nul
+   dans une partie qui n'a pas ce tableau. #}
+{% set first_part = first_part ?? true %}
+{% set last_part = last_part ?? true %}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
 
+{% if first_part %}
 <h2>{{ __('Summary', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr>
@@ -35,6 +40,7 @@
     </tr>
   {% endfor %}
 </table>
+{% endif %}
 
 {# Issue #1234 : couleurs des niveaux et des positions, mêmes teintes que les badges du registre. #}
 <style>
@@ -75,6 +81,7 @@
   }
 </style>
 
+{% if first_part %}
 <h2>{{ __('Legend', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-legend">
   <tr>
@@ -91,8 +98,11 @@
   </tr>
 </table>
 <p class="grcmanager-pdf-muted">{{ __('The position compares the residual risk level (or the initial level while the residual risk is not assessed) with the appetite and the tolerance that apply to the category of the risk.', 'grcmanager') }}</p>
+{% endif %}
 
+{% if risks is not null %}
 <h2>{{ __('Risk details', 'grcmanager') }}</h2>
+
 <table class="grcmanager-pdf-table grcmanager-pdf-register">
   <thead>
     <tr>
@@ -144,10 +154,12 @@
     {% endfor %}
   </tbody>
 </table>
+{% endif %}
 
 {# Issue #1234 : acceptations formelles (qui, quand, justification, expiration), #378 et #1182, sur une
    nouvelle page pour que le titre ne reste pas seul en bas de la précédente. #}
-<h2 class="grcmanager-pdf-section">{{ __('Formal risk acceptance', 'grcmanager') }}</h2>
+{% if accepted is not null %}
+<h2{% if risks is not null %} class="grcmanager-pdf-section"{% endif %}>{{ __('Formal risk acceptance', 'grcmanager') }}</h2>
 {% if accepted is empty %}
   <p class="grcmanager-pdf-muted">{{ __('No risk is accepted in the register.', 'grcmanager') }}</p>
 {% else %}
@@ -183,8 +195,9 @@
     </tbody>
   </table>
 {% endif %}
+{% endif %}
 
 {# Issue #541 : exposition financière estimée par catégorie de risque, si l'estimation est activée. #}
-{% if financial_exposure %}
+{% if last_part and financial_exposure %}
   {{ include('@grcmanager/pdf/_risk_financial_exposure.html.twig') }}
 {% endif %}

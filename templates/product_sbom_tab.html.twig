@@ -154,7 +154,7 @@
                <form method="post" action="{{ action }}" class="d-inline">
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="sboms_id" value="{{ sbom.id }}">
-                  <button type="submit" name="delete_sbom" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this SBOM', 'grcmanager') }}" aria-label="{{ __('Delete this SBOM', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                  <button type="submit" name="delete_sbom" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete this SBOM', 'grcmanager') }}" aria-label="{{ __('Delete this SBOM', 'grcmanager') }}" data-grc-confirm="{{ __('Delete this SBOM? Its components and licences are deleted with it.', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                </form>
             {% endif %}
          </div>
@@ -361,7 +361,7 @@
                               <form method="post" action="{{ action }}">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="statements_id" value="{{ s.id }}">
-                                 <button type="submit" name="delete_statement" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }}"><i class="ti ti-trash"></i></button>
+                                 <button type="submit" name="delete_statement" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete') }}" aria-label="{{ __('Delete') }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                               </form>
                            </td>
                         {% endif %}
@@ -373,4 +373,6 @@
          {% endif %}
       </div>
    </div>
+
+   {{ include('@grcmanager/_import_journal.html.twig') }}
 </div>

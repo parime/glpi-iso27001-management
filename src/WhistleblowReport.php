@@ -28,6 +28,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowDigest;
 use GlpiPlugin\Grcmanager\Services\Whistleblowing\WhistleblowRules as Rules;
+use GlpiPlugin\Grcmanager\Traits\ConfidentialFieldsTrait;
 use Html;
 use PluginGrcmanagerSecurityIncident;
 use Session;
@@ -47,6 +48,8 @@ use Session;
  */
 class WhistleblowReport extends WhistleblowReportBase
 {
+    use ConfidentialFieldsTrait;
+
     public const RIGHTNAME = Tables::RIGHT;
 
     public static function getTable($classname = null)

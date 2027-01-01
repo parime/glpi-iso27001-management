@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Services\Control;
 
+use GlpiPlugin\Grcmanager\Services\Grundschutz\GrundschutzProperties;
+
 /**
  * Issue #537 : réimport d'une nouvelle version d'un référentiel personnalisé, sans dépendance à GLPI.
  *
@@ -29,7 +31,7 @@ namespace GlpiPlugin\Grcmanager\Services\Control;
  *
  * Issue #1382 : un catalogue OSCAL fournit en plus les identifiants OSCAL de la mesure, de sa parente et
  * de ses paramètres (OSCAL_FIELDS), comparés et enregistrés seulement quand le fichier les donne (un CSV
- * ne les efface pas).
+ * ne les efface pas). Issue #1873 : de même pour les propriétés d'un catalogue du BSI.
  */
 final class CustomFrameworkSync
 {
@@ -48,10 +50,12 @@ final class CustomFrameworkSync
     /**
      * @param array<int, array{code: string, theme: string, title: string, description: string,
      *     annex_a: string, rank: int, is_removed: int, oscal_id?: string, oscal_parent?: string,
-     *     oscal_params?: string, levels?: string}> $existing id => exigence enregistrée
+     *     oscal_params?: string, levels?: string, module?: string, obligation?: string,
+     *     security_level?: string, target_categories?: string}> $existing id => exigence enregistrée
      * @param list<array{line: int, code: string, theme: string, title: string, description: string,
      *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string,
-     *     levels?: string}> $rows
+     *     levels?: string, module?: string, obligation?: string, security_level?: string,
+     *     target_categories?: string}> $rows
      *     lignes valides du fichier
      * @return list<array{action: string, id: int, code: string, title: string, line: int,
      *     fields: array<string, string|int>, changed: list<string>}>
@@ -73,7 +77,7 @@ final class CustomFrameworkSync
                 'annex_a'     => self::encodeAnnexA($row['annex_a']),
                 'rank'        => $rank + 1,
             ];
-            foreach ([...self::OSCAL_FIELDS, 'levels'] as $field) {
+            foreach ([...self::OSCAL_FIELDS, 'levels', ...GrundschutzProperties::FIELDS] as $field) {
                 if (array_key_exists($field, $row)) {
                     $fields[$field] = (string) $row[$field];
                 }

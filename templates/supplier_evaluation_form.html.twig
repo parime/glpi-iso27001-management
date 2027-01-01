@@ -55,6 +55,7 @@
 
    {{ fields.smallTitle(__('Evaluation', 'grcmanager'), 'ti ti-clipboard-check') }}
    {{ fields.textField('name', item.fields['name'], __('Name'), {
+      'required': item.fields['id'] > 0,
       'add_field_html': hints.hint(__('For example "Security 2026" or "Personal data - contract renewal".', 'grcmanager')),
    }) }}
    {{ fields.dateField('evaluation_date', item.fields['evaluation_date'], __('Evaluation date', 'grcmanager')) }}

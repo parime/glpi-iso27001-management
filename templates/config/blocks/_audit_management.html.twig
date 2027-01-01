@@ -33,7 +33,7 @@
         <div class="col-md-6">
           {{ fields.dropdownField('User', 'audit_management_users', am.users, __('People', 'grcmanager'), {
             'multiple': true, 'values': am.users, 'right': 'all', 'is_horizontal': false, 'full_width': true,
-            'readonly': not am.can_edit, 'rand': 'grcauditmanagementusers',
+            'readonly': not am.can_edit,
           }) }}
         </div>
       </fieldset>

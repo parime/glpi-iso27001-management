@@ -53,6 +53,7 @@
       <input type="file" name="soa_file" accept=".csv" class="form-control mb-2" required aria-label="{{ __('CSV file', 'grcmanager') }}" aria-describedby="grc-soa-csv-hint">
       <small class="form-hint d-block mb-2" id="grc-soa-csv-hint">
         {{ __('Expected file: the one downloaded above, possibly edited (semicolon-separated columns). Only the applicabilite, etat_mise_en_oeuvre and justification columns are applied, matched by the control\'s code. No row is ever created or deleted.', 'grcmanager') }}
+        {{ __('The applicability and implementation_status headers are accepted too.', 'grcmanager') }}
       </small>
       <button type="submit" name="import" class="btn btn-primary">
         <i class="ti ti-upload me-1"></i>{{ __('Import', 'grcmanager') }}
@@ -60,3 +61,5 @@
     </div>
   </form>
 {% endif %}
+
+{{ include('@grcmanager/_import_journal.html.twig') }}

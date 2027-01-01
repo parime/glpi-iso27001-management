@@ -1,0 +1,39 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Au-dessus de la liste d'un registre (RegisterGuide) : vues toutes prêtes, ou quoi faire tant qu'il est vide. #}
+{% if guide is not empty %}
+   <div class="card mb-2" data-grc-register-empty>
+      <div class="card-body">
+         <h2 class="h3 mb-1">{{ guide.title }}</h2>
+         <p class="mb-2">{{ guide.text }}</p>
+         {% if guide.actions is not empty %}
+            <div class="d-flex flex-wrap gap-2">
+               {% for action in guide.actions %}
+                  <a class="btn {{ loop.first ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ action.url }}"><i class="ti {{ action.icon }} me-1" aria-hidden="true"></i>{{ action.label }}</a>
+               {% endfor %}
+            </div>
+         {% else %}
+            <p class="mb-0 text-muted">{{ __('Your profile can only read this list: ask the person in charge of the management system.', 'grcmanager') }}</p>
+         {% endif %}
+      </div>
+   </div>
+{% endif %}
+{% if views is not empty %}
+   <nav class="d-flex flex-wrap gap-1 mb-2" aria-label="{{ __('Ready-made views of the list', 'grcmanager') }}" data-grc-register-views>
+      {% for view in views %}
+         <a class="btn btn-sm {{ view.active ? 'btn-primary' : 'btn-outline-secondary' }}" href="{{ view.url }}"{% if view.active %} aria-current="true"{% endif %}><i class="ti {{ view.icon }} me-1" aria-hidden="true"></i>{{ view.label }}</a>
+      {% endfor %}
+   </nav>
+{% endif %}

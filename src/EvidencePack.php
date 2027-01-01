@@ -21,7 +21,6 @@ use CommonGLPI;
 use Config;
 use Document;
 use Document_Item;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\EvidencePackScheduleTables;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
@@ -45,9 +44,9 @@ use Session;
  *   et registre des documents restreints) ; les autres n'apparaissent nulle part, pas même dans
  *   l'index. Une preuve dont la date de validité est dépassée est signalée dans l'index, sans être
  *   incluse.
- * - L'archive se construit en flux (ZipArchive sur un fichier temporaire, chaque pièce lue depuis
- *   le disque à la fermeture), dans une limite de taille réglable : les pièces qui la feraient
- *   dépasser sont signalées dans l'index.
+ * - L'archive est écrite en une fois (ZipArchive sur un fichier temporaire, chaque pièce lue depuis
+ *   le disque à la fermeture) et l'index mis en page par parties, dans une limite de taille réglable :
+ *   les pièces qui la feraient dépasser sont signalées dans l'index.
  * - L'archive est archivée comme document restreint (RestrictedDocument) : lisible par son auteur,
  *   et par qui peut lire chacune des pièces qu'elle cite, dans l'entité du périmètre.
  *
@@ -64,8 +63,8 @@ class EvidencePack extends CommonGLPI
 
     public const CONFIG_MAX_MB = 'evidencepack_max_mb';
 
-    /** Fermer et rouvrir l'archive toutes les N pièces : borne le nombre de fichiers ouverts. */
-    private const REOPEN_EVERY = 200;
+    /** Lignes de l'index mises en page à la fois : borne la mémoire quel que soit le nombre de pièces. */
+    private const INDEX_PART_LINES = 100;
 
     /**
      * Rapports archivés par le plugin (registre des documents restreints) : source => sous-article.
@@ -165,7 +164,7 @@ class EvidencePack extends CommonGLPI
     {
         $options = [];
         foreach ((array) ($_SESSION['glpiactiveentities'] ?? []) as $entityId) {
-            $options[(int) $entityId] = (string) Dropdown::getDropdownName('glpi_entities', (int) $entityId);
+            $options[(int) $entityId] = EntityPerimeter::entityName((int) $entityId);
         }
         asort($options);
 
@@ -341,21 +340,21 @@ class EvidencePack extends CommonGLPI
         // Une politique est commune à toutes les entités ; un risque fournisseur a la sienne.
         $where = $itemtype === Policy::class ? [] : getEntitiesRestrictCriteria($table, '', $entities, true);
         $items = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => ["$table.id", "$table.title"],
-                'DISTINCT'   => true,
-                'FROM'       => $table,
-                'INNER JOIN' => [
-                    Document_Item::getTable() => [
-                        'FKEY' => [$table => 'id', Document_Item::getTable() => 'items_id'],
-                    ],
+        $attached = iterator_to_array($DB->request([
+            'SELECT'     => ["$table.id", "$table.title"],
+            'DISTINCT'   => true,
+            'FROM'       => $table,
+            'INNER JOIN' => [
+                Document_Item::getTable() => [
+                    'FKEY' => [$table => 'id', Document_Item::getTable() => 'items_id'],
                 ],
-                'WHERE'      => [Document_Item::getTable() . '.itemtype' => $itemtype] + $where,
-                'ORDER'      => ["$table.title", "$table.id"],
-            ]) as $row
-        ) {
-            if ((new $itemtype())->can((int) $row['id'], READ)) {
+            ],
+            'WHERE'      => [Document_Item::getTable() . '.itemtype' => $itemtype] + $where,
+            'ORDER'      => ["$table.title", "$table.id"],
+        ]), false);
+        $linked = (new LinkedItems())->load($itemtype, array_column($attached, 'id'));
+        foreach ($attached as $row) {
+            if ($linked->can($itemtype, (int) $row['id'])) {
                 $items[(int) $row['id']] = (string) $row['title'];
             }
         }
@@ -434,27 +433,27 @@ class EvidencePack extends CommonGLPI
             ];
         }
         $table = RestrictedDocument::TABLE;
-        foreach (
-            $DB->request([
-                'SELECT'     => array_merge(
-                    self::documentColumns(),
-                    ["$table.itemtype", "$table.items_id AS source_id"]
-                ),
-                'FROM'       => $table,
-                'INNER JOIN' => [
-                    'glpi_documents' => ['FKEY' => [$table => 'documents_id', 'glpi_documents' => 'id']],
-                ],
-                'WHERE'      => [
-                    "$table.itemtype"           => array_keys($rows),
-                    'glpi_documents.is_deleted' => 0,
-                ] + getEntitiesRestrictCriteria('glpi_documents', '', $entities, true),
-                'ORDER'      => 'glpi_documents.date_creation DESC',
-            ]) as $row
-        ) {
+        $found = iterator_to_array($DB->request([
+            'SELECT'     => array_merge(
+                self::documentColumns(),
+                ["$table.itemtype", "$table.items_id AS source_id"]
+            ),
+            'FROM'       => $table,
+            'INNER JOIN' => [
+                'glpi_documents' => ['FKEY' => [$table => 'documents_id', 'glpi_documents' => 'id']],
+            ],
+            'WHERE'      => [
+                "$table.itemtype"           => array_keys($rows),
+                'glpi_documents.is_deleted' => 0,
+            ] + getEntitiesRestrictCriteria('glpi_documents', '', $entities, true),
+            'ORDER'      => 'glpi_documents.date_creation DESC',
+        ]), false);
+        $linked = self::linkedDocuments($found, $documents);
+        foreach ($found as $row) {
             if ($row['itemtype'] === PluginGrcmanagerSecurityIncident::class && !self::isPostIncidentReport($row)) {
                 continue;
             }
-            if (!self::registerDocument($row, false, $documents)) {
+            if (!self::registerDocument($row, false, $documents, $linked)) {
                 continue;
             }
             $rows[(string) $row['itemtype']]['links'][] = self::link($row, false);
@@ -504,24 +503,24 @@ class EvidencePack extends CommonGLPI
         // Issue #886 : rythme de renouvellement, pour signaler une preuve récurrente périmée.
         $rhythms = EvidenceRecurrence::forEvidences(array_values($evidenceIds));
         $result = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => array_merge(self::documentColumns(), ["$links.items_id"]),
-                'FROM'       => $links,
-                'INNER JOIN' => [
-                    'glpi_documents' => ['FKEY' => [$links => 'documents_id', 'glpi_documents' => 'id']],
-                ],
-                'WHERE'      => [
-                    "$links.itemtype"           => $itemtype,
-                    "$links.items_id"           => $itemIds,
-                    'glpi_documents.is_deleted' => 0,
-                ] + getEntitiesRestrictCriteria('glpi_documents', '', $entities, true),
-                'ORDER'      => 'glpi_documents.name',
-            ]) as $row
-        ) {
+        $rows = iterator_to_array($DB->request([
+            'SELECT'     => array_merge(self::documentColumns(), ["$links.items_id"]),
+            'FROM'       => $links,
+            'INNER JOIN' => [
+                'glpi_documents' => ['FKEY' => [$links => 'documents_id', 'glpi_documents' => 'id']],
+            ],
+            'WHERE'      => [
+                "$links.itemtype"           => $itemtype,
+                "$links.items_id"           => $itemIds,
+                'glpi_documents.is_deleted' => 0,
+            ] + getEntitiesRestrictCriteria('glpi_documents', '', $entities, true),
+            'ORDER'      => 'glpi_documents.name',
+        ]), false);
+        $linked = self::linkedDocuments($rows, $documents);
+        foreach ($rows as $row) {
             $validUntil = $validity[$row['items_id'] . ':' . $row['documents_id']] ?? null;
             $expired = EvidenceValidity::status($validUntil, $today) === EvidenceValidity::STATUS_EXPIRED;
-            if (!self::registerDocument($row, $expired, $documents)) {
+            if (!self::registerDocument($row, $expired, $documents, $linked)) {
                 continue;
             }
             $rhythm = $rhythms[$evidenceIds[$row['items_id'] . ':' . $row['documents_id']] ?? 0] ?? null;
@@ -553,18 +552,35 @@ class EvidencePack extends CommonGLPI
     }
 
     /**
+     * Issue 2042 : documents de ces lignes qui restent à contrôler, lus ensemble.
+     *
+     * @param list<array<string, mixed>> $rows
+     * @param array<int, array<string, mixed>> $documents documents déjà retenus
+     */
+    private static function linkedDocuments(array $rows, array $documents): LinkedItems
+    {
+        return (new LinkedItems())->load(
+            Document::class,
+            array_diff(array_map('intval', array_column($rows, 'documents_id')), array_keys($documents))
+        );
+    }
+
+    /**
      * Retient le document s'il est lisible (droits GLPI, documents restreints compris). Renvoie
      * faux pour un document que la personne ne peut pas lire : il n'apparaît nulle part.
      *
      * @param array<string, mixed> $row
      * @param array<int, array<string, mixed>> $documents
      */
-    private static function registerDocument(array $row, bool $expired, array &$documents): bool
-    {
+    private static function registerDocument(
+        array $row,
+        bool $expired,
+        array &$documents,
+        LinkedItems $linked
+    ): bool {
         $id = (int) $row['documents_id'];
         if (!isset($documents[$id])) {
-            $document = new Document();
-            if (!$document->can($id, READ)) {
+            if (!$linked->can(Document::class, $id)) {
                 return false;
             }
             $filepath = (string) ($row['filepath'] ?? '');
@@ -656,8 +672,6 @@ class EvidencePack extends CommonGLPI
      */
     public static function generate(int $entityId, int $runId = 0): array
     {
-        global $DB;
-
         if (!self::isPerimeterAllowed($entityId)) {
             return self::failure(
                 __('This perimeter is not among your active entities.', 'grcmanager'),
@@ -674,49 +688,45 @@ class EvidencePack extends CommonGLPI
             set_time_limit(600);
         }
         $now = date('Y-m-d H:i:s');
-        $data = self::collect($entityId);
         $fileName = Rules::fileName($entityId, $now);
-        $path = GLPI_TMP_DIR . '/' . $fileName;
-
-        $zip = new \ZipArchive();
-        if ($zip->open($path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
-            return self::failure(
-                __('The archive could not be created.', 'grcmanager'),
-                ScheduleRules::ERROR_ARCHIVE
-            );
+        try {
+            return self::archive($entityId, $runId, $now, $fileName);
+        } finally {
+            // Document::add() copie l'archive ; après un échec, rien ne reste non plus.
+            self::removeTemporary(GLPI_TMP_DIR . '/' . $fileName);
         }
+    }
+
+    /**
+     * Empreintes, index, puis archive écrite en une fois et enregistrée comme document.
+     *
+     * @return array{id: int, error: string, code: string}
+     */
+    private static function archive(int $entityId, int $runId, string $now, string $fileName): array
+    {
+        global $DB;
+
+        $data = self::collect($entityId);
+        $path = GLPI_TMP_DIR . '/' . $fileName;
+        $files = [];
         $hashes = [];
-        $added = 0;
         foreach ($data['documents'] as $id => $document) {
             if ($document['state'] !== Rules::STATE_INCLUDED) {
                 continue;
             }
             $hash = hash_file('sha256', $document['path']);
-            if ($hash === false || !$zip->addFile($document['path'], $document['entry'])) {
+            if ($hash === false) {
                 $data['documents'][$id]['state'] = Rules::STATE_NO_FILE;
                 continue;
             }
             $data['documents'][$id]['sha256'] = $hash;
             $hashes[$document['entry']] = $hash;
-            // Les fichiers ajoutés ne sont lus qu'à la fermeture : on ferme régulièrement.
-            if (++$added % self::REOPEN_EVERY === 0) {
-                if (!$zip->close() || $zip->open($path, \ZipArchive::CREATE) !== true) {
-                    self::removeTemporary($path);
-
-                    return self::failure(
-                        __('The archive could not be created.', 'grcmanager'),
-                        ScheduleRules::ERROR_ARCHIVE
-                    );
-                }
-            }
+            $files[$document['entry']] = $document['path'];
         }
-        $index = PdfRenderer::renderHtmlToPdf(self::renderIndex($entityId, $data, $now, $runId > 0));
+        $index = PdfRenderer::renderPartsToPdf(self::renderIndex($entityId, $data, $now, $runId > 0));
         $hashes = ['index.pdf' => hash('sha256', $index)] + $hashes;
-        $zip->addFromString('index.pdf', $index);
-        $zip->addFromString('SHA256SUMS.txt', Rules::checksums($hashes));
-        if (!$zip->close()) {
-            self::removeTemporary($path);
-
+        $texts = ['index.pdf' => $index, 'SHA256SUMS.txt' => Rules::checksums($hashes)];
+        if (!self::writeZip($path, $files, $texts)) {
             return self::failure(
                 __('The archive could not be created.', 'grcmanager'),
                 ScheduleRules::ERROR_ARCHIVE
@@ -753,7 +763,7 @@ class EvidencePack extends CommonGLPI
         $documentsId = (int) (new Document())->add([
             'name'          => sprintf(
                 __('Evidence pack - %1$s (%2$s)', 'grcmanager'),
-                Dropdown::getDropdownName('glpi_entities', $entityId),
+                EntityPerimeter::entityName($entityId),
                 Html::convDateTime($now)
             ),
             'entities_id'   => $entityId,
@@ -762,9 +772,11 @@ class EvidencePack extends CommonGLPI
             '_tag_filename' => [$fileName],
         ]);
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = $messagesBefore;
-        if ($documentsId <= 0) {
+        if (!self::isStored($documentsId, $size)) {
+            if ($documentsId > 0) {
+                (new Document())->delete(['id' => $documentsId], true);
+            }
             $DB->delete(self::TABLE, ['id' => $packId]);
-            self::removeTemporary($path);
 
             return self::failure(
                 __('The archive could not be stored as a document.', 'grcmanager'),
@@ -785,6 +797,53 @@ class EvidencePack extends CommonGLPI
     private static function failure(string $error, string $code): array
     {
         return ['id' => 0, 'error' => $error, 'code' => $code];
+    }
+
+    /**
+     * Écrit l'archive en une seule fois. ZipArchive n'ouvre chaque fichier qu'à la fermeture, l'un après
+     * l'autre : le nombre de pièces n'est pas limité par celui des fichiers ouverts, alors que fermer et
+     * rouvrir l'archive la recopierait en entier à chaque fois (issue #2030).
+     *
+     * @param array<string, string> $files nom dans l'archive => chemin du document GLPI
+     * @param array<string, string> $texts nom dans l'archive => contenu
+     */
+    private static function writeZip(string $path, array $files, array $texts): bool
+    {
+        $zip = new \ZipArchive();
+        if ($zip->open($path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) !== true) {
+            return false;
+        }
+        $complete = true;
+        foreach ($files as $entry => $file) {
+            $complete = $complete && $zip->addFile($file, $entry);
+            if (Rules::isCompressed($entry)) {
+                $zip->setCompressionName($entry, \ZipArchive::CM_STORE);
+            }
+        }
+        foreach ($texts as $entry => $content) {
+            $complete = $complete && $zip->addFromString($entry, $content);
+        }
+        if (!$complete) {
+            $zip->unchangeAll();
+        }
+
+        return $zip->close() && $complete;
+    }
+
+    /**
+     * GLPI crée le document même s'il n'a pas pu ranger son fichier (type ZIP refusé, disque plein) : le
+     * dossier ne compte que si l'archive entière est enregistrée.
+     */
+    private static function isStored(int $documentsId, int $size): bool
+    {
+        $document = new Document();
+        if ($documentsId <= 0 || !$document->getFromDB($documentsId)) {
+            return false;
+        }
+        $filepath = (string) ($document->fields['filepath'] ?? '');
+
+        return $filepath !== '' && is_file(GLPI_DOC_DIR . '/' . $filepath)
+            && filesize(GLPI_DOC_DIR . '/' . $filepath) === $size;
     }
 
     /** Archive temporaire construite par generate() dans GLPI_TMP_DIR, jamais un chemin reçu. */
@@ -816,9 +875,12 @@ class EvidencePack extends CommonGLPI
     }
 
     /**
+     * Index, en parties successives d'un même PDF (PdfRenderer::renderPartsToPdf()).
+     *
      * @param array<string, mixed> $data
+     * @return list<string>
      */
-    public static function renderIndex(int $entityId, array $data, string $now, bool $scheduled = false): string
+    public static function renderIndex(int $entityId, array $data, string $now, bool $scheduled = false): array
     {
         $documents = $data['documents'];
         foreach ($data['groups'] as $g => $group) {
@@ -843,18 +905,26 @@ class EvidencePack extends CommonGLPI
             array_values($documents)
         ));
 
-        return TemplateRenderer::getInstance()->render('@grcmanager/pdf/evidence_pack_index.html.twig', [
+        $context = [
             'report_title'       => self::getTypeName(1),
             'generated_at_label' => sprintf(__('Generated on %s', 'grcmanager'), Html::convDateTime($now)),
-            'perimeter'          => Dropdown::getDropdownName('glpi_entities', $entityId),
+            'perimeter'          => EntityPerimeter::entityName($entityId),
             'author'             => getUserName((int) Session::getLoginUserID()),
             'scheduled'          => $scheduled,
-            'groups'             => $data['groups'],
             'summary'            => $summary,
             'size_mb'            => round($summary['bytes'] / 1048576, 1),
             'max_mb'             => $data['max_mb'],
             'states'             => self::getStates(),
-        ]);
+        ];
+        $parts = [];
+        foreach (Rules::indexParts($data['groups'], self::INDEX_PART_LINES) as $groups) {
+            $parts[] = TemplateRenderer::getInstance()->render(
+                '@grcmanager/pdf/evidence_pack_index.html.twig',
+                $context + ['groups' => $groups, 'first_part' => $parts === []]
+            );
+        }
+
+        return $parts;
     }
 
     // ------------------------------------------------------------------ Lecture des dossiers.
@@ -862,8 +932,11 @@ class EvidencePack extends CommonGLPI
     /**
      * Le dossier se lit par son auteur, ou par qui peut lire chacune des pièces et des fiches qu'il cite,
      * avec le droit du plugin dans l'entité du périmètre (RestrictedDocument::canReadSource()).
+     *
+     * @param LinkedItems|null $linked pièces et fiches déjà contrôlées, le temps d'une liste : des dossiers
+     *     successifs citent presque les mêmes
      */
-    public static function canRead(int $packId): bool
+    public static function canRead(int $packId, ?LinkedItems $linked = null): bool
     {
         global $DB;
 
@@ -877,21 +950,30 @@ class EvidencePack extends CommonGLPI
         if ((int) $row['users_id'] > 0 && (int) $row['users_id'] === (int) Session::getLoginUserID()) {
             return true;
         }
+        $linked ??= new LinkedItems();
         $ids = json_decode((string) ($row['documents'] ?? '[]'), true);
-        foreach (is_array($ids) ? $ids : [] as $documentsId) {
-            if (!(new Document())->can((int) $documentsId, READ)) {
+        $ids = is_array($ids) ? $ids : [];
+        $linked->load(Document::class, $ids);
+        foreach ($ids as $documentsId) {
+            if (!$linked->can(Document::class, (int) $documentsId)) {
                 return false;
             }
         }
         $items = json_decode((string) ($row['items'] ?? '[]'), true);
+        $byType = [Policy::class => [], SupplierRisk::class => []];
         foreach (is_array($items) ? $items : [] as $item) {
-            $readable = match ($item[0] ?? '') {
-                Policy::class       => (new Policy())->can((int) ($item[1] ?? 0), READ),
-                SupplierRisk::class => (new SupplierRisk())->can((int) ($item[1] ?? 0), READ),
-                default             => false,
-            };
-            if (!$readable) {
+            $itemtype = $item[0] ?? '';
+            if (!isset($byType[$itemtype])) {
                 return false;
+            }
+            $byType[$itemtype][] = (int) ($item[1] ?? 0);
+        }
+        foreach ($byType as $itemtype => $itemIds) {
+            $linked->load($itemtype, $itemIds);
+            foreach ($itemIds as $itemId) {
+                if (!$linked->can($itemtype, $itemId)) {
+                    return false;
+                }
             }
         }
 
@@ -935,6 +1017,7 @@ class EvidencePack extends CommonGLPI
             ? [$entityId]
             : array_map('intval', (array) ($_SESSION['glpiactiveentities'] ?? []));
         $rows = [];
+        $linked = new LinkedItems();
         foreach (
             $DB->request([
                 'FROM'  => self::TABLE,
@@ -946,11 +1029,11 @@ class EvidencePack extends CommonGLPI
             $documentsId = (int) $row['documents_id'];
             $document = new Document();
             $exists = $documentsId > 0 && $document->getFromDB($documentsId);
-            $readable = $exists && self::canRead((int) $row['id']);
+            $readable = $exists && self::canRead((int) $row['id'], $linked);
             $rows[] = [
                 'id'        => (int) $row['id'],
                 'date'      => (string) $row['date_creation'],
-                'perimeter' => (string) Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+                'perimeter' => EntityPerimeter::entityName((int) $row['entities_id']),
                 'author'    => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
                 'sha256'    => (string) $row['sha256'],
                 'size_mb'   => round((int) $row['size'] / 1048576, 1),

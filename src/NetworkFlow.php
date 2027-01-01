@@ -746,7 +746,7 @@ class NetworkFlow extends NetworkFlowBase
                 'name'    => (string) $row['completename'],
                 'address' => $row['address'] . '/' . $row['netmask'],
                 'gateway' => (string) $row['gateway'],
-                'entity'  => Dropdown::getDropdownName(Entity::getTable(), (int) $row['entities_id']),
+                'entity'  => EntityPerimeter::entityName((int) $row['entities_id']),
             ];
         }
 

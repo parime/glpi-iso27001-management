@@ -54,6 +54,15 @@ final class EntityPerimeter
     /** @var list<int>|null */
     private static ?array $withOwnSoa = null;
 
+    /** @var array<string, string> langue et id de l'entité => nom complet */
+    private static array $names = [];
+
+    /** @var array<string, true> langues dont tous les noms sont lus */
+    private static array $allNames = [];
+
+    /** Au-delà de ce nombre de noms demandés un par un, tous sont lus en une requête. */
+    private const NAMES_ONE_BY_ONE = 5;
+
     /**
      * Oublie les données mises en cache (entités créées, SoA créée).
      */
@@ -61,6 +70,39 @@ final class EntityPerimeter
     {
         self::$parents = null;
         self::$withOwnSoa = null;
+        self::$names = [];
+        self::$allNames = [];
+    }
+
+    /**
+     * Issue 2042 : nom complet d'une entité, comme Dropdown::getDropdownName(), lu une seule fois par
+     * page : les listes et les exports le demandent à chaque ligne.
+     */
+    public static function entityName(int $id): string
+    {
+        global $DB;
+
+        $language = (string) ($_SESSION['glpilanguage'] ?? '');
+        $key = $language . '#' . $id;
+        if (isset(self::$names[$key])) {
+            return self::$names[$key];
+        }
+        if (
+            count(self::$names) >= self::NAMES_ONE_BY_ONE
+            && !isset(self::$allNames[$language])
+            && !Session::haveTranslations(Entity::class, 'completename')
+        ) {
+            self::$allNames[$language] = true;
+            $entities = [
+                'SELECT' => ['id', 'completename'], 'FROM' => 'glpi_entities',
+                'WHERE' => ['completename' => ['<>', '']],
+            ];
+            foreach ($DB->request($entities) as $row) {
+                self::$names[$language . '#' . (int) $row['id']] = (string) $row['completename'];
+            }
+        }
+
+        return self::$names[$key] ??= (string) Dropdown::getDropdownName('glpi_entities', $id);
     }
 
     public static function hasSession(): bool
@@ -174,13 +216,13 @@ final class EntityPerimeter
     }
 
     /**
-     * Lignes que la personne peut lire, dans le même ordre : canRow() sur chacune, avec les normes de
-     * tous les éléments lues en une seule requête.
+     * Lignes que la personne peut lire (ou modifier, selon $right), dans le même ordre : canRow() sur chacune, avec
+     * les normes de tous les éléments lues en une seule requête.
      *
      * @param iterable<array<string, mixed>> $rows lignes lues en entier
      * @return list<array<string, mixed>>
      */
-    public static function readableRows(CommonDBTM $item, iterable $rows): array
+    public static function readableRows(CommonDBTM $item, iterable $rows, int $right = READ): array
     {
         $rows = is_array($rows) ? array_values($rows) : iterator_to_array($rows, false);
         ItemStandard::preload($item::class, array_map(
@@ -188,7 +230,7 @@ final class EntityPerimeter
             $rows
         ));
 
-        return array_values(array_filter($rows, static fn (array $row): bool => self::canRow($item, $row)));
+        return array_values(array_filter($rows, static fn (array $row): bool => self::canRow($item, $row, $right)));
     }
 
     /**

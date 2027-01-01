@@ -127,6 +127,9 @@ final class SecureDevelopmentRules
         if ($value === '' || strlen($value) > 255 || preg_match('/[\s<>"\']/', $value) === 1) {
             return '';
         }
+        // Identifiants dans l'adresse : retirés. Seul le nom de compte d'un dépôt ssh (git@) fait partie de l'adresse.
+        $value = (string) preg_replace('#^(https?://)[^/?\#]*@#i', '$1', $value);
+        $value = (string) preg_replace('#^(ssh://[^:/@]+):[^/]*@#i', '$1@', $value);
         if (preg_match('#^(https?|ssh)://[^/\s]+#i', $value) === 1 || preg_match('#^git@[^:\s]+:\S+$#', $value) === 1) {
             return $value;
         }

@@ -87,10 +87,10 @@ final class ShareAccessRules
         'sharepath' => ['sharepath', 'localpath', 'chemindupartage', 'cheminlocal'],
         'folder'    => ['folder', 'folderpath', 'fullname', 'path', 'directory', 'dossier', 'chemin'],
         'depth'     => ['depth', 'level', 'profondeur', 'niveau'],
-        'scope'     => ['scope', 'acltype', 'permissiontype', 'portee', 'porte'],
+        'scope'     => ['scope', 'acltype', 'permissiontype', 'portee'],
         'identity'  => [
             'identity', 'identityreference', 'accountname', 'account', 'principal', 'trustee', 'user',
-            'username', 'compte', 'identite', 'identit',
+            'username', 'compte', 'identite', 'utilisateur',
         ],
         'sid'       => ['sid', 'identitysid', 'securityidentifier', 'accountsid'],
         'type'      => ['principaltype', 'accounttype', 'objectclass', 'typedecompte', 'typeobjet'],
@@ -99,12 +99,12 @@ final class ShareAccessRules
             'droits', 'droit',
         ],
         'access'    => ['accesstype', 'accesscontroltype', 'allowdeny', 'typedacces'],
-        'inherited' => ['isinherited', 'inherited', 'herite', 'hrit'],
+        'inherited' => ['isinherited', 'inherited', 'herite'],
         'protected' => [
             'inheritanceprotected', 'areaccessrulesprotected', 'protected', 'inheritancebroken',
-            'heritagedesactive', 'heritagecasse', 'hritagedsactiv', 'hritagecass',
+            'heritagedesactive', 'heritagecasse', 'heritageprotege',
         ],
-        'owner'     => ['owner', 'proprietaire', 'propritaire'],
+        'owner'     => ['owner', 'proprietaire'],
     ];
 
     /**

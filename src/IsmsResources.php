@@ -681,14 +681,25 @@ class IsmsResources extends CommonGLPI
             }
         }
         $rows = [];
+        // Issue 2042 : mesures et actions des risques sans résiduel saisi, lues ensemble.
+        $toSuggest = ResidualSuggestionSettings::isEnabled() ? array_filter(
+            array_intersect_key($risks, $groups),
+            static fn (array $risk): bool => self::nullableFloat(Risk::scoreComparison($risk)['residual']) === null
+        ) : [];
+        $controls = RiskResidualSuggestion::linkedControlsOf($toSuggest);
+        $plans = RiskTreatmentAction::getActionsForRisks(array_keys($toSuggest));
         foreach ($groups as $riskId => $group) {
             $risk = $risks[$riskId];
             $total = Rules::total($group);
             $before = self::nullableFloat($risk['computed_score'] ?? null);
             $after = self::nullableFloat(Risk::scoreComparison($risk)['residual']);
             $suggested = false;
-            if ($after === null && $total['planned'] + $total['spent'] > 0 && ResidualSuggestionSettings::isEnabled()) {
-                $suggestion = RiskResidualSuggestion::compute($risk)['suggestion'];
+            if (isset($toSuggest[$riskId]) && $total['planned'] + $total['spent'] > 0) {
+                $suggestion = RiskResidualSuggestion::compute(
+                    $risk,
+                    $controls[$riskId] ?? [],
+                    $plans[$riskId] ?? []
+                )['suggestion'];
                 if ($suggestion !== null) {
                     $after = RiskMatrixConfig::scoring()->score($suggestion['probability'], $suggestion['impact']);
                     $suggested = true;
@@ -807,7 +818,7 @@ class IsmsResources extends CommonGLPI
         $rows = [];
         foreach ($envelopes as $entityId => $envelope) {
             $rows[] = [
-                'name'       => (string) Dropdown::getDropdownName(Entity::getTable(), $entityId),
+                'name'       => EntityPerimeter::entityName($entityId),
                 'budget'     => $amounts ? self::money($envelope['budget']) : '',
                 'internal'   => self::number($envelope['internal']),
                 'contractor' => self::number($envelope['contractor']),

@@ -12,13 +12,9 @@
  # (at your option) any later version. See LICENSE for the full text.
  # -------------------------------------------------------------------------
  #}
-{# Demande de confirmation avant l'envoi des formulaires portant data-grc-confirm (texte échappé). #}
-<script>
-   document.querySelectorAll('form[data-grc-confirm]').forEach(function (form) {
-      form.addEventListener('submit', function (event) {
-         if (!window.confirm(form.dataset.grcConfirm)) {
-            event.preventDefault();
-         }
-      });
-   });
-</script>
+{# Case « garder ces colonnes », cochée par défaut, avant le bouton d'import (ImportColumns). #}
+<div class="form-check mb-3">
+   <input type="checkbox" class="form-check-input" id="grc-keep-columns" name="keep_columns" value="1"{{ keep_columns|default(true) ? ' checked' }}>
+   <label class="form-check-label" for="grc-keep-columns">{{ __('Keep these columns for the next import', 'grcmanager') }}</label>
+   <div class="form-hint">{{ __('Only the names of the columns are kept, for everyone who does this import.', 'grcmanager') }}</div>
+</div>

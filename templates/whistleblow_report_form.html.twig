@@ -16,7 +16,7 @@
    échanges, actions du gestionnaire. Passage en incident ou en risque sur clic, avec un texte relu
    et modifiable avant création : rien n'y désigne l'auteur. #}
 {% set r = report %}
-<div class="container-fluid my-2" id="grc-wb-report">
+<div class="container-fluid my-2" id="grc-wb-report" data-grcmanager-no-draft>
    <div class="mb-2"><a href="{{ list_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the list of reports', 'grcmanager') }}</a></div>
    <div class="card mb-3">
       <div class="card-header">
@@ -156,7 +156,7 @@
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-shield-exclamation text-danger me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied.', 'grcmanager') }}</p>
-                     <label class="form-label" for="grc-wb-incident-name">{{ __('Title', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-wb-incident-name">{{ __('Title', 'grcmanager') }}</label>
                      <input type="text" class="form-control mb-2" id="grc-wb-incident-name" name="name" maxlength="255" required value="{{ prefill_name }}">
                      <label class="form-label" for="grc-wb-incident-content">{{ __('Description', 'grcmanager') }}</label>
                      <textarea class="form-control mb-2" id="grc-wb-incident-content" name="content" rows="4" maxlength="{{ max_text }}" required>{{ prefill_content }}</textarea>
@@ -173,7 +173,7 @@
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-alert-triangle text-orange me-1"></i>{{ __('Create a risk', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact).', 'grcmanager') }}</p>
-                     <label class="form-label" for="grc-wb-risk-name">{{ __('Title', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-wb-risk-name">{{ __('Title', 'grcmanager') }}</label>
                      <input type="text" class="form-control mb-2" id="grc-wb-risk-name" name="name" maxlength="255" required value="{{ prefill_name }}">
                      <label class="form-label" for="grc-wb-risk-category">{{ __('Category', 'grcmanager') }}</label>
                      <select class="form-select mb-2" id="grc-wb-risk-category" name="category">
@@ -197,7 +197,7 @@
          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
          <input type="hidden" name="id" value="{{ r.id }}">
          <p class="text-muted small"><i class="ti ti-trash me-1"></i>{{ __('Keep a closed report only as long as necessary, then delete it with its messages.', 'grcmanager') }}</p>
-         <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>
+         <button type="submit" name="purge" value="1" class="btn btn-outline-danger" data-grc-confirm="{{ __('Delete this report and its messages permanently?', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete permanently') }}</button>
       </form>
    {% endif %}
 </div>

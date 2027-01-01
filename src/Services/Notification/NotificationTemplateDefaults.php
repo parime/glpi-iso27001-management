@@ -52,6 +52,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetControl;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetIncidentAccessWatch;
 use GlpiPlugin\Grcmanager\NotificationTargetRiskIndicator;
+use GlpiPlugin\Grcmanager\NotificationTargetConnectorAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetScanFolder;
 use GlpiPlugin\Grcmanager\NotificationTargetSoaVersion;
 use GlpiPlugin\Grcmanager\NotificationTargetTraining;
@@ -74,6 +75,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetRisk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ConnectorAlert;
 use GlpiPlugin\Grcmanager\ScanFolder;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
@@ -501,6 +503,17 @@ final class NotificationTemplateDefaults
                 ScanFolder::class, ScanFolder::EVENT, 'Security test reports not read', '',
                 [NotificationTargetScanFolder::TARGET_CISO_GROUP],
                 'Rapports de tests de sécurité non lus', '',
+            ],
+            // Lecture automatique d'un connecteur : noms repris du code (NotificationTargetConnectorAlert).
+            'connector_failure' => [
+                ConnectorAlert::class, ConnectorAlert::EVENT_FAILURE, 'Automatic reading of a connector failed', '',
+                [NotificationTargetConnectorAlert::TARGET_CISO_GROUP],
+                'Lecture automatique d\'un connecteur en échec', '',
+            ],
+            'connector_recovered' => [
+                ConnectorAlert::class, ConnectorAlert::EVENT_RECOVERED, 'Automatic reading of a connector restored', '',
+                [NotificationTargetConnectorAlert::TARGET_CISO_GROUP],
+                'Lecture automatique d\'un connecteur rétablie', '',
             ],
             'policy_review' => [
                 Policy::class, 'policy_review_due', 'Security policy review due',
@@ -1275,6 +1288,23 @@ final class NotificationTemplateDefaults
                     . "##scanfolder.problems##\n\n"
                     . "##scanfolder.advice##\n\n"
                     . $line('View the automatic readings', '##scanfolder.url##'));
+
+            case 'connector_failure':
+            case 'connector_recovered':
+                // Textes repris du code (balises et conseils de NotificationTargetConnectorAlert).
+                $title = $head('##connector.action##', '##connector.name##');
+                $details = $key === 'connector_failure'
+                    ? "##connector.reasons##\n\n"
+                        . $line('Failure noticed on', '##connector.failure##') . "\n"
+                        . $line('Last successful reading', '##connector.success##')
+                    : $line('Failure noticed on', '##connector.failure##') . "\n"
+                        . $line('Reading restored on', '##connector.recovery##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Entity', '##connector.entity##') . "\n\n"
+                    . $details . "\n\n"
+                    . "##connector.advice##\n\n"
+                    . $line('Open the page of the connector', '##connector.url##'));
 
             case 'policy_review':
                 $title = $head('##policy.action##', '##policy.title##');

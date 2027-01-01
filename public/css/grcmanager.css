@@ -321,3 +321,47 @@
     box-shadow: inset 0 -2px 0 var(--tblr-primary, #206bc4);
     font-weight: 600;
 }
+
+/* Sommaire d'un onglet de la configuration : en colonnes, une seule sur un téléphone. */
+#grc-config-toc ul {
+    columns: 17rem;
+}
+
+#grc-config-toc li {
+    break-inside: avoid;
+    padding: .125rem 0;
+}
+
+.grc-config-block {
+    scroll-margin-top: 1rem;
+}
+
+/* Tableau empilé sur un téléphone : une ligne devient un bloc, le lien reste visible sans défiler. */
+@media (max-width: 575.98px) {
+    .grcmanager-stack-sm thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .grcmanager-stack-sm,
+    .grcmanager-stack-sm tbody,
+    .grcmanager-stack-sm tr,
+    .grcmanager-stack-sm td {
+        display: block;
+        width: 100%;
+    }
+
+    .grcmanager-stack-sm tr {
+        padding: .5rem 0;
+        border-bottom: 1px solid var(--tblr-border-color);
+    }
+
+    .grcmanager-stack-sm tbody td {
+        padding: .125rem .5rem;
+        border: 0;
+        white-space: normal !important;
+    }
+}

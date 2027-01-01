@@ -59,7 +59,7 @@
    {% if related is not empty %}
       {% set related_html %}
          {% for reference in related %}
-            <div>{% if reference.url %}<a href="{{ reference.url }}">{{ reference.label }}</a>{% else %}{{ reference.label }}{% endif %}</div>
+            <div class="grc-link-list">{% if reference.url %}<a href="{{ reference.url }}" class="text-decoration-underline">{{ reference.label }}</a>{% else %}{{ reference.label }}{% endif %}</div>
          {% endfor %}
       {% endset %}
       {{ fields.htmlField('', related_html, __('Related references', 'grcmanager'), {

@@ -80,7 +80,7 @@
                         <form method="post" action="{{ action }}" class="d-inline">
                            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="id" value="{{ exercise.id }}">
-                           <button type="submit" name="delete_objective" value="{{ o.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                           <button type="submit" name="delete_objective" value="{{ o.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                         </form>
                      {% endif %}
                   </td>
@@ -154,7 +154,7 @@
                      <form method="post" action="{{ action }}" class="d-inline">
                         <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                         <input type="hidden" name="id" value="{{ exercise.id }}">
-                        <button type="submit" name="delete_finding" value="{{ f.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+                        <button type="submit" name="delete_finding" value="{{ f.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Delete', 'grcmanager') }}" aria-label="{{ __('Delete', 'grcmanager') }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
                      </form>
                   {% endif %}
                </td>
@@ -171,7 +171,7 @@
       <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
       <input type="hidden" name="id" value="{{ exercise.id }}">
       <div class="col-md-4">
-         <label class="form-label" for="grc-finding-name">{{ __('New finding', 'grcmanager') }}</label>
+         <label class="form-label required" for="grc-finding-name">{{ __('New finding', 'grcmanager') }}</label>
          <input type="text" id="grc-finding-name" name="name" class="form-control" required maxlength="255">
       </div>
       <div class="col-md-4">

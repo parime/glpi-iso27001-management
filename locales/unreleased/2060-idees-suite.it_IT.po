@@ -1,0 +1,153 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Automatic reading of a connector failed"
+msgstr "Lettura automatica di un connettore non riuscita"
+
+msgid "Automatic reading of a connector restored"
+msgstr "Lettura automatica di un connettore ripristinata"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Be warned when a connector fails"
+msgstr "Essere avvisati quando un connettore non funziona"
+
+msgid "Certificate check"
+msgstr "Controllo del certificato"
+
+msgid "Color of the notifications"
+msgstr "Colore delle notifiche"
+
+msgid "Columns of that import not found in this file: %s"
+msgstr "Colonne di quell'importazione assenti in questo file: %s"
+
+msgid "Columns taken from the import of %s. Check them, change them if needed."
+msgstr "Colonne riprese dall'importazione del %s. Verificarle e modificarle se necessario."
+
+msgid "Connector failure alert settings saved."
+msgstr "Impostazioni dell'avviso dei connettori salvate."
+
+msgid "Connectors: warns once when an automatic reading fails"
+msgstr "Connettori: avvisa una volta quando una lettura automatica non riesce"
+
+msgid "Data read"
+msgstr "Dati letti"
+
+msgid "Failure noticed on"
+msgstr "Errore rilevato il"
+
+msgid "ID %d"
+msgstr "ID %d"
+
+msgid "Keep everything"
+msgstr "Conservare tutto"
+
+msgid "Keep these columns for the next import"
+msgstr "Conservare queste colonne per la prossima importazione"
+
+msgid "Labels"
+msgstr "Etichette"
+
+msgid "Latest imports"
+msgstr "Ultime importazioni"
+
+msgid "Maximum wait (seconds)"
+msgstr "Attesa massima (secondi)"
+
+msgid "Modified since the import"
+msgstr "Modificato dopo l'importazione"
+
+msgid "Nothing to do: the data is up to date again."
+msgstr "Niente da fare: i dati sono di nuovo aggiornati."
+
+msgid "Nothing to undo"
+msgstr "Niente da annullare"
+
+msgid "Notifications are disabled in GLPI (Setup > Notifications): no message is sent. A failure in progress is reported as soon as they are enabled."
+msgstr "Le notifiche sono disattivate in GLPI (Configurazione > Notifiche): nessun messaggio viene inviato. Un guasto in corso viene segnalato non appena vengono attivate."
+
+msgid "One message at the first failed automatic reading of a connector, one when it works again. Nothing is repeated in between."
+msgstr "Un messaggio alla prima lettura automatica non riuscita di un connettore, un altro quando funziona di nuovo. Nel frattempo nulla viene ripetuto."
+
+msgid "Only the names of the columns are kept, for everyone who does this import."
+msgstr "Vengono conservati solo i nomi delle colonne, per tutte le persone che fanno questa importazione."
+
+msgid "Open the page of the connector"
+msgstr "Aprire la pagina del connettore"
+
+msgid "Page of the connector"
+msgstr "Pagina del connettore"
+
+msgid "Reading restored on"
+msgstr "Lettura ripristinata il"
+
+msgid "Reading restored"
+msgstr "Lettura ripristinata"
+
+msgid "Reason of the failure"
+msgstr "Motivo dell'errore"
+
+msgid "Recipients and text: %s"
+msgstr "Destinatari e testo: %s"
+
+msgid "Recipients: by default the CISO group of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinatari: per impostazione predefinita il gruppo CISO di GRC Manager; aggiungere profili, gruppi o utenti nella notifica di GLPI. Ogni destinatario deve poter leggere la pagina del connettore nella sua entità."
+
+msgid "Recipients: by default the group with access to all audits of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinatari: per impostazione predefinita il gruppo con accesso a tutti gli audit di GRC Manager; aggiungere profili, gruppi o utenti nella notifica di GLPI. Ogni destinatario deve poter leggere la pagina del connettore nella sua entità."
+
+msgid "Report frequency"
+msgstr "Frequenza del rapporto"
+
+msgid "See what can be undone"
+msgstr "Vedere cosa può essere annullato"
+
+msgid "Something was added to it or removed from it since the import"
+msgstr "Qualcosa è stato aggiunto o tolto dopo l'importazione"
+
+msgid "The \"Failure\" notification is inactive in GLPI: no message is sent."
+msgstr "La notifica \"Errore\" è inattiva in GLPI: nessun messaggio viene inviato."
+
+msgid "The default group of recipients is not set in GRC Manager: choose recipients in the notification, or nobody is warned."
+msgstr "Il gruppo di destinatari predefinito non è impostato in GRC Manager: scegliere dei destinatari nella notifica, altrimenti nessuno viene avvisato."
+
+msgid "Undo the import of \"%1$s\" (%2$s)"
+msgstr "Annullare l'importazione di \"%1$s\" (%2$s)"
+
+msgid "Undo"
+msgstr "Annullamento"
+
+msgid "Unencrypted connection allowed"
+msgstr "Connessione non cifrata consentita"
+
+msgid "Until the reading works again, the page keeps the old data. Correct the settings of the connector (Connectors tab of the plugin configuration), then test the connection. This failure is reported only once; another message is sent when the reading works again."
+msgstr "Finché la lettura non funziona di nuovo, la pagina conserva i vecchi dati. Correggere le impostazioni del connettore (scheda Connettori della configurazione del plugin), poi provare la connessione. Questo guasto viene segnalato una sola volta; un altro messaggio viene inviato quando la lettura funziona di nuovo."
+
+msgid "Use automatic recognition instead"
+msgstr "Usare invece il riconoscimento automatico"
+
+msgid "Validity of a link (days)"
+msgstr "Validità di un link (giorni)"
+
+msgid "Warn at the first failed automatic reading"
+msgstr "Avvisare alla prima lettura automatica non riuscita"
+
+msgid "Warning (days before)"
+msgstr "Preavviso (giorni prima)"
+
+msgid "Whistleblowing channel"
+msgstr "Canale di segnalazione"
+
+msgid "Will be deleted: %d"
+msgstr "Saranno eliminati: %d"
+
+msgid "You are not allowed to delete it"
+msgstr "Non si è autorizzati a eliminarlo"
+
+msgid "Connector failure alert"
+msgid_plural "Connector failure alerts"
+msgstr[0] "Avviso di errore del connettore"
+msgstr[1] "Avvisi di errore del connettore"

@@ -572,7 +572,7 @@ class ReportedRisk extends ReportedRiskBase
             }
         } elseif ($decision === Rules::STATUS_ACCEPTED) {
             $input = [
-                'title'        => (string) $report->fields['name'],
+                'title'        => RequiredField::orPlaceholder((string) $report->fields['name'], Risk::class),
                 'description'  => (string) $report->fields['description'] . "\n\n" . sprintf(
                     __('Reported by %1$s on %2$s (staff report #%3$d).', 'grcmanager'),
                     getUserName((int) $report->fields['users_id']),
