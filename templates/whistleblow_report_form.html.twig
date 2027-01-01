@@ -16,7 +16,7 @@
    échanges, actions du gestionnaire. Passage en incident ou en risque sur clic, avec un texte relu
    et modifiable avant création : rien n'y désigne l'auteur. #}
 {% set r = report %}
-<div class="container-fluid my-2" id="grc-wb-report">
+<div class="container-fluid my-2" id="grc-wb-report" data-grcmanager-no-draft>
    <div class="mb-2"><a href="{{ list_url }}"><i class="ti ti-arrow-left me-1"></i>{{ __('Back to the list of reports', 'grcmanager') }}</a></div>
    <div class="card mb-3">
       <div class="card-header">

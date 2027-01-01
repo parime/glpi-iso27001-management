@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
+use GlpiPlugin\Grcmanager\Services\Grundschutz\GrundschutzProperties;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
@@ -261,6 +262,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         if ($source === '' && $library !== null) {
             $source = $library['provider'];
         }
+        // Issue #1873 : le catalogue du BSI ne porte pas sa licence ; elle est dans le dépôt qui le publie.
+        $isGrundschutz = $oscal && GrundschutzProperties::areIn($parsed['rows']);
+        if ($source === '' && $isGrundschutz) {
+            $source = GrundschutzProperties::LIBRARY_URL;
+        }
         $_SESSION[self::SESSION_KEY] = [
             'token'    => $token,
             'target'   => $target,
@@ -269,7 +275,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'version'  => mb_substr($version, 0, 255),
             'format'   => $ciso ? 'ciso_assistant' : ($oscal ? 'oscal' : 'csv'),
             'source'   => mb_substr($source, 0, 255),
-            'copyright' => $library['copyright'] ?? '',
+            'copyright' => $library['copyright'] ?? ($isGrundschutz ? GrundschutzProperties::LIBRARY : ''),
             'rows'     => $parsed['rows'],
             'rejected' => count($parsed['errors']),
             'view'     => [
@@ -282,6 +288,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
                 'steps'   => self::steps($plan),
                 'summary' => CustomFrameworkSync::summary($plan),
                 'library' => $library,
+                'grundschutz' => $isGrundschutz ? [
+                    'library'     => GrundschutzProperties::LIBRARY,
+                    'library_url' => GrundschutzProperties::LIBRARY_URL,
+                    'licence_url' => GrundschutzProperties::LICENCE_URL,
+                ] : null,
             ],
         ];
         Html::redirect(self::url($target));
@@ -308,7 +319,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         $info = [
             'version'     => (string) $pending['version'],
             'source'      => (string) $pending['source'],
-            // Issue #1811 : licence de la bibliothèque CISO Assistant ; vide pour un CSV ou un OSCAL
+            // Issue #1811 : licence de la bibliothèque CISO Assistant ou du BSI ; vide pour un autre fichier
             // (une nouvelle version garde alors la licence déjà enregistrée).
             'copyright'   => (string) ($pending['copyright'] ?? ''),
             'users_id'    => Session::getLoginUserID(),
@@ -491,6 +502,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'oscal_params' => __('OSCAL parameters', 'grcmanager'),
             // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
             'levels'       => __('Levels', 'grcmanager'),
+            // Issue #1873 : propriétés d'un catalogue du BSI.
+            'module'            => __('Module', 'grcmanager'),
+            'obligation'        => __('Obligation', 'grcmanager'),
+            'security_level'    => __('Security level', 'grcmanager'),
+            'target_categories' => __('Categories', 'grcmanager'),
         ];
         $steps = [];
         foreach ($plan as $step) {

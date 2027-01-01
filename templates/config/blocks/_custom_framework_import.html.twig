@@ -92,6 +92,14 @@
             </div>
           {% endif %}
 
+          {% if analysis.grundschutz ?? null %}
+            <div class="alert alert-info d-block" id="grc-cf-grundschutz">
+              <h4 class="alert-title"><i class="ti ti-license me-1" aria-hidden="true"></i>{{ __('BSI catalog (IT-Grundschutz)', 'grcmanager') }}</h4>
+              <div>{{ __('Source and licence:', 'grcmanager') }} <a class="text-decoration-underline" href="{{ analysis.grundschutz.library_url }}" target="_blank" rel="noopener noreferrer">{{ analysis.grundschutz.library }}</a> (<a class="text-decoration-underline" href="{{ analysis.grundschutz.licence_url }}" target="_blank" rel="noopener noreferrer">{{ __('licence text', 'grcmanager') }}</a>)</div>
+              <div class="text-secondary mt-1">{{ __('The obligation, the security level and the target object categories are kept. Once the framework is enabled, GRC & Compliance > Regulations > IT-Grundschutz lets you check each requirement on your applications, processes, devices and locations.', 'grcmanager') }}</div>
+            </div>
+          {% endif %}
+
           {% if analysis.errors is not empty %}
             <div class="alert alert-warning d-block">
               <h3 class="alert-title"><i class="ti ti-alert-triangle me-1"></i>{{ __('Rejected lines', 'grcmanager') }}</h3>

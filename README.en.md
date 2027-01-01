@@ -542,6 +542,10 @@ and documentation only identifies the framework the plugin helps you track.
   official numbers are used; the titles and the mapping to ISO 27001 Annex A are written by this project,
   which is affiliated with neither IEC nor ISA:
   [webstore.iec.ch](https://webstore.iec.ch/publication/7033), [isa.org](https://www.isa.org/standard/isa-62443-2-1).
+- **IT-Grundschutz (BSI)** (optional framework): no BSI text is shipped. The Grundschutz++ catalog, which you
+  import yourself, is published by the BSI under the CC BY-SA 4.0 licence; its source and licence are shown in the
+  plugin. This project is not affiliated with the BSI:
+  [Stand-der-Technik-Bibliothek](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek).
 - **ISO/IEC 23894:2023**: standard protected by copyright (© ISO/IEC). Only clause and annex numbers are used;
   titles, summaries and mappings are written by this project, which is not affiliated with ISO or IEC:
   [iso.org](https://www.iso.org/standard/77304.html).

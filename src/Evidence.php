@@ -546,16 +546,23 @@ class Evidence extends EvidenceBase
 
         $result = ['notified' => 0, 'tickets' => 0];
         foreach ($DB->request(['FROM' => self::getTable(), 'WHERE' => ['NOT' => ['valid_until' => null]]]) as $row) {
+            // Issue #2042 : seules les preuves à rappeler sont relues, avec leur élément.
+            $reminder = EvidenceValidity::reminderDue($row['valid_until'], $row['date_notified'], $today);
+            $ticket = EvidenceValidity::ticketDue($row['valid_until'], (int) $row['tickets_id'], $today);
             $evidence = new self();
-            if (!$evidence->getFromDB((int) $row['id']) || $evidence->getParent() === null) {
+            if (
+                (!$reminder && !$ticket)
+                || !$evidence->getFromDB((int) $row['id'])
+                || $evidence->getParent() === null
+            ) {
                 continue;
             }
-            if (EvidenceValidity::reminderDue($row['valid_until'], $row['date_notified'], $today)) {
+            if ($reminder) {
                 NotificationEvent::raiseEvent(self::EXPIRING_EVENT, $evidence);
                 $evidence->update(['id' => $evidence->getID(), 'date_notified' => date('Y-m-d H:i:s')]);
                 $result['notified']++;
             }
-            if (EvidenceValidity::ticketDue($row['valid_until'], (int) $row['tickets_id'], $today)) {
+            if ($ticket) {
                 $ticketsId = $evidence->openRenewalTicket();
                 if ($ticketsId > 0) {
                     $evidence->update(['id' => $evidence->getID(), 'tickets_id' => $ticketsId]);
