@@ -193,6 +193,11 @@ final class IsmsRolesBlock extends ConfigBlock
      */
     private static function createGroups(array $names): void
     {
+        if (ManagerGroups::cgaUrl() !== null) {
+            self::error(__('These groups are created in Configuration GLPI Auto.', 'grcmanager'));
+
+            return;
+        }
         $entity = ManagerGroups::defaultEntity();
         $accepted = self::postedList('existing_groups');
         $done = [];

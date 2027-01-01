@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\ControlWording;
 use GlpiPlugin\Grcmanager\Install\InitialRights;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\IsmsRoles;
+use GlpiPlugin\Grcmanager\ManagerGroups;
 use GlpiPlugin\Grcmanager\Services\CodeSecurity\CodeSecurityConfig;
 use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 use GlpiPlugin\Grcmanager\Services\Control\SoaScopingRules;
@@ -64,10 +65,11 @@ final class StartChecklist
     public static function build(): array
     {
         // Issues #1531 et #1568 : étapes adaptées aux normes actives (pas de SoA sans ISO 27001...).
-        $summary = StartChecklistRules::summarize(
-            self::state(),
-            StartChecklistRules::skippedSteps(ActiveStandards::isActive(StandardRules::ISO27001))
-        );
+        $state = self::state();
+        $summary = StartChecklistRules::summarize($state, StartChecklistRules::skippedSteps(
+            ActiveStandards::isActive(StandardRules::ISO27001),
+            !$state['roles'] && self::roleGroups() !== []
+        ));
         $texts = self::texts();
         $steps = [];
         foreach ($summary['steps'] as $step) {
@@ -101,15 +103,18 @@ final class StartChecklist
     }
 
     /**
-     * Groupe de chaque rôle proposé selon les normes actives (issue #1565).
+     * Groupe de chaque rôle attendu par les normes actives (issues #1565 et #2058). Un rôle dont quelqu'un
+     * répond déjà n'attend rien ; le RSSI a sa propre étape.
      *
      * @return array<string, int>
      */
     private static function roleGroups(): array
     {
         $groups = [];
-        foreach (array_keys(IsmsRoles::getRoles()) as $role) {
-            $groups[$role] = IsmsRoles::groupId($role);
+        foreach (ManagerGroups::roles(ManagerGroups::defaultEntity()) as $slot => $role) {
+            if (!$role['covered'] && $slot !== 'role:' . IsmsRoles::ROLE_CISO) {
+                $groups[$slot] = $role['group_id'];
+            }
         }
 
         return $groups;
@@ -221,7 +226,8 @@ final class StartChecklist
             'roles' => [
                 'label' => __('Choose the group of each role', 'grcmanager'),
                 'icon'  => 'ti-users-group',
-                'url'   => ConfigTabs::anchorUrl(Block\IsmsRolesBlock::ANCHOR),
+                // Configuration GLPI Auto crée ces groupes quand il est là (issue #2058).
+                'url'   => ManagerGroups::cgaUrl() ?: ConfigTabs::anchorUrl(Block\IsmsRolesBlock::ANCHOR),
                 'link'  => $open,
                 'menu'  => '',
             ],

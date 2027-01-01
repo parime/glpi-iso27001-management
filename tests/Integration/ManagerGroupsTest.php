@@ -44,6 +44,7 @@ final class ManagerGroupsTest extends GrcmanagerIntegrationTestCase
     {
         parent::setUp();
         $this->session = $_SESSION;
+        \GlpiPlugin\Grcmanager\NotificationSupport::$forceCgaActive = false;
         ActiveStandards::reset();
         ActiveStandards::save([StandardRules::ISO27001, StandardRules::ISO9001, StandardRules::ISO14001]);
         AuditTeam::setCisoGroupId(0);
@@ -55,6 +56,7 @@ final class ManagerGroupsTest extends GrcmanagerIntegrationTestCase
         $_POST = [];
         $_SESSION = $this->session;
         $_SESSION['MESSAGE_AFTER_REDIRECT'] = [];
+        \GlpiPlugin\Grcmanager\NotificationSupport::$forceCgaActive = null;
         parent::tearDown();
         ActiveStandards::reset();
         StandardManagers::reset();

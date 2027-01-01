@@ -38,6 +38,10 @@ use GlpiPlugin\Grcmanager\StandardManagers;
  */
 trait StandardManagerTargets
 {
+    /** Cibles propres au plugin, hors de la plage du cœur. */
+    public const TARGET_STANDARD_GROUP = StandardManagers::TARGET_GROUP;
+    public const TARGET_STANDARD_EMAIL = StandardManagers::TARGET_EMAIL;
+
     protected function addStandardManagerTargets(): void
     {
         $this->addTarget(StandardManagers::TARGET_GROUP, __('Manager of the standard (group)', 'grcmanager'));

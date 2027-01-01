@@ -48,10 +48,17 @@ final class StartChecklistRules
      * groupe RSSI, comme avant. Sans elle : ni groupe RSSI, ni connecteur (outils de sécurité qui
      * alimentent le SMSI), ni cadrage de la SoA ; les groupes des rôles proposés à la place.
      *
+     * Issue #2058 : avec ISO 27001, les groupes des autres rôles (DPO, responsables des normes) sont aussi une
+     * étape tant que l'un d'eux manque ($otherRolesMissing).
+     *
      * @return list<string>
      */
-    public static function skippedSteps(bool $iso27001Active): array
+    public static function skippedSteps(bool $iso27001Active, bool $otherRolesMissing = false): array
     {
+        if ($iso27001Active && $otherRolesMissing) {
+            return [];
+        }
+
         return $iso27001Active ? ['roles'] : ['ciso_group', 'connector', 'soa_scope'];
     }
 

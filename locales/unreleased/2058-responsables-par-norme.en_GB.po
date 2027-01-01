@@ -2,6 +2,18 @@ msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "These groups are created in Configuration GLPI Auto."
+msgstr "These groups are created in Configuration GLPI Auto."
+
+msgid "Some groups are missing. They are created in the assistant of Configuration GLPI Auto, which suggests a name for each of them."
+msgstr "Some groups are missing. They are created in the assistant of Configuration GLPI Auto, which suggests a name for each of them."
+
+msgid "Open the assistant"
+msgstr "Open the assistant"
+
+msgid "You do not have access to it: ask a GLPI administrator, or choose existing groups here."
+msgstr "You do not have access to it: ask a GLPI administrator, or choose existing groups here."
+
 #, php-format
 msgid "%s: the group or the generic address is not valid, nothing was saved for it."
 msgstr "%s: the group or the generic address is not valid, nothing was saved for it."

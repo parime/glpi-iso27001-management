@@ -17,7 +17,16 @@
 {% import 'components/form/fields_macros.html.twig' as fields %}
 {% set action = config('root_doc') ~ '/plugins/grcmanager/front/config.php' %}
 {% if can_edit_config and manager_groups.missing is not empty %}
-  {% if manager_groups.can_create %}
+  {% if manager_groups.cga_url is not null %}
+    <div class="alert alert-info mt-3 mb-0" id="grc-missing-groups-cga">
+      {{ __('Some groups are missing. They are created in the assistant of Configuration GLPI Auto, which suggests a name for each of them.', 'grcmanager') }}
+      {% if manager_groups.cga_url is not empty %}
+        <a href="{{ manager_groups.cga_url }}" class="text-decoration-underline">{{ __('Open the assistant', 'grcmanager') }}</a>
+      {% else %}
+        {{ __('You do not have access to it: ask a GLPI administrator, or choose existing groups here.', 'grcmanager') }}
+      {% endif %}
+    </div>
+  {% elseif manager_groups.can_create %}
     {% if manager_groups.missing|length > 1 %}
       <details class="border rounded p-3 mt-3" id="grc-missing-groups">
         <summary class="h5 mb-0"><i class="ti ti-users-plus me-2" aria-hidden="true"></i>{{ __('Create the missing groups', 'grcmanager') }} <span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{ manager_groups.missing|length }}</span></summary>

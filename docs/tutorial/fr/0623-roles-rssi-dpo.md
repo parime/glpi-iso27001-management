@@ -49,6 +49,10 @@ n'est créé sans votre demande, ni à l'installation ni à l'activation d'une n
 - Le groupe est créé vide : suivez le lien **Ajouter des membres**. Tant qu'il n'a aucun membre
   actif, le bloc le signale, car personne ne serait prévenu.
 
+Si une version récente de Configuration GLPI Auto est installée et active, c'est son assistant qui crée
+ces groupes : le bloc y mène par un lien, sans ses propres boutons. La liste de démarrage (onglet
+**Général**) garde l'étape **Choisir le groupe de chaque rôle** tant qu'il en manque un.
+
 #### Un responsable différent pour chaque norme
 
 Quand plusieurs normes sont actives, le même bloc propose pour chacune (qualité, environnement,

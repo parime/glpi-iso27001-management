@@ -47,6 +47,10 @@ without your request, neither at installation nor when a standard is activated.
 - The group is created empty: follow the **Add members** link. As long as it has no active member, the
   block says so, because nobody would be warned.
 
+If a recent version of Configuration GLPI Auto is installed and active, its assistant creates these
+groups: the block leads to it with a link, without its own buttons. The start checklist (**General**
+tab) keeps the **Choose the group of each role** step as long as one is missing.
+
 #### A different manager for each standard
 
 When several standards are active, the same block offers a group and a generic address for each of them

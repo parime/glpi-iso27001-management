@@ -29,6 +29,10 @@
     </p>
     <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
       <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token }}">
+      {% if can_edit_config %}
+        {# Touche Entrée dans un champ : enregistrer, pas créer le premier groupe proposé plus bas. #}
+        <button type="submit" name="update_isms_roles" value="1" class="d-none" tabindex="-1" aria-hidden="true">{{ __('Save') }}</button>
+      {% endif %}
       <div class="row g-3">
         {% for role in isms_roles %}
           <div class="col-12 col-lg-6">

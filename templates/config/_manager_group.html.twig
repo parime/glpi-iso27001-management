@@ -21,7 +21,7 @@
       <a href="{{ members_url }}" class="text-decoration-underline">{{ __('Add members', 'grcmanager') }}</a>
     {% endif %}
   </div>
-{% elseif slot is not null and can_edit_config and manager_groups.can_create %}
+{% elseif slot is not null and can_edit_config and manager_groups.can_create and manager_groups.cga_url is null %}
   <details class="mb-2">
     <summary class="text-decoration-underline">{{ slot.existing_id > 0 ? __('Use the existing group', 'grcmanager') : __('Create the group', 'grcmanager') }}</summary>
     <div class="d-flex flex-wrap gap-2 align-items-end mt-2">

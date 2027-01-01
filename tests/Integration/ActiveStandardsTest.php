@@ -179,7 +179,8 @@ final class ActiveStandardsTest extends GrcmanagerIntegrationTestCase
         foreach (StandardRules::KNOWN as $key) {
             $this->assertStringContainsString('value="' . $key . '"', $html);
         }
-        $this->assertSame(1, substr_count($html, 'checked'));
+        // ISO 9001, et la case « Citer les normes inactives » (issue #2057).
+        $this->assertSame(2, substr_count($html, 'checked'));
         $this->assertMatchesRegularExpression('/value="iso9001"\s+checked/', $html);
         $this->assertStringContainsString('name="' . ActiveStandardsBlock::SUBMIT . '"', $html);
 
