@@ -73,9 +73,6 @@ msgstr "Nessuna decisione"
 msgid "Accept"
 msgstr "Accettare"
 
-msgid "Mitigate"
-msgstr "Mitigare"
-
 msgid "Transfer"
 msgstr "Trasferire"
 
@@ -160,11 +157,6 @@ msgstr "Titolare del rischio"
 msgid "Risk review due"
 msgstr "Riesame del rischio in scadenza"
 
-msgid "Annex A control"
-msgid_plural "Annex A controls"
-msgstr[0] "Controllo dell'Allegato A"
-msgstr[1] "Controlli dell'Allegato A"
-
 msgid "Organizational"
 msgstr "Organizzativo"
 
@@ -192,14 +184,6 @@ msgstr "Attuato"
 msgid "Verified"
 msgstr "Verificato"
 
-msgid "A justification is required whenever a control is not fully applicable."
-msgstr ""
-"È richiesta una giustificazione quando un controllo non è pienamente "
-"applicabile."
-
-msgid "Control"
-msgstr "Controllo"
-
 msgid "Theme"
 msgstr "Tema"
 
@@ -219,18 +203,8 @@ msgctxt "label"
 msgid "Title"
 msgstr "Denominazione"
 
-msgid "Required if the control is not fully applicable."
-msgstr "Obbligatorio se il controllo non è pienamente applicabile."
-
 msgid "Linked risks"
 msgstr "Rischi collegati"
-
-msgid ""
-"Risk(s) from the register justifying or driving this control's "
-"implementation."
-msgstr ""
-"Rischio/i del registro che giustificano o guidano l'attuazione di questo "
-"controllo."
 
 msgid ""
 "Statement of Applicability (SoA) - ISO/IEC 27001:2022 clause 6.1.3, Annex A "
@@ -238,18 +212,6 @@ msgid ""
 msgstr ""
 "Dichiarazione di applicabilità (SoA) - ISO/IEC 27001:2022 punto 6.1.3, "
 "Allegato A (93 controlli)."
-
-msgid "SoA controls reviewed (%d total)"
-msgstr "Controlli SoA riesaminati (%d in totale)"
-
-msgid "SoA controls by applicability"
-msgstr "Controlli SoA per applicabilità"
-
-msgid "SoA controls by implementation status"
-msgstr "Controlli SoA per stato di attuazione"
-
-msgid "SoA controls reviewed"
-msgstr "Controlli SoA riesaminati"
 
 msgid "Policies for information security"
 msgstr "Politiche per la sicurezza delle informazioni"
@@ -572,9 +534,6 @@ msgstr "Ambito"
 
 msgid "Conclusion"
 msgstr "Conclusione"
-
-msgid "Annex A controls covered"
-msgstr "Controlli dell'Allegato A coperti"
 
 msgid ""
 "Free-text description of the audited scope (processes, sites, systems...)."
@@ -1149,13 +1108,6 @@ msgstr ""
 "Per questa scelta è previsto un piano di trattamento (una o più azioni "
 "concrete), vedere più in basso in questa scheda."
 
-msgid ""
-"A treatment plan (at least one action) is required to close a risk being "
-"mitigated or transferred."
-msgstr ""
-"Per chiudere un rischio da mitigare o trasferire è richiesto un piano di "
-"trattamento (almeno un'azione)."
-
 msgid "Save this risk first to be able to fill in its treatment plan."
 msgstr ""
 "Salvare prima questo rischio per poterne compilare il piano di trattamento."
@@ -1182,12 +1134,6 @@ msgstr "Aggiorna"
 
 msgid "Overdue risk treatment actions"
 msgstr "Azioni di trattamento del rischio in ritardo"
-
-msgid "Risks to mitigate/transfer with no treatment plan"
-msgstr "Rischi da mitigare/trasferire senza piano di trattamento"
-
-msgid "Risk heatmap"
-msgstr "Mappa di calore dei rischi"
 
 msgid "Click a cell to see the matching list of risks."
 msgstr ""
@@ -1303,9 +1249,6 @@ msgstr "Modelli di incidente"
 
 msgid "Dashboard cards"
 msgstr "Schede del cruscotto"
-
-msgid "Controls applied / to apply"
-msgstr "Controlli applicati / da applicare"
 
 msgid "Rollback / containment plan"
 msgstr "Piano di rollback / contenimento"
@@ -1461,20 +1404,11 @@ msgstr "Audit"
 msgid "Nonconformities, observations and CAPA"
 msgstr "Non conformità, osservazioni e CAPA"
 
-msgid "Annex A controls"
-msgstr "Controlli dell'Allegato A"
-
-msgid "Reviewed controls"
-msgstr "Controlli riesaminati"
-
 msgid "By applicability"
 msgstr "Per applicabilità"
 
 msgid "By implementation status"
 msgstr "Per stato di attuazione"
-
-msgid "Control details"
-msgstr "Dettaglio dei controlli"
 
 msgid "Risks in the register"
 msgstr "Rischi nel registro"
@@ -1513,10 +1447,6 @@ msgid "Download the current CSV"
 msgstr "Scarica il CSV attuale"
 
 #, php-format
-msgid "%d control(s) updated."
-msgstr "%d controllo/i aggiornato/i."
-
-#, php-format
 msgid "%d row(s) rejected:"
 msgstr "%d riga/e rifiutata/e:"
 
@@ -1548,10 +1478,6 @@ msgstr "Valore di applicabilità non riconosciuto."
 
 msgid "Unrecognized implementation status value."
 msgstr "Valore dello stato di attuazione non riconosciuto."
-
-msgid "Justification required: this control is not fully applicable."
-msgstr ""
-"Giustificazione obbligatoria: questo controllo non è pienamente applicabile."
 
 msgid "CSV import/export: Annex A"
 msgstr "Importazione/esportazione CSV: Allegato A"
@@ -1593,17 +1519,6 @@ msgstr ""
 "Nessuna riga utilizzabile trovata in questo file : verificare che sia "
 "effettivamente un CSV esportato da questa schermata (colonne separate da "
 "punto e virgola)."
-
-msgid ""
-"Expected file: the one downloaded above, possibly edited (semicolon-"
-"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
-"justification columns are applied, matched by the control's code. No row is "
-"ever created or deleted."
-msgstr ""
-"File atteso: quello scaricato sopra, eventualmente modificato (colonne "
-"separate da punto e virgola). Vengono applicate solo le colonne "
-"applicabilite, etat_mise_en_oeuvre e justification, abbinate tramite il "
-"codice del controllo. Nessuna riga viene mai creata o eliminata."
 
 msgid "Vendor/manufacturer and product are both required."
 msgstr "Fornitore/produttore e prodotto sono entrambi obbligatori."
@@ -4719,13 +4634,6 @@ msgstr ""
 
 msgid "ISO 27001, 6.1.2 and 6.1.3; 8.2 and 8.3"
 msgstr "ISO 27001, 6.1.2 e 6.1.3; 8.2 e 8.3"
-
-msgid ""
-"The risk heat map: how risks are spread by likelihood and impact, to see at "
-"a glance where high risks are concentrated."
-msgstr ""
-"La mappa di calore dei rischi: la distribuzione dei rischi per probabilità e "
-"impatto, per vedere a colpo d'occhio dove si concentrano i rischi elevati."
 
 msgid "Use it in management reviews; click a cell to open the matching risks."
 msgstr ""
@@ -8756,15 +8664,8 @@ msgstr "Nessun piano di test"
 msgid "No test scheduled"
 msgstr "Nessun test previsto"
 
-msgid "Control not found."
-msgstr "Controllo non trovato."
-
 msgid "Choose the result of the test."
 msgstr "Scegliere il risultato del test."
-
-msgid "Describe what was found when the control is not fully effective."
-msgstr ""
-"Descrivere quanto rilevato quando il controllo non è pienamente efficace."
 
 msgid "A test cannot be dated in the future."
 msgstr "Un test non può avere una data futura."
@@ -8772,19 +8673,8 @@ msgstr "Un test non può avere una data futura."
 msgid "The next test must be scheduled after the test date."
 msgstr "Il prossimo test deve essere previsto dopo la data del test."
 
-msgid "The evidence must be a document attached to this control."
-msgstr "L'evidenza deve essere un documento allegato a questo controllo."
-
-#, php-format
-msgid "Implementation status of the control set to \"%s\"."
-msgstr "Stato di attuazione del controllo impostato su «%s»."
-
 msgid "No non-conformity was opened: you are not allowed to create one."
 msgstr "Nessuna non conformità aperta: non si dispone del diritto di crearne."
-
-#, php-format
-msgid "Ineffective control %1$s: %2$s"
-msgstr "Controllo inefficace %1$s: %2$s"
 
 #, php-format
 msgid "Effectiveness test of %1$s (%2$s) on %3$s: %4$s"
@@ -8834,16 +8724,6 @@ msgstr "Registra un test"
 msgid "Sample checked, observed gaps, people interviewed..."
 msgstr "Campione verificato, scostamenti rilevati, persone intervistate..."
 
-msgid ""
-"Required if the control is not fully effective. An ineffective control opens "
-"a non-conformity."
-msgstr ""
-"Obbligatorio se il controllo non è pienamente efficace. Un controllo "
-"inefficace apre una non conformità."
-
-msgid "A document of the control:"
-msgstr "Un documento del controllo:"
-
 msgid "add it first in the Documents tab"
 msgstr "aggiungerlo prima nella scheda Documenti"
 
@@ -8855,15 +8735,6 @@ msgstr "Registra il test"
 
 msgid "No effectiveness test recorded yet"
 msgstr "Nessun test di efficacia ancora registrato"
-
-msgid ""
-"A control in place is not yet a control that works: test it (inspection, "
-"sampling, technical test or interview), keep the evidence and schedule the "
-"next test."
-msgstr ""
-"Un controllo in essere non è ancora un controllo che funziona: testarlo "
-"(ispezione, campionamento, test tecnico o intervista), conservare l'evidenza "
-"e pianificare il test successivo."
 
 #, php-format
 msgid "Non-conformity #%d"
@@ -8877,23 +8748,6 @@ msgstr "Test da eseguire"
 
 msgid "ISO 27001, 9.1; ISO 27002, 5.35 and 5.36"
 msgstr "ISO 27001, 9.1; ISO 27002, 5.35 e 5.36"
-
-msgid ""
-"The effectiveness tests of the Annex A controls: a control in place is "
-"checked to really work, with its method, result and evidence."
-msgstr ""
-"I test di efficacia dei controlli dell'Allegato A: si verifica che un "
-"controllo in essere funzioni davvero, con il metodo, il risultato e "
-"l'evidenza."
-
-msgid ""
-"Set a test plan on each control, record each test from the control's "
-"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
-"ineffective control opens a non-conformity."
-msgstr ""
-"Definire un piano di test per ogni controllo, registrare ogni test dalla "
-"scheda «Test di efficacia» del controllo ed eseguire prima i test in "
-"scadenza. Un controllo inefficace apre una non conformità."
 
 #, php-format
 msgid "Security incident on %s"
@@ -11259,9 +11113,6 @@ msgid_plural "%d items or processes you cannot see are not shown."
 msgstr[0] "%d elemento o processo che non può vedere non è mostrato."
 msgstr[1] "%d elementi o processi che non può vedere non sono mostrati."
 
-msgid "You are not allowed to add a document to this control."
-msgstr "Non è autorizzato ad aggiungere un documento a questo controllo."
-
 msgid "The file name is not valid."
 msgstr "Il nome del file non è valido."
 
@@ -11287,9 +11138,6 @@ msgstr "Il file supera la dimensione massima consentita da GLPI (%d MiB)."
 
 msgid "The file is empty."
 msgstr "Il file è vuoto."
-
-msgid "This automated check is not related to this control."
-msgstr "Questa verifica automatica non riguarda questo controllo."
 
 msgid "Select all entities to record the result of an automated check."
 msgstr ""
@@ -11335,21 +11183,8 @@ msgstr ""
 "data di oggi: nessuno scostamento dà un test efficace, almeno il %d%% di "
 "conformità un test parzialmente efficace, al di sotto un test inefficace."
 
-msgid ""
-"Select all entities to record it: the control covers the whole organisation."
-msgstr ""
-"Selezioni tutte le entità per registrarlo: il controllo copre l'intera "
-"organizzazione."
-
 msgid "Or send a file"
 msgstr "Oppure inviare un file"
-
-msgid ""
-"It becomes a document of the control, readable only by those who read the "
-"control."
-msgstr ""
-"Diventa un documento del controllo, leggibile solo da chi può leggere il "
-"controllo."
 
 msgid "Overdue effectiveness tests"
 msgstr "Test di efficacia in ritardo"
@@ -37743,13 +37578,6 @@ msgstr "Scegli un rischio"
 msgid "Choose the existing risk to link this report to."
 msgstr "Scegli il rischio esistente a cui collegare questa segnalazione."
 
-msgid ""
-"Creates a new risk with this title and description, to be completed (owner, "
-"likelihood, impact)."
-msgstr ""
-"Crea un nuovo rischio con questo titolo e questa descrizione, da completare "
-"(responsabile, probabilità, impatto)."
-
 msgid "Decided by %1$s on %2$s"
 msgstr "Deciso da %1$s il %2$s"
 
@@ -37881,12 +37709,6 @@ msgid "Reports from staff that created this risk or were linked to it."
 msgstr ""
 "Segnalazioni del personale che hanno originato questo rischio o che vi sono "
 "state collegate."
-
-msgid ""
-"Risk created from the report. Complete its owner, likelihood and impact."
-msgstr ""
-"Rischio creato dalla segnalazione. Completa responsabile, probabilità e "
-"impatto."
 
 msgid "Serious: could cause major damage"
 msgstr "Grave: potrebbe causare danni importanti"
@@ -90741,3 +90563,373 @@ msgid ""
 msgstr ""
 "Verifichi che il piano corrisponda ancora all'organizzazione, poi faccia "
 "approvare una nuova versione."
+
+msgid "%1$s: the field \"%2$s\" is required. Nothing was saved."
+msgstr "%1$s: il campo «%2$s» è obbligatorio. Non è stato salvato nulla."
+
+msgid "This field is required."
+msgstr "Questo campo è obbligatorio."
+
+msgid "%s without a title"
+msgstr "%s senza titolo"
+
+msgid "Records without a title"
+msgstr "Schede senza titolo"
+
+msgid ""
+"Open the record and give it a title, so that it can be found in the lists."
+msgstr "Aprire la scheda e darle un titolo, per ritrovarla negli elenchi."
+
+msgid "No title"
+msgstr "Senza titolo"
+
+msgid "Choose the files again: the browser does not keep them."
+msgstr "Scegliere di nuovo i file: il browser non li conserva."
+
+msgid ""
+"A few questions about your organisation suggest the answer for each control."
+msgstr ""
+"Alcune domande sulla vostra organizzazione propongono la risposta per ogni "
+"controllo."
+
+msgid "A title, a date and an auditor are enough to start."
+msgstr "Un titolo, una data e un auditor bastano per iniziare."
+
+msgid "All actions"
+msgstr "Tutte le azioni"
+
+msgid "All audits"
+msgstr "Tutti gli audit"
+
+msgid "All risks"
+msgstr "Tutti i rischi"
+
+msgid ""
+"An action is added at the bottom of a risk, once its treatment is to reduce "
+"or to transfer it. It then appears here with its due date."
+msgstr ""
+"Un'azione si aggiunge in fondo alla scheda di un rischio, quando il "
+"trattamento è «Mitigare» o «Trasferire». Poi compare qui con la sua scadenza."
+
+msgid "Attributes of the control"
+msgstr "Attributi del controllo"
+
+msgid "Choose the controls that apply"
+msgstr "Scegliere i controlli applicabili"
+
+msgid "Choose typical risks"
+msgstr "Scegliere rischi tipici"
+
+msgid "Finish the settings"
+msgstr "Completare le impostazioni"
+
+msgid "Links with other frameworks"
+msgstr "Corrispondenze con altri framework"
+
+msgid "My actions"
+msgstr "Le mie azioni"
+
+msgid "No audit planned yet"
+msgstr "Nessun audit ancora pianificato"
+
+msgid "No dated evidence yet"
+msgstr "Nessuna evidenza datata per ora"
+
+msgid "No effectiveness test yet"
+msgstr "Nessun test di efficacia per ora"
+
+msgid "No nonconformity recorded yet"
+msgstr "Nessuna non conformità ancora registrata"
+
+msgid "No risk recorded yet"
+msgstr "Nessun rischio ancora registrato"
+
+msgid "No treatment action yet"
+msgstr "Nessuna azione di trattamento per ora"
+
+msgid "Nothing is recorded yet: the cards below will fill in as you go."
+msgstr ""
+"Non è ancora registrato nulla: le schede qui sotto si riempiranno man mano."
+
+msgid ""
+"Open a control already in place, then its \"Effectiveness tests\" tab to "
+"record a first test."
+msgstr ""
+"Aprite un controllo già attuato, poi la scheda «Test di efficacia» per "
+"registrare un primo test."
+
+msgid ""
+"Open a control, attach the document in its \"Documents\" tab, then give its "
+"end date in the \"Evidence validities\" tab. A supplier risk, an audit or a "
+"policy works the same way."
+msgstr ""
+"Aprite un controllo, allegate il documento nella scheda «Documenti», poi "
+"indicate la data di fine nella scheda «Validità delle evidenze». Un rischio "
+"fornitore, un audit o una politica funziona allo stesso modo."
+
+msgid "Open the controls"
+msgstr "Apri i controlli"
+
+msgid "Plan the first one: a title, a date and an auditor are enough to start."
+msgstr ""
+"Pianificate il primo: un titolo, una data e un auditor bastano per iniziare."
+
+msgid "Ready-made views of the list"
+msgstr "Viste pronte dell'elenco"
+
+msgid ""
+"Record a gap found during an audit or in daily work, with a responsible "
+"person and a due date."
+msgstr ""
+"Registrate uno scostamento rilevato in un audit o nel lavoro quotidiano, con "
+"un responsabile e una scadenza."
+
+msgid "Record a nonconformity"
+msgstr "Registrare una non conformità"
+
+msgid "Record the first risks"
+msgstr "Registrare i primi rischi"
+
+msgid "Settings of this tab"
+msgstr "Impostazioni di questa scheda"
+
+msgid ""
+"Start from the typical risks: tick the ones that concern you, then assess "
+"them. You can also write your own risk, or take over a spreadsheet."
+msgstr ""
+"Partite dai rischi tipici: selezionate quelli che vi riguardano, poi "
+"valutateli. Potete anche scrivere un vostro rischio o riprendere un foglio "
+"di calcolo."
+
+msgid "Tick the typical risks that concern you, then assess them."
+msgstr "Selezionate i rischi tipici che vi riguardano, poi valutateli."
+
+msgid "To be implemented"
+msgstr "Da attuare"
+
+msgid "To be reviewed"
+msgstr "Da esaminare"
+
+#, php-format
+msgid "To renew within %d days"
+msgstr "Da rinnovare entro %d giorni"
+
+msgid "To treat first"
+msgstr "Da trattare per primi"
+
+msgid "Where to start?"
+msgstr "Da dove iniziare?"
+
+msgid ""
+"Your profile can only read this list: ask the person in charge of the "
+"management system."
+msgstr ""
+"Il vostro profilo può solo leggere questo elenco: rivolgetevi alla persona "
+"responsabile del sistema di gestione."
+
+msgctxt "feminine plural"
+msgid "Expired"
+msgstr "Scadute"
+
+#, php-format
+msgid "%d applicable control"
+msgid_plural "%d applicable controls"
+msgstr[0] "%d controllo applicabile"
+msgstr[1] "%d controlli applicabili"
+
+#, php-format
+msgid "%d excluded control"
+msgid_plural "%d excluded controls"
+msgstr[0] "%d escluso"
+msgstr[1] "%d esclusi"
+
+#, php-format
+msgid "%d implemented control"
+msgid_plural "%d implemented controls"
+msgstr[0] "%d attuato"
+msgstr[1] "%d attuati"
+
+msgid "Values of the curve"
+msgstr "Valori della curva"
+
+msgid "Curve"
+msgstr "Curva"
+
+msgid "Mitigate"
+msgstr "Mitigare"
+
+msgid "Annex A control"
+msgid_plural "Annex A controls"
+msgstr[0] "Controllo dell'Allegato A"
+msgstr[1] "Controlli dell'Allegato A"
+
+msgid "A justification is required whenever a control is not fully applicable."
+msgstr ""
+"È richiesta una giustificazione quando un controllo non è pienamente "
+"applicabile."
+
+msgid "Control"
+msgstr "Controllo"
+
+msgid "Required if the control is not fully applicable."
+msgstr "Obbligatorio se il controllo non è pienamente applicabile."
+
+msgid ""
+"Risk(s) from the register justifying or driving this control's "
+"implementation."
+msgstr ""
+"Rischio/i del registro che giustificano o guidano l'attuazione di questo "
+"controllo."
+
+#, php-format
+msgid "SoA controls reviewed (%d total)"
+msgstr "Controlli SoA riesaminati (%d in totale)"
+
+msgid "SoA controls by applicability"
+msgstr "Controlli SoA per applicabilità"
+
+msgid "SoA controls by implementation status"
+msgstr "Controlli SoA per stato di attuazione"
+
+msgid "SoA controls reviewed"
+msgstr "Controlli SoA riesaminati"
+
+msgid "Annex A controls covered"
+msgstr "Controlli dell'Allegato A coperti"
+
+msgid ""
+"A treatment plan (at least one action) is required to close a risk being "
+"mitigated or transferred."
+msgstr ""
+"Per chiudere un rischio da mitigare o trasferire è richiesto un piano di "
+"trattamento (almeno un'azione)."
+
+msgid "Risks to mitigate/transfer with no treatment plan"
+msgstr "Rischi da mitigare/trasferire senza piano di trattamento"
+
+msgid "Risk heatmap"
+msgstr "Mappa di calore dei rischi"
+
+msgid "Controls applied / to apply"
+msgstr "Controlli applicati / da applicare"
+
+msgid "Annex A controls"
+msgstr "Controlli dell'Allegato A"
+
+msgid "Reviewed controls"
+msgstr "Controlli riesaminati"
+
+msgid "Control details"
+msgstr "Dettaglio dei controlli"
+
+#, php-format
+msgid "%d control(s) updated."
+msgstr "%d controllo/i aggiornato/i."
+
+msgid "Justification required: this control is not fully applicable."
+msgstr ""
+"Giustificazione obbligatoria: questo controllo non è pienamente applicabile."
+
+msgid ""
+"Expected file: the one downloaded above, possibly edited (semicolon-"
+"separated columns). Only the applicabilite, etat_mise_en_oeuvre and "
+"justification columns are applied, matched by the control's code. No row is "
+"ever created or deleted."
+msgstr ""
+"File atteso: quello scaricato sopra, eventualmente modificato (colonne "
+"separate da punto e virgola). Vengono applicate solo le colonne "
+"applicabilite, etat_mise_en_oeuvre e justification, abbinate tramite il "
+"codice del controllo. Nessuna riga viene mai creata o eliminata."
+
+msgid ""
+"The risk heat map: how risks are spread by likelihood and impact, to see at "
+"a glance where high risks are concentrated."
+msgstr ""
+"La mappa di calore dei rischi: la distribuzione dei rischi per probabilità e "
+"impatto, per vedere a colpo d'occhio dove si concentrano i rischi elevati."
+
+msgid "Control not found."
+msgstr "Controllo non trovato."
+
+msgid "Describe what was found when the control is not fully effective."
+msgstr ""
+"Descrivere quanto rilevato quando il controllo non è pienamente efficace."
+
+msgid "The evidence must be a document attached to this control."
+msgstr "L'evidenza deve essere un documento allegato a questo controllo."
+
+#, php-format
+msgid "Implementation status of the control set to \"%s\"."
+msgstr "Stato di attuazione del controllo impostato su «%s»."
+
+#, php-format
+msgid "Ineffective control %1$s: %2$s"
+msgstr "Controllo inefficace %1$s: %2$s"
+
+msgid ""
+"Required if the control is not fully effective. An ineffective control opens "
+"a non-conformity."
+msgstr ""
+"Obbligatorio se il controllo non è pienamente efficace. Un controllo "
+"inefficace apre una non conformità."
+
+msgid "A document of the control:"
+msgstr "Un documento del controllo:"
+
+msgid ""
+"A control in place is not yet a control that works: test it (inspection, "
+"sampling, technical test or interview), keep the evidence and schedule the "
+"next test."
+msgstr ""
+"Un controllo in essere non è ancora un controllo che funziona: testarlo "
+"(ispezione, campionamento, test tecnico o intervista), conservare l'evidenza "
+"e pianificare il test successivo."
+
+msgid ""
+"The effectiveness tests of the Annex A controls: a control in place is "
+"checked to really work, with its method, result and evidence."
+msgstr ""
+"I test di efficacia dei controlli dell'Allegato A: si verifica che un "
+"controllo in essere funzioni davvero, con il metodo, il risultato e "
+"l'evidenza."
+
+msgid ""
+"Set a test plan on each control, record each test from the control's "
+"\"Effectiveness tests\" tab and carry out the tests that are due first. An "
+"ineffective control opens a non-conformity."
+msgstr ""
+"Definire un piano di test per ogni controllo, registrare ogni test dalla "
+"scheda «Test di efficacia» del controllo ed eseguire prima i test in "
+"scadenza. Un controllo inefficace apre una non conformità."
+
+msgid "You are not allowed to add a document to this control."
+msgstr "Non è autorizzato ad aggiungere un documento a questo controllo."
+
+msgid "This automated check is not related to this control."
+msgstr "Questa verifica automatica non riguarda questo controllo."
+
+msgid ""
+"Select all entities to record it: the control covers the whole organisation."
+msgstr ""
+"Selezioni tutte le entità per registrarlo: il controllo copre l'intera "
+"organizzazione."
+
+msgid ""
+"It becomes a document of the control, readable only by those who read the "
+"control."
+msgstr ""
+"Diventa un documento del controllo, leggibile solo da chi può leggere il "
+"controllo."
+
+msgid ""
+"Creates a new risk with this title and description, to be completed (owner, "
+"likelihood, impact)."
+msgstr ""
+"Crea un nuovo rischio con questo titolo e questa descrizione, da completare "
+"(responsabile, probabilità, impatto)."
+
+msgid ""
+"Risk created from the report. Complete its owner, likelihood and impact."
+msgstr ""
+"Rischio creato dalla segnalazione. Completa responsabile, probabilità e "
+"impatto."

@@ -7,6 +7,75 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.128.0] - 2027-01-01
+
+### Added
+
+- **Vues toutes prêtes au-dessus des registres** : risques, plan de traitement, mesures, preuves, audits et
+  non-conformités montrent d'un clic ce qui demande une action (à traiter en premier, en retard, à examiner,
+  à renouveler) ou ce qui vous concerne. La liste s'ouvre comme avant.
+- **Registre vide : quoi faire et où aller**. Un encadré explique comment commencer et y mène. Tant que rien
+  n'est inscrit, le tableau de bord affiche « Par où commencer ? » avec les étapes que le profil peut faire.
+- **Sommaire dans les réglages** : un onglet long commence par la liste de ses réglages, et la page revient sur
+  le réglage que vous venez d'enregistrer.
+
+- **Accessibilité : messages d'erreur, écrans étroits et infobulles** (issue #663). Un champ refusé porte son message,
+  lu par les lecteurs d'écran ; les textes d'aide sont reliés à leur champ. À 320 px de large, les pages ne
+  défilent plus dans les deux sens. L'explication d'un badge s'affiche aussi au clavier et se ferme avec Échap. La
+  courbe de la simulation des pertes a un tableau de ses valeurs.
+
+### Changed
+
+- **Contrôles de cohérence** (issue #2035) : une règle « Fiches sans titre » liste les fiches enregistrées sans titre
+  avant cette version. Elles restent modifiables.
+- **Contrôles automatiques plus rapides** (intégration continue, sans effet sur le plugin installé) : les vérifications
+  dans un vrai GLPI 11 et 12 (matrice d'accès, XSS, erreurs JavaScript, accessibilité, anciennes adresses, purge)
+  tournent dans des jobs parallèles au lieu d'un seul job d'une heure par version. Les mêmes contrôles sont exécutés.
+
+- **Fiche d'une mesure plus courte** : les attributs et les correspondances avec d'autres référentiels sont
+  repliés sous les champs à remplir. Aucun champ n'est retiré.
+- **Aide « À quoi sert cette page ? »** : ouverte à la première visite d'une page, repliée ensuite.
+- **Un seul mot par notion en français** : « mesure » pour l'Annexe A, « réduire » au lieu de « mitiger »,
+  « probabilité » pour les risques, « Carte des risques ». Un fichier CSV qui contient « Mitiger » reste reconnu
+  à l'import.
+- **Liste des risques** : les boutons qui répétaient les onglets sont retirés ; l'export PDF reste.
+
+### Fixed
+
+- **Gros dossiers de preuves** (issue #2030) : la génération s'arrêtait faute de mémoire dès environ
+  2 000 pièces, et sa durée s'envolait avec leur nombre. L'archive est maintenant écrite en une fois et
+  l'index mis en page par parties, dans un seul PDF : 5 000 pièces passent avec la mémoire habituelle
+  de GLPI (256 Mo).
+- **Index du dossier de preuves complet** (issue #2030) : au-delà d'une vingtaine de pièces pour une même
+  mesure, les dernières sortaient de la page. Chaque pièce a maintenant sa propre ligne. Un dossier déjà
+  archivé garde son ancien index : le générer de nouveau si une mesure a beaucoup de pièces.
+- **Archive du dossier de preuves** (issue #2030) : la copie temporaire est retirée du serveur dès la fin
+  de la génération, et un échec d'enregistrement (type ZIP refusé, disque plein) est signalé au lieu de
+  donner un dossier vide.
+
+- **Fiches sans titre** (issue #2035) : une fiche ne s'enregistre plus sans son titre (ou son nom, son sujet, sa
+  description pour une action), depuis un formulaire, une action en masse, un import ou l'API, et une modification ne
+  peut plus l'effacer. Les tâches planifiées et les connecteurs continuent de créer leurs fiches, avec un titre
+  provisoire si la source n'en donne pas.
+- **Formulaire refusé par le serveur** (issue #2035) : la saisie revient dans le formulaire et le message est écrit
+  sous le champ à corriger, ou au-dessus du formulaire quand il ne désigne pas un champ. Les fichiers joints sont à
+  choisir de nouveau.
+- **Infobulles au clavier** (issue #2035) : l'explication suit son élément quand la page défile, au lieu de se fermer.
+- **Listes d'utilisateurs** (issue #2035) : dans 16 formulaires (évaluation d'une application, demandes de preuves,
+  liste de contrôle d'audit, campagne de maturité...), le libellé d'une liste d'utilisateurs désigne maintenant bien
+  sa liste, y compris quand la page en a plusieurs.
+- **Exigences ISO/IEC 27035, vulnérabilités d'un poste, nomenclatures d'un fournisseur** (issue #2035) : liens
+  soulignés et assez espacés pour être visés, ordre des titres respecté.
+
+- **« Mon espace GRC » et la déclaration d'applicabilité sur téléphone** : la page ne déborde plus en largeur.
+- **Pluriels** : « 1 action », « 0 mesure » au lieu de formes entre parenthèses ou toujours au pluriel.
+
+- **Pages publiques** (signalement anonyme, questionnaire et signalement d'un fournisseur, issue #663) : après un envoi
+  refusé, le premier champ en cause reçoit le focus et chaque message renvoie à son champ ; les questions nomment leur
+  groupe de champs.
+- **Graphiques** (issue #663) : textes lisibles dans les palettes sombres, dessin ajusté à la largeur de l'écran.
+- **Tableau QRQC** (issue #663) : l'état de chaque jour se lit aussi à une icône, pas seulement à sa couleur.
+
 ## [2.127.0] - 2026-12-31
 
 ### Added
