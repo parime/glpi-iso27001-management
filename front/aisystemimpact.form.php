@@ -31,7 +31,9 @@ if (!in_array($kind, AiSystemImpact::enabledKinds(), true)) {
 }
 
 if (isset($_POST['save'])) {
-    AiSystemImpact::saveForm($system, $kind, $_POST);
+    if (AiSystemImpact::saveForm($system, $kind, $_POST)) {
+        \GlpiPlugin\Grcmanager\SavedMessage::ensure();
+    }
     Html::back();
 }
 

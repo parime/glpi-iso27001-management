@@ -65,6 +65,7 @@ if (isset($_POST['purge'])) {
         'period_count'   => (int) ($_POST['period_count'] ?? 1),
         'last_collected' => (string) ($_POST['last_collected'] ?? ''),
     ]);
+    \GlpiPlugin\Grcmanager\SavedMessage::ensure();
 }
 
 Html::redirect($parent::getFormURLWithID($itemsId));

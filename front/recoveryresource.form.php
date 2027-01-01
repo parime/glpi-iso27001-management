@@ -81,6 +81,8 @@ if ($outOfRange) {
         false,
         ERROR
     );
+} elseif (isset($_POST['save_levels']) || isset($_POST['save_capacity'])) {
+    \GlpiPlugin\Grcmanager\SavedMessage::ensure();
 }
 
 Html::back();

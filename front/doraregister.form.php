@@ -111,10 +111,18 @@ if (isset($_POST['exclude'])) {
     if ($item->update(['id' => (int) $arrangement['id']] + $input)) {
         $saved();
     }
+} elseif (isset($_POST['add_function']) && empty($_POST['plugin_grcmanager_businessprocesses_id'])) {
+    Session::addMessageAfterRedirect(htmlescape(__('Choose the function to add.', 'grcmanager')), false, WARNING);
 } elseif (isset($_POST['add_function'])) {
     $process = $readable(BusinessProcess::class, (int) ($_POST['plugin_grcmanager_businessprocesses_id'] ?? 0));
     if (DoraArrangement::addFunction($contractsId, (int) $process->getID())) {
         $saved();
+    } else {
+        Session::addMessageAfterRedirect(
+            htmlescape(__('This function is already linked to the contract.', 'grcmanager')),
+            false,
+            WARNING
+        );
     }
 } elseif (isset($_POST['remove_function'])) {
     $processId = (int) ($_POST['plugin_grcmanager_businessprocesses_id'] ?? 0);
@@ -123,6 +131,8 @@ if (isset($_POST['exclude'])) {
     }
     DoraArrangement::removeFunction($contractsId, $processId);
     $saved();
+} elseif (isset($_POST['add_subcontractor']) && empty($_POST['suppliers_id'])) {
+    Session::addMessageAfterRedirect(htmlescape(__('Choose the supplier to add.', 'grcmanager')), false, WARNING);
 } elseif (isset($_POST['add_subcontractor'])) {
     $supplier = $readable(Supplier::class, (int) ($_POST['suppliers_id'] ?? 0));
     if (DoraArrangement::addSubcontractor($contractsId, (int) $supplier->getID(), (int) ($_POST['recipient'] ?? 0))) {

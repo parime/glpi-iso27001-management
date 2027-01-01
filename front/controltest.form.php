@@ -39,6 +39,7 @@ if (isset($_POST['save_plan'])) {
         'users_id_tester'       => $_POST['users_id_tester'] ?? 0,
         '_grcmanager_from_test' => true,
     ]);
+    \GlpiPlugin\Grcmanager\SavedMessage::ensure();
 } elseif (isset($_POST['record_check'])) {
     // Issue #380 (#162) : résultat actuel d'un contrôle technique automatique, recalculé ici.
     if (!ControlTest::canEditControl($controlsId)) {

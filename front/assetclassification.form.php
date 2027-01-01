@@ -76,4 +76,4 @@ if ($existing !== null) {
     $classification->add(array_merge(['itemtype' => $itemtype, 'items_id' => $itemsId], $levels));
 }
 
-Html::back();
+\GlpiPlugin\Grcmanager\SavedMessage::back();

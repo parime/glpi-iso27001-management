@@ -79,6 +79,7 @@ if (isset($_POST['add_audience'])) {
     PolicyAcknowledgement::removeAudience($policyId, (int) ($_POST['audience_id'] ?? 0));
 } elseif (isset($_POST['save_days'])) {
     $policy->update(['id' => $policyId, 'acknowledgement_days' => $_POST['acknowledgement_days'] ?? '']);
+    \GlpiPlugin\Grcmanager\SavedMessage::ensure();
 } elseif (isset($_POST['launch'])) {
     $count = PolicyAcknowledgement::launch($policy, $usersId);
     if ($count > 0) {

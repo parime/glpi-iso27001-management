@@ -28,7 +28,7 @@ if (isset($_POST['update_excluded_states'])) {
     Session::checkRight(\GlpiPlugin\Grcmanager\ComplianceAudit::RIGHTNAME, UPDATE);
     $states = $_POST['excluded_states'] ?? [];
     \GlpiPlugin\Grcmanager\ComplianceAudit::setExcludedStateIds(is_array($states) ? $states : []);
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 }
 
 if (isset($_POST['create_ticket'])) {

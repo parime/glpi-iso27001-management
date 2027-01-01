@@ -31,6 +31,7 @@ use GlpiPlugin\Grcmanager\Services\Incident\CraReportingConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SecurityIncidentModuleConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConfig;
 use GlpiPlugin\Grcmanager\Services\Incident\SentinelOneConnections;
+use GlpiPlugin\Grcmanager\SavedMessage;
 use GlpiPlugin\Grcmanager\SentinelOneAlert;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
@@ -58,7 +59,7 @@ if (isset($_POST['update_risk_matrix'])) {
 
     RiskMatrixConfig::save($matrix);
 
-    Html::back();
+    SavedMessage::back();
 }
 
 if (isset($_POST['update_risk_scale_labels'])) {
@@ -94,7 +95,7 @@ if (isset($_POST['update_risk_scale_labels'])) {
     }
     Session::addMessageAfterRedirect(__('The level labels have been saved.', 'grcmanager'));
 
-    Html::back();
+    SavedMessage::back();
 }
 
 if (isset($_POST['update_securityincident_modules'])) {
@@ -128,7 +129,7 @@ if (isset($_POST['update_securityincident_modules'])) {
         \GlpiPlugin\Grcmanager\IncidentAccessWatch::moduleDisabled();
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #140 : groupe RSSI, audience des documents de tous les audits.
@@ -140,7 +141,7 @@ if (isset($_POST['update_sensitive_config'])) {
 
     SensitiveNotification::setMinimal(!empty($_POST['notifications_minimal']));
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #183 : surveillance des fuites de données ; #1055 : fournisseur au choix (XposedOrNot, gratuit,
@@ -188,7 +189,7 @@ if (isset($_POST['update_breach_config']) || isset($_POST['test_breach_config'])
         }
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #707 : connecteur SentinelOne en lecture seule. Réglage réservé au droit de modifier la
@@ -324,7 +325,7 @@ if (
     // La tâche automatique suit les connexions : active tant qu'au moins une l'est.
     SentinelOneAlert::syncCronState(SentinelOneConfig::isEnabled());
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #403 : référentiels de conformité actifs. Rien n'est supprimé : un référentiel désactivé
@@ -342,7 +343,7 @@ if (isset($_POST['update_frameworks'])) {
         ]]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #703 : catégorie NIS2 italienne (importante ou essentielle) de chaque entité, qui crée son
@@ -372,7 +373,7 @@ if (isset($_POST['update_acn_entities'])) {
         )));
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #599 : catégorie NIS2 (importante ou essentielle) de chaque entité pour le ReCyF, qui crée son
@@ -388,7 +389,7 @@ if (isset($_POST['update_secnumcloud'])) {
         'changes' => ['secnumcloud_perspective' => $perspective],
     ]);
 
-    Html::back();
+    SavedMessage::back();
 }
 
 if (isset($_POST['update_recyf_entities'])) {
@@ -416,7 +417,7 @@ if (isset($_POST['update_recyf_entities'])) {
         )));
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #1054 : contact du DPO (#375) et groupe RSSI des audits (#140) : bloc « Rôles du SMSI »
@@ -434,7 +435,7 @@ if (isset($_POST['update_controltest_reminder'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #607 : relecture des tests d'efficacité par une seconde personne.
@@ -447,7 +448,7 @@ if (isset($_POST['update_controltest_review'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #378 : niveau d'alerte des indicateurs de risque (rouge seulement, ou dès l'orange).
@@ -461,7 +462,7 @@ if (isset($_POST['update_kri_alert'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #614 : contrôles de cohérence du SMSI, règles actives et seuils.
@@ -475,7 +476,7 @@ if (isset($_POST['update_consistency_rules'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #664 : durée de vie des liens d'abonnement au calendrier (jeton dédié). S'applique aux liens
@@ -497,7 +498,7 @@ if (isset($_POST['update_maturity_scale_labels'])) {
     }
     Session::addMessageAfterRedirect(__('The level labels have been saved.', 'grcmanager'));
 
-    Html::back();
+    SavedMessage::back();
 }
 
 if (isset($_POST['update_calendar_token'])) {
@@ -509,7 +510,7 @@ if (isset($_POST['update_calendar_token'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #546 : délai des nouveaux arrivants et poids de chaque composante de la fiche de
@@ -532,7 +533,7 @@ if (isset($_POST['update_personnel_compliance'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #604, lot 2 : durée de conservation des résultats individuels des simulations
@@ -547,7 +548,7 @@ if (isset($_POST['update_phishing_retention'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #611 : circuit d'approbation des politiques de sécurité par la direction.
@@ -563,7 +564,7 @@ if (isset($_POST['update_policy_approval'])) {
         (int) ($_POST['policy_approval_quorum'] ?? 0)
     );
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #775 : domaines attendus des procédures d'exploitation (A.5.37) : domaines par défaut
@@ -578,7 +579,7 @@ if (isset($_POST['update_operating_procedures'])) {
         )
     );
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #733 : types des exercices de reprise : types par défaut cochés, puis types propres à
@@ -593,7 +594,7 @@ if (isset($_POST['update_recovery_exercise_types'])) {
         )
     );
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #658 : adresses internes pour les appels sortants. Réglage global (toutes les entités),
@@ -610,7 +611,7 @@ if (isset($_POST['update_http_config'])) {
         ]);
     }
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #656 : groupe Direction de l'appétence au risque (issue #378), déplacé ici depuis la page
@@ -622,7 +623,7 @@ if (isset($_POST['update_risk_appetite_config'])) {
     // Journal d'audit tenu par setDirectionGroupId().
     \GlpiPlugin\Grcmanager\RiskAppetite::setDirectionGroupId((int) ($_POST['direction_groups_id'] ?? 0));
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #704 : fin de vie des logiciels, systèmes et firmwares (endoflife.date). Source désactivée
@@ -697,7 +698,7 @@ if (isset($_POST['update_nvd_config'])) {
     // Issue #485 : rapport des vulnérabilités du parc par e-mail.
     \GlpiPlugin\Grcmanager\VulnerabilityDigest::saveSettings($_POST);
 
-    Html::back();
+    SavedMessage::back();
 }
 
 // Issue #485 : envoi immédiat du rapport des vulnérabilités, pour l'essayer sans attendre la tâche.

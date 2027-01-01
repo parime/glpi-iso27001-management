@@ -91,16 +91,24 @@ if (isset($_POST['add'])) {
     // Issue #2026 : dépendances choisies parmi les propositions de la cartographie du SI.
     $item->check($planId, UPDATE);
     $keys = array_values(array_filter((array) ($_POST['dependencies'] ?? []), 'is_string'));
+    if ($keys === []) {
+        Session::addMessageAfterRedirect(
+            htmlescape(__('Tick at least one item to add.', 'grcmanager')),
+            false,
+            WARNING
+        );
+        Html::back();
+    }
     ContinuityPlanDependency::add($item, $keys);
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 } elseif (isset($_POST['remove_dependency'])) {
     $item->check($planId, UPDATE);
     ContinuityPlanDependency::remove($item, (int) $_POST['remove_dependency']);
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 } elseif (isset($_POST['order_dependencies'])) {
     $item->check($planId, UPDATE);
     ContinuityPlanDependency::reorder($item, (array) ($_POST['orders'] ?? []));
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 } elseif (isset($_POST['add_test'])) {
     $item->check($planId, UPDATE);
     if (ContinuityPlanTesting::add($item, $_POST) > 0) {

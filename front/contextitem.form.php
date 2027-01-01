@@ -50,7 +50,7 @@ if (isset($_POST['add'])) {
     // sont fixés par la fiche (prepareInputForUpdate), jamais repris de la saisie.
     $item->check((int) $_POST['id'], UPDATE);
     $item->update($_POST);
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 } else {
     Session::checkRight(ContextItem::$rightname, READ);
     $id = (int) ($_GET['id'] ?? 0);

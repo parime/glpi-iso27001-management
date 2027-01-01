@@ -50,7 +50,7 @@ if (isset($_POST['save_audit_sampling'])) {
     Session::checkRight(CertificationSampling::RIGHTNAME, UPDATE);
     $audit = CertificationSampling::editableAudit((int) ($_POST['plugin_grcmanager_audits_id'] ?? 0));
     AuditProgramme::setProcesses($audit, (array) ($_POST['processes'] ?? []));
-    Html::back();
+    \GlpiPlugin\Grcmanager\SavedMessage::back();
 }
 
 $start = AuditProgramme::cycleStart($_GET['start'] ?? null);
