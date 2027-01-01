@@ -97,11 +97,13 @@ final class IsmsRolesBlock extends ConfigBlock
             'update_isms_roles'         => self::saveRoles(...),
             // Le bouton d'une place est dans le formulaire des rôles : la saisie en cours est gardée aussi.
             'create_manager_group'      => static function (): void {
+                ManagerGroups::checkReAuthentication();
                 self::saveRoles(false);
                 $slot = self::posted('create_manager_group');
                 self::createGroups([$slot => self::postedList('group_names')[$slot] ?? '']);
             },
             'create_manager_groups'     => static function (): void {
+                ManagerGroups::checkReAuthentication();
                 $names = self::postedList('group_names');
                 $chosen = array_flip(array_filter(self::postedList('slots'), is_string(...)));
                 self::createGroups(array_intersect_key($names, $chosen));

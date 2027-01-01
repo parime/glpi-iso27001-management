@@ -46,6 +46,7 @@ n'est créé sans votre demande, ni à l'installation ni à l'activation d'une n
 - Il faut le droit GLPI de créer des groupes ; sinon, le bloc dit à qui demander.
 - Si un groupe du même nom existe déjà dans l'entité, il est proposé au lieu d'en créer un second.
   Un groupe déjà choisi n'est jamais remplacé.
+- Depuis GLPI 12, GLPI redemande votre mot de passe avant de créer un groupe, puis reprend la demande.
 - Le groupe est créé vide : suivez le lien **Ajouter des membres**. Tant qu'il n'a aucun membre
   actif, le bloc le signale, car personne ne serait prévenu.
 

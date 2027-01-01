@@ -44,6 +44,7 @@ without your request, neither at installation nor when a standard is activated.
 - You need the GLPI right to create groups; otherwise the block says whom to ask.
 - If a group with the same name already exists in the entity, it is offered instead of creating a
   second one. A group already chosen is never replaced.
+- From GLPI 12, GLPI asks for your password again before creating a group, then resumes the request.
 - The group is created empty: follow the **Add members** link. As long as it has no active member, the
   block says so, because nobody would be warned.
 

@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager;
 use Config;
 use Dropdown;
 use Entity;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use Group;
 use Session;
@@ -38,6 +39,7 @@ use Session;
  * - canCreateIn(int $entity): bool                la session peut-elle y créer un groupe et régler GRC ;
  * - roles(int $entity): array                     rôles attendus d'après les normes actives ;
  * - missing(int $entity): array                   ceux de roles() qui n'ont pas de groupe ;
+ * - checkReAuthentication(): void                à appeler avant create() (GLPI 12) ;
  * - create(string $slot, string $name, int $entity, int $acceptedId = 0): array   crée et rattache ;
  * - attach(string $slot, int $groupsId): string   rattache un groupe existant ;
  * - membersUrl(int $groupsId): string             onglet des membres du groupe.
@@ -183,7 +185,7 @@ final class ManagerGroups
         $role['covered'] = $covered;
         foreach ($names as $name) {
             $id = self::findByName($name, $entity);
-            if ($id > 0 && (new Group())->can($id, READ)) {
+            if ($id > 0 && ReAuthentication::allows(new Group(), $id, READ)) {
                 $role['existing_id'] = $id;
                 $role['existing_name'] = $name;
                 break;
@@ -245,12 +247,22 @@ final class ManagerGroups
         return Session::haveAccessToEntity(0) ? 0 : EntityPerimeter::activeEntity();
     }
 
+    /**
+     * À appeler avant create(), au début de la requête : GLPI 12 fait ressaisir le mot de passe avant la
+     * création d'un groupe, puis rejoue la requête. Sans cela, create() répond REFUSED. Sans effet en GLPI 11.
+     */
+    public static function checkReAuthentication(): void
+    {
+        ReAuthentication::check(Group::class);
+    }
+
     /** Droit GLPI de créer un groupe dans l'entité, et droit de régler le plugin. */
     public static function canCreateIn(int $entity): bool
     {
         $input = ['name' => '', 'entities_id' => $entity, 'is_recursive' => 1];
 
-        return IsmsRoles::canEdit() && Session::haveAccessToEntity($entity) && (new Group())->can(-1, CREATE, $input);
+        return IsmsRoles::canEdit() && Session::haveAccessToEntity($entity)
+            && ReAuthentication::allows(new Group(), -1, CREATE, $input);
     }
 
     /**
@@ -278,7 +290,8 @@ final class ManagerGroups
 
             return $answer(self::attach($slot, $existing), $existing);
         }
-        if (!self::canCreateIn($entity)) {
+        // GLPI 12 : mot de passe à ressaisir avant de créer un groupe (checkReAuthentication()).
+        if (!self::canCreateIn($entity) || ReAuthentication::isNeeded(Group::class)) {
             return $answer(self::REFUSED);
         }
         $id = (int) (new Group())->add([
@@ -298,7 +311,7 @@ final class ManagerGroups
         if (!isset(self::missing(self::defaultEntity())[$slot])) {
             return self::FILLED;
         }
-        if (!IsmsRoles::canEdit() || !self::isGroup($groupsId) || !(new Group())->can($groupsId, READ)) {
+        if (!IsmsRoles::canEdit() || !self::isGroup($groupsId) || !ReAuthentication::allows(new Group(), $groupsId, READ)) {
             return self::REFUSED;
         }
         if (str_starts_with($slot, self::STANDARD)) {
@@ -334,7 +347,7 @@ final class ManagerGroups
     /** Onglet des membres d'un groupe, '' sans droit de le lire. */
     public static function membersUrl(int $groupsId): string
     {
-        return $groupsId > 0 && (new Group())->can($groupsId, READ)
+        return $groupsId > 0 && ReAuthentication::allows(new Group(), $groupsId, READ)
             ? Group::getFormURLWithID($groupsId) . '&forcetab=' . rawurlencode('Group_User$1')
             : '';
     }

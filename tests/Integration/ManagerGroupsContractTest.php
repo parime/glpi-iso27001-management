@@ -94,6 +94,7 @@ final class ManagerGroupsContractTest extends GrcmanagerIntegrationTestCase
             'canCreateIn'   => '(int $entity): bool',
             'roles'         => '(int $entity): array',
             'missing'       => '(int $entity): array',
+            'checkReAuthentication' => '(): void',
             'create'        => '(string $slot, string $name, int $entity, int $acceptedId): array',
             'attach'        => '(string $slot, int $groupsId): string',
             'membersUrl'    => '(int $groupsId): string',

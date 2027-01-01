@@ -94,6 +94,7 @@ final class AvailableStandardsTest extends GrcmanagerIntegrationTestCase
     {
         $this->assertSame('ISO 9001 (qualité)', AvailableStandards::shortName('ISO 9001 : qualité'));
         $this->assertSame('ISO 9001 (quality)', AvailableStandards::shortName('ISO 9001: quality'));
+        $this->assertSame('Loi X (mesures, France)', AvailableStandards::shortName('Loi X : mesures (France)'));
         $this->assertSame('TAPA', AvailableStandards::shortName('TAPA'));
     }
 

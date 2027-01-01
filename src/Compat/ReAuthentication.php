@@ -19,6 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Compat;
 
+use CommonDBTM;
+
 /**
  * Issue #1907 : GLPI 12 demande de ressaisir le mot de passe, toutes les 15 minutes, avant de lire ou de
  * modifier un compte ; en attendant, User::can() répond non. GLPI 11 n'a pas ces méthodes : rien ne change.
@@ -31,6 +33,21 @@ final class ReAuthentication
         $method = [$itemtype, 'isUserReauthenticationNeeded'];
 
         return is_callable($method) && $method() === true;
+    }
+
+    /**
+     * Le droit est-il donné, mot de passe à ressaisir ou non ? Pour afficher un nom, un lien ou un bouton ;
+     * avant d'écrire, check() puis le contrôle habituel, can().
+     *
+     * @param array<string, mixed>|null $input création : valeurs du nouvel élément
+     */
+    public static function allows(CommonDBTM $item, int $id, int $right, ?array $input = null): bool
+    {
+        $needed = null;
+        // GLPI 12 répond dans le quatrième paramètre ; GLPI 11 ne l'a pas et l'ignore.
+        $allowed = call_user_func_array([$item, 'can'], [$id, $right, &$input, &$needed]);
+
+        return $allowed === true || $needed === true;
     }
 
     /**

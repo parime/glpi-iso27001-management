@@ -80,6 +80,12 @@ final class StandardManagersTest extends GrcmanagerIntegrationTestCase
         foreach ([...SectionRights::names(), ...StandardRights::names()] as $right) {
             $_SESSION['glpiactiveprofile'][$right] = ALLSTANDARDRIGHT;
         }
+        \Config::setConfigurationValues(StandardManagers::CONFIG_CONTEXT, [
+            StandardManagers::groupKey(StandardRules::ISO9001)  => '0',
+            StandardManagers::emailKey(StandardRules::ISO9001)  => '',
+            StandardManagers::groupKey(StandardRules::ISO14001) => '0',
+            StandardManagers::emailKey(StandardRules::ISO14001) => '',
+        ]);
         AuditTeam::setCisoGroupId(0);
         IsmsRoles::save([
             'system_manager_groups_id' => 0, 'system_manager_email' => '', 'dpo_groups_id' => 0, 'dpo_email' => '',

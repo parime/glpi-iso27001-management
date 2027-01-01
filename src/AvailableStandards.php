@@ -84,6 +84,9 @@ final class AvailableStandards
     {
         $parts = preg_split('/\s*:\s*/u', $label, 2);
 
-        return is_array($parts) && count($parts) === 2 ? $parts[0] . ' (' . $parts[1] . ')' : $label;
+        // « Loi Sapin II : mesures anticorruption (France) » : pas de parenthèses imbriquées.
+        return is_array($parts) && count($parts) === 2
+            ? $parts[0] . ' (' . strtr($parts[1], [' (' => ', ', ')' => '']) . ')'
+            : $label;
     }
 }

@@ -16,7 +16,7 @@
    Sans responsable : rien pour un lecteur, le lien vers le réglage pour qui peut le choisir. #}
 {% for row in rows %}
   {% if row.group_id > 0 or row.email is not empty or config_url is not empty %}
-    <p class="grc-standard-contact d-flex flex-wrap align-items-center gap-2 mb-3" data-standard="{{ row.standard }}">
+    <p class="grc-standard-contact container-fluid d-flex flex-wrap align-items-center gap-2 mb-3" data-standard="{{ row.standard }}">
       <span><i class="ti ti-user-star me-1" aria-hidden="true"></i>{{ __('Manager of %s', 'grcmanager')|format(row.label) }}</span>
       {% if row.group_id > 0 %}
         <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{% if row.group_url is not empty %}<a href="{{ row.group_url }}" class="text-reset text-decoration-underline">{{ row.group_name }}</a>{% else %}{{ row.group_name }}{% endif %}</span>

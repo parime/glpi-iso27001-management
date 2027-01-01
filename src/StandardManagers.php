@@ -24,6 +24,7 @@ use CommonGLPI;
 use Config;
 use Dropdown;
 use Entity;
+use GlpiPlugin\Grcmanager\Compat\ReAuthentication;
 use GlpiPlugin\Grcmanager\Config\Block\IsmsRolesBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\StandardManagersTables;
@@ -198,7 +199,7 @@ final class StandardManagers
             : $before['email'];
         if (
             $email === null
-            || ($group > 0 && $group !== $before['groups_id'] && !(new Group())->can($group, READ))
+            || ($group > 0 && $group !== $before['groups_id'] && !ReAuthentication::allows(new Group(), $group, READ))
         ) {
             return null;
         }
