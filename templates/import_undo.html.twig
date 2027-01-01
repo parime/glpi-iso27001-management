@@ -1,0 +1,103 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Annulation d'un import, quel que soit son type : ce qui sera supprimé, remis et gardé, avant la question. « undo » :
+   ImportJournal::undoData(). #}
+{% macro item(entry) %}
+  <a class="text-decoration-underline" href="{{ entry.url }}" target="_blank" rel="noopener">{{ entry.name ?: '#' ~ entry.id }}</a>
+{% endmacro %}
+{% import _self as undo_macros %}
+{% set deletions = undo.removable|length %}
+{% set restorations = undo.restorable|length %}
+{% set scroll = 'max-height: 24rem; overflow-y: auto' %}
+<div class="card mb-3 border-primary" id="grc-import-undo">
+  <div class="card-header">
+    <h2 class="card-title mb-0"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Undo the import of "%1$s" (%2$s)', 'grcmanager')|format(undo.file, undo.date) }}</h2>
+  </div>
+  <div class="card-body">
+    <p class="fw-bold">{{ __('Nothing has been undone yet.', 'grcmanager') }}</p>
+    {% if undo.note %}
+      <div class="alert alert-info">{{ undo.note }}</div>
+    {% endif %}
+
+    {% if undo.warning %}
+      <div class="alert alert-warning" data-grc-undo="warning">{{ undo.warning }}</div>
+    {% endif %}
+
+    <h3 class="h4">{{ __('Will be deleted: %d', 'grcmanager')|format(deletions) }}</h3>
+    {% if deletions > 0 %}
+      <div style="{{ scroll }}" tabindex="0" role="region" aria-label="{{ __('Will be deleted: %d', 'grcmanager')|format(deletions) }}">
+        <ul data-grc-undo="removable">
+          {% for entry in undo.removable %}
+            <li>{{ undo_macros.item(entry) }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    <h3 class="h4">{{ __('Will be put back as before: %d', 'grcmanager')|format(restorations) }}</h3>
+    {% if restorations > 0 %}
+      <div class="table-responsive mb-3" style="{{ scroll }}" tabindex="0" role="region" aria-label="{{ __('Will be put back as before: %d', 'grcmanager')|format(restorations) }}">
+        <table class="table table-sm table-vcenter mb-0" data-grc-undo="restorable">
+          <thead>
+            <tr>
+              <th scope="col">{{ __('Item', 'grcmanager') }}</th>
+              <th scope="col">{{ __('Field', 'grcmanager') }}</th>
+              <th scope="col">{{ __('Value set by the import', 'grcmanager') }}</th>
+              <th scope="col">{{ __('Value put back', 'grcmanager') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in undo.restorable %}
+              {% for field in entry.fields %}
+                <tr>
+                  {% if loop.first %}<th scope="rowgroup" class="fw-normal align-top" rowspan="{{ entry.fields|length }}">{{ undo_macros.item(entry) }}</th>{% endif %}
+                  <td>{{ field.label }}</td>
+                  <td class="text-break">{{ field.new ?: __('(empty)', 'grcmanager') }}</td>
+                  <td class="text-break fw-bold">{{ field.old ?: __('(empty)', 'grcmanager') }}</td>
+                </tr>
+              {% else %}
+                <tr><th scope="row" class="fw-normal">{{ undo_macros.item(entry) }}</th><td colspan="3" class="text-secondary">{{ __('Technical details only', 'grcmanager') }}</td></tr>
+              {% endfor %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+
+    <h3 class="h4">{{ __('Will be kept as it is: %d', 'grcmanager')|format(undo.kept|length + undo.hidden) }}</h3>
+    {% if undo.kept is not empty %}
+      <div style="{{ scroll }}" tabindex="0" role="region" aria-label="{{ __('Will be kept as it is: %d', 'grcmanager')|format(undo.kept|length + undo.hidden) }}">
+        <ul data-grc-undo="kept">
+          {% for entry in undo.kept %}
+            <li>{{ undo_macros.item(entry) }}{% if entry.fields %}, {{ entry.fields }}{% endif %} <span class="text-secondary">({{ entry.reason }})</span></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if undo.hidden > 0 %}
+      <p class="text-secondary">{{ __('Items you cannot read, kept: %d', 'grcmanager')|format(undo.hidden) }}</p>
+    {% endif %}
+
+    <div class="d-flex flex-wrap gap-2 mt-3">
+      {% if deletions + restorations > 0 %}
+        <form method="post" action="{{ undo.action }}" data-grc-confirm="{{ __('Undo this import? Deleted for good: %1$d. Put back as before: %2$d. The rest is kept.', 'grcmanager')|format(deletions, restorations) }}">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+          <button type="submit" name="undo_import" value="{{ undo.id }}" class="btn btn-danger"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Undo the import', 'grcmanager') }}</button>
+        </form>
+      {% endif %}
+      <a href="{{ undo.back }}" class="btn btn-outline-secondary">{{ deletions + restorations > 0 ? __('Keep everything', 'grcmanager') : __('Back', 'grcmanager') }}</a>
+    </div>
+  </div>
+</div>

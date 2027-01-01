@@ -478,8 +478,10 @@ class IsmsCommunication extends IsmsCommunicationBase
 
     /**
      * Crée les occurrences manquantes de cette communication ; rejouable sans doublon. Aucun courriel.
+     *
+     * @param array<string, string>|null $statuses échéances déjà créées (date => état), si elles sont déjà lues
      */
-    public function createOccurrences(string $today): int
+    public function createOccurrences(string $today, ?array $statuses = null, ?int $leadDays = null): int
     {
         if (empty($this->fields['is_active'])) {
             return 0;
@@ -489,9 +491,9 @@ class IsmsCommunication extends IsmsCommunicationBase
         foreach (
             Rules::datesToCreate(
                 $this->fields,
-                IsmsCommunicationOccurrence::statusByDate($id),
+                $statuses ?? IsmsCommunicationOccurrence::statusByDate($id),
                 $today,
-                Settings::leadDays(),
+                $leadDays ?? Settings::leadDays(),
                 EvidenceRecurrence::holidays()
             ) as $date
         ) {
@@ -513,11 +515,13 @@ class IsmsCommunication extends IsmsCommunicationBase
 
         $created = 0;
         $where = ['is_active' => 1];
-        foreach ($DB->request(['SELECT' => ['id'], 'FROM' => self::getTable(), 'WHERE' => $where]) as $row) {
-            $communication = new self();
-            if ($communication->getFromDB((int) $row['id'])) {
-                $created += $communication->createOccurrences($today);
-            }
+        // Issue #2042 : communications et échéances déjà créées lues ensemble.
+        $rows = iterator_to_array($DB->request(['FROM' => self::getTable(), 'WHERE' => $where]), false);
+        $statuses = IsmsCommunicationOccurrence::statusesByDate(array_column($rows, 'id'));
+        $leadDays = Settings::leadDays();
+        foreach ($rows as $row) {
+            $created += LinkedItems::fromRow(self::class, $row)
+                ->createOccurrences($today, $statuses[(int) $row['id']] ?? [], $leadDays);
         }
 
         return $created;

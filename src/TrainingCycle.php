@@ -65,12 +65,20 @@ class TrainingCycle extends CommonGLPI
     {
         global $DB;
 
-        $row = $trainingId > 0 ? $DB->request([
+        return self::settingsOf($trainingId > 0 ? $DB->request([
             'FROM'  => TrainingProgrammeTables::PROGRAMMES,
             'WHERE' => ['plugin_grcmanager_trainings_id' => $trainingId],
             'LIMIT' => 1,
-        ])->current() : null;
+        ])->current() : null);
+    }
 
+    /**
+     * @param array<string, mixed>|null $row ligne des réglages d'un programme
+     * @return array{questions_per_attempt: int, draw_by_theme: bool, cycle_months: int, cycle_due_days: int,
+     *     reminder_delay_days: int, reminder_count: int}
+     */
+    private static function settingsOf(?array $row): array
+    {
         return [
             'questions_per_attempt' => QuizRules::questionCount($row['questions_per_attempt'] ?? null),
             'draw_by_theme'         => !empty($row['draw_by_theme']),
@@ -297,6 +305,37 @@ class TrainingCycle extends CommonGLPI
     }
 
     /**
+     * Parmi des sessions, celles dont un inscrit n'a pas terminé (même lecture que pendingUserIds(), en une
+     * requête).
+     *
+     * @param array<int|string> $sessionIds
+     * @return array<int, true>
+     */
+    private static function sessionsWithPending(array $sessionIds): array
+    {
+        global $DB;
+
+        $links = Training::PARTICIPANTS_TABLE;
+        $pending = [];
+        foreach (
+            $sessionIds === [] ? [] : $DB->request([
+                'SELECT'     => ["$links.plugin_grcmanager_trainings_id"],
+                'DISTINCT'   => true,
+                'FROM'       => $links,
+                'INNER JOIN' => ['glpi_users' => ['ON' => [$links => 'users_id', 'glpi_users' => 'id']]],
+                'WHERE'      => [
+                    "$links.plugin_grcmanager_trainings_id" => array_values($sessionIds),
+                    "$links.completion_status"              => 'pending',
+                ],
+            ]) as $row
+        ) {
+            $pending[(int) $row['plugin_grcmanager_trainings_id']] = true;
+        }
+
+        return $pending;
+    }
+
+    /**
      * Participants de la session d'un cycle qui n'ont pas encore fait leur formation.
      *
      * @return list<int>
@@ -374,6 +413,7 @@ class TrainingCycle extends CommonGLPI
             'next_start'       => ($next = self::nextStart($id)) !== null ? \Html::convDate($next) : '',
             'roster_count'     => count(Training::getParticipantIds($id)),
             'cron_active'      => $cronActive,
+            'task_label'       => self::cronInfo(self::CRON_NAME)['description'] ?? '',
             'can_edit'         => $programme->can($id, UPDATE) && Training::canCreate(),
             'action'           => $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/trainingcycle.form.php',
             'max_cycle_months' => CycleRules::MAX_CYCLE_MONTHS,
@@ -434,19 +474,25 @@ class TrainingCycle extends CommonGLPI
         $programmes = [];
         foreach (
             $DB->request([
-                'SELECT' => ['plugin_grcmanager_trainings_id'],
-                'FROM'   => TrainingProgrammeTables::PROGRAMMES,
-                'WHERE'  => ['cycle_months' => ['>', 0]],
+                'FROM'  => TrainingProgrammeTables::PROGRAMMES,
+                'WHERE' => ['cycle_months' => ['>', 0]],
             ]) as $row
         ) {
             if ($only === null || in_array((int) $row['plugin_grcmanager_trainings_id'], $only, true)) {
-                $programmes[] = (int) $row['plugin_grcmanager_trainings_id'];
+                $programmes[(int) $row['plugin_grcmanager_trainings_id']] = $row;
             }
         }
-        foreach ($programmes as $programmeId) {
-            $cycles = self::cycles($programmeId);
-            $last = $cycles[0]['date_start'] ?? null;
-            $months = self::settings($programmeId)['cycle_months'];
+        // Issue #2042 : cycles de tous les programmes lus ensemble.
+        $cycles = LinkedItems::rowsBy(
+            self::TABLE,
+            'plugin_grcmanager_trainings_id',
+            array_keys($programmes),
+            [],
+            ['cycle_number DESC']
+        );
+        foreach ($programmes as $programmeId => $row) {
+            $last = $cycles[$programmeId][0]['date_start'] ?? null;
+            $months = self::settingsOf($row)['cycle_months'];
             if (CycleRules::isNextCycleDue($last !== null ? (string) $last : null, $months, $today)) {
                 $start = (string) CycleRules::nextStart((string) $last, $months, $today);
                 if (self::open($programmeId, 0, $start) > 0) {
@@ -462,21 +508,33 @@ class TrainingCycle extends CommonGLPI
                 $latest[(int) $row['plugin_grcmanager_trainings_id']] = $row;
             }
         }
-        foreach ($latest as $programmeId => $cycle) {
-            $reminders = self::effectiveReminders($programmeId);
-            if (
-                !CycleRules::isReminderDue(
+        // Issue #2042 : réglages, sessions et inscrits en attente lus ensemble.
+        $defaults = self::defaultReminders();
+        $settings = LinkedItems::rowsBy(
+            TrainingProgrammeTables::PROGRAMMES,
+            'plugin_grcmanager_trainings_id',
+            array_keys($latest)
+        );
+        $latest = array_filter(
+            $latest,
+            static function (array $cycle) use ($defaults, $settings, $today): bool {
+                $own = self::settingsOf($settings[(int) $cycle['plugin_grcmanager_trainings_id']][0] ?? null);
+
+                return CycleRules::isReminderDue(
                     (string) $cycle['date_start'],
-                    $reminders['delay'],
-                    $reminders['count'],
+                    CycleRules::effective($own['reminder_delay_days'], $defaults['delay']),
+                    CycleRules::effective($own['reminder_count'], $defaults['count']),
                     (int) $cycle['reminders_sent'],
                     $today
-                )
-            ) {
-                continue;
+                );
             }
-            $session = new Training();
-            if (!$session->getFromDB((int) $cycle['sessions_id']) || self::pendingUserIds($session->getID()) === []) {
+        );
+        $pending = self::sessionsWithPending(array_column($latest, 'sessions_id'));
+        $sessions = (new LinkedItems())->load(Training::class, array_keys($pending));
+        foreach ($latest as $cycle) {
+            $sessionId = (int) $cycle['sessions_id'];
+            $session = isset($pending[$sessionId]) ? $sessions->get(Training::class, $sessionId) : null;
+            if ($session === null) {
                 continue;
             }
             NotificationEvent::raiseEvent(self::REMINDER_EVENT, $session);

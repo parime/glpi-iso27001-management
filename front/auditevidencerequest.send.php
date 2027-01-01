@@ -19,7 +19,11 @@ use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Grcmanager\Audit;
 use GlpiPlugin\Grcmanager\AuditEvidenceRequest;
+use GlpiPlugin\Grcmanager\AuditorAccess;
 use GlpiPlugin\Grcmanager\DocumentAccess;
+use GlpiPlugin\Grcmanager\DocumentOpening;
+use GlpiPlugin\Grcmanager\DocumentState;
+use GlpiPlugin\Grcmanager\Services\Evidence\DocumentStateRules;
 
 /**
  * Issue #538 : pièce fournie pour une demande de preuves d'audit, même sans droit Documents ni
@@ -36,13 +40,27 @@ if ($piece === null || !AuditEvidenceRequest::canDownloadPiece($piece, $usersId)
 }
 $request = AuditEvidenceRequest::getRow((int) $piece['plugin_grcmanager_auditevidencerequests_id']);
 $document = new Document();
-if (
-    $request === null || !$document->getFromDB((int) $piece['documents_id'])
-    || !is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])
-) {
+if ($request === null || !$document->getFromDB((int) $piece['documents_id'])) {
     throw new NotFoundHttpException();
+}
+if (DocumentState::of($document->fields) === DocumentStateRules::MISSING) {
+    // Issue #2056 : ni fichier ni lien web ; retour à la page d'où la personne lit cette pièce.
+    $auditId = (int) $request['plugin_grcmanager_audits_id'];
+    $audit = new Audit();
+    [$backUrl, $backLabel] = match (true) {
+        (int) $request['users_id'] === $usersId => [
+            AuditEvidenceRequest::getMineURL(), __('My evidence requests', 'grcmanager'),
+        ],
+        $audit->can($auditId, READ)             => [$audit->getLinkURL(), $audit->getName()],
+        default                                 => [
+            AuditorAccess::getSpaceURL($auditId), AuditorAccess::getTypeName(1),
+        ],
+    };
+    DocumentOpening::showMissing($document->getName(), '', $backUrl, $backLabel);
+
+    return;
 }
 
 DocumentAccess::log($document->getID(), Audit::class, (int) $request['plugin_grcmanager_audits_id'], $usersId);
 
-return $document->getAsResponse();
+return DocumentOpening::respond($document);

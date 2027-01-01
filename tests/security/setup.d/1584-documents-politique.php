@@ -12,6 +12,7 @@
 $policyDocs = [];
 foreach (['annex' => 'Annexe1584 lecteur', 'proof' => 'Preuve1584 reservee'] as $key => $name) {
     $policyDocs[$key] = $add(new Document(), ['name' => $name, 'entities_id' => 0, 'is_recursive' => 1]);
+    $giveFile((int) $policyDocs[$key]);
     $insertOnce('glpi_documents_items', [
         'documents_id' => $policyDocs[$key],
         'itemtype'     => \GlpiPlugin\Grcmanager\Policy::class,

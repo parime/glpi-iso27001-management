@@ -1,0 +1,103 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A waiver was attached to one of its components or removed since the import"
+msgstr "Une dérogation a été rattachée à un de ses composants, ou retirée, depuis l'import"
+
+msgid "Assessed or linked to another item since the import"
+msgstr "Évaluée ou reliée à un autre élément depuis l'import"
+
+msgid "Changed again since the import"
+msgstr "Changé de nouveau depuis l'import"
+
+msgid "Enabled, assessed or linked to another item since the import"
+msgstr "Activé, évalué ou relié à un autre élément depuis l'import"
+
+msgid "Import undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "Import annulé. Supprimés : %1$d, remis comme avant : %2$d, gardés : %3$d."
+
+msgid "Import undone: results and rates deleted"
+msgstr "Import annulé : résultats et taux supprimés"
+
+msgid "Items you cannot read, kept: %d"
+msgstr "Éléments que vous ne pouvez pas lire, gardés : %d"
+
+msgid "Linked to an item that was deleted or that you cannot read"
+msgstr "Relié à un élément supprimé, ou que vous ne pouvez pas lire"
+
+msgid "Nothing has been undone yet."
+msgstr "Rien n'est encore annulé."
+
+msgid "Nothing was undone. Deleted: %1$d, put back as before: %2$d, kept: %3$d."
+msgstr "Rien n'a été annulé. Supprimés : %1$d, remis comme avant : %2$d, gardés : %3$d."
+
+msgid "Position in the file"
+msgstr "Position dans le fichier"
+
+msgid "Putting it back would erase or contradict what was entered since the import"
+msgstr "Le remettre effacerait ou contredirait ce qui a été saisi depuis l'import"
+
+msgid "Read the three lists, then confirm. An item that someone has changed, assessed or linked since the import is always kept, with the reason."
+msgstr "Lire les trois listes, puis confirmer. Un élément que quelqu'un a modifié, évalué ou relié depuis l'import est toujours gardé, avec la raison."
+
+msgid "SBOM %1$s, version %2$s"
+msgstr "SBOM %1$s, version %2$s"
+
+msgid "Take back an import made with the wrong file: what it added is deleted, and the values it changed are put back as before."
+msgstr "Revenir sur un import fait avec le mauvais fichier : ce qu'il a ajouté est supprimé, et les valeurs qu'il a changées sont remises comme avant."
+
+msgid "Technical details only"
+msgstr "Détails techniques seulement"
+
+msgid "The incident completed by this file keeps the added alerts, indicators and links: an investigation may rely on them. Remove them from the incident if needed."
+msgstr "L'incident complété par ce fichier garde les alertes, indicateurs et liens ajoutés : une enquête peut s'appuyer dessus. Retirez-les depuis l'incident au besoin."
+
+msgid "The register requires a decision here (signature, validation or treatment plan): change it from the form"
+msgstr "Le registre demande ici une décision (signature, validation ou plan de traitement) : changez-le depuis la fiche"
+
+msgid "This file replaced earlier results, which are personal data and were not kept. To correct the campaign, import the right file."
+msgstr "Ce fichier a remplacé des résultats plus anciens, qui sont des données personnelles et n'ont pas été gardés. Pour corriger la campagne, importez le bon fichier."
+
+msgid "This file replaced the previous SBOM of the same version, which was not kept. If you need it, import it again."
+msgstr "Ce fichier a remplacé la nomenclature précédente de la même version, qui n'a pas été gardée. Si vous en avez besoin, importez-la de nouveau."
+
+msgid "Undo an import"
+msgstr "Annuler un import"
+
+msgid "Undo the import"
+msgstr "Annuler l'import"
+
+msgid "Undo this import? Deleted for good: %1$d. Put back as before: %2$d. The rest is kept."
+msgstr "Annuler cet import ? Supprimés définitivement : %1$d. Remis comme avant : %2$d. Le reste est gardé."
+
+msgid "Undone on %1$s. Deleted: %2$d, put back as before: %3$d."
+msgstr "Annulé le %1$s. Supprimés : %2$d, remis comme avant : %3$d."
+
+msgid "Value put back"
+msgstr "Valeur remise"
+
+msgid "Value set by the import"
+msgstr "Valeur posée par l'import"
+
+msgid "Will be kept as it is: %d"
+msgstr "Seront gardés tels quels : %d"
+
+msgid "Will be put back as before: %d"
+msgstr "Seront remis comme avant : %d"
+
+msgid "Wrong file? Undo its import: what it added is deleted, and the values it changed are put back as before, unless someone has touched them since. You see the list first, nothing happens before you confirm."
+msgstr "Mauvais fichier ? Annulez son import : ce qu'il a ajouté est supprimé, et les valeurs qu'il a changées sont remises comme avant, sauf si quelqu'un y a touché depuis. Vous voyez d'abord la liste, rien ne se passe avant votre confirmation."
+
+msgid "You are not allowed to modify it"
+msgstr "Vous n'avez pas le droit de le modifier"
+
+msgid "You are not allowed to undo this import"
+msgstr "Vous n'avez pas le droit d'annuler cet import"
+
+msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
+msgstr "Les résultats par personne de ce fichier sont supprimés définitivement. La campagne reste, sans résultats."
+
+msgid "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."
+msgstr "Mauvais fichier ? Les derniers imports, et la façon de les annuler, sont en bas de la page « %s »."

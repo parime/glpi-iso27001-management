@@ -40,6 +40,7 @@ use Log;
 use PluginGrcmanagerSecurityIncident;
 use Session;
 use Supplier;
+use User;
 
 /**
  * Issue #608 : contexte de l'organisation (ISO 27001, articles 4.1 et 4.2). Une fiche est un enjeu
@@ -793,9 +794,10 @@ class ContextItem extends ContextItemBase
     /**
      * Libellés des éléments liés que la personne peut lire. Les autres ne sont pas nommés.
      *
+     * @param list<array<string, mixed>> $links lignes de liens de la fiche
      * @return array<string, list<string>> champ du formulaire => libellés
      */
-    private static function linkedLabels(int $contextId): array
+    private static function linkedLabels(array $links, LinkedItems $linkedItems): array
     {
         $labels = [];
         foreach (self::LINK_FIELDS as $field => $itemtype) {
@@ -803,9 +805,10 @@ class ContextItem extends ContextItemBase
             if (!$itemtype::canView()) {
                 continue;
             }
-            foreach (self::getLinkedIds($contextId, $itemtype) as $id) {
-                $linked = new $itemtype();
-                if (!$linked->can($id, READ)) {
+            foreach ($links as $link) {
+                $id = (int) $link['items_id'];
+                $linked = $link['itemtype'] === $itemtype ? $linkedItems->get($itemtype, $id) : null;
+                if ($linked === null || !$linked->can($id, READ)) {
                     continue;
                 }
                 $labels[$field][] = $linked instanceof Control
@@ -827,9 +830,23 @@ class ContextItem extends ContextItemBase
     {
         $today = date('Y-m-d');
         $lines = [];
-        foreach (self::visibleRows([], ['kind', 'name']) as $row) {
+        $rows = self::visibleRows([], ['kind', 'name']);
+        // Issue 2042 : liens, éléments liés et comptes lus ensemble, et non fiche par fiche.
+        $allLinks = LinkedItems::rowsBy(self::LINKS_TABLE, self::FK, array_column($rows, 'id'), [], ['items_id']);
+        $linkedItems = new LinkedItems();
+        foreach (self::LINK_FIELDS as $itemtype) {
+            $linkedItems->load($itemtype, array_column(array_filter(
+                array_merge(...$allLinks),
+                static fn (array $link): bool => $link['itemtype'] === $itemtype
+            ), 'items_id'));
+        }
+        $linkedItems->load(
+            User::class,
+            array_merge(array_column($rows, 'users_id'), array_column($rows, 'users_id_lastreviewer'))
+        );
+        foreach ($rows as $row) {
             $isParty = $row['kind'] === Rules::KIND_PARTY;
-            $links = self::linkedLabels((int) $row['id']);
+            $links = self::linkedLabels($allLinks[(int) $row['id']] ?? [], $linkedItems);
             $lines[] = [
                 'is_party'      => $isParty,
                 'kind'          => self::getKinds()[$row['kind']] ?? '',
@@ -845,13 +862,12 @@ class ContextItem extends ContextItemBase
                 'risks'         => $links['_linked_risks'],
                 'obligations'   => $links['_linked_obligations'],
                 'controls'      => $links['_linked_controls'],
-                'owner'         => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                'owner'         => $linkedItems->userName((int) $row['users_id']),
                 'review_date'   => (string) ($row['review_date'] ?? ''),
                 'overdue'       => Rules::isOverdue($row['review_date'] ?? null, $today),
                 'last_review'   => (string) ($row['last_review_date'] ?? ''),
-                'last_reviewer' => (int) ($row['users_id_lastreviewer'] ?? 0) > 0
-                    ? getUserName((int) $row['users_id_lastreviewer']) : '',
-                'entity'        => Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+                'last_reviewer' => $linkedItems->userName((int) ($row['users_id_lastreviewer'] ?? 0)),
+                'entity'        => EntityPerimeter::entityName((int) $row['entities_id']),
             ];
         }
 
@@ -921,7 +937,7 @@ class ContextItem extends ContextItemBase
                 Html::convDateTime(date('Y-m-d H:i:s'))
             ),
             'perimeter'          => EntityPerimeter::isMultiEntity()
-                ? Dropdown::getDropdownName('glpi_entities', Session::getActiveEntity())
+                ? EntityPerimeter::entityName(Session::getActiveEntity())
                 : '',
             'summary'            => self::summary(),
             'climate'            => $climate,
@@ -1211,5 +1227,18 @@ class ContextItem extends ContextItemBase
         ));
 
         return $result->getDue() > 0 ? 1 : 0;
+    }
+
+    /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'reviewreminder'
+            ? ['description' => __('Reminds the owner of each context item whose review is due', 'grcmanager')]
+            : [];
     }
 }

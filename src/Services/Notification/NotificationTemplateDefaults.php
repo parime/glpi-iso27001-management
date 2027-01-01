@@ -52,6 +52,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetControl;
 use GlpiPlugin\Grcmanager\NotificationTargetEvidence;
 use GlpiPlugin\Grcmanager\NotificationTargetIncidentAccessWatch;
 use GlpiPlugin\Grcmanager\NotificationTargetRiskIndicator;
+use GlpiPlugin\Grcmanager\NotificationTargetConnectorAlert;
 use GlpiPlugin\Grcmanager\NotificationTargetScanFolder;
 use GlpiPlugin\Grcmanager\NotificationTargetSoaVersion;
 use GlpiPlugin\Grcmanager\NotificationTargetTraining;
@@ -74,6 +75,7 @@ use GlpiPlugin\Grcmanager\NotificationTargetRisk;
 use GlpiPlugin\Grcmanager\RiskRatingRequest;
 use GlpiPlugin\Grcmanager\RiskTargetAlert;
 use GlpiPlugin\Grcmanager\RiskTreatmentAction;
+use GlpiPlugin\Grcmanager\ConnectorAlert;
 use GlpiPlugin\Grcmanager\ScanFolder;
 use GlpiPlugin\Grcmanager\SoaVersion;
 use GlpiPlugin\Grcmanager\SupplierRisk;
@@ -444,7 +446,7 @@ final class NotificationTemplateDefaults
             'accesswatch_changed' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::ACCESS_CHANGED_EVENT,
                 'Security incident access changed',
-                'Sent by the "accesswatch" task or when the module is disabled.',
+                'Tells the CISO group who gains or loses access to the security incidents',
                 [NotificationTargetIncidentAccessWatch::TARGET_CISO_GROUP, Notification::GLOBAL_ADMINISTRATOR],
                 'Accès aux incidents de sécurité modifiés',
                 'Issue #371 : envoyée par la tâche « accesswatch » ou à la désactivation du module.',
@@ -454,7 +456,7 @@ final class NotificationTemplateDefaults
             'accesswatch_disabled' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::MODULE_DISABLED_EVENT,
                 'Security incident module disabled',
-                'Sent by the "accesswatch" task or when the module is disabled.',
+                'Tells the CISO group who gains or loses access to the security incidents',
                 [NotificationTargetIncidentAccessWatch::TARGET_CISO_GROUP, Notification::GLOBAL_ADMINISTRATOR],
                 'Module des incidents de sécurité désactivé',
                 'Issue #371 : envoyée par la tâche « accesswatch » ou à la désactivation du module.',
@@ -463,7 +465,8 @@ final class NotificationTemplateDefaults
             ],
             'breach_exposures' => [
                 BreachExposure::class, BreachExposure::NEW_EXPOSURES_EVENT, 'New data breach exposures',
-                'Sent by the "breachmonitor" automatic task (Have I Been Pwned).',
+                'Data breach monitoring: checks work email addresses with the chosen provider '
+                    . '(XposedOrNot or Have I Been Pwned)',
                 [
                     NotificationTargetBreachExposure::TARGET_CISO_GROUP,
                     // Issue #1054 : groupe DPO des rôles du SMSI (rien n'est envoyé s'il n'est pas choisi).
@@ -480,15 +483,13 @@ final class NotificationTemplateDefaults
                 '', [NotificationTargetBreachExposure::TARGET_PERSON],
                 'Fuite de données : message à la personne concernée', '',
                 'Disabled by default. Once enabled, each person receives one message for the new exposures found '
-                    . 'by the "breachmonitor" automatic task. Exposures already in the register are sent only with '
+                    . 'by the automatic monitoring. Exposures already in the register are sent only with '
                     . 'the "Notify the user" action.',
                 '', false,
             ],
             'vulnerability_digest' => [
                 VulnerabilityDigest::class, VulnerabilityDigest::EVENT, 'Asset vulnerability report',
-                'Sent by the "vulnerabilitydigest" automatic task at the frequency chosen in the GRC Manager '
-                    . 'configuration (exploited, probably exploited, critical and high vulnerabilities of the '
-                    . 'assets).',
+                'Fleet vulnerability report by email',
                 [NotificationTargetVulnerabilityDigest::TARGET_CISO_GROUP],
                 'Rapport des vulnérabilités du parc',
                 'Envoyée par la tâche automatique « vulnerabilitydigest » selon la fréquence choisie dans la '
@@ -501,6 +502,17 @@ final class NotificationTemplateDefaults
                 ScanFolder::class, ScanFolder::EVENT, 'Security test reports not read', '',
                 [NotificationTargetScanFolder::TARGET_CISO_GROUP],
                 'Rapports de tests de sécurité non lus', '',
+            ],
+            // Lecture automatique d'un connecteur : noms repris du code (NotificationTargetConnectorAlert).
+            'connector_failure' => [
+                ConnectorAlert::class, ConnectorAlert::EVENT_FAILURE, 'Automatic reading of a connector failed', '',
+                [NotificationTargetConnectorAlert::TARGET_CISO_GROUP],
+                'Lecture automatique d\'un connecteur en échec', '',
+            ],
+            'connector_recovered' => [
+                ConnectorAlert::class, ConnectorAlert::EVENT_RECOVERED, 'Automatic reading of a connector restored', '',
+                [NotificationTargetConnectorAlert::TARGET_CISO_GROUP],
+                'Lecture automatique d\'un connecteur rétablie', '',
             ],
             'policy_review' => [
                 Policy::class, 'policy_review_due', 'Security policy review due',
@@ -1275,6 +1287,23 @@ final class NotificationTemplateDefaults
                     . "##scanfolder.problems##\n\n"
                     . "##scanfolder.advice##\n\n"
                     . $line('View the automatic readings', '##scanfolder.url##'));
+
+            case 'connector_failure':
+            case 'connector_recovered':
+                // Textes repris du code (balises et conseils de NotificationTargetConnectorAlert).
+                $title = $head('##connector.action##', '##connector.name##');
+                $details = $key === 'connector_failure'
+                    ? "##connector.reasons##\n\n"
+                        . $line('Failure noticed on', '##connector.failure##') . "\n"
+                        . $line('Last successful reading', '##connector.success##')
+                    : $line('Failure noticed on', '##connector.failure##') . "\n"
+                        . $line('Reading restored on', '##connector.recovery##');
+
+                return self::plain($title, $title . "\n\n"
+                    . $line('Entity', '##connector.entity##') . "\n\n"
+                    . $details . "\n\n"
+                    . "##connector.advice##\n\n"
+                    . $line('Open the page of the connector', '##connector.url##'));
 
             case 'policy_review':
                 $title = $head('##policy.action##', '##policy.title##');

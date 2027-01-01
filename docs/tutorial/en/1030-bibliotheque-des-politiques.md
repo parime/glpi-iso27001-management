@@ -39,3 +39,8 @@ one:
 - a person who leaves it can no longer open the text or the documents. Their confirmations remain
   recorded; if they had not confirmed, they are no longer counted in the rate nor reminded;
 - to withdraw access to a policy, simply change its audience.
+
+A document attached to a policy can be a file or a **web link** (**Web link** field of the document form,
+address starting with http:// or https://): the link opens in a new tab and its consultation is recorded like
+that of a file. If a file is no longer on the server, the readers see **Document not available** with whom to
+tell, and the policy form shows it to the people who can edit the policy.

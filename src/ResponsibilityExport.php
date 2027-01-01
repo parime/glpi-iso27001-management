@@ -130,29 +130,28 @@ class ResponsibilityExport extends ResponsibilityExportBase
     /**
      * Derniers archivages des entités de la session.
      *
-     * @return list<array{date: string, user: string, url: string}>
+     * @return list<array{date: string, user: string, state: string, url: string, host: string}>
      */
     public static function recent(int $limit = 10): array
     {
-        global $DB, $CFG_GLPI;
+        global $DB;
 
         if (!$DB->tableExists(self::getTable())) {
             return [];
         }
+        $exports = array_values(iterator_to_array($DB->request([
+            'FROM'  => self::getTable(),
+            'WHERE' => ['documents_id' => ['>', 0]] + EntityPerimeter::criteria(self::getTable(), false),
+            'ORDER' => 'id DESC',
+            'LIMIT' => $limit,
+        ])));
+        $documents = (new DocumentState())->load(array_column($exports, 'documents_id'));
         $rows = [];
-        foreach (
-            $DB->request([
-                'FROM'  => self::getTable(),
-                'WHERE' => ['documents_id' => ['>', 0]] + EntityPerimeter::criteria(self::getTable(), false),
-                'ORDER' => 'id DESC',
-                'LIMIT' => $limit,
-            ]) as $row
-        ) {
+        foreach ($exports as $row) {
             $rows[] = [
                 'date' => (string) Html::convDateTime($row['date_creation']),
                 'user' => (string) getUserName((int) $row['users_id']),
-                'url'  => $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $row['documents_id'],
-            ];
+            ] + (array) $documents->download((int) $row['documents_id']);
         }
 
         return $rows;

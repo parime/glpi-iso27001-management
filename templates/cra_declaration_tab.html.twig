@@ -92,7 +92,7 @@
          <tbody>
             {% for version in versions %}
                <tr>
-                  <td><a class="text-decoration-underline" href="{{ version.url }}">{{ __('Version %d', 'grcmanager')|format(version.number) }}</a></td>
+                  <td>{% if version.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': version.document, 'label': __('Version %d', 'grcmanager')|format(version.number), 'icon': 'ti-file-type-pdf', 'class': 'text-decoration-underline'}, with_context = false) }}{% else %}{{ __('Version %d', 'grcmanager')|format(version.number) }}{% endif %}</td>
                   <td>{{ version.product_version }}</td>
                   <td>{{ version.user }} - {{ version.date }}</td>
                   <td><code class="text-break">{{ version.sha256 }}</code></td>

@@ -546,20 +546,9 @@ class PolicyVersion extends PolicyVersionBase
         $list = [];
         foreach (
             $DB->request([
-                'SELECT'     => ['d.id', 'd.name', 'd.filename', 'd.sha1sum'],
-                'FROM'       => Document_Item::getTable() . ' AS di',
-                'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
-                'LEFT JOIN'  => [
-                    RestrictedDocument::TABLE . ' AS r' => ['FKEY' => ['r' => 'documents_id', 'd' => 'id']],
-                ],
-                'WHERE'      => [
-                    'di.itemtype'  => Policy::class,
-                    'di.items_id'  => $policyId,
-                    'd.is_deleted' => 0,
-                    'r.id'         => null,
-                ],
-                'ORDER'      => ['d.id'],
-            ]) as $row
+                'SELECT' => ['d.id', 'd.name', 'd.filename', 'd.sha1sum'],
+                'ORDER'  => ['d.id'],
+            ] + self::documentsOf([$policyId])) as $row
         ) {
             $list[] = [
                 'id'       => (int) $row['id'],
@@ -570,6 +559,47 @@ class PolicyVersion extends PolicyVersionBase
         }
 
         return $list;
+    }
+
+    /**
+     * Nombre de documents de policyDocuments(), pour plusieurs politiques.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, int> par politique ; une politique sans document est absente
+     */
+    public static function countPolicyDocuments(array $policyIds): array
+    {
+        global $DB;
+
+        $count = [];
+        if ($policyIds !== []) {
+            foreach ($DB->request(['SELECT' => ['di.items_id']] + self::documentsOf($policyIds)) as $row) {
+                $count[(int) $row['items_id']] = ($count[(int) $row['items_id']] ?? 0) + 1;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
+     * @param list<int> $policyIds
+     * @return array<string, mixed> documents joints à ces politiques, hors documents restreints
+     */
+    private static function documentsOf(array $policyIds): array
+    {
+        return [
+            'FROM'       => Document_Item::getTable() . ' AS di',
+            'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
+            'LEFT JOIN'  => [
+                RestrictedDocument::TABLE . ' AS r' => ['FKEY' => ['r' => 'documents_id', 'd' => 'id']],
+            ],
+            'WHERE'      => [
+                'di.itemtype'  => Policy::class,
+                'di.items_id'  => $policyIds,
+                'd.is_deleted' => 0,
+                'r.id'         => null,
+            ],
+        ];
     }
 
     public static function currentFingerprint(Policy $policy): string
@@ -1026,6 +1056,7 @@ class PolicyVersion extends PolicyVersionBase
         $statuses = self::getStatuses();
         $answers = self::getAnswerLabels();
         $history = [];
+        $documents = (new DocumentState())->load(array_column($rows, 'documents_id'));
         foreach ($rows as $row) {
             $approvers = [];
             foreach (self::getApprovers((int) $row['id']) as $approver) {
@@ -1049,9 +1080,10 @@ class PolicyVersion extends PolicyVersionBase
                 'rule'         => self::ruleLabel((int) $row['quorum']),
                 'fingerprint'  => (string) $row['fingerprint'],
                 'pdf_sha256'   => (string) $row['pdf_sha256'],
-                'pdf_url'      => (int) $row['documents_id'] > 0
-                    ? self::getPageURL() . '?pdf=' . (int) $row['id']
-                    : null,
+                'pdf'          => $documents->frozen(
+                    (int) $row['documents_id'],
+                    self::getPageURL() . '?pdf=' . (int) $row['id']
+                ),
                 'approvers'    => $approvers,
             ];
         }

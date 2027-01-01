@@ -41,6 +41,8 @@
   {% endif %}
 {% endfor %}
 
+{# Issue #2042 : tableaux écrits par LongTables. #}
+<!-- pdf-tables -->
 {% for row in rows %}
   <h2>{{ row.reference ? row.reference ~ ' - ' : '' }}{{ row.name }}</h2>
   <table class="grcmanager-pdf-table">
@@ -59,3 +61,4 @@
 {% else %}
   <p>{{ __('The register contains no processing activity.', 'grcmanager') }}</p>
 {% endfor %}
+<!-- /pdf-tables -->

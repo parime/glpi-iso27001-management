@@ -67,7 +67,7 @@
                {% for piece in row.pieces %}
                   <li class="list-group-item d-flex align-items-center gap-2">
                      <i class="ti {{ piece.origin == 'existing' ? 'ti-link' : 'ti-file' }}"></i>
-                     <span class="flex-grow-1">{% if piece.url %}<a href="{{ piece.url }}">{{ piece.name }}</a>{% else %}{{ piece.name }}{% endif %}</span>
+                     <span class="flex-grow-1">{% if piece.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': piece.document, 'label': piece.name, 'icon': 'none'}, with_context = false) }}{% else %}{{ piece.name }}{% endif %}</span>
                      {% if piece.is_submitted %}
                         <span class="badge bg-blue-lt"><i class="ti ti-send me-1"></i>{{ __('Submitted on %s', 'grcmanager')|format(piece.submitted_text) }}</span>
                      {% else %}
@@ -76,7 +76,7 @@
                            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="requests_id" value="{{ row.id }}">
                            <input type="hidden" name="pieces_id" value="{{ piece.id }}">
-                           <button type="submit" name="remove_piece" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Remove', 'grcmanager') }} {{ piece.name }}</span></button>
+                           <button type="submit" name="remove_piece" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this file from your answer?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Remove', 'grcmanager') }} {{ piece.name }}</span></button>
                         </form>
                      {% endif %}
                   </li>
@@ -148,7 +148,7 @@
                   <td><span class="badge {{ row.status_class }} grc-evreq-badge"><i class="ti {{ row.status_icon }} me-1"></i>{{ row.status_label }}</span>{% if row.submitted_text %}<div class="text-muted small">{{ __('Submitted on %s', 'grcmanager')|format(row.submitted_text) }}</div>{% endif %}</td>
                   <td>
                      {% for piece in row.pieces %}
-                        <div>{% if piece.url %}<a href="{{ piece.url }}">{{ piece.name }}</a>{% else %}{{ piece.name }}{% endif %}</div>
+                        <div>{% if piece.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': piece.document, 'label': piece.name, 'icon': 'none'}, with_context = false) }}{% else %}{{ piece.name }}{% endif %}</div>
                      {% endfor %}
                   </td>
                </tr>

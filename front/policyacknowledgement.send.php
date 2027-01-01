@@ -17,7 +17,10 @@
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
+use GlpiPlugin\Grcmanager\DocumentOpening;
+use GlpiPlugin\Grcmanager\DocumentState;
 use GlpiPlugin\Grcmanager\PolicyAcknowledgement;
+use GlpiPlugin\Grcmanager\Services\Evidence\DocumentStateRules;
 
 /**
  * Issue #535 : document d'une politique, pour une personne de son public (même sans droit Documents
@@ -34,12 +37,23 @@ if (!PolicyAcknowledgement::canDownload($policyId, $documentsId, $usersId)) {
     throw new AccessDeniedHttpException();
 }
 $document = new Document();
-if (!$document->getFromDB($documentsId) || !is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])) {
+if (!$document->getFromDB($documentsId)) {
     throw new NotFoundHttpException();
+}
+if (DocumentState::of($document->fields) === DocumentStateRules::MISSING) {
+    // Issue #2056 : ni fichier ni lien web, dit seulement à qui peut lire ce document.
+    DocumentOpening::showMissing(
+        $document->getName(),
+        PolicyAcknowledgement::missingDocumentHelp([$policyId])[$policyId],
+        PolicyAcknowledgement::getMineURL(),
+        __('Policies to read', 'grcmanager')
+    );
+
+    return;
 }
 
 \GlpiPlugin\Grcmanager\DocumentAccess::log($documentsId, \GlpiPlugin\Grcmanager\Policy::class, $policyId, $usersId);
 // Issue #1783 (lot 4) : ouverture d'un document de la politique, au journal de consultation si demandé.
 \GlpiPlugin\Grcmanager\PolicyConsultation::recordIfEnabled($policyId, $usersId);
 
-return $document->getAsResponse();
+return DocumentOpening::respond($document);

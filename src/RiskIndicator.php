@@ -934,13 +934,12 @@ class RiskIndicator extends RiskIndicatorBase
         $done = 0;
         foreach (
             $DB->request([
-                'SELECT' => ['id'],
-                'FROM'   => self::getTable(),
-                'WHERE'  => ['is_active' => 1, 'NOT' => ['source' => self::SOURCE_MANUAL]],
+                'FROM'  => self::getTable(),
+                'WHERE' => ['is_active' => 1, 'NOT' => ['source' => self::SOURCE_MANUAL]],
             ]) as $row
         ) {
-            $kri = new self();
-            if ($kri->getFromDB((int) $row['id']) && $kri->measure()) {
+            // Issue #2042 : ligne déjà lue en entier.
+            if (LinkedItems::fromRow(self::class, $row)->measure()) {
                 $done++;
             }
         }

@@ -1,0 +1,73 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1873 : vérification d'un objet cible d'IT-Grundschutz, voir GrundschutzCheck::reportHtml(). #}
+{% include '@grcmanager/pdf/_pdf_style.html.twig' %}
+
+{% if is_first %}
+  <h2>{{ __('Summary', 'grcmanager') }}</h2>
+  <table class="grcmanager-pdf-summary">
+    {% for label, value in {
+      (__('Entity', 'grcmanager')): entity,
+      (__('Security level', 'grcmanager')): level,
+      (__('Categories', 'grcmanager')): categories|join(', '),
+      (__('Owner', 'grcmanager')): owner,
+      (__('Compliance', 'grcmanager')): summary.rate is null ? '-' : summary.rate ~ ' %',
+      (__('Requirements assessed', 'grcmanager')): summary.assessed ~ ' / ' ~ summary.applicable,
+      (__('Mandatory requirements not met', 'grcmanager')): summary.must_gaps,
+      (__('Overdue', 'grcmanager')): summary.late,
+    } %}
+      <tr><td>{{ label }}</td><td class="grcmanager-pdf-summary-number">{{ value is same as('') ? '-' : value }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+
+{% if lines is empty %}
+  <p>{{ __('No requirement applies to this object: check its categories.', 'grcmanager') }}</p>
+{% else %}
+  <table class="grcmanager-pdf-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">{{ __('Requirement', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Obligation', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Status', 'grcmanager') }}</th>
+        <th>{{ __('Justification or notes', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Owner', 'grcmanager') }}</th>
+        <th style="width: 10%;">{{ __('Due date', 'grcmanager') }}</th>
+        <th style="width: 12%;">{{ __('Evidence', 'grcmanager') }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line in lines %}
+        <tr>
+          <td><strong>{{ line.code }}</strong> {{ line.title }}</td>
+          <td>{{ line.obligation ? line.obligation.label : '' }}{% if line.is_high %}<br>{{ __('High', 'grcmanager') }}{% endif %}</td>
+          <td>{{ line.status_badge.label }}</td>
+          <td>{{ line.comment|nl2br }}</td>
+          <td>{{ line.owner }}</td>
+          <td>{{ line.due }}{% if line.is_late %}<br>{{ __('Overdue', 'grcmanager') }}{% endif %}</td>
+          <td>{{ line.evidence }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+{% if is_last %}
+  <p style="font-size: 8px; color: #6c757d;">
+    {{ __('%1$s: %2$s', 'grcmanager')|format(__('Catalog', 'grcmanager'), framework.name ~ ' ' ~ framework.version) }}<br>
+    {{ __('%1$s: %2$s', 'grcmanager')|format(__('Source', 'grcmanager'), framework.source ?: '-') }}<br>
+    {{ __('%1$s: %2$s', 'grcmanager')|format(__('Licence and copyright', 'grcmanager'), framework.copyright ?: '-') }}
+  </p>
+{% endif %}

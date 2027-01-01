@@ -370,9 +370,22 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
      */
     public static function statusByDate(int $communicationId): array
     {
+        return self::statusesByDate([$communicationId])[$communicationId] ?? [];
+    }
+
+    /**
+     * Même réponse pour plusieurs communications, en une requête.
+     *
+     * @param array<int|string> $communicationIds
+     * @return array<int, array<string, string>> communication => date => état
+     */
+    public static function statusesByDate(array $communicationIds): array
+    {
         $status = [];
-        foreach (self::rows([self::getTable() . '.' . self::FK => $communicationId]) as $row) {
-            $status[(string) $row['date_due']] = (string) $row['status'];
+        if ($communicationIds !== []) {
+            foreach (self::rows([self::getTable() . '.' . self::FK => array_values($communicationIds)]) as $row) {
+                $status[(int) $row[self::FK]][(string) $row['date_due']] = (string) $row['status'];
+            }
         }
 
         return $status;
@@ -490,7 +503,7 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
     /**
      * Pièces jointes, avec un lien qui vérifie de nouveau les droits au téléchargement.
      *
-     * @return list<array{name: string, url: string}>
+     * @return list<array{name: string, state: string, url: string, host: string}>
      */
     public function documents(): array
     {
@@ -499,11 +512,11 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
 
     /**
      * @param list<int> $ids
-     * @return array<int, list<array{name: string, url: string}>>
+     * @return array<int, list<array{name: string, state: string, url: string, host: string}>>
      */
     private static function documentsOf(array $ids): array
     {
-        global $CFG_GLPI, $DB;
+        global $DB;
 
         if ($ids === []) {
             return [];
@@ -511,21 +524,19 @@ class IsmsCommunicationOccurrence extends IsmsCommunicationOccurrenceBase
         $d = Document::getTable();
         $l = Document_Item::getTable();
         $documents = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => ["$d.id", "$d.name", "$d.filename", "$l.items_id"],
-                'FROM'       => $l,
-                'INNER JOIN' => [$d => ['FKEY' => [$l => 'documents_id', $d => 'id']]],
-                'WHERE'      => ["$l.itemtype" => self::class, "$l.items_id" => $ids, "$d.is_deleted" => 0],
-                'ORDER'      => "$l.id",
-            ]) as $row
-        ) {
+        $rows = array_values(iterator_to_array($DB->request([
+            'SELECT'     => ["$d.id", "$d.name", "$d.filename", "$l.items_id"],
+            'FROM'       => $l,
+            'INNER JOIN' => [$d => ['FKEY' => [$l => 'documents_id', $d => 'id']]],
+            'WHERE'      => ["$l.itemtype" => self::class, "$l.items_id" => $ids, "$d.is_deleted" => 0],
+            'ORDER'      => "$l.id",
+        ]), false));
+        $states = (new DocumentState())->load(array_column($rows, 'id'));
+        foreach ($rows as $row) {
+            $context = ['itemtype' => self::class, 'items_id' => (int) $row['items_id']];
             $documents[(int) $row['items_id']][] = [
                 'name' => (string) ($row['name'] ?: $row['filename']),
-                'url'  => $CFG_GLPI['root_doc'] . '/front/document.send.php?' . http_build_query([
-                    'docid' => (int) $row['id'], 'itemtype' => self::class, 'items_id' => (int) $row['items_id'],
-                ]),
-            ];
+            ] + (array) $states->download((int) $row['id'], $context);
         }
 
         return $documents;

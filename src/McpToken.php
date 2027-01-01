@@ -42,6 +42,12 @@ final class McpToken
     private const SESSION_KEY = 'grcmanager_mcp_token_once';
     private const MAX_NAME = 100;
 
+    /** Nom affiché dans le journal d'audit. */
+    public static function getTypeName(int $nb = 0): string
+    {
+        return __('AI assistant (MCP)', 'grcmanager');
+    }
+
     /**
      * Crée un jeton pour l'utilisateur et renvoie sa valeur en clair (seule fois où elle existe).
      */

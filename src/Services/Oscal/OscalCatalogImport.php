@@ -20,6 +20,7 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Services\Oscal;
 
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
+use GlpiPlugin\Grcmanager\Services\Grundschutz\GrundschutzProperties;
 
 /**
  * Issue #1369 : lecture d'un catalogue OSCAL 1.2.3 (JSON, et XML ou YAML depuis l'issue #1432,
@@ -36,8 +37,9 @@ use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
  * - issue #1382 : identifiant OSCAL de la mesure, de sa mesure parente et de ses paramètres (« params »,
  *   identifiant et libellé), gardés pour appliquer ensuite un profil OSCAL (OscalProfileImport).
  * - issue #1873 : les paramètres cités dans les textes y sont remplacés par leur valeur ou leur
- *   libellé (OscalParameterText). Les propriétés d'un éditeur (niveau, catégorie d'objets...) ne sont
- *   pas reprises : OSCAL ne leur donne pas de nom commun, chacun a son espace de noms.
+ *   libellé (OscalParameterText). Les propriétés d'un éditeur (niveau, catégorie d'objets...) n'ont pas de
+ *   nom commun dans OSCAL : seules celles du BSI sont reprises, reconnues à leur espace de noms
+ *   (GrundschutzProperties), avec le groupe de premier niveau comme module.
  * Les mesures imbriquées (améliorations) deviennent des exigences à part entière, avec le thème de
  * leur groupe. Le contenu n'est jamais interprété : du texte, échappé à l'affichage.
  */
@@ -86,7 +88,8 @@ final class OscalCatalogImport
      * @return array{title: string, version: string,
      *     rows: list<array{line: int, code: string, theme: string, title: string,
      *     description: string, annex_a: list<string>, oscal_id: string, oscal_parent: string,
-     *     oscal_params: string}>,
+     *     oscal_params: string, module?: string, obligation?: string, security_level?: string,
+     *     target_categories?: string}>,
      *     errors: list<array{line: int, code: string, reason: string, detail: string}>}
      */
     public static function parse(string $content, array $annexACodes, string $filename = ''): array
@@ -127,7 +130,7 @@ final class OscalCatalogImport
         foreach ($annexACodes as $annexCode) {
             $annexA[OscalBuilder::controlId(OscalBuilder::ANNEX_A, $annexCode)] = $annexCode;
         }
-        $state = ['rows' => [], 'errors' => [], 'seen' => [], 'position' => 0, 'stop' => false];
+        $state = ['rows' => [], 'errors' => [], 'seen' => [], 'position' => 0, 'stop' => false, 'module' => ''];
         self::walk($catalog, '', '', 0, $annexA, new OscalParameterText($catalog), $state);
         $result['rows'] = $state['rows'];
         $result['errors'] = $state['errors'];
@@ -140,7 +143,7 @@ final class OscalCatalogImport
      *
      * @param array<string, string> $annexA identifiant OSCAL de l'Annexe A => code
      * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
-     *     seen: array<string, int>, position: int, stop: bool} $state
+     *     seen: array<string, int>, position: int, stop: bool, module: string} $state
      */
     private static function walk(
         \stdClass $node,
@@ -170,6 +173,10 @@ final class OscalCatalogImport
         foreach ((array) ($node->groups ?? []) as $group) {
             if ($group instanceof \stdClass) {
                 $title = $texts->renderLimited(OscalBuilder::line((string) ($group->title ?? ''), ''), 255);
+                if ($depth === 0) {
+                    $label = OscalBuilder::line(self::label($group), '');
+                    $state['module'] = $label === ($group->id ?? '') ? $title : trim($label . ' ' . $title);
+                }
                 self::walk($group, $title, '', $depth + 1, $annexA, $texts, $state);
             }
         }
@@ -180,7 +187,7 @@ final class OscalCatalogImport
      *
      * @param array<string, string> $annexA
      * @param array{rows: list<array<string, mixed>>, errors: list<array<string, mixed>>,
-     *     seen: array<string, int>, position: int, stop: bool} $state
+     *     seen: array<string, int>, position: int, stop: bool, module: string} $state
      */
     private static function control(
         \stdClass $control,
@@ -244,7 +251,7 @@ final class OscalCatalogImport
             'oscal_id'     => mb_substr((string) ($control->id ?? ''), 0, 255),
             'oscal_parent' => mb_substr($parent, 0, 255),
             'oscal_params' => self::params($control, $texts),
-        ];
+        ] + GrundschutzProperties::read($control, $state['module']);
     }
 
     /**

@@ -89,7 +89,7 @@
                         {% for piece in row.pieces %}
                            <div class="text-nowrap">
                               <i class="ti {{ piece.origin == 'existing' ? 'ti-link' : 'ti-file' }} me-1" title="{{ piece.origin == 'existing' ? __('Existing evidence of the control', 'grcmanager') : __('File provided for the request', 'grcmanager') }}"></i>
-                              {% if piece.url %}<a href="{{ piece.url }}">{{ piece.name }}</a>{% else %}{{ piece.name }}{% endif %}
+                              {% if piece.document %}{{ include('@grcmanager/_document_link.html.twig', {'doc': piece.document, 'label': piece.name, 'icon': 'none'}, with_context = false) }}{% else %}{{ piece.name }}{% endif %}
                               {% if not piece.is_submitted %}<span class="badge bg-secondary-lt ms-1" title="{{ __('Not submitted yet: the auditor cannot see it', 'grcmanager') }}"><i class="ti ti-pencil me-1"></i>{{ __('Draft', 'grcmanager') }}</span>{% endif %}
                            </div>
                         {% else %}

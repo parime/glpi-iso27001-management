@@ -87,7 +87,8 @@
       <div class="col-12">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-kuma-enabled" name="uptimekuma_enabled" value="1" {{ k.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-kuma-enabled">{{ __('Read automatically every hour (automatic action "uptimekuma"): the availability is more precise with regular readings', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-kuma-enabled">{{ __('Read automatically every hour: the availability is more precise with regular readings', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(k.task_label) }}</div>
         </div>
       </div>
       {% if can_edit_config %}

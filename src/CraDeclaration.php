@@ -140,14 +140,19 @@ final class CraDeclaration extends CommonGLPI
         $overview = CraConformity::overviewOf($row, $product->fields, date('Y-m-d'));
         $canUpdate = $product->can($productId, UPDATE);
         $versions = [];
-        foreach (self::versions($productId) as $version) {
+        $frozen = self::versions($productId);
+        $documents = (new DocumentState())->load(array_column($frozen, 'documents_id'));
+        foreach ($frozen as $version) {
             $versions[] = [
                 'number'          => (int) $version['version'],
                 'product_version' => (string) $version['product_version'],
                 'date'            => (string) Html::convDateTime((string) $version['date_creation']),
                 'user'            => getUserName((int) $version['users_id']),
                 'sha256'          => (string) $version['sha256'],
-                'url'             => self::pdfUrl($productId, (int) $version['version']),
+                'document'        => $documents->frozen(
+                    (int) $version['documents_id'],
+                    self::pdfUrl($productId, (int) $version['version'])
+                ),
             ];
         }
 
@@ -306,6 +311,12 @@ final class CraDeclaration extends CommonGLPI
         ]);
     }
 
+    /** Cette version a été approuvée, que son PDF soit encore sur le disque ou non (issue #2056). */
+    public static function hasVersion(int $productId, int $version): bool
+    {
+        return in_array($version, array_map('intval', array_column(self::versions($productId), 'version')), true);
+    }
+
     /** PDF figé d'une version, null s'il est absent ou s'il ne correspond plus à son empreinte. */
     public static function frozenPdf(int $productId, int $version): ?string
     {
@@ -314,8 +325,8 @@ final class CraDeclaration extends CommonGLPI
             if ((int) $row['version'] !== $version || !$document->getFromDB((int) $row['documents_id'])) {
                 continue;
             }
-            $path = GLPI_DOC_DIR . '/' . $document->fields['filepath'];
-            $pdf = is_file($path) ? (string) file_get_contents($path) : '';
+            $path = DocumentState::path($document->fields);
+            $pdf = $path !== '' ? (string) file_get_contents($path) : '';
 
             return hash_equals((string) $row['sha256'], hash('sha256', $pdf)) ? $pdf : null;
         }

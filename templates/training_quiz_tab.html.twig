@@ -37,8 +37,8 @@
           {% if show_results %}<td>{{ row.score }}</td>{% endif %}
           <td>
             {% if row.has_copy %}
-              {% if row.can_read %}
-                <a href="{{ row.url }}"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>
+              {% if row.document %}
+                {{ include('@grcmanager/_document_link.html.twig', {'doc': row.document, 'label': __('Download', 'grcmanager'), 'icon': 'ti-download'}, with_context = false) }}
               {% else %}
                 <span class="text-muted"><i class="ti ti-lock me-1"></i>{{ __('Attached (restricted access)', 'grcmanager') }}</span>
               {% endif %}
@@ -52,10 +52,9 @@
                 <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                 <input type="hidden" name="participations_id" value="{{ row.id }}">
                 <input type="file" name="quiz" class="form-control form-control-sm" aria-label="{{ __('Quiz copy', 'grcmanager') }} - {{ row.name }}">
-                <button type="submit" name="upload" class="btn btn-sm btn-primary" title="{{ __('Import', 'grcmanager') }}" aria-label="{{ __('Import', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-upload" aria-hidden="true"></i></button>
                 <button type="submit" name="upload" class="btn btn-sm btn-primary" title="{{ __('Upload the copy', 'grcmanager') }}"><i class="ti ti-upload" aria-hidden="true"></i><span class="visually-hidden">{{ __('Upload the copy', 'grcmanager') }} - {{ row.name }}</span></button>
                 {% if row.has_copy %}
-                  <button type="submit" name="remove" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the copy', 'grcmanager') }}" aria-label="{{ __('Remove the copy', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                  <button type="submit" name="remove" data-grc-confirm="{{ __('Delete this copy? It cannot be recovered.', 'grcmanager') }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove the copy', 'grcmanager') }}" aria-label="{{ __('Remove the copy', 'grcmanager') }} - {{ row.name }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                 {% endif %}
               </form>
             </td>

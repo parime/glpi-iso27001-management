@@ -144,6 +144,16 @@ final class AiSystemImpactTest extends GrcmanagerIntegrationTestCase
         $this->assertTrue($item->approve());
         $this->assertCount(2, AiSystemImpact::versionRows((int) $item->getID()));
 
+        // Issue #2056 : PDF figé absent du disque, signalé sans lien ; la version reste connue.
+        $this->assertStringNotContainsString('grc-document-missing', $this->tabHtml($system));
+        $frozen = new Document();
+        $this->assertTrue($frozen->getFromDB($documentsId));
+        unlink(GLPI_DOC_DIR . '/' . $frozen->fields['filepath']);
+        $this->assertNull($item->frozenVersion(1));
+        $this->assertTrue($item->hasVersion(1));
+        $this->assertFalse($item->hasVersion(9));
+        $this->assertStringContainsString('grc-document-missing', $this->tabHtml($system));
+
         $system->delete(['id' => $id], true);
         $this->assertNull(AiSystemImpact::forSystem($id, Rules::KIND_FRIA));
         $this->assertSame([], AiSystemImpact::versionRows((int) $item->getID()));

@@ -83,9 +83,12 @@
                   <td>
                     <input type="checkbox" class="form-check-input" name="keys[]" value="{{ line.key }}" id="grc-sf-{{ loop.index }}" checked {{ can_apply ? '' : 'disabled' }}>
                   </td>
-                  <td><label for="grc-sf-{{ loop.index }}"><code>{{ line.key }}</code></label></td>
-                  <td><span class="badge bg-danger-subtle text-danger-emphasis text-wrap text-start"><i class="ti ti-minus me-1"></i>{{ line.old is same as('') ? __('(empty)', 'grcmanager') : line.old }}</span></td>
-                  <td><span class="badge bg-success-subtle text-success-emphasis text-wrap text-start"><i class="ti ti-plus me-1"></i>{{ line.new is same as('') ? __('(empty)', 'grcmanager') : line.new }}</span></td>
+                  <td>
+                    <label for="grc-sf-{{ loop.index }}">{{ line.label }}</label>
+                    {{ include('@grcmanager/_setting_technical.html.twig') }}
+                  </td>
+                  <td><span class="badge bg-danger-subtle text-danger-emphasis text-wrap text-start"><i class="ti ti-minus me-1"></i>{{ line.old_text is same as('') ? __('(empty)', 'grcmanager') : line.old_text }}</span></td>
+                  <td><span class="badge bg-success-subtle text-success-emphasis text-wrap text-start"><i class="ti ti-plus me-1"></i>{{ line.new_text is same as('') ? __('(empty)', 'grcmanager') : line.new_text }}</span></td>
                 </tr>
               {% endfor %}
             </tbody>
@@ -111,9 +114,9 @@
             <tbody>
               {% for line in refused %}
                 <tr>
-                  <td><code>{{ line.key }}</code></td>
+                  <td>{{ line.label }}{{ include('@grcmanager/_setting_technical.html.twig') }}</td>
                   <td><span class="badge bg-warning-subtle text-warning-emphasis text-wrap text-start"><i class="ti ti-alert-triangle me-1"></i>{{ reasons[line.reason] ?? line.reason }}</span></td>
-                  <td class="small text-muted text-break">{{ line.new }}</td>
+                  <td class="small text-muted text-break">{{ line.new_text }}</td>
                 </tr>
               {% endfor %}
             </tbody>

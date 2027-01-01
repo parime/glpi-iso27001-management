@@ -76,7 +76,7 @@
             {# Issue #1647 : preuves jointes au test (téléchargement contrôlé par le test). #}
             <td class="grcmanager-recovery-evidence">
               {% for doc in test.evidence %}
-                <div><a href="{{ doc.url }}"><i class="ti ti-file-certificate me-1"></i>{{ doc.name }}</a></div>
+                <div>{{ include('@grcmanager/_document_link.html.twig', {'doc': doc, 'label': doc.name, 'icon': 'ti-file-certificate'}, with_context = false) }}</div>
               {% else %}
                 <span class="text-muted">-</span>
               {% endfor %}

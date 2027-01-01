@@ -61,6 +61,7 @@ use GlpiPlugin\Grcmanager\Services\Control\Nis2CatalogDefaults;
 use GlpiPlugin\Grcmanager\Services\Export\Csv;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
 use GlpiPlugin\Grcmanager\Services\Ui\Fragment;
+use Log;
 use Session;
 
 /**
@@ -847,7 +848,8 @@ class Control extends ControlBase
             // Issue #867 : ce qui empêche la mesure d'être conforme.
             ->addStandardTab(ControlBlocker::class, $tabs, $options)
             ->addStandardTab(AccessReview::class, $tabs, $options)
-            ->addStandardTab(Document_Item::class, $tabs, $options);
+            ->addStandardTab(Document_Item::class, $tabs, $options)
+            ->addStandardTab(Log::class, $tabs, $options);
 
         return $tabs;
     }
@@ -1639,7 +1641,7 @@ class Control extends ControlBase
         $charter = AssetsignEvidence::isCharterControl($code) ? AssetsignEvidenceProvider::fetchCharterSummary() : null;
         if ($charter !== null) {
             $charter = array_map(static fn (array $line): array => $line + [
-                'entity' => Dropdown::getDropdownName('glpi_entities', $line['entities_id']),
+                'entity' => EntityPerimeter::entityName($line['entities_id']),
             ], $charter);
         }
 

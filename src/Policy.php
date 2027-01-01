@@ -18,10 +18,12 @@
 namespace GlpiPlugin\Grcmanager;
 
 use CronTask;
+use Document;
 use Document_Item;
 use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\PolicyBase;
+use GlpiPlugin\Grcmanager\Services\Evidence\DocumentStateRules;
 use GlpiPlugin\Grcmanager\Services\Policy\AcknowledgementRules;
 use GlpiPlugin\Grcmanager\Services\Policy\CharterSignature;
 use GlpiPlugin\Grcmanager\Services\Policy\OperatingProcedureRules;
@@ -849,12 +851,33 @@ class Policy extends PolicyBase
                 ? PolicyConditions::preview((string) $this->fields['description'], $this->previewEntity())
                 : null,
             'rendered_changed'   => !$this->isNewItem() && $this->renderedChangedSinceApproval(),
+            'missing_documents'  => $this->missingDocuments(),
+            'documents_tab_url'  => Document::canView() && !$this->isNewItem()
+                ? TabLink::forItem(self::class, $this->getID(), Document_Item::class) : '',
         ]);
         if (!$this->isNewItem() && !empty($this->fields['is_it_charter'])) {
             $this->showCharterSignatures();
         }
 
         return true;
+    }
+
+    /**
+     * Issue #2056 : documents remis aux lecteurs qui ne s'ouvrent pas, montrés au gestionnaire de la politique.
+     *
+     * @return list<string>
+     */
+    private function missingDocuments(): array
+    {
+        if ($this->isNewItem() || !$this->can($this->getID(), UPDATE)) {
+            return [];
+        }
+        $missing = array_filter(
+            PolicyAcknowledgement::getPolicyDocuments($this->getID()),
+            static fn (array $document): bool => $document['state'] === DocumentStateRules::MISSING
+        );
+
+        return array_values(array_column($missing, 'name'));
     }
 
     /**
@@ -906,5 +929,18 @@ class Policy extends PolicyBase
         ));
 
         return $result->getDue() > 0 ? 1 : 0;
+    }
+
+    /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'reviewreminder'
+            ? ['description' => __('Reminds the owner of each policy whose review is due', 'grcmanager')]
+            : [];
     }
 }

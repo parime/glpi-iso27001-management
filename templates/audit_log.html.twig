@@ -119,7 +119,7 @@
           <td><span class="badge bg-blue-lt">{{ actions[e.action]|default(e.action) }}</span></td>
           <td class="small">{{ e.object }}</td>
           <td>{% if e.incident_url %}<a href="{{ e.incident_url }}">#{{ e.plugin_grcmanager_securityincidents_id }}</a>{% endif %}</td>
-          <td class="small text-muted">{{ e.ip }}</td>
+          <td class="small text-muted">{{ e.ip_label }}</td>
           <td>{% if e.result == 'denied' %}<span class="badge bg-red-lt">{{ __('Denied', 'grcmanager') }}</span>{% else %}<span class="badge bg-green-lt">{{ __('Allowed', 'grcmanager') }}</span>{% endif %}</td>
         </tr>
       {% else %}

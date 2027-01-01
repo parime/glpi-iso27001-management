@@ -17,6 +17,9 @@
 
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use Glpi\Exception\Http\NotFoundHttpException;
+use GlpiPlugin\Grcmanager\DocumentOpening;
+use GlpiPlugin\Grcmanager\DocumentState;
+use GlpiPlugin\Grcmanager\Services\Evidence\DocumentStateRules;
 
 /**
  * Issue #139 : téléchargement d'une copie de quiz, pour le participant, le formateur de la
@@ -35,9 +38,19 @@ $document = new Document();
 if (
     $participation === null || $participation['documents_id'] <= 0
     || !$document->getFromDB($participation['documents_id'])
-    || !is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])
 ) {
     throw new NotFoundHttpException();
+}
+if (DocumentState::of($document->fields) === DocumentStateRules::MISSING) {
+    // Issue #2056 : ni fichier ni lien web ; le formateur revient à la formation, le participant aux siennes.
+    $training = new \GlpiPlugin\Grcmanager\Training();
+    $own = $participation['users_id'] === (int) Session::getLoginUserID();
+    [$backUrl, $backLabel] = !$own && $training->can($participation['trainings_id'], READ)
+        ? [$training->getLinkURL(), $training->getName()]
+        : [\GlpiPlugin\Grcmanager\TrainingQuiz::getMyTrainingsURL(), __('My trainings', 'grcmanager')];
+    DocumentOpening::showMissing($document->getName(), '', $backUrl, $backLabel);
+
+    return;
 }
 
 \GlpiPlugin\Grcmanager\DocumentAccess::log(
@@ -47,4 +60,4 @@ if (
     (int) Session::getLoginUserID()
 );
 
-return $document->getAsResponse();
+return DocumentOpening::respond($document);

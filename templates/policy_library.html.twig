@@ -141,7 +141,7 @@
                            {% if row.documents is not empty %}
                               <div class="d-flex flex-wrap gap-2 mb-2">
                                  {% for doc in row.documents %}
-                                    <a class="btn btn-sm btn-outline-primary" href="{{ doc.url }}"><i class="ti ti-file-download me-1"></i>{{ __('Open: %s', 'grcmanager')|format(doc.name) }}</a>
+                                    {{ include('@grcmanager/_document_link.html.twig', {'doc': doc, 'label': doc.state == 'missing' ? doc.name : __('Open: %s', 'grcmanager')|format(doc.name), 'icon': 'ti-file-download', 'class': 'btn btn-sm btn-outline-primary text-wrap', 'help': row.missing_help}, with_context = false) }}
                                  {% endfor %}
                               </div>
                            {% elseif row.text is empty %}

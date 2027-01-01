@@ -51,10 +51,8 @@ final class OverdueCapaService
         $notified = 0;
 
         foreach ($overdue as $row) {
-            $item = new \GlpiPlugin\Grcmanager\Nonconformity();
-            if (!$item->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier par find().
+            $item = \GlpiPlugin\Grcmanager\LinkedItems::fromRow(\GlpiPlugin\Grcmanager\Nonconformity::class, $row);
 
             if (NotificationEvent::raiseEvent(self::EVENT, $item)) {
                 $notified++;

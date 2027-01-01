@@ -37,8 +37,6 @@ final class ActiveStandardsBlock extends ConfigBlock
     /** Nom du champ des cases (liste) et du bouton d'envoi. */
     public const FIELD = 'active_standards';
     public const SUBMIT = 'update_active_standards';
-    /** Issue #1568 : envoi depuis la liste de démarrage, qui reprend ces cases ; retour à la liste. */
-    public const FROM_CHECKLIST = 'active_standards_from_checklist';
 
     public static function tab(): string
     {
@@ -88,7 +86,7 @@ final class ActiveStandardsBlock extends ConfigBlock
                 ERROR
             );
         }
-        MovedSettings::redirect(isset($_POST[self::FROM_CHECKLIST]) ? StartChecklistBlock::ANCHOR : self::ANCHOR);
+        MovedSettings::redirect(self::ANCHOR);
 
         return true;
     }

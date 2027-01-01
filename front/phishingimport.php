@@ -16,6 +16,9 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\ImportColumns;
+use GlpiPlugin\Grcmanager\ImportRecorder;
+use GlpiPlugin\Grcmanager\ImportUndo\PhishingType;
 use GlpiPlugin\Grcmanager\PhishingCampaign;
 use GlpiPlugin\Grcmanager\PhishingResult;
 use GlpiPlugin\Grcmanager\Services\Phishing\PhishingRules;
@@ -109,7 +112,28 @@ if (isset($_POST['import'])) {
             'grcmanager'
         )), false, ERROR);
     } else {
+        // Des résultats déjà importés sont remplacés et ne reviennent pas : rien à annuler alors, le journal le dit.
+        $replaced = !empty($campaign->fields['date_import']);
+        $recorder = new ImportRecorder(PhishingCampaign::class);
+        $recorder->watch(PhishingCampaign::class, [$campaignId]);
         $result = PhishingResult::import($campaign, $parsed['rows'], $mapping, (string) $pending['name']);
+        if (!$replaced) {
+            $recorder->collect(PhishingCampaign::class, [$campaignId]);
+        }
+        $recorder->save(
+            (string) $pending['name'],
+            $campaign,
+            $replaced ? PhishingType::NOTE_REPLACED : '',
+            (int) $replaced
+        );
+        if (!empty($_POST['keep_columns'])) {
+            ImportColumns::remember(
+                ImportColumns::PHISHING,
+                $mapping,
+                array_keys(PhishingRules::FIELDS),
+                $parsed['headers']
+            );
+        }
         $dropPending();
         Session::addMessageAfterRedirect(htmlescape(sprintf(
             __(
@@ -134,6 +158,10 @@ $labels = [
     'submitted'  => __('Data entered', 'grcmanager'),
     'reported'   => __('Reported', 'grcmanager'),
 ];
+$guess = PhishingRules::guessMapping($parsed['headers']);
+$savedColumns = isset($_POST['automatic_columns']) || isset($_POST['import'])
+    ? ImportColumns::merge([], $parsed['headers'], $guess)
+    : ImportColumns::recall(ImportColumns::PHISHING, $parsed['headers'], $guess);
 \GlpiPlugin\Grcmanager\Menu::header(PhishingCampaign::class, PhishingCampaign::getTypeName(1));
 \GlpiPlugin\Grcmanager\PageHelp::show('phishingimport');
 TemplateRenderer::getInstance()->display('@grcmanager/phishing_import.html.twig', [
@@ -147,7 +175,9 @@ TemplateRenderer::getInstance()->display('@grcmanager/phishing_import.html.twig'
     'headers'      => $parsed['headers'],
     'mapping'      => isset($_POST['import'])
         ? PhishingRules::sanitizeMapping((array) ($_POST['mapping'] ?? []), $parsed['headers'])
-        : PhishingRules::guessMapping($parsed['headers']),
+        : $savedColumns['mapping'],
+    'saved_columns' => $savedColumns,
+    'keep_columns' => !isset($_POST['import']) || !empty($_POST['keep_columns']),
     'labels'       => $labels,
     'preview'      => array_slice($parsed['rows'], 0, 5),
 ]);

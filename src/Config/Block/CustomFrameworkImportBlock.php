@@ -25,9 +25,14 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\CustomRequirement;
+use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
+use GlpiPlugin\Grcmanager\Services\Grundschutz\GrundschutzProperties;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalBuilder;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalCatalogImport;
 use GlpiPlugin\Grcmanager\Services\Oscal\OscalDocumentReader;
@@ -120,6 +125,9 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         return ['custom_import' => [
             'frameworks'   => $frameworks,
             'analysis'     => $analysis,
+            // La liste des imports et leur annulation sont de l'exploitation : page des référentiels.
+            'undo_page'    => $analysis === null && ImportJournal::latest(CustomFramework::class)['runs'] !== []
+                ? FrameworkAssessment::getTypeName() : '',
             'target'       => $target,
             'target_name'  => $target > 0 ? (string) $targetItem->fields['name'] : '',
             'block_url'    => self::url(),
@@ -257,14 +265,20 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         if ($source === '' && $library !== null) {
             $source = $library['provider'];
         }
+        // Issue #1873 : le catalogue du BSI ne porte pas sa licence ; elle est dans le dépôt qui le publie.
+        $isGrundschutz = $oscal && GrundschutzProperties::areIn($parsed['rows']);
+        if ($source === '' && $isGrundschutz) {
+            $source = GrundschutzProperties::LIBRARY_URL;
+        }
         $_SESSION[self::SESSION_KEY] = [
             'token'    => $token,
             'target'   => $target,
+            'file'     => mb_substr(basename($fileName), 0, 255),
             'name'     => mb_substr($name, 0, 255),
             'version'  => mb_substr($version, 0, 255),
             'format'   => $ciso ? 'ciso_assistant' : ($oscal ? 'oscal' : 'csv'),
             'source'   => mb_substr($source, 0, 255),
-            'copyright' => $library['copyright'] ?? '',
+            'copyright' => $library['copyright'] ?? ($isGrundschutz ? GrundschutzProperties::LIBRARY : ''),
             'rows'     => $parsed['rows'],
             'rejected' => count($parsed['errors']),
             'view'     => [
@@ -277,6 +291,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
                 'steps'   => self::steps($plan),
                 'summary' => CustomFrameworkSync::summary($plan),
                 'library' => $library,
+                'grundschutz' => $isGrundschutz ? [
+                    'library'     => GrundschutzProperties::LIBRARY,
+                    'library_url' => GrundschutzProperties::LIBRARY_URL,
+                    'licence_url' => GrundschutzProperties::LICENCE_URL,
+                ] : null,
             ],
         ];
         Html::redirect(self::url($target));
@@ -303,7 +322,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         $info = [
             'version'     => (string) $pending['version'],
             'source'      => (string) $pending['source'],
-            // Issue #1811 : licence de la bibliothèque CISO Assistant ; vide pour un CSV ou un OSCAL
+            // Issue #1811 : licence de la bibliothèque CISO Assistant ou du BSI ; vide pour un autre fichier
             // (une nouvelle version garde alors la licence déjà enregistrée).
             'copyright'   => (string) ($pending['copyright'] ?? ''),
             'users_id'    => Session::getLoginUserID(),
@@ -320,10 +339,26 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             Session::checkRight(CustomFramework::RIGHTNAME, CREATE);
             $info = ['name' => (string) $pending['name']] + $info;
         }
+        // Référentiel créé : ses exigences partent avec lui. Nouvelle version : chaque exigence est suivie.
+        $isNew = $frameworkId <= 0;
+        $requirements = static fn (int $id): array => array_map(
+            static fn (array $row): int => (int) $row['id'],
+            CustomFramework::getRequirements($id)
+        );
+        $recorder = new ImportRecorder(CustomFramework::class);
+        if (!$isNew) {
+            $recorder->watch(CustomFramework::class, [$frameworkId]);
+            $recorder->watch(CustomRequirement::class, $requirements($frameworkId));
+        }
         ['id' => $frameworkId, 'summary' => $summary] = CustomFramework::import($frameworkId, $info, $pending['rows']);
         if ($frameworkId <= 0) {
             Html::redirect(self::url());
         }
+        $recorder->collect(CustomFramework::class, [$frameworkId]);
+        if (!$isNew) {
+            $recorder->collect(CustomRequirement::class, $requirements($frameworkId));
+        }
+        $recorder->save((string) ($pending['file'] ?? ''));
         AuditLog::record(
             'custom_framework_import',
             CustomFramework::class,
@@ -470,6 +505,11 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             'oscal_params' => __('OSCAL parameters', 'grcmanager'),
             // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
             'levels'       => __('Levels', 'grcmanager'),
+            // Issue #1873 : propriétés d'un catalogue du BSI.
+            'module'            => __('Module', 'grcmanager'),
+            'obligation'        => __('Obligation', 'grcmanager'),
+            'security_level'    => __('Security level', 'grcmanager'),
+            'target_categories' => __('Categories', 'grcmanager'),
         ];
         $steps = [];
         foreach ($plan as $step) {

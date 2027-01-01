@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use Document_Item;
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Compat\Base\SupplierCertificationBase;
 use GlpiPlugin\Grcmanager\Install\SupplierCriticalityTables;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceValidity;
@@ -390,10 +391,11 @@ class SupplierCertification extends SupplierCertificationBase
      *
      * @return int nombre de tickets ouverts
      */
-    public static function runReminders(string $today): int
+    public static function runReminders(string $today, ?TaskQuota $quota = null): int
     {
         global $DB;
 
+        $quota ??= new TaskQuota();
         $limit = date('Y-m-d', (int) strtotime($today . ' +' . EvidenceValidity::WARNING_DAYS . ' days'));
         $count = 0;
         $rows = iterator_to_array($DB->request([
@@ -401,19 +403,21 @@ class SupplierCertification extends SupplierCertificationBase
             'WHERE' => ['tickets_id' => 0, ['NOT' => ['valid_until' => null]], 'valid_until' => ['<=', $limit]],
             'ORDER' => 'id',
         ]), false);
+        // Issue #2042 : pièces remplacées et fournisseurs lus ensemble, au lieu de deux requêtes par pièce.
+        $replaced = self::replacedIds(array_column($rows, 'id'));
+        $rows = array_filter($rows, static fn (array $row): bool => !isset($replaced[(int) $row['id']])
+            && Rules::reminderDue((string) $row['valid_until'], 0, $today));
+        $suppliers = (new LinkedItems())->load(Supplier::class, array_column($rows, 'suppliers_id'));
         foreach ($rows as $row) {
-            if (!Rules::reminderDue((string) $row['valid_until'], 0, $today) || self::isReplaced($row)) {
-                continue;
-            }
-            $certification = new self();
-            $supplier = new Supplier();
+            $supplier = $suppliers->get(Supplier::class, (int) $row['suppliers_id']);
             if (
-                !$certification->getFromDB((int) $row['id'])
-                || !$supplier->getFromDB((int) $row['suppliers_id'])
+                $supplier === null
                 || (int) ($supplier->fields['is_deleted'] ?? 0) === 1
+                || !$quota->take()
             ) {
                 continue;
             }
+            $certification = LinkedItems::fromRow(self::class, $row);
             $ticketId = $certification->openRenewalTicket($supplier);
             if ($ticketId > 0) {
                 $certification->updateInternally(['tickets_id' => $ticketId]);
@@ -425,26 +429,39 @@ class SupplierCertification extends SupplierCertificationBase
     }
 
     /**
-     * Une autre pièce du même type (et du même nom pour « autre ») finit plus tard, ou n'a pas de fin.
+     * Parmi des pièces qui ont une fin, celles qu'une autre remplace : même fournisseur, même type (et même
+     * nom pour « autre »), et une fin plus tardive ou pas de fin.
      *
-     * @param array<string, mixed> $row
+     * @param list<int|string> $ids
+     * @return array<int, true>
      */
-    private static function isReplaced(array $row): bool
+    private static function replacedIds(array $ids): array
     {
-        $where = [
-            'suppliers_id' => (int) $row['suppliers_id'],
-            'type'         => (string) $row['type'],
-            'NOT'          => ['id' => (int) $row['id']],
-            'OR'           => [
-                ['valid_until' => null],
-                ['valid_until' => ['>', (string) $row['valid_until']]],
-            ],
-        ];
-        if ($row['type'] === Rules::TYPE_OTHER) {
-            $where['name'] = (string) $row['name'];
+        global $DB;
+
+        $column = static fn (string $field): QueryExpression => new QueryExpression($DB->quoteName("c.$field"));
+        $replaced = [];
+        foreach (
+            $ids === [] ? [] : $DB->request([
+                'SELECT'     => ['c.id'],
+                'DISTINCT'   => true,
+                'FROM'       => self::getTable() . ' AS c',
+                'INNER JOIN' => [
+                    self::getTable() . ' AS n' => ['ON' => ['n' => 'suppliers_id', 'c' => 'suppliers_id']],
+                ],
+                'WHERE'      => [
+                    'c.id'   => $ids,
+                    'n.type' => $column('type'),
+                    'n.id'   => ['<>', $column('id')],
+                    ['OR' => [['n.valid_until' => null], ['n.valid_until' => ['>', $column('valid_until')]]]],
+                    ['OR' => [['c.type' => ['<>', Rules::TYPE_OTHER]], ['n.name' => $column('name')]]],
+                ],
+            ]) as $row
+        ) {
+            $replaced[(int) $row['id']] = true;
         }
 
-        return countElementsInTable(self::getTable(), $where) > 0;
+        return $replaced;
     }
 
     private function openRenewalTicket(Supplier $supplier): int

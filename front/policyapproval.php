@@ -17,6 +17,8 @@
 
 use GlpiPlugin\Grcmanager\Compat\Csrf;
 use GlpiPlugin\Grcmanager\Policy;
+use GlpiPlugin\Grcmanager\DocumentOpening;
+use GlpiPlugin\Grcmanager\DocumentState;
 use GlpiPlugin\Grcmanager\PolicyVersion;
 use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 
@@ -51,13 +53,19 @@ if (isset($_GET['pdf'])) {
         !PolicyVersion::canReadPdf($versionId, $usersId)
         || !$version->getFromDB($versionId)
         || !$document->getFromDB((int) $version->fields['documents_id'])
-        || !is_file(GLPI_DOC_DIR . '/' . $document->fields['filepath'])
     ) {
         throw new \Glpi\Exception\Http\NotFoundHttpException();
     }
+    $path = DocumentState::path($document->fields);
+    if ($path === '') {
+        // Issue #2056 : fichier absent du disque, dit à qui pouvait le lire.
+        DocumentOpening::showMissing($document->getName(), '', $selfUrl, __('Policy approval', 'grcmanager'));
+
+        return;
+    }
     header('Content-Type: application/pdf');
     header('Content-Disposition: inline; filename="' . basename((string) $document->fields['filename']) . '"');
-    readfile(GLPI_DOC_DIR . '/' . $document->fields['filepath']);
+    readfile($path);
     exit;
 }
 
@@ -164,6 +172,7 @@ if (!$canRead && $myPending === []) {
 \GlpiPlugin\Grcmanager\PageHelp::show('policyapproval');
 
 $rows = [];
+$documents = (new DocumentState())->load(array_column($myPending, 'documents_id'));
 foreach ($myPending as $row) {
     $rows[] = [
         'id'           => (int) $row['id'],
@@ -173,7 +182,7 @@ foreach ($myPending as $row) {
         'requested_at' => Html::convDateTime($row['date_creation']),
         'comment'      => (string) ($row['comment'] ?? ''),
         'rule'         => PolicyVersion::ruleLabel((int) $row['quorum']),
-        'pdf_url'      => (int) $row['documents_id'] > 0 ? $selfUrl . '?pdf=' . (int) $row['id'] : null,
+        'pdf'          => $documents->frozen((int) $row['documents_id'], $selfUrl . '?pdf=' . (int) $row['id']),
         'pdf_sha256'   => (string) $row['pdf_sha256'],
         'on_behalf_of'   => (int) ($row['on_behalf_of'] ?? 0),
         'on_behalf_name' => (string) ($row['on_behalf_name'] ?? ''),

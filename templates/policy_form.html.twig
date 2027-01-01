@@ -21,6 +21,18 @@
    {# Issue #1068 : repère de la rubrique Gouvernance, pour les règles d'accessibilité de
       public/css/grcmanager-a11y.css (contrastes en thème sombre). #}
    <span class="grcmanager-governance" hidden></span>
+   {% if missing_documents is not empty %}
+      {# Issue #2056 : documents remis aux lecteurs, sans fichier ni adresse utilisable. #}
+      <div class="alert alert-warning d-flex gap-2 w-100" role="status" id="grc-policy-missing-documents">
+         <i class="ti ti-file-off" aria-hidden="true"></i>
+         <div>
+            <p class="fw-bold mb-1">{{ __('Readers of this policy cannot open these documents:', 'grcmanager') }}</p>
+            <ul class="mb-1">{% for name in missing_documents %}<li class="text-break">{{ name }}</li>{% endfor %}</ul>
+            <p class="mb-0">{{ __('The file is not on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file.', 'grcmanager') }}
+               {% if documents_tab_url %}<a class="text-decoration-underline" href="{{ documents_tab_url }}">{{ __('Open the documents of this policy', 'grcmanager') }}</a>{% endif %}</p>
+         </div>
+      </div>
+   {% endif %}
    {% if content_locked %}
       {# Issue #611 : contenu figé pendant l'approbation et après. #}
       <div class="alert alert-info d-flex align-items-center gap-2 w-100" role="status">

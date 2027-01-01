@@ -15,7 +15,7 @@
 {# Issue #535 : « Politiques à lire », dans les préférences de l'utilisateur connecté. Chacun lit la
    version diffusée et confirme en avoir pris connaissance ; rien d'autre n'est demandé. #}
 <div class="card mb-3">
-   <div class="card-header">
+   <div class="card-header flex-wrap gap-2">
       <h2 class="card-title h3"><i class="ti ti-file-check me-2"></i>{{ __('Security policies to read', 'grcmanager') }}</h2>
       <div class="card-actions">
          <span class="badge {{ pending is empty ? 'bg-green-lt' : 'bg-orange-lt' }}" id="grc-mypolicies-count"><i class="ti ti-list-check me-1"></i>{{ __('%d to read', 'grcmanager')|format(pending|length) }}</span>
@@ -50,7 +50,7 @@
                   {% else %}
                      <div class="d-flex flex-wrap gap-2 mb-2">
                         {% for doc in row.documents %}
-                           <a class="btn btn-outline-primary grc-mypolicy-doc" href="{{ doc.url }}"><i class="ti ti-file-download me-1"></i>{{ __('Open: %s', 'grcmanager')|format(doc.name) }}</a>
+                           {{ include('@grcmanager/_document_link.html.twig', {'doc': doc, 'label': doc.state == 'missing' ? doc.name : __('Open: %s', 'grcmanager')|format(doc.name), 'icon': 'ti-file-download', 'class': 'btn btn-outline-primary text-wrap grc-mypolicy-doc', 'help': row.missing_help}, with_context = false) }}
                         {% endfor %}
                      </div>
                   {% endif %}

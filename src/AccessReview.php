@@ -956,8 +956,6 @@ class AccessReview extends AccessReviewBase
 
     private function showLines(): void
     {
-        global $CFG_GLPI;
-
         $lines = self::getLines($this->getID());
         $status = (string) $this->fields['status'];
         $canManage = (bool) $this->can($this->getID(), UPDATE);
@@ -974,9 +972,7 @@ class AccessReview extends AccessReviewBase
             'form_action' => self::getFormURL(),
             'decide_url'  => self::getMineURL(),
             'mine_url'    => self::getMineURL(),
-            'report_url'  => (int) $this->fields['documents_id'] > 0
-                ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $this->fields['documents_id']
-                : '',
+            'report'      => (new DocumentState())->download((int) $this->fields['documents_id']),
             'late'        => $status === AccessReviewLogic::STATUS_OPEN
                 && date('Y-m-d') > (string) $this->fields['due_date'],
             // Issue #866 : répartition des suggestions et recalcul des lignes encore à revoir.
@@ -988,15 +984,16 @@ class AccessReview extends AccessReviewBase
 
     private static function showForControl(Control $control): void
     {
-        global $DB, $CFG_GLPI;
+        global $DB;
 
         $campaigns = [];
-        $rows = $DB->request([
+        $rows = array_values(iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => ['plugin_grcmanager_controls_id' => $control->getID()]
                 + getEntitiesRestrictCriteria(self::getTable(), '', '', true),
             'ORDER' => 'date_start DESC',
-        ]);
+        ])));
+        $documents = (new DocumentState())->load(array_column($rows, 'documents_id'));
         foreach ($rows as $row) {
             $lines = self::getLines((int) $row['id']);
             $campaigns[] = [
@@ -1006,9 +1003,7 @@ class AccessReview extends AccessReviewBase
                 'date_start' => $row['date_start'],
                 'date_close' => $row['date_close'],
                 'progress'   => AccessReviewLogic::progress(array_column($lines, 'decision')),
-                'report_url' => (int) $row['documents_id'] > 0
-                    ? $CFG_GLPI['root_doc'] . '/front/document.send.php?docid=' . (int) $row['documents_id']
-                    : '',
+                'report'     => $documents->download((int) $row['documents_id']),
             ];
         }
         TemplateRenderer::getInstance()->display('@grcmanager/tabs/control_access_reviews.html.twig', [
@@ -1048,22 +1043,31 @@ class AccessReview extends AccessReviewBase
         global $DB;
 
         $count = 0;
-        $campaigns = $DB->request([
+        $campaigns = iterator_to_array($DB->request([
             'FROM'  => self::getTable(),
             'WHERE' => ['status' => AccessReviewLogic::STATUS_OPEN, 'due_date' => ['<', $today]],
-        ]);
-        foreach ($campaigns as $row) {
-            $late = [];
-            $pending = $DB->request([
-                'SELECT' => ['reviewers_id', 'MAX' => 'date_reminder AS last_reminder'],
-                'FROM'   => self::LINES_TABLE,
-                'WHERE'  => [
-                    'plugin_grcmanager_accessreviews_id' => (int) $row['id'],
+        ]), false);
+        // Issue #2042 : personnes en attente de toutes les campagnes, en une requête.
+        $pending = [];
+        foreach (
+            $campaigns === [] ? [] : $DB->request([
+                'SELECT'  => [
+                    'plugin_grcmanager_accessreviews_id', 'reviewers_id', 'MAX' => 'date_reminder AS last_reminder',
+                ],
+                'FROM'    => self::LINES_TABLE,
+                'WHERE'   => [
+                    'plugin_grcmanager_accessreviews_id' => array_column($campaigns, 'id'),
                     'decision'                           => AccessReviewLogic::DECISION_PENDING,
                 ],
-                'GROUPBY' => 'reviewers_id',
-            ]);
-            foreach ($pending as $reviewer) {
+                'GROUPBY' => ['plugin_grcmanager_accessreviews_id', 'reviewers_id'],
+                'ORDER'   => 'reviewers_id',
+            ]) as $line
+        ) {
+            $pending[(int) $line['plugin_grcmanager_accessreviews_id']][] = $line;
+        }
+        foreach ($campaigns as $row) {
+            $late = [];
+            foreach ($pending[(int) $row['id']] ?? [] as $reviewer) {
                 if (AccessReviewLogic::isReminderDue((string) $row['due_date'], $reviewer['last_reminder'], $today)) {
                     $late[] = (int) $reviewer['reviewers_id'];
                 }
@@ -1071,8 +1075,7 @@ class AccessReview extends AccessReviewBase
             if ($late === []) {
                 continue;
             }
-            $campaign = new self();
-            $campaign->getFromDB((int) $row['id']);
+            $campaign = LinkedItems::fromRow(self::class, $row);
             NotificationEvent::raiseEvent(self::REMINDER_EVENT, $campaign, [
                 'entities_id' => (int) $row['entities_id'],
                 'reviewers'   => $late,

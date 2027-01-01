@@ -1674,3 +1674,21 @@ main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"], form[ac
     min-height: 24px;
     padding: 0.125rem 0;
 }
+
+/*
+ * Écran étroit, 320 px (WCAG 1.4.10, RGAA 10.11) : la page ne déborde pas en largeur.
+ * - Un intitulé réservé aux lecteurs d'écran est posé en absolu : dans un tableau qui défile, il se
+ *   repère sur sa cellule et non sur la page, qu'il élargissait. Pas sur le cadre entier : il
+ *   couperait les menus déroulants des lignes.
+ * - Le choix du tableau de bord de GLPI prend la largeur du plus long nom : limité à celle de la grille.
+ */
+.table-responsive :is(th, td):has(> .visually-hidden) {
+    position: relative;
+}
+
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"])
+    .dashboard .left-toolbar :is(.change-dashboard, .dashboard_select),
+main#page:has([class*="grcmanager-"], [id^="grc-"], [id^="grcmanager-"]) .dashboard .left-toolbar {
+    min-width: 0;
+    max-width: 100%;
+}

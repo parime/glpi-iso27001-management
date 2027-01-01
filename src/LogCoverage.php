@@ -23,7 +23,6 @@ use CommonGLPI;
 use CommonDBTM;
 use Computer;
 use Config;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Install\LogCoverageTables;
 use GlpiPlugin\Grcmanager\Services\Control\WazuhEvidence;
@@ -494,7 +493,7 @@ class LogCoverage extends CommonGLPI
                 'platform'        => $platform,
                 'label'           => $labels[$platform],
                 'entities_id'     => (int) $row['entities_id'],
-                'entity'          => (string) Dropdown::getDropdownName('glpi_entities', (int) $row['entities_id']),
+                'entity'          => EntityPerimeter::entityName((int) $row['entities_id']),
                 'retention_days'  => (int) $row['retention_days'],
                 'required_days'   => $required,
                 'retention'       => Rules::retentionStatus((int) $row['retention_days'], $required),

@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
+use GlpiPlugin\Grcmanager\BreachExposure;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Services\Breach\BreachMonitorConfig;
 use GlpiPlugin\Grcmanager\Services\Breach\PersonNotice;
@@ -51,6 +52,7 @@ final class BreachMonitoringBlock extends ConfigBlock
     {
         return [
             'breach_enabled'     => BreachMonitorConfig::isEnabled(),
+            'breach_task_label'  => BreachExposure::cronInfo('breachmonitor')['description'] ?? '',
             'breach_has_key'     => BreachMonitorConfig::hasApiKey(),
             'breach_has_xon_key' => BreachMonitorConfig::hasXonApiKey(),
             'breach_provider'    => BreachMonitorConfig::provider(),

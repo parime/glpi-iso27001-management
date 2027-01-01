@@ -23,8 +23,8 @@
         <button type="submit" name="archive_history" value="1" class="btn btn-sm btn-outline-primary" title="{{ __('Adds a PDF of the last 12 months to the documents of the control, and so to the evidence pack.', 'grcmanager') }}"><i class="ti ti-file-certificate me-1" aria-hidden="true"></i>{{ __('Add the history to the evidence', 'grcmanager') }}</button>
       </form>
     {% endif %}
-    {% if test.evidence_url %}
-      <a class="text-decoration-underline" href="{{ test.evidence_url }}"><i class="ti ti-file-type-pdf me-1" aria-hidden="true"></i>{{ __('Last history added to the evidence', 'grcmanager') }}</a>
+    {% if test.evidence %}
+      {{ include('@grcmanager/_document_link.html.twig', {'doc': test.evidence, 'label': __('Last history added to the evidence', 'grcmanager'), 'icon': 'ti-file-type-pdf', 'class': 'text-decoration-underline'}, with_context = false) }}
     {% endif %}
   </div>
   {% if test.proposal %}

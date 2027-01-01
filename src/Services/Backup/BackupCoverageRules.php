@@ -134,23 +134,6 @@ final class BackupCoverageRules
      */
     private const OFFLINE_WORDS = ['tape', 'bande', 'offline', 'horsligne'];
 
-    /**
-     * En-tête comparable : sans accent (exports en français : « Dernière sauvegarde »), minuscules,
-     * lettres et chiffres seulement.
-     */
-    public static function normalizeHeader(string $header): string
-    {
-        return EdrCsvImport::normalizeHeader(self::withoutAccents($header));
-    }
-
-    private static function withoutAccents(string $value): string
-    {
-        return strtr(mb_strtolower($value), [
-            'à' => 'a', 'â' => 'a', 'ä' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e',
-            'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'ö' => 'o', 'ù' => 'u', 'û' => 'u', 'ü' => 'u',
-        ]);
-    }
-
     public static function normalizeSource(mixed $source): string
     {
         $source = is_string($source) ? mb_strtolower(trim($source)) : '';
@@ -197,7 +180,7 @@ final class BackupCoverageRules
      */
     public static function normalizeKind(mixed $value): string
     {
-        $value = is_scalar($value) ? self::normalizeHeader((string) $value) : '';
+        $value = is_scalar($value) ? EdrCsvImport::normalizeHeader((string) $value) : '';
         foreach (self::OFFLINE_WORDS as $word) {
             if ($value !== '' && str_contains($value, $word)) {
                 return self::KIND_OFFLINE;
@@ -259,7 +242,7 @@ final class BackupCoverageRules
      */
     public static function normalizeResult(mixed $value): string
     {
-        $value = is_scalar($value) ? self::withoutAccents(trim((string) $value)) : '';
+        $value = is_scalar($value) ? EdrCsvImport::withoutAccents(trim((string) $value)) : '';
         if ($value === '') {
             return self::RESULT_UNKNOWN;
         }
@@ -456,7 +439,7 @@ final class BackupCoverageRules
         foreach (self::FIELDS + BackupRunRules::FIELDS as $field => $aliases) {
             foreach ($aliases as $alias) {
                 foreach ($parsed['headers'] as $index => $header) {
-                    if (!in_array($index, $mapping, true) && self::normalizeHeader($header) === $alias) {
+                    if (!in_array($index, $mapping, true) && EdrCsvImport::normalizeHeader($header) === $alias) {
                         $mapping[$field] = $index;
                         break 2;
                     }

@@ -129,8 +129,8 @@
                         {% if pack.scheduled %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-calendar-repeat me-1"></i>{{ __('Scheduled', 'grcmanager') }}</span>{% endif %}
                         <div class="small text-secondary mt-1">{{ __('Generated on %s', 'grcmanager')|format(pack.date|formatted_datetime) }}{% if pack.author %} - {{ pack.author }}{% endif %} - {{ __('%s MB', 'grcmanager')|format(pack.size_mb) }}</div>
                      </div>
-                     {% if pack.url %}
-                        <a href="{{ pack.url }}" class="btn btn-sm btn-outline-primary text-nowrap"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>
+                     {% if pack.document %}
+                        {{ include('@grcmanager/_document_link.html.twig', {'doc': pack.document, 'label': __('Download', 'grcmanager'), 'icon': 'ti-download', 'class': 'btn btn-sm btn-outline-primary text-nowrap'}, with_context = false) }}
                      {% elseif not pack.exists %}
                         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Document deleted', 'grcmanager') }}</span>
                      {% else %}

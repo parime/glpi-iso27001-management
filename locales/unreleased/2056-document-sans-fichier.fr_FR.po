@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Document not available"
+msgstr "Document non disponible"
+
+msgid "Its file is not on the server. Ask your GLPI administrator to restore it from a backup."
+msgstr "Son fichier n'est pas sur le serveur. Demandez à votre administrateur GLPI de le restaurer depuis une sauvegarde."
+
+#, php-format
+msgid "The document \"%s\" cannot be opened."
+msgstr "Le document « %s » ne peut pas être ouvert."
+
+#, php-format
+msgid "Back to: %s"
+msgstr "Retour : %s"
+
+#, php-format
+msgid "%s, new tab"
+msgstr "%s, nouvel onglet"
+
+#, php-format
+msgid "%1$s, version %2$d"
+msgstr "%1$s, version %2$d"
+
+#, php-format
+msgid "Its file is not on the server. Please tell %s, who is responsible for this policy."
+msgstr "Son fichier n'est pas sur le serveur. Prévenez %s, responsable de cette politique."
+
+msgid "Its file is not on the server. Please tell the person responsible for this policy."
+msgstr "Son fichier n'est pas sur le serveur. Prévenez la personne responsable de cette politique."
+
+msgid "Readers of this policy cannot open these documents:"
+msgstr "Les lecteurs de cette politique ne peuvent pas ouvrir ces documents :"
+
+msgid "The file is not on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file."
+msgstr "Le fichier n'est pas sur le serveur, ou le lien web ne commence pas par http:// ou https://. Joignez de nouveau le document, corrigez son lien, ou demandez à votre administrateur GLPI de restaurer le fichier."
+
+msgid "Open the documents of this policy"
+msgstr "Ouvrir les documents de cette politique"
+
+msgid "The frozen PDF of this version is no longer on the server, or it was changed after the approval. Ask your GLPI administrator to restore it from a backup."
+msgstr "Le PDF figé de cette version n'est plus sur le serveur, ou il a été modifié après l'approbation. Demandez à votre administrateur GLPI de le restaurer depuis une sauvegarde."

@@ -81,6 +81,17 @@ class SecurityIncidentCve extends SecurityIncidentCveBase
     }
 
     /**
+     * @param string $name
+     * @return array{description?: string}
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'refreshnvddata'
+            ? ['description' => __('Updates the CVE data of the security incidents from the NVD', 'grcmanager')]
+            : [];
+    }
+
+    /**
      * Cron entry point (registered in src/Install/Installer.php) : rattrape les CVE jamais
      * enrichies avec succès et rafraîchit celles dont la donnée commence à dater : voir
      * NvdCveEnrichmentService::refreshDue(). No-op explicite (retourne 0 sans requête réseau) si

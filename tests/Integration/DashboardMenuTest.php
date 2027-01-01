@@ -127,6 +127,16 @@ final class DashboardMenuTest extends GrcmanagerIntegrationTestCase
         $tlptRight = \GlpiPlugin\Grcmanager\DoraTlpt::RIGHTNAME;
         $savedTlptRight = $_SESSION['glpiactiveprofile'][$tlptRight] ?? 0;
         $_SESSION['glpiactiveprofile'][$tlptRight] = READ;
+        // Issue #1873 : objets cibles IT-Grundschutz, une fois un catalogue du BSI importé (ici inventé) et activé.
+        $grundschutz = \GlpiPlugin\Grcmanager\CustomFramework::import(0, ['name' => 'PHPUnit GS', 'version' => '1'], [[
+            'line' => 1, 'code' => 'XX.1', 'theme' => 'Fictif', 'title' => 'PHPUnit', 'description' => '',
+            'annex_a' => [], 'module' => 'XX Fictif', 'obligation' => 'must', 'security_level' => 'normal',
+            'target_categories' => '',
+        ]])['id'];
+        \GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig::setEnabled(
+            \GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog::key($grundschutz),
+            true
+        );
         // Issue #1893 : une rubrique entière dépend de DORA, activé après le chargement du plugin ; les entrées
         // sont recalculées comme à la requête suivante.
         $this->assertNotEmpty($PLUGIN_HOOKS['menu_toadd']['grcmanager'] ?? []);

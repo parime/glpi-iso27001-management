@@ -478,6 +478,35 @@ class RetentionRule extends RetentionRuleBase
         $DB->delete(RetentionTables::ACTIVITIES, [self::ACTIVITY_FK => $activityId]);
     }
 
+    /**
+     * Issue 2042 : durées de conservation de plusieurs traitements, lues ensemble : lignes reliées que
+     * la personne peut lire (retentionText()) et présence d'une durée fixée (hasPeriodFor()).
+     *
+     * @param list<int> $activityIds
+     * @return array<int, array{rules: array<int, array<string, mixed>>, has_period: bool}>
+     */
+    public static function registerData(array $activityIds): array
+    {
+        $links = LinkedItems::rowsBy(RetentionTables::ACTIVITIES, self::ACTIVITY_FK, $activityIds);
+        $readable = $links === [] ? [] : self::readable();
+        $fixed = LinkedItems::rowsBy(
+            self::getTable(),
+            'id',
+            array_column(array_merge(...$links), self::RULE_FK),
+            ['NOT' => ['duration_value' => null]]
+        );
+        $data = [];
+        foreach ($activityIds as $activityId) {
+            $linked = array_flip(array_map('intval', array_column($links[$activityId] ?? [], self::RULE_FK)));
+            $data[$activityId] = [
+                'rules'      => array_intersect_key($readable, $linked),
+                'has_period' => array_intersect_key($fixed, $linked) !== [],
+            ];
+        }
+
+        return $data;
+    }
+
     /** Une ligne reliée au traitement a-t-elle une durée fixée ? (contrôle « Durée de conservation absente ») */
     public static function hasPeriodFor(int $activityId): bool
     {
@@ -492,12 +521,13 @@ class RetentionRule extends RetentionRuleBase
     /**
      * Texte de conservation d'un traitement pour les exports du registre : le texte libre, inchangé, puis
      * les lignes du référentiel que la personne peut lire.
+     *
+     * @param array<int, array<string, mixed>>|null $rules lignes déjà lues (registerData())
      */
-    public static function retentionText(string $freeText, int $activityId): string
+    public static function retentionText(string $freeText, int $activityId, ?array $rules = null): string
     {
         $lines = trim($freeText) === '' ? [] : [$freeText];
-        $linked = self::linkedIds($activityId);
-        foreach ($linked === [] ? [] : array_intersect_key(self::readable(), array_flip($linked)) as $rule) {
+        foreach ($rules ?? self::registerData([$activityId])[$activityId]['rules'] as $rule) {
             $lines[] = $rule['name'] . ' : ' . self::periodLabel($rule)
                 . ((string) $rule['start_point'] !== '' ? ' (' . $rule['start_point'] . ')' : '');
         }

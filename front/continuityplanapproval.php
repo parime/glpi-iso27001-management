@@ -93,7 +93,8 @@ foreach ($mine as $row) {
         'requested_at'   => Html::convDateTime($row['date_creation']),
         'comment'        => (string) ($row['comment'] ?? ''),
         'rule'           => PolicyVersion::ruleLabel((int) $row['quorum']),
-        'pdf_url'        => $selfUrl . '?pdf=' . (int) $row['id'],
+        // PDF produit à la demande : aucun fichier à chercher sur le disque.
+        'pdf'            => ['state' => 'file', 'url' => $selfUrl . '?pdf=' . (int) $row['id'], 'host' => ''],
         'pdf_sha256'     => (string) $row['fingerprint'],
         'on_behalf_of'   => (int) ($row['on_behalf_of'] ?? 0),
         'on_behalf_name' => (string) ($row['on_behalf_name'] ?? ''),

@@ -52,7 +52,11 @@ final class PluginVersionBlock extends ConfigBlock
         // et, en cas d'échec, sa raison et la date de la dernière vérification réussie sont affichées.
         $version = new PluginVersion('grcmanager', 'parime/glpi-iso27001-management', PLUGIN_GRCMANAGER_VERSION);
 
-        return ['plugin_version' => $version->status(self::checkEnabled())];
+        return [
+            'plugin_version'      => $version->status(self::checkEnabled()),
+            // Libellé de l'action automatique de GLPI, tel que GLPI le montre.
+            'plugin_version_task' => \CronTask::cronInfo('checkupdate')['description'] ?? '',
+        ];
     }
 
     /**

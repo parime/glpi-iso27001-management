@@ -56,6 +56,8 @@ final class PageHelpTest extends GrcmanagerIntegrationTestCase
         'energynormalisation' => 'src/EnergyNormalisation.php',
         // Méthodes de cotation, ouvertes depuis la fiche du risque (#1904).
         'riskscoringmethod' => 'front/riskscoringmethod.form.php',
+        // Annulation d'un import, ouverte depuis la liste des derniers imports (#2042).
+        'importjournal' => 'front/importjournal.form.php',
     ];
 
     public function testEveryHelpTextIsShownByItsPage(): void

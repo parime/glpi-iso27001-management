@@ -33,11 +33,14 @@ final class IsmsResourceSettings
     public const START_MONTH = 'isms_resources_start_month';
     public const WORKING_DAYS = 'isms_resources_working_days';
 
+    /** Mois de début d'exercice, demandé pour chaque action : lu une fois par page. */
+    private static ?int $startMonth = null;
+
     public static function startMonth(): int
     {
-        $values = Config::getConfigurationValues(self::CONTEXT, [self::START_MONTH]);
-
-        return Rules::normalizeStartMonth($values[self::START_MONTH] ?? null);
+        return self::$startMonth ??= Rules::normalizeStartMonth(
+            Config::getConfigurationValues(self::CONTEXT, [self::START_MONTH])[self::START_MONTH] ?? null
+        );
     }
 
     public static function workingDays(): int
@@ -53,6 +56,7 @@ final class IsmsResourceSettings
             self::START_MONTH  => (string) Rules::normalizeStartMonth($startMonth),
             self::WORKING_DAYS => (string) Rules::normalizeWorkingDays($workingDays),
         ]);
+        self::$startMonth = null;
     }
 
     /** Exercice en cours. */
@@ -67,5 +71,6 @@ final class IsmsResourceSettings
     public static function uninstall(): void
     {
         Config::deleteConfigurationValues(self::CONTEXT, [self::START_MONTH, self::WORKING_DAYS]);
+        self::$startMonth = null;
     }
 }

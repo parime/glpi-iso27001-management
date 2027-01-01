@@ -86,6 +86,7 @@ final class BackupWatchBlock extends ConfigBlock
                 'relative'     => $relative,
                 'default'      => BackupWatchSettings::DEFAULT_RELATIVE,
                 'enabled'      => BackupWatchSettings::isEnabled(),
+                'task_label'   => BackupCoverage::cronInfo(BackupCoverage::CRON_NAME)['description'] ?? '',
                 'found'        => $relative !== '' && BackupWatchSettings::directory() !== null,
                 'entity'       => max(0, $entity),
                 'entity_set'   => $entity >= 0,

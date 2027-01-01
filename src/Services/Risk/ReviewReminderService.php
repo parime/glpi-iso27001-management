@@ -103,9 +103,9 @@ final class ReviewReminderService
         foreach ($dueRisks as $riskRow) {
             /** @var \CommonDBTM $item */
             $item = new $itemtype();
-            if (!$item->getFromDB((int) $riskRow['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier par find().
+            $item->getFromResultSet($riskRow);
+            $item->post_getFromDB();
 
             if (NotificationEvent::raiseEvent(self::EVENT, $item)) {
                 $notified++;

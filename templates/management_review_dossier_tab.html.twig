@@ -112,8 +112,8 @@
                         <div class="small text-secondary mt-1">{{ __('Generated on %s', 'grcmanager')|format(dossier.date|formatted_datetime) }}{% if dossier.author %} - {{ dossier.author }}{% endif %}</div>
                         {% if dossier.filename %}<div class="small text-secondary"><i class="ti ti-file-type-pdf me-1"></i>{{ dossier.filename }}</div>{% endif %}
                      </div>
-                     {% if dossier.url %}
-                        <a href="{{ dossier.url }}" class="btn btn-sm btn-outline-primary text-nowrap"><i class="ti ti-download me-1"></i>{{ __('Download', 'grcmanager') }}</a>
+                     {% if dossier.document %}
+                        {{ include('@grcmanager/_document_link.html.twig', {'doc': dossier.document, 'label': __('Download', 'grcmanager'), 'icon': 'ti-download', 'class': 'btn btn-sm btn-outline-primary text-nowrap'}, with_context = false) }}
                      {% else %}
                         <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-alert-triangle me-1"></i>{{ __('Document deleted', 'grcmanager') }}</span>
                      {% endif %}
@@ -223,4 +223,3 @@
       </div>
    </div>
 </div>
-{% include '@grcmanager/_confirm_forms.html.twig' %}

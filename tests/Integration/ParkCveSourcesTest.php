@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
+use Glpi\DBAL\QueryExpression;
 use GlpiPlugin\Grcmanager\Install\ParkCveSourcesTables;
 use GlpiPlugin\Grcmanager\ParkVulnerability;
 use GlpiPlugin\Grcmanager\Services\Cve\CveRecordRules;
@@ -145,6 +146,92 @@ final class ParkCveSourcesTest extends GrcmanagerIntegrationTestCase
         ParkCveSources::reconcile($id, $version);
         $this->assertSame(['CVE-2099-71111:nvd', 'CVE-2099-72222:nvd'], $this->parkCves($id, $version));
         $this->assertSame(0, countElementsInTable(ParkCveSourcesTables::DISMISSALS, ['cve_id' => 'CVE-2099-71111']));
+    }
+
+    /**
+     * Issue #2042 : le rapprochement de tout le parc lit ses données par lots et donne le même résultat qu'une
+     * version à la fois, y compris pour deux écritures d'une même version (comparaison SQL sans casse).
+     */
+    public function testReconcilingTheWholeParkByBatchGivesTheSameResult(): void
+    {
+        global $DB;
+
+        $fixed = '3.0.15-1~deb12u1';
+        $this->machine($this->package, $fixed, 'Debian GNU/Linux', '12');
+        $id = (int) ParkVulnerability::confirm($this->package, 'cpe:2.3:a:phpunitdemo:' . $this->package);
+        ParkCveSources::storeDistroEntries('CVE-2099-71111', DistroFixRules::DEBIAN, [[
+            'ecosystem' => 'Debian:12', 'package' => $this->package, 'fixed' => $fixed,
+            'events'    => [[['introduced' => '0'], ['fixed' => $fixed]]], 'versions' => [], 'binaries' => [],
+        ]]);
+        $tables = [ParkVulnerabilitySync::PARK_CVES_TABLE, ParkCveSourcesTables::DISMISSALS];
+        foreach ($tables as $table) {
+            $DB->delete($table, [new QueryExpression('1')]);
+        }
+        $add = static function (string $table, string $version, string $cveId) use ($DB, $id): void {
+            $DB->insert($table, [
+                'plugin_grcmanager_canonicalproducts_id' => $id, 'version' => $version, 'cve_id' => $cveId,
+                'origin'                                 => ParkCveSources::ORIGIN_NVD,
+            ] + ($table === ParkCveSourcesTables::DISMISSALS ? ['reasons' => '[]'] : []));
+        };
+        $snapshot = static function () use ($DB, $tables): array {
+            $rows = [];
+            foreach ($tables as $table) {
+                foreach ($DB->request(['FROM' => $table, 'ORDER' => ['version', 'cve_id']]) as $row) {
+                    unset($row['id'], $row['date_creation']);
+                    $rows[$table][] = $row;
+                }
+            }
+
+            return $rows;
+        };
+        $fill = static function (int $filler) use ($DB, $tables, $add, $fixed): void {
+            foreach ($tables as $table) {
+                $DB->delete($table, [new QueryExpression('1')]);
+            }
+            $add($tables[0], $fixed, 'CVE-2099-71111');
+            $add($tables[0], $fixed, 'CVE-2099-72222');
+            $add($tables[0], '1.0A', 'CVE-2099-71111');
+            $add($tables[1], '1.0a', 'CVE-2099-72222');
+            $add($tables[1], '1.0é', 'CVE-2099-73333');
+            $add($tables[1], '2.0 beta', 'CVE-2099-73333');
+            for ($i = 0; $i < $filler; $i++) {
+                $add($tables[0], "9.$i", 'CVE-2099-72222');
+            }
+        };
+        $queries = static function () use ($DB): int {
+            $read = static fn (): int
+                => (int) $DB->doQuery("SHOW SESSION STATUS LIKE 'Questions'")->fetch_assoc()['Value'];
+            $before = $read();
+            ParkCveSources::reconcileAll();
+
+            return $read() - $before;
+        };
+
+        $fill(60);
+        foreach (array_keys(array_count_values(array_column($snapshot()[$tables[0]], 'version'))) as $version) {
+            ParkCveSources::reconcile($id, (string) $version);
+        }
+        foreach (['1.0é', '2.0 beta'] as $version) {
+            ParkCveSources::reconcile($id, $version);
+        }
+        $expected = $snapshot();
+        $fill(60);
+        ParkCveSources::reconcileAll();
+        $this->assertSame($expected, $snapshot());
+        $this->assertSame(['CVE-2099-72222:nvd'], $this->parkCves($id, $fixed));
+        $this->assertSame(['CVE-2099-71111:nvd', 'CVE-2099-72222:nvd'], $this->parkCves($id, '1.0a'));
+        $this->assertSame(
+            ['CVE-2099-71111'],
+            array_column($expected[ParkCveSourcesTables::DISMISSALS] ?? [], 'cve_id'),
+            'Seule la CVE corrigée par la distribution reste écartée.'
+        );
+
+        $fill(10);
+        ParkCveSources::reconcileAll();
+        $few = $queries();
+        $fill(40);
+        ParkCveSources::reconcileAll();
+        $this->assertSame($few, $queries());
     }
 
     public function testDistroFixesCanBeTurnedOff(): void

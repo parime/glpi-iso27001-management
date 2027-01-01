@@ -97,6 +97,7 @@
       <div class="mb-3 d-flex flex-wrap gap-2">
         <a href="{{ referentials_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-books me-1"></i>{{ __('See it on the Reference frameworks screen', 'grcmanager') }}</a>
         <a href="{{ assessment_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-list-check me-1"></i>{{ __('Assessment by framework', 'grcmanager') }}</a>
+        {% if grundschutz_url %}<a href="{{ grundschutz_url }}" class="btn btn-sm btn-outline-secondary"><i class="ti ti-target me-1" aria-hidden="true"></i>{{ __('Check by target object', 'grcmanager') }}</a>{% endif %}
       </div>
     {% endif %}
     {% if framework.comment %}<p class="text-secondary">{{ framework.comment|nl2br }}</p>{% endif %}
@@ -241,9 +242,6 @@
     <input type="hidden" name="id" value="{{ framework.id }}">
     <button type="submit" name="purge" value="1" class="btn btn-outline-danger"><i class="ti ti-trash me-1"></i>{{ __('Delete the framework', 'grcmanager') }}</button>
   </form>
-{% endif %}
-{% if can_purge or (perimeter and perimeter.can_create) %}
-  {% include '@grcmanager/_confirm_forms.html.twig' %}
 {% endif %}
 
 <script>

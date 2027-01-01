@@ -305,6 +305,8 @@ function plugin_init_grcmanager(): void
         'js/grcmanager-a11y.js',
         'js/grcmanager-tabs.js',
         'js/grcmanager-config.js',
+        // Question posée avant une suppression (attribut data-grc-confirm).
+        'js/grcmanager-actions.js',
     ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
@@ -573,6 +575,11 @@ function plugin_init_grcmanager(): void
         'addtabon' => \GlpiPlugin\Grcmanager\BusinessDataItem::getItemtypes(),
     ]);
 
+    // Issue #1873 : objets cibles d'IT-Grundschutz où figure l'élément (onglet montré seulement s'il y en a).
+    Plugin::registerClass(\GlpiPlugin\Grcmanager\GrundschutzObjectItem::class, [
+        'addtabon' => \GlpiPlugin\Grcmanager\GrundschutzObjectItem::itemtypes(),
+    ]);
+
     // Issue #1896 : onglet « Ressources de reprise » du processus (niveau minimal d'activité, ressources).
     Plugin::registerClass(\GlpiPlugin\Grcmanager\RecoveryResource::class, [
         'addtabon' => [\GlpiPlugin\Grcmanager\BusinessProcess::class],
@@ -792,6 +799,7 @@ function plugin_init_grcmanager(): void
             \GlpiPlugin\Grcmanager\WhistleblowReport::class,
             // Issue #2017 : rapports de tests de sécurité non lus dans un dossier surveillé.
             \GlpiPlugin\Grcmanager\ScanFolder::class,
+            \GlpiPlugin\Grcmanager\ConnectorAlert::class,
         ] as $notifiedItemtype
     ) {
         Plugin::registerClass($notifiedItemtype, ['notificationtemplates_types' => true]);

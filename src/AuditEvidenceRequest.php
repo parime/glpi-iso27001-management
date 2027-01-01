@@ -449,7 +449,8 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
      * Pièces d'une demande, avec le nom du document.
      *
      * @return list<array{id: int, documents_id: int, name: string, origin: string, users_id: int,
-     *     is_submitted: bool, date_submitted: ?string, date_creation: ?string}>
+     *     is_submitted: bool, date_submitted: ?string, date_creation: ?string,
+     *     file: array{filepath: ?string, link: ?string}}>
      */
     public static function getPieces(int $requestId): array
     {
@@ -460,7 +461,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
             $DB->request([
                 'SELECT'    => [
                     'p.id', 'p.documents_id', 'p.origin', 'p.users_id', 'p.is_submitted', 'p.date_submitted',
-                    'p.date_creation', 'd.name', 'd.filename',
+                    'p.date_creation', 'd.name', 'd.filename', 'd.filepath', 'd.link',
                 ],
                 'FROM'      => self::PIECES_TABLE . ' AS p',
                 'LEFT JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['p' => 'documents_id', 'd' => 'id']]],
@@ -477,6 +478,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                 'is_submitted'   => (int) $row['is_submitted'] === 1,
                 'date_submitted' => $row['date_submitted'] ?: null,
                 'date_creation'  => $row['date_creation'] ?: null,
+                'file'           => ['filepath' => $row['filepath'], 'link' => $row['link']],
             ];
         }
 
@@ -860,7 +862,7 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
         $count = 0;
         foreach (
             $DB->request([
-                'SELECT'     => ['r.id', 'r.status', 'r.due_date', 'r.date_reminder'],
+                'SELECT'     => ['r.*'],
                 'FROM'       => self::getTable() . ' AS r',
                 'INNER JOIN' => [
                     Audit::getTable() . ' AS a' => ['FKEY' => ['r' => 'plugin_grcmanager_audits_id', 'a' => 'id']],
@@ -874,11 +876,11 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                 $row['date_reminder'] ?: null,
                 $today
             );
-            $request = new self();
-            if (!$due || !$request->getFromDB((int) $row['id'])) {
+            if (!$due) {
                 continue;
             }
-            $request->raise(self::REMINDER_EVENT);
+            // Issue #2042 : ligne déjà lue en entier.
+            LinkedItems::fromRow(self::class, $row)->raise(self::REMINDER_EVENT);
             $DB->update(self::getTable(), ['date_reminder' => date('Y-m-d H:i:s')], ['id' => (int) $row['id']]);
             $count++;
         }
@@ -1086,8 +1088,12 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
                     'is_submitted' => $piece['is_submitted'] ? 1 : 0],
                 $usersId
             );
+            $file = $piece['file'];
+            unset($piece['file']);
             $pieces[] = $piece + [
-                'url'            => $canDownload ? self::getDownloadURL($piece['id']) : '',
+                // Issue #2056 : état du document, seulement pour qui peut l'ouvrir.
+                'document'       => $canDownload
+                    ? DocumentState::describe($file, self::getDownloadURL($piece['id'])) : null,
                 'submitted_text' => $piece['date_submitted'] !== null
                     ? Html::convDateTime($piece['date_submitted'])
                     : '',
