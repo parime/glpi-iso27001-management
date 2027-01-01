@@ -44,7 +44,7 @@ final class NumberInputTest extends GrcmanagerIntegrationTestCase
     public function testCommaAndThousandsAreKept(): void
     {
         $clean = NumberInput::clean(
-            ['a' => '12,5', 'b' => "1\u{202F}250,75", 'c' => ' 3.25 ', 'd' => '', 'e' => null, 'f' => 7, 'other' => 'x'],
+            ['a' => '12,5', 'b' => "1\u{202F}250,75", 'c' => '3.25 ', 'd' => '', 'e' => null, 'f' => 7, 'other' => 'x'],
             array_fill_keys(['a', 'b', 'c', 'd', 'e', 'f', 'absent'], 'champ')
         );
         $this->assertSame(

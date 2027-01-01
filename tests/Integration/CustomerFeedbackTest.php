@@ -340,7 +340,10 @@ final class CustomerFeedbackTest extends GrcmanagerIntegrationTestCase
         $before = date('Y-m-d', (int) strtotime(Rules::periodStart(CalibrationPlan::today(), 3) . ' -1 day'));
         $this->assertSame(
             count(Rules::TYPES),
-            substr_count($html, http_build_query(['criteria' => [1 => ['searchtype' => 'morethan', 'value' => $before]]]))
+            substr_count(
+                $html,
+                http_build_query(['criteria' => [1 => ['searchtype' => 'morethan', 'value' => $before]]])
+            )
         );
     }
 

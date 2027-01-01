@@ -41,7 +41,11 @@ final class FriendlyNamesTest extends GrcmanagerIntegrationTestCase
             'produit'  => [CanonicalProduct::class, ['manufacturer' => 'Acme', 'product' => 'Coffre'], 'Acme Coffre'],
             'cpe'      => [CpeReference::class, ['cpe' => 'cpe:2.3:a:acme:coffre'], 'cpe:2.3:a:acme:coffre'],
             'alias'    => [ProductAlias::class, ['alias' => 'Coffre Acme'], 'Coffre Acme'],
-            'fuite'    => [BreachExposure::class, ['breach_title' => 'Fuite Acme', 'breach_name' => 'acme'], 'Fuite Acme'],
+            'fuite'    => [
+                BreachExposure::class,
+                ['breach_title' => 'Fuite Acme', 'breach_name' => 'acme'],
+                'Fuite Acme',
+            ],
             'fuite 2'  => [BreachExposure::class, ['breach_title' => '', 'breach_name' => 'acme'], 'acme'],
             'exigence' => [IsmsRequirement::class, ['code' => '6.1.2'], '6.1.2 '],
         ];

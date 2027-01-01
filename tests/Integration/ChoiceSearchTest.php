@@ -78,7 +78,8 @@ final class ChoiceSearchTest extends GrcmanagerIntegrationTestCase
         $mitigated = $this->create(Risk::class, ['treatment' => 'mitigate']);
 
         $this->assertSame([$none], $this->found(Risk::class, 6, 'equals', ChoiceSearch::NONE, [$none, $mitigated]));
-        $this->assertSame([$mitigated], $this->found(Risk::class, 6, 'notequals', ChoiceSearch::NONE, [$none, $mitigated]));
+        $found = $this->found(Risk::class, 6, 'notequals', ChoiceSearch::NONE, [$none, $mitigated]);
+        $this->assertSame([$mitigated], $found);
         $this->assertSame([$mitigated], $this->found(Risk::class, 6, 'equals', 'mitigate', [$none, $mitigated]));
         // Hors d'un formulaire de recherche (action en masse), la valeur reste vide.
         $this->assertSame(['' => 'x'], ChoiceSearch::choices('treatment', ['' => 'x']));

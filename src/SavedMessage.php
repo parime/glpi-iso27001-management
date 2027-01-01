@@ -19,8 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-namespace GlpiPlugin\Grcmanager;
-
 use Html;
 use Session;
 
