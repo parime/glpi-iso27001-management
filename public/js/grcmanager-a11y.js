@@ -627,7 +627,7 @@
         }
     };
 
-    const focusable = 'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, [tabindex="0"]';
+    const focusable = 'a[href], button:not([disabled]), input:not([type="hidden"]), select, textarea, summary, [tabindex="0"]';
     const nameScroller = function (box) {
         const added = box.hasAttribute('data-grc-scroller');
         const scrolls = box.scrollWidth > box.clientWidth + 1 && box.clientWidth > 0;
