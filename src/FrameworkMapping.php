@@ -46,6 +46,12 @@ final class FrameworkMapping
     /** Couples montrés dans l'aperçu d'un import et dans le détail d'une table. */
     public const PREVIEW_ROWS = 200;
 
+    /** Nom affiché dans le journal d'audit. */
+    public static function getTypeName(int $nb = 0): string
+    {
+        return __('Correspondence table', 'grcmanager');
+    }
+
     /**
      * Page de consultation : recherche des correspondances d'une exigence et détail des tables
      * (l'import et la suppression restent dans la configuration).

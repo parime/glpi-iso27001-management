@@ -415,6 +415,19 @@ class SupplierRisk extends SupplierRiskBase
     }
 
     /**
+     * Libellé de l'action automatique dans la liste de GLPI.
+     *
+     * @param string $name
+     * @return array<string, string>
+     */
+    public static function cronInfo($name): array
+    {
+        return $name === 'reviewreminder'
+            ? ['description' => __('Reminds the owner of each supplier risk whose review is due', 'grcmanager')]
+            : [];
+    }
+
+    /**
      * Issue #127 : à l'échéance de la revue (date dépassée ou atteinte), un ticket « Réévaluer le
      * fournisseur » pour le propriétaire du risque, en plus de la notification existante. Un seul
      * ticket tant qu'il reste ouvert ; rien n'est modifié sur le risque lui-même, hormis le lien.

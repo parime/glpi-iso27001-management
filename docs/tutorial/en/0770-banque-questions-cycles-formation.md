@@ -23,7 +23,7 @@ the previous years.
    sends the answers. Two people rarely get the same questions; reloading the page keeps theirs.
    Their score and result appear at once on the session.
 7. For the next cycles to open by themselves and the late participants to be reminded, an
-   administrator enables the automatic action **trainingcycle** (Setup > Automatic actions).
+   administrator enables the automatic action **Training programmes** (Setup > Automatic actions).
    Otherwise, click **Open the next cycle now** when the time comes.
 
 The **history of the cycles** shows for each year the progress, the pass rate and the reminders

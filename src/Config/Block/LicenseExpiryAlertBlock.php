@@ -80,6 +80,7 @@ final class LicenseExpiryAlertBlock extends ConfigBlock
 
         return ['license_alert' => [
             'enabled'          => LicenseExpiryAlert::isEnabled(),
+            'task_label'       => LicenseExpiryAlert::cronInfo(LicenseExpiryAlert::CRON_NAME)['description'] ?? '',
             'can_manage'       => SoftwareLicenseCompliance::canConfigure(),
             'expiring_days'    => LicenseInventory::settings()['expiring_days'],
             'watch_anchor'     => '#' . LicenseWatchBlock::ANCHOR,

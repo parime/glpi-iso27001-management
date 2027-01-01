@@ -25,6 +25,7 @@ use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\EvidenceSourceSettings;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
+use GlpiPlugin\Grcmanager\EvidenceSource;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Access\EntraGraphConfig;
 use GlpiPlugin\Grcmanager\Services\Evidence\EvidenceSourceFolder;
@@ -96,6 +97,7 @@ final class EvidenceSourceBlock extends ConfigBlock
                     EvidenceSourceRules::EXTENSIONS
                 )),
                 'enabled'         => EvidenceSourceSettings::isEnabled(),
+                'task_label'      => EvidenceSource::cronInfo(EvidenceSourceSettings::CRON_NAME)['description'] ?? '',
                 'can_edit'        => EvidenceSourceSettings::canEdit(),
                 'last_date'       => $last['date'] !== '' ? (string) Html::convDateTime($last['date']) : '',
                 'last'            => $last,

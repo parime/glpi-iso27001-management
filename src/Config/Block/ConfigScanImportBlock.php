@@ -82,6 +82,7 @@ final class ConfigScanImportBlock extends ConfigBlock
                 'relative'     => $relative,
                 'default'      => ConfigScanFolder::DEFAULT_RELATIVE,
                 'enabled'      => ConfigScanWatchSettings::isEnabled(),
+                'task_label'   => ConfigScanWatchSettings::taskLabel(),
                 'found'        => $relative !== '' && ConfigScanWatchSettings::directory() !== null,
                 'extensions'   => implode(', ', array_map(
                     static fn (string $ext): string => '.' . $ext,

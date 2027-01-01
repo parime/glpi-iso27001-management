@@ -446,7 +446,7 @@ final class NotificationTemplateDefaults
             'accesswatch_changed' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::ACCESS_CHANGED_EVENT,
                 'Security incident access changed',
-                'Sent by the "accesswatch" task or when the module is disabled.',
+                'Tells the CISO group who gains or loses access to the security incidents',
                 [NotificationTargetIncidentAccessWatch::TARGET_CISO_GROUP, Notification::GLOBAL_ADMINISTRATOR],
                 'Accès aux incidents de sécurité modifiés',
                 'Issue #371 : envoyée par la tâche « accesswatch » ou à la désactivation du module.',
@@ -456,7 +456,7 @@ final class NotificationTemplateDefaults
             'accesswatch_disabled' => [
                 IncidentAccessWatch::class, IncidentAccessWatch::MODULE_DISABLED_EVENT,
                 'Security incident module disabled',
-                'Sent by the "accesswatch" task or when the module is disabled.',
+                'Tells the CISO group who gains or loses access to the security incidents',
                 [NotificationTargetIncidentAccessWatch::TARGET_CISO_GROUP, Notification::GLOBAL_ADMINISTRATOR],
                 'Module des incidents de sécurité désactivé',
                 'Issue #371 : envoyée par la tâche « accesswatch » ou à la désactivation du module.',
@@ -465,7 +465,8 @@ final class NotificationTemplateDefaults
             ],
             'breach_exposures' => [
                 BreachExposure::class, BreachExposure::NEW_EXPOSURES_EVENT, 'New data breach exposures',
-                'Sent by the "breachmonitor" automatic task (Have I Been Pwned).',
+                'Data breach monitoring: checks work email addresses with the chosen provider '
+                    . '(XposedOrNot or Have I Been Pwned)',
                 [
                     NotificationTargetBreachExposure::TARGET_CISO_GROUP,
                     // Issue #1054 : groupe DPO des rôles du SMSI (rien n'est envoyé s'il n'est pas choisi).
@@ -482,15 +483,13 @@ final class NotificationTemplateDefaults
                 '', [NotificationTargetBreachExposure::TARGET_PERSON],
                 'Fuite de données : message à la personne concernée', '',
                 'Disabled by default. Once enabled, each person receives one message for the new exposures found '
-                    . 'by the "breachmonitor" automatic task. Exposures already in the register are sent only with '
+                    . 'by the automatic monitoring. Exposures already in the register are sent only with '
                     . 'the "Notify the user" action.',
                 '', false,
             ],
             'vulnerability_digest' => [
                 VulnerabilityDigest::class, VulnerabilityDigest::EVENT, 'Asset vulnerability report',
-                'Sent by the "vulnerabilitydigest" automatic task at the frequency chosen in the GRC Manager '
-                    . 'configuration (exploited, probably exploited, critical and high vulnerabilities of the '
-                    . 'assets).',
+                'Fleet vulnerability report by email',
                 [NotificationTargetVulnerabilityDigest::TARGET_CISO_GROUP],
                 'Rapport des vulnérabilités du parc',
                 'Envoyée par la tâche automatique « vulnerabilitydigest » selon la fréquence choisie dans la '

@@ -61,7 +61,8 @@
     <div class="col-12">
       <div class="form-check form-switch">
         <input type="checkbox" class="form-check-input" role="switch" id="grc-scan-active-{{ key }}" name="scan_is_active" value="1" {{ row and row.is_active ? 'checked' }}>
-        <label class="form-check-label" for="grc-scan-active-{{ key }}">{{ __('Read this folder every hour (automatic action "scanfolder")', 'grcmanager') }}</label>
+        <label class="form-check-label" for="grc-scan-active-{{ key }}">{{ __('Read this folder every hour', 'grcmanager') }}</label>
+        <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(s.task_label) }}</div>
       </div>
     </div>
     <div class="col-12">

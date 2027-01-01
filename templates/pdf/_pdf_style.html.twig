@@ -17,6 +17,15 @@
    fixe avec numérotation de page (technique CSS standard Dompdf, `position: fixed` + compteur),
    styles de tableau réutilisés par les 3 gabarits. Même convention visuelle que le plugin jumeau
    assetsign-glpi (`templates/pdf/_pdf_style.html.twig`), fichier propre à ce plugin. #}
+{# Périmètre (entité GLPI) du rapport, quand l'instance en a plusieurs (issue #536) : à la suite de la date, pour que
+   deux lignes de titre et cette ligne tiennent au-dessus du filet. Un titre ou un périmètre plus long passe dans une
+   police plus petite : la hauteur de l'en-tête et la marge de la page ne changent jamais. #}
+{% set pdf_meta = perimeter|default('')
+  ? generated_at_label ~ ' - ' ~ __('Perimeter: %s', 'grcmanager')|format(perimeter)
+  : generated_at_label %}
+{% set pdf_long_meta = pdf_meta|length > 110 %}
+{% set pdf_title_size = report_title|length > 200 or (report_title|length > 120 and pdf_long_meta)
+  ? 9 : (report_title|length > 120 ? 11 : 14) %}
 <style>
   @page {
     margin: 90px 40px 60px 40px;
@@ -40,14 +49,14 @@
   /* Recette des parcours de certification : un titre long (plan de continuité, par exemple) tient
      sur deux lignes sans déborder sous le filet de l'en-tête de 60 px. */
   .grcmanager-pdf-header h1 {
-    font-size: 14px;
+    font-size: {{ pdf_title_size }}px;
     line-height: 1.15;
     margin: 0 0 2px 0;
     color: #206bc4;
   }
 
   .grcmanager-pdf-header .grcmanager-pdf-meta {
-    font-size: 9px;
+    font-size: {{ pdf_long_meta ? 7 : 9 }}px;
     color: #6c757d;
   }
 
@@ -112,11 +121,7 @@
 <!-- pdf-head -->
 <div class="grcmanager-pdf-header">
   <h1>{{ report_title }}</h1>
-  <div class="grcmanager-pdf-meta">{{ generated_at_label }}</div>
-  {# Issue #536 : périmètre (entité GLPI) du rapport, quand l'instance en a plusieurs. #}
-  {% if perimeter|default('') %}
-    <div class="grcmanager-pdf-meta">{{ __('Perimeter: %s', 'grcmanager')|format(perimeter) }}</div>
-  {% endif %}
+  <div class="grcmanager-pdf-meta">{{ pdf_meta }}</div>
 </div>
 <div class="grcmanager-pdf-footer">
   <span>GLPI GRC Manager - {{ report_title }}</span>

@@ -171,12 +171,13 @@ final class AuditLogEntityTest extends GrcmanagerIntegrationTestCase
         $row = $this->last();
 
         $this->as(self::everyEntity(), 0, true);
-        $this->assertContains('hash', AuditLog::csvHeaders());
+        $whole = count(AuditLog::csvHeaders());
         $this->assertContains((string) $row['hash'], AuditLog::csvRow($row));
+        $this->assertContains((string) $row['prev_hash'], AuditLog::csvRow($row));
         $this->assertCount(count(AuditLog::csvHeaders()), AuditLog::csvRow($row));
 
         $this->as([$this->a], $this->a, true);
-        $this->assertNotContains('hash', AuditLog::csvHeaders());
+        $this->assertCount($whole - 2, AuditLog::csvHeaders(), 'Sans les deux colonnes d\'empreintes.');
         $this->assertNotContains((string) $row['hash'], AuditLog::csvRow($row));
         $this->assertNotContains((string) $row['prev_hash'], AuditLog::csvRow($row));
         $this->assertCount(count(AuditLog::csvHeaders()), AuditLog::csvRow($row));

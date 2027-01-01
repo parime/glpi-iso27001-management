@@ -117,7 +117,8 @@
       <div class="col-md-6">
         <div class="form-check form-switch">
           <input type="checkbox" class="form-check-input" role="switch" id="grc-virtualization-enabled" name="virtualization_enabled" value="1" {{ v.enabled ? 'checked' }} {{ disabled }}>
-          <label class="form-check-label" for="grc-virtualization-enabled">{{ __('Read automatically every day (automatic action "virtualization")', 'grcmanager') }}</label>
+          <label class="form-check-label" for="grc-virtualization-enabled">{{ __('Read automatically every day', 'grcmanager') }}</label>
+          <div class="form-hint">{{ __('Automatic action: %s', 'grcmanager')|format(v.task_label) }}</div>
         </div>
       </div>
       {% if can_edit_config %}
