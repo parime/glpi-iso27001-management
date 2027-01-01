@@ -25,6 +25,10 @@ use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
+use GlpiPlugin\Grcmanager\CustomRequirement;
+use GlpiPlugin\Grcmanager\FrameworkAssessment;
+use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCsv;
 use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkSync;
@@ -121,6 +125,9 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         return ['custom_import' => [
             'frameworks'   => $frameworks,
             'analysis'     => $analysis,
+            // La liste des imports et leur annulation sont de l'exploitation : page des référentiels.
+            'undo_page'    => $analysis === null && ImportJournal::latest(CustomFramework::class)['runs'] !== []
+                ? FrameworkAssessment::getTypeName() : '',
             'target'       => $target,
             'target_name'  => $target > 0 ? (string) $targetItem->fields['name'] : '',
             'block_url'    => self::url(),
@@ -266,6 +273,7 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         $_SESSION[self::SESSION_KEY] = [
             'token'    => $token,
             'target'   => $target,
+            'file'     => mb_substr(basename($fileName), 0, 255),
             'name'     => mb_substr($name, 0, 255),
             'version'  => mb_substr($version, 0, 255),
             'format'   => $ciso ? 'ciso_assistant' : ($oscal ? 'oscal' : 'csv'),
@@ -331,10 +339,26 @@ final class CustomFrameworkImportBlock extends ConfigBlock
             Session::checkRight(CustomFramework::RIGHTNAME, CREATE);
             $info = ['name' => (string) $pending['name']] + $info;
         }
+        // Référentiel créé : ses exigences partent avec lui. Nouvelle version : chaque exigence est suivie.
+        $isNew = $frameworkId <= 0;
+        $requirements = static fn (int $id): array => array_map(
+            static fn (array $row): int => (int) $row['id'],
+            CustomFramework::getRequirements($id)
+        );
+        $recorder = new ImportRecorder(CustomFramework::class);
+        if (!$isNew) {
+            $recorder->watch(CustomFramework::class, [$frameworkId]);
+            $recorder->watch(CustomRequirement::class, $requirements($frameworkId));
+        }
         ['id' => $frameworkId, 'summary' => $summary] = CustomFramework::import($frameworkId, $info, $pending['rows']);
         if ($frameworkId <= 0) {
             Html::redirect(self::url());
         }
+        $recorder->collect(CustomFramework::class, [$frameworkId]);
+        if (!$isNew) {
+            $recorder->collect(CustomRequirement::class, $requirements($frameworkId));
+        }
+        $recorder->save((string) ($pending['file'] ?? ''));
         AuditLog::record(
             'custom_framework_import',
             CustomFramework::class,

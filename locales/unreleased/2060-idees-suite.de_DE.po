@@ -36,20 +36,11 @@ msgstr "Konnektoren: warnt einmal, wenn ein automatisches Auslesen fehlschlägt"
 msgid "Data read"
 msgstr "Ausgelesene Daten"
 
-msgid "Delete for good the risks created by this import (%d)? They cannot be recovered. The others are kept."
-msgstr "Die durch diesen Import angelegten Risiken (%d) endgültig löschen? Sie können nicht wiederhergestellt werden. Die anderen bleiben erhalten."
-
-msgid "Existing risks updated by this import: %d. They keep their new values; the former values of their fields are in the History tab of each risk."
-msgstr "Durch diesen Import aktualisierte vorhandene Risiken: %d. Sie behalten ihre neuen Werte; die früheren Werte ihrer Felder stehen im Reiter Historie jedes Risikos."
-
 msgid "Failure noticed on"
 msgstr "Ausfall festgestellt am"
 
 msgid "ID %d"
 msgstr "ID %d"
-
-msgid "Import undone. Risks deleted: %1$d, kept: %2$d."
-msgstr "Import rückgängig gemacht. Gelöschte Risiken: %1$d, behaltene: %2$d."
 
 msgid "Keep everything"
 msgstr "Alles behalten"
@@ -68,12 +59,6 @@ msgstr "Maximale Wartezeit (Sekunden)"
 
 msgid "Modified since the import"
 msgstr "Seit dem Import geändert"
-
-msgid "No risk of this import can be deleted."
-msgstr "Kein Risiko dieses Imports kann gelöscht werden."
-
-msgid "Nothing has been deleted yet."
-msgstr "Es wurde noch nichts gelöscht."
 
 msgid "Nothing to do: the data is up to date again."
 msgstr "Nichts zu tun: Die Daten sind wieder aktuell."
@@ -117,15 +102,6 @@ msgstr "Empfänger: standardmäßig die Gruppe mit Zugriff auf alle Audits von G
 msgid "Report frequency"
 msgstr "Häufigkeit des Berichts"
 
-msgid "Risks added"
-msgstr "Hinzugefügte Risiken"
-
-msgid "Risks updated"
-msgstr "Aktualisierte Risiken"
-
-msgid "Risks you cannot read, kept: %d"
-msgstr "Risiken, die Sie nicht lesen dürfen, behalten: %d"
-
 msgid "See what can be undone"
 msgstr "Anzeigen, was rückgängig gemacht werden kann"
 
@@ -141,14 +117,8 @@ msgstr "Die Standardgruppe der Empfänger ist in GRC Manager nicht festgelegt: E
 msgid "Undo the import of \"%1$s\" (%2$s)"
 msgstr "Import von „%1$s“ rückgängig machen (%2$s)"
 
-msgid "Undo the import (risks to delete: %d)"
-msgstr "Import rückgängig machen (zu löschende Risiken: %d)"
-
 msgid "Undo"
 msgstr "Rückgängig"
-
-msgid "Undone on %1$s, risks deleted: %2$d"
-msgstr "Rückgängig gemacht am %1$s, gelöschte Risiken: %2$d"
 
 msgid "Unencrypted connection allowed"
 msgstr "Unverschlüsselte Verbindung erlaubt"
@@ -174,17 +144,8 @@ msgstr "Hinweisgeberkanal"
 msgid "Will be deleted: %d"
 msgstr "Werden gelöscht: %d"
 
-msgid "Will be kept: %d"
-msgstr "Bleiben erhalten: %d"
-
-msgid "Wrong file? Undo its import: the risks it created and that nobody has touched since are deleted. You first see what will be deleted and what will be kept."
-msgstr "Falsche Datei? Machen Sie den Import rückgängig: Die dadurch angelegten und seither unberührten Risiken werden gelöscht. Sie sehen zuerst, was gelöscht wird und was erhalten bleibt."
-
 msgid "You are not allowed to delete it"
 msgstr "Sie dürfen es nicht löschen"
-
-msgid "You are not allowed to delete risks"
-msgstr "Sie dürfen keine Risiken löschen"
 
 msgid "Connector failure alert"
 msgid_plural "Connector failure alerts"

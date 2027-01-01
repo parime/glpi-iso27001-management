@@ -36,20 +36,11 @@ msgstr "Connectors: warns once when an automatic reading fails"
 msgid "Data read"
 msgstr "Data read"
 
-msgid "Delete for good the risks created by this import (%d)? They cannot be recovered. The others are kept."
-msgstr "Delete for good the risks created by this import (%d)? They cannot be recovered. The others are kept."
-
-msgid "Existing risks updated by this import: %d. They keep their new values; the former values of their fields are in the History tab of each risk."
-msgstr "Existing risks updated by this import: %d. They keep their new values; the former values of their fields are in the History tab of each risk."
-
 msgid "Failure noticed on"
 msgstr "Failure noticed on"
 
 msgid "ID %d"
 msgstr "ID %d"
-
-msgid "Import undone. Risks deleted: %1$d, kept: %2$d."
-msgstr "Import undone. Risks deleted: %1$d, kept: %2$d."
 
 msgid "Keep everything"
 msgstr "Keep everything"
@@ -68,12 +59,6 @@ msgstr "Maximum wait (seconds)"
 
 msgid "Modified since the import"
 msgstr "Modified since the import"
-
-msgid "No risk of this import can be deleted."
-msgstr "No risk of this import can be deleted."
-
-msgid "Nothing has been deleted yet."
-msgstr "Nothing has been deleted yet."
 
 msgid "Nothing to do: the data is up to date again."
 msgstr "Nothing to do: the data is up to date again."
@@ -117,15 +102,6 @@ msgstr "Recipients: by default the group with access to all audits of GRC Manage
 msgid "Report frequency"
 msgstr "Report frequency"
 
-msgid "Risks added"
-msgstr "Risks added"
-
-msgid "Risks updated"
-msgstr "Risks updated"
-
-msgid "Risks you cannot read, kept: %d"
-msgstr "Risks you cannot read, kept: %d"
-
 msgid "See what can be undone"
 msgstr "See what can be undone"
 
@@ -141,14 +117,8 @@ msgstr "The default group of recipients is not set in GRC Manager: choose recipi
 msgid "Undo the import of \"%1$s\" (%2$s)"
 msgstr "Undo the import of \"%1$s\" (%2$s)"
 
-msgid "Undo the import (risks to delete: %d)"
-msgstr "Undo the import (risks to delete: %d)"
-
 msgid "Undo"
 msgstr "Undo"
-
-msgid "Undone on %1$s, risks deleted: %2$d"
-msgstr "Undone on %1$s, risks deleted: %2$d"
 
 msgid "Unencrypted connection allowed"
 msgstr "Unencrypted connection allowed"
@@ -174,17 +144,8 @@ msgstr "Whistleblowing channel"
 msgid "Will be deleted: %d"
 msgstr "Will be deleted: %d"
 
-msgid "Will be kept: %d"
-msgstr "Will be kept: %d"
-
-msgid "Wrong file? Undo its import: the risks it created and that nobody has touched since are deleted. You first see what will be deleted and what will be kept."
-msgstr "Wrong file? Undo its import: the risks it created and that nobody has touched since are deleted. You first see what will be deleted and what will be kept."
-
 msgid "You are not allowed to delete it"
 msgstr "You are not allowed to delete it"
-
-msgid "You are not allowed to delete risks"
-msgstr "You are not allowed to delete risks"
 
 msgid "Connector failure alert"
 msgid_plural "Connector failure alerts"

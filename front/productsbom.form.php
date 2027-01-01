@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Grcmanager\ControlTest;
+use GlpiPlugin\Grcmanager\ImportUndo\SbomType;
 use GlpiPlugin\Grcmanager\ProductSbom;
 use GlpiPlugin\Grcmanager\SbomLicense;
 use GlpiPlugin\Grcmanager\Services\Control\EvidenceUploadRules;
@@ -81,6 +82,10 @@ $readUpload = static function (string $field): ?string {
     return (string) file_get_contents($file['tmp_name']);
 };
 
+/** Nom du fichier envoyé, sans chemin. */
+$uploadName = static fn (string $field): string => is_string($_FILES[$field]['name'] ?? null)
+    ? basename($_FILES[$field]['name']) : '';
+
 /**
  * Issue #1679 : déclarations déjà enregistrées gardées (VEX reçu à part, ou document plus récent).
  *
@@ -109,8 +114,13 @@ if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_ve
     if (isset($_POST['import_sbom'])) {
         $content = $readUpload('sbom_file');
         if ($content !== null) {
-            $name = is_string($_FILES['sbom_file']['name'] ?? null) ? $_FILES['sbom_file']['name'] : '';
-            $result = ProductSbom::importSupplierSbom($suppliersId, $version, $content, $name);
+            $name = $uploadName('sbom_file');
+            $result = SbomType::track(
+                ProductSbom::OWNER_SUPPLIER,
+                $suppliersId,
+                $name,
+                static fn (): array => ProductSbom::importSupplierSbom($suppliersId, $version, $content, $name)
+            );
             if ($result['error'] !== '') {
                 Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
             } else {
@@ -131,7 +141,12 @@ if ($suppliersId > 0 && (isset($_POST['import_sbom']) || isset($_POST['import_ve
     } elseif (isset($_POST['import_vex'])) {
         $content = $readUpload('vex_file');
         if ($content !== null) {
-            $result = ProductSbom::importSupplierVex($suppliersId, $productKey, $version, $content);
+            $result = SbomType::track(
+                ProductSbom::OWNER_SUPPLIER,
+                $suppliersId,
+                $uploadName('vex_file'),
+                static fn (): array => ProductSbom::importSupplierVex($suppliersId, $productKey, $version, $content)
+            );
             if ($result['error'] !== '') {
                 Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
             } else {
@@ -173,8 +188,13 @@ if (isset($_POST['import_sbom'])) {
     $checkAppliance($appliancesId);
     $content = $readUpload('sbom_file');
     if ($content !== null) {
-        $name = is_string($_FILES['sbom_file']['name'] ?? null) ? $_FILES['sbom_file']['name'] : '';
-        $result = ProductSbom::importSbom($appliancesId, $version, $content, $name);
+        $name = $uploadName('sbom_file');
+        $result = SbomType::track(
+            ProductSbom::OWNER_APPLIANCE,
+            $appliancesId,
+            $name,
+            static fn (): array => ProductSbom::importSbom($appliancesId, $version, $content, $name)
+        );
         if ($result['error'] !== '') {
             Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
         } else {
@@ -196,7 +216,12 @@ if (isset($_POST['import_vex'])) {
     $checkAppliance($appliancesId);
     $content = $readUpload('vex_file');
     if ($content !== null) {
-        $result = ProductSbom::importVex($appliancesId, $version, $content);
+        $result = SbomType::track(
+            ProductSbom::OWNER_APPLIANCE,
+            $appliancesId,
+            $uploadName('vex_file'),
+            static fn (): array => ProductSbom::importVex($appliancesId, $version, $content)
+        );
         if ($result['error'] !== '') {
             Session::addMessageAfterRedirect(htmlescape(ProductSbom::errorMessage($result['error'])), false, ERROR);
         } else {

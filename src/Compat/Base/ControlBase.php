@@ -35,10 +35,12 @@ if (GlpiVersion::isAtLeast12()) {
     abstract class ControlBase extends CommonDBTM
     {
         public static string $rightname = \GlpiPlugin\Grcmanager\Control::RIGHTNAME;
+        public bool $dohistory = true;
     }
 } else {
     abstract class ControlBase extends CommonDBTM
     {
         public static $rightname = \GlpiPlugin\Grcmanager\Control::RIGHTNAME;
+        public $dohistory = true;
     }
 }

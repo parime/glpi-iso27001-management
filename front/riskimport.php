@@ -18,6 +18,7 @@
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\ImportJournal;
+use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskRegisterImport;
 use GlpiPlugin\Grcmanager\Services\Notification\SensitiveNotification;
@@ -87,8 +88,12 @@ if (isset($_POST['confirm_import'])) {
     // Plan recalculé sur l'état présent de la base (une autre saisie a pu passer entre-temps).
     RiskRegisterImport::lookups(true);
     $plan = $filterRights(RiskRegisterSync::plan(RiskRegisterImport::existing(), $pending['rows']));
+    $updates = array_values(array_filter(array_column($plan['steps'], 'id')));
+    $recorder = new ImportRecorder(Risk::class);
+    $recorder->watch(Risk::class, $updates);
     $result = RiskRegisterImport::apply($plan['steps']);
-    ImportJournal::record(Risk::class, $result['created_ids'], $result['update'], (string) $pending['file']);
+    $recorder->collect(Risk::class, array_merge($updates, $result['created_ids']));
+    $recorder->save((string) $pending['file']);
     AuditLog::record('import', Risk::class, 0, 0, 'success', [
         'file'      => (string) $pending['file'],
         'created'   => $result['create'],
@@ -116,33 +121,6 @@ if (isset($_POST['confirm_import'])) {
         )), false, WARNING);
     }
     Html::redirect(Risk::getSearchURL());
-}
-
-// Annulation d'un import : ce qui sera supprimé et gardé est montré d'abord (?undo=<id>), puis confirmé.
-$undo = null;
-if (isset($_POST['undo_import'])) {
-    $run = ImportJournal::accessible((int) $_POST['undo_import'], Risk::class);
-    if ($run === null) {
-        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
-    }
-    $undone = $run->undo();
-    AuditLog::record('purge', Risk::class, 0, 0, 'success', [
-        'undone_import' => (string) $run->fields['file_name'],
-        'deleted'       => $undone['deleted'],
-        'kept'          => $undone['kept'],
-    ], (int) $run->fields['entities_id']);
-    Session::addMessageAfterRedirect(htmlescape(sprintf(
-        __('Import undone. Risks deleted: %1$d, kept: %2$d.', 'grcmanager'),
-        $undone['deleted'],
-        $undone['kept']
-    )), false, $undone['deleted'] > 0 ? INFO : WARNING);
-    Html::redirect($pageUrl);
-} elseif (isset($_GET['undo'])) {
-    $run = ImportJournal::accessible((int) $_GET['undo'], Risk::class);
-    if ($run === null) {
-        throw new \Glpi\Exception\Http\AccessDeniedHttpException();
-    }
-    $undo = $run->undoData();
 }
 
 $analysis = null;
@@ -238,9 +216,7 @@ $title = __('Import or export the risk register', 'grcmanager');
 \GlpiPlugin\Grcmanager\PageHelp::show('riskimport');
 TemplateRenderer::getInstance()->display('@grcmanager/risk_import.html.twig', [
     'analysis'     => $analysis,
-    'undo'         => $undo,
-    'imports'      => $analysis === null && $undo === null ? ImportJournal::latest(Risk::class) : [],
-    'can_undo'     => (bool) Session::haveRight(Risk::RIGHTNAME, PURGE),
+    'journal'      => $analysis === null ? ImportJournal::latest(Risk::class) : null,
     'page_url'     => $pageUrl,
     'list_url'     => Risk::getSearchURL(),
     'template_url' => $pageUrl . '?template=1',
