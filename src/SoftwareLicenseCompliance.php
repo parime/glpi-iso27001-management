@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\License\LicenseComplianceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\License\LicenseInventory;
@@ -392,7 +391,7 @@ class SoftwareLicenseCompliance extends CommonGLPI
 
     private static function entityName(int $entityId): string
     {
-        return (string) Dropdown::getDropdownName('glpi_entities', $entityId);
+        return EntityPerimeter::entityName($entityId);
     }
 
     /**

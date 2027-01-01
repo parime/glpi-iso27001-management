@@ -255,7 +255,7 @@
                               <form method="post" action="{{ action }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="source" value="{{ s.source }}">
-                                 <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_backup_hosts" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
+                                 <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_backup_hosts" value="1" data-grc-confirm="{{ __('Delete this import? Its data leaves this page until a file is imported again.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                               </form>
                            </td>
                         {% endif %}

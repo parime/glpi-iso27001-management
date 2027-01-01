@@ -336,6 +336,7 @@
             <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
             <div class="card-body">
                <div class="small text-muted mb-2">{{ __('For controllers with IPMI only, or an export of a manufacturer tool. One line per controller; a controller already imported with the same name is updated. Columns (header line, separator ; or ,):', 'grcmanager') }}</div>
+               <div class="small text-muted mb-2">{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</div>
                <div class="small mb-2"><code>name;address;vendor;model;firmware;bios;serial;ipmi_lan;telnet;snmp_v1v2;weak_tls;secure_boot;accounts</code></div>
                <div class="small text-muted mb-3">{{ __('Only "name" is required. Yes/no columns accept yes, no, oui, non, 1, 0 (empty: unknown). Accounts: user:role separated by ";" inside the cell, for example "root:Administrator;audit:ReadOnly", ":disabled" for a disabled account. Maximum size: %s.', 'grcmanager')|format(max_bytes_label) }}</div>
                <label class="form-label" for="grc-bmc-file">{{ __('CSV file', 'grcmanager') }}</label>

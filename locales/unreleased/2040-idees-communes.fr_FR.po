@@ -1,0 +1,91 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Anonymize this account? This cannot be undone."
+msgstr "Anonymiser ce compte ? C'est définitif."
+
+msgid "Automatic reading"
+msgstr "Lecture automatique"
+
+msgid "Correct the settings, then test the connection."
+msgstr "Corrigez les réglages, puis testez la connexion."
+
+msgid "Delete the import and its archived report?"
+msgstr "Supprimer l'import et son rapport archivé ?"
+
+msgid "Delete the readings? Everything already read is deleted, history included. The connection settings are kept."
+msgstr "Supprimer les lectures ? Tout ce qui a déjà été lu est supprimé, historique compris. Les réglages de connexion sont gardés."
+
+msgid "Delete this SBOM? Its components and licences are deleted with it."
+msgstr "Supprimer ce SBOM ? Ses composants et ses licences sont supprimés avec lui."
+
+msgid "Delete this copy? It cannot be recovered."
+msgstr "Supprimer cette copie ? Elle ne pourra pas être récupérée."
+
+msgid "Delete this import? Its data leaves this page until a file is imported again."
+msgstr "Supprimer cet import ? Ses données quittent cette page jusqu'au prochain import d'un fichier."
+
+msgid "Delete this item? It cannot be recovered."
+msgstr "Supprimer cet élément ? Il ne pourra pas être récupéré."
+
+msgid "Delete this report and its messages permanently?"
+msgstr "Supprimer définitivement ce signalement et ses messages ?"
+
+msgid "Delete this resource and all its measures?"
+msgstr "Supprimer cette ressource et toutes ses mesures ?"
+
+msgid "Detach the waiver? The waiver itself is kept."
+msgstr "Détacher la dérogation ? La dérogation elle-même est gardée."
+
+msgid "Failure"
+msgstr "Échec"
+
+msgid "French column names are accepted too, with or without accents."
+msgstr "Les noms de colonnes en français sont acceptés aussi, avec ou sans accents."
+
+msgid "Last read failed: the data shown may be out of date."
+msgstr "Dernière lecture en échec : les données affichées peuvent être anciennes."
+
+msgid "Last read of each connector set up. The name leads to its settings, further down in this tab."
+msgstr "Dernière lecture de chaque connecteur réglé. Le nom mène à ses réglages, plus bas dans cet onglet."
+
+msgid "No connector is set up yet. Choose a tool below, enter its address and its key, save, then test the connection."
+msgstr "Aucun connecteur n'est encore réglé. Choisissez un outil plus bas, saisissez son adresse et sa clé, enregistrez, puis testez la connexion."
+
+msgid "On click only"
+msgstr "Sur clic seulement"
+
+msgid "Remove the validity date? The document itself is kept."
+msgstr "Retirer la date de validité ? Le document lui-même est gardé."
+
+msgid "Remove this exception? The rule of the schedule applies again."
+msgstr "Retirer cette exception ? La règle du calendrier s'applique de nouveau."
+
+msgid "Remove this file from your answer?"
+msgstr "Retirer ce fichier de votre réponse ?"
+
+msgid "Remove this item from the page?"
+msgstr "Retirer cet élément de la page ?"
+
+msgid "Remove this line?"
+msgstr "Retirer cette ligne ?"
+
+msgid "Remove this link? The nonconformity itself is kept."
+msgstr "Retirer ce lien ? La non-conformité elle-même est gardée."
+
+msgid "Remove this person from the team?"
+msgstr "Retirer cette personne de l'équipe ?"
+
+msgid "Restore the default values? Your own values are lost."
+msgstr "Rétablir les valeurs par défaut ? Vos propres valeurs sont perdues."
+
+msgid "Status of the connectors"
+msgstr "État des connecteurs"
+
+msgid "Test the connection, then start a first read from the page \"%s\"."
+msgstr "Testez la connexion, puis lancez une première lecture depuis la page « %s »."
+
+msgid "The applicability and implementation_status headers are accepted too."
+msgstr "Les en-têtes applicability et implementation_status sont acceptés aussi."

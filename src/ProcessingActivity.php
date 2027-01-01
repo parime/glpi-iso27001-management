@@ -29,6 +29,7 @@ use GlpiPlugin\Grcmanager\Traits\GdprScopedTrait;
 use Html;
 use Log;
 use Session;
+use User;
 
 /**
  * Issue #375 : registre des activités de traitement (RGPD, article 30). Une fiche par traitement :
@@ -417,8 +418,7 @@ class ProcessingActivity extends ProcessingActivityBase
      */
     public static function canSeeLinkedItem(string $itemtype, int $itemsId): bool
     {
-        $allowed = array_merge(self::getLinkableItemtypes(), [Control::class, self::INCIDENT_ITEMTYPE]);
-        if ($itemsId <= 0 || !in_array($itemtype, $allowed, true)) {
+        if ($itemsId <= 0 || !in_array($itemtype, self::linkableTypes(), true)) {
             return false;
         }
         // Type validé par la liste blanche ci-dessus.
@@ -426,6 +426,46 @@ class ProcessingActivity extends ProcessingActivityBase
         $item = new $itemtype();
 
         return $item instanceof CommonDBTM && $item->can($itemsId, READ);
+    }
+
+    /** @return list<string> types qui peuvent être reliés, mesures et incidents compris */
+    private static function linkableTypes(): array
+    {
+        return [...self::getLinkableItemtypes(), Control::class, self::INCIDENT_ITEMTYPE];
+    }
+
+    /**
+     * Issue 2042 : ce qui est relié à plusieurs fiches, lu ensemble pour l'export du registre.
+     *
+     * @param list<int> $ids
+     * @return array{links: array<int, list<array{itemtype: string, items_id: int}>>, items: LinkedItems,
+     *     retention: array<int, array{rules: array<int, array<string, mixed>>, has_period: bool}>,
+     *     interests: array<int, array<string, mixed>>}
+     */
+    private static function registerContext(array $ids): array
+    {
+        $items = new LinkedItems();
+        $links = [];
+        $byType = [];
+        $fk = 'plugin_grcmanager_processingactivities_id';
+        foreach (LinkedItems::rowsBy(self::ITEMS_TABLE, $fk, $ids, [], ['itemtype', 'items_id']) as $id => $rows) {
+            foreach ($rows as $row) {
+                $links[$id][] = ['itemtype' => (string) $row['itemtype'], 'items_id' => (int) $row['items_id']];
+                $byType[(string) $row['itemtype']][] = (int) $row['items_id'];
+            }
+        }
+        foreach ($byType as $itemtype => $itemIds) {
+            if (is_a($itemtype, CommonDBTM::class, true)) {
+                $items->load($itemtype, $itemIds);
+            }
+        }
+
+        return [
+            'links'     => $links,
+            'items'     => $items,
+            'retention' => RetentionRule::registerData($ids),
+            'interests' => LegitimateInterest::rowsFor($ids),
+        ];
     }
 
     /**
@@ -566,19 +606,28 @@ class ProcessingActivity extends ProcessingActivityBase
     /**
      * Éléments liés que l'utilisateur peut lire, avec leur nom ; le nombre des autres.
      *
+     * @param list<array{itemtype: string, items_id: int}>|null $links liens déjà lus, null pour les lire
+     * @param list<string>|null $linkable types admis déjà lus (linkableTypes())
      * @return array{visible: list<array{itemtype: string, type: string, name: string, url: string}>, hidden: int}
      */
-    public static function getVisibleLinks(int $activityId): array
-    {
+    public static function getVisibleLinks(
+        int $activityId,
+        ?array $links = null,
+        ?LinkedItems $linked = null,
+        ?array $linkable = null
+    ): array {
+        $linkable ??= self::linkableTypes();
         $visible = [];
         $hidden = 0;
-        foreach (self::getLinks($activityId) as $link) {
+        $linked ??= new LinkedItems();
+        foreach ($links ?? self::getLinks($activityId) as $link) {
             // Élément supprimé définitivement depuis : ni nommé, ni compté comme invisible.
-            $item = getItemForItemtype($link['itemtype']);
-            if (!$item instanceof CommonDBTM || !$item->getFromDB($link['items_id'])) {
+            $item = is_a($link['itemtype'], CommonDBTM::class, true)
+                ? $linked->get($link['itemtype'], $link['items_id']) : null;
+            if ($item === null) {
                 continue;
             }
-            if (!self::canSeeLinkedItem($link['itemtype'], $link['items_id'])) {
+            if (!in_array($link['itemtype'], $linkable, true) || !$item->can($link['items_id'], READ)) {
                 $hidden++;
                 continue;
             }
@@ -609,9 +658,10 @@ class ProcessingActivity extends ProcessingActivityBase
      * et analyse d'intérêt légitime (issue #1898).
      *
      * @param array<string, mixed> $fields
+     * @param array<string, mixed>|null $context fiches lues ensemble (registerContext())
      * @return list<string>
      */
-    private static function checksOf(array $fields): array
+    private static function checksOf(array $fields, ?array $context = null): array
     {
         $id = (int) ($fields['id'] ?? 0);
 
@@ -619,10 +669,14 @@ class ProcessingActivity extends ProcessingActivityBase
             Rules::checks(
                 $fields,
                 date('Y-m-d'),
-                self::hasLinkedControls($id),
-                RetentionRule::hasPeriodFor($id)
+                $context === null
+                    ? self::hasLinkedControls($id)
+                    : in_array(Control::class, array_column($context['links'][$id] ?? [], 'itemtype'), true),
+                $context === null
+                    ? RetentionRule::hasPeriodFor($id)
+                    : $context['retention'][$id]['has_period']
             ),
-            LegitimateInterest::gapsOf($fields)
+            LegitimateInterest::gapsOf($fields, $context['interests'] ?? null)
         );
     }
 
@@ -1083,9 +1137,13 @@ class ProcessingActivity extends ProcessingActivityBase
             'ORDER' => ['reference', 'name'],
         ];
         $rows = [];
-        foreach ($DB->request($criteria) as $row) {
+        $activities = iterator_to_array($DB->request($criteria), false);
+        $context = self::registerContext(array_map('intval', array_column($activities, 'id')));
+        $context['items']->load(User::class, array_column($activities, 'users_id'));
+        $linkable = self::linkableTypes();
+        foreach ($activities as $row) {
             $id = (int) $row['id'];
-            $links = self::getVisibleLinks($id);
+            $links = self::getVisibleLinks($id, $context['links'][$id] ?? [], $context['items'], $linkable);
             $controls = [];
             $items = [];
             foreach ($links['visible'] as $link) {
@@ -1101,15 +1159,15 @@ class ProcessingActivity extends ProcessingActivityBase
                         ? ' (' . (self::getSafeguards()[(string) $row['transfer_safeguards']] ?? '') . ')'
                         : '')
                 : __('No');
-            $checks = self::checksOf($row);
+            $checks = self::checksOf($row, $context);
             $rows[] = [
                 'reference'         => (string) $row['reference'],
                 'name'              => (string) $row['name'],
-                'entity'            => Dropdown::getDropdownName(Entity::getTable(), (int) $row['entities_id']),
+                'entity'            => EntityPerimeter::entityName((int) $row['entities_id']),
                 'status'            => self::getStatuses()[(string) $row['status']] ?? '',
                 'role'              => self::getRoles()[(string) $row['role']] ?? '',
                 'controller_name'   => (string) $row['controller_name'],
-                'owner'             => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                'owner'             => $context['items']->userName((int) $row['users_id']),
                 'purpose'           => (string) $row['purpose'],
                 'sub_purposes'      => (string) ($row['sub_purposes'] ?? ''),
                 'legal_basis'       => trim((self::getLegalBases()[(string) $row['legal_basis']] ?? '')
@@ -1121,12 +1179,16 @@ class ProcessingActivity extends ProcessingActivityBase
                 'recipients'        => (string) $row['recipients'],
                 'transfers'         => $transfer,
                 'transfer_documentation' => (string) ($row['transfer_documentation'] ?? ''),
-                'retention_period'  => RetentionRule::retentionText((string) $row['retention_period'], $id),
+                'retention_period'  => RetentionRule::retentionText(
+                    (string) $row['retention_period'],
+                    $id,
+                    $context['retention'][$id]['rules']
+                ),
                 'security_measures' => trim((string) $row['security_measures']
                     . ($controls !== [] ? "\n" . implode("\n", $controls) : '')),
                 'items'             => implode("\n", $items),
                 'dpia_status'       => self::getDpiaStatuses()[(string) $row['dpia_status']] ?? '',
-                'legitimate_interest' => LegitimateInterest::registerText($row),
+                'legitimate_interest' => LegitimateInterest::registerText($row, $context['interests']),
                 'last_review_date'  => $row['last_review_date']
                     ? (string) Html::convDate((string) $row['last_review_date']) : '',
                 'checks'            => implode(', ', array_map(self::getCheckLabel(...), $checks)),

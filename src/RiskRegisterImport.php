@@ -297,11 +297,11 @@ final class RiskRegisterImport
      *
      * @param list<array{action: string, id: int, line: int, reference: string, title: string,
      *     fields: array<string, mixed>, lists: array<string, list<string>>}> $steps
-     * @return array{create: int, update: int, unchanged: int, failed: list<string>}
+     * @return array{create: int, update: int, unchanged: int, failed: list<string>, created_ids: list<int>}
      */
     public static function apply(array $steps): array
     {
-        $result = ['create' => 0, 'update' => 0, 'unchanged' => 0, 'failed' => []];
+        $result = ['create' => 0, 'update' => 0, 'unchanged' => 0, 'failed' => [], 'created_ids' => []];
         $controls = self::controlIds();
         foreach ($steps as $step) {
             $risk = new Risk();
@@ -317,6 +317,7 @@ final class RiskRegisterImport
                     continue;
                 }
                 $result['create']++;
+                $result['created_ids'][] = $riskId;
             } else {
                 if (!$risk->getFromDB($riskId) || !$risk->can($risk->getID(), UPDATE)) {
                     $result['failed'][] = $step['reference'];

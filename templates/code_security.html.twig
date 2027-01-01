@@ -187,7 +187,7 @@
                      <button type="submit" class="btn btn-primary" name="read_codesecurity" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Read now', 'grcmanager') }}</button>
                   {% endif %}
                   {% if repositories is not empty %}
-                     <button type="submit" class="btn btn-outline-danger" name="clear_codesecurity" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
+                     <button type="submit" class="btn btn-outline-danger" name="clear_codesecurity" value="1" data-grc-confirm="{{ __('Delete the readings? Everything already read is deleted, history included. The connection settings are kept.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the readings', 'grcmanager') }}</button>
                   {% endif %}
                </form>
             {% endif %}

@@ -47,6 +47,7 @@ final class RequiredFieldTest extends GrcmanagerIntegrationTestCase
     /** Types qui ont un nom, un titre ou un sujet, volontairement hors du contrôle : raison. */
     private const EXCEPTIONS = [
         'ControlAutoTest'            => 'nom facultatif : la source du test s\'affiche',
+        'ConnectorAlert'             => 'panne d\'un connecteur, écrite par l\'action automatique, jamais saisie',
         'CrowdStrikeFalconAlert'     => 'alerte reçue d\'un EDR, jamais saisie',
         'CustomRequirement'          => 'exigence importée : son code la désigne',
         'EsetProtectAlert'           => 'alerte reçue d\'un EDR, jamais saisie',

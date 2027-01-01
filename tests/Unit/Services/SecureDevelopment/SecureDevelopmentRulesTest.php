@@ -35,6 +35,12 @@ final class SecureDevelopmentRulesTest extends TestCase
         self::assertSame('', R::sanitizeRepository('javascript:alert(1)'));
         self::assertSame('', R::sanitizeRepository('https://example.org/"onmouseover="x'));
         self::assertSame('', R::sanitizeRepository('ftp://example.org/app'));
+        // Identifiants écrits dans l'adresse : jamais enregistrés ; le compte d'un dépôt ssh reste.
+        $key = 'cle-' . 'fictive';
+        self::assertSame('https://git.example.org/app', R::sanitizeRepository("https://bob:$key@git.example.org/app"));
+        self::assertSame('https://git.example.org/a@b', R::sanitizeRepository("https://$key@git.example.org/a@b"));
+        self::assertSame('ssh://git@git.example.org/a', R::sanitizeRepository("ssh://git:$key@git.example.org/a"));
+        self::assertSame('ssh://git@git.example.org/a', R::sanitizeRepository('ssh://git@git.example.org/a'));
         self::assertTrue(R::isWebLink('https://git.example.org/app'));
         self::assertFalse(R::isWebLink('git@git.example.org:team/app.git'));
     }

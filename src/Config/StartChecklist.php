@@ -182,8 +182,7 @@ final class StartChecklist
         $open = __('Open the setting', 'grcmanager');
 
         return [
-            // Issue #1568 : le choix se fait dans la liste même (cases du réglage « Normes actives ») ;
-            // une fois confirmé, le bouton mène à l'encadré pour le modifier.
+            // Le choix se fait à un seul endroit, l'encadré « Normes actives » juste sous la liste.
             'standards' => [
                 'label' => __('Choose the standards to manage', 'grcmanager'),
                 'icon'  => 'ti-certificate',

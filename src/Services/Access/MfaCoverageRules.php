@@ -62,18 +62,21 @@ final class MfaCoverageRules
     public const FIELDS = [
         'account'  => [
             'login', 'account', 'username', 'userprincipalname', 'upn', 'user', 'primaryemail', 'samaccountname',
-            'compte', 'identifiant',
+            'compte', 'identifiant', 'utilisateur', 'nomdutilisateur',
         ],
-        'email'    => ['email', 'mail', 'emailaddress', 'courriel'],
+        'email'    => ['email', 'mail', 'emailaddress', 'courriel', 'adressemail', 'adressedemessagerie'],
         'methods'  => [
             'methodsregistered', 'methods', 'authenticationmethods', 'factors', 'enrolledfactors', 'methodes',
-            'mfamethods',
+            'mfamethods', 'methodesenregistrees', 'methodesdauthentification', 'facteurs',
         ],
-        'mfa'      => ['ismfaregistered', 'mfaregistered', 'mfa', 'isenrolledin2sv', '2svenrolled', 'mfaenabled'],
-        'admin'    => ['isadmin', 'admin', 'administrator', 'administrateur', 'privileged'],
+        'mfa'      => [
+            'ismfaregistered', 'mfaregistered', 'mfa', 'isenrolledin2sv', '2svenrolled', 'mfaenabled',
+            'mfaactivee', 'mfaactif', 'doubleauthentification',
+        ],
+        'admin'    => ['isadmin', 'admin', 'administrator', 'administrateur', 'privileged', 'privilegie'],
         'remote'   => ['remoteaccess', 'remote', 'vpn', 'accesdistant'],
         'excluded' => ['excluded', 'isexcluded', 'serviceaccount', 'exclu', 'comptedeservice'],
-        'reason'   => ['exclusionreason', 'justification', 'reason', 'motif'],
+        'reason'   => ['exclusionreason', 'justification', 'reason', 'motif', 'motifdexclusion'],
     ];
 
     /** Méthodes faibles (code à usage unique transmis par le réseau téléphonique ou la messagerie). */

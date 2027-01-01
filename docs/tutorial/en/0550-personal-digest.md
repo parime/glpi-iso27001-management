@@ -13,7 +13,8 @@ The summary lists the items from the most urgent to the least urgent, with their
 delay and a link to each one. It only shows what the person is allowed to see, it is written in
 their language, and it is not sent when nothing is waiting for them.
 
-For the administrator: sending is disabled at installation. Enable the **personaldigest**
-automatic action (Setup > Automatic actions) and GLPI email notifications; the **GRC Manager -
+For the administrator: sending is disabled at installation. Enable the
+**Summary by email of what is waiting for each person** automatic action (`personaldigest`, in
+Setup > Automatic actions) and GLPI email notifications; the **GRC Manager -
 Your GRC summary** notification can be edited like the others. Until then, the box tells each
 person that summaries are not sent yet.

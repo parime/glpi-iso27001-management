@@ -1,0 +1,26 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #1873 : fiches du plugin où figure cet élément, voir RegisterItemsTrait::displayTabContentForItem(). #}
+{# Issue #663 : repère du contenu du plugin pour les règles d'accessibilité (grcmanager-a11y.css). #}
+<div class="grcmanager-content" hidden></div>
+<div class="card" id="grcmanager-item-registers">
+  <div class="card-header"><h3 class="card-title mb-0"><i class="{{ icon }} me-1" aria-hidden="true"></i>{{ title }}</h3></div>
+  <div class="card-body">
+    <p class="text-muted">{{ __('This item is part of these records. Links are managed from each record.', 'grcmanager') }}</p>
+    <ul class="mb-0">
+      {% for record in records %}<li><a class="text-decoration-underline" href="{{ record.url }}">{{ record.name }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</div>
