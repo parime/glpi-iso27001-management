@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Can receive the gaps on this competence that have no planned training: add the recipient \"Owner of the competence\" to the \"Competence gaps without planned training\" notification. Without an owner, they go to the owner of the certification readiness, or else to the owner of the target audit."
+msgstr "Peut recevoir les écarts sur cette compétence qui n'ont pas de formation planifiée : ajoutez le destinataire « Responsable de la compétence » à la notification « Écarts de compétence sans formation planifiée ». Sans responsable, ils vont au responsable de la préparation à la certification, sinon au responsable de l'audit cible."
+
+msgid "Owner of the competence"
+msgstr "Responsable de la compétence"
+
+#, php-format
+msgid "Seats needed: %1$d. Users assigned to these licenses: %2$d; all the devices of one of them count for one seat."
+msgstr "Postes nécessaires : %1$d. Utilisateurs affectés à ces licences : %2$d ; tous les appareils de l'un d'eux comptent pour un seul poste."
+
+#, php-format
+msgid "Users assigned to this license: %d."
+msgstr "Utilisateurs affectés à cette licence : %d."
+
+msgid "Users assigned"
+msgstr "Utilisateurs affectés"
+
+msgid "Measured recovery time"
+msgstr "Temps de reprise mesuré"
+
+msgid "Business processes whose last recovery test exceeded the RPO"
+msgstr "Processus métier dont le dernier test de reprise a dépassé le RPO"

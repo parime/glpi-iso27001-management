@@ -89,13 +89,15 @@ final class CompetenceTables
                 `name` varchar(255) NOT NULL DEFAULT '' COMMENT 'Vide : libelle traduit de la competence par defaut',
                 `description` text,
                 `comment` text,
+                `users_id_owner` int {$keySign} NOT NULL DEFAULT 0 COMMENT 'Responsable de la competence',
                 `date_creation` timestamp NULL DEFAULT NULL,
                 `date_mod` timestamp NULL DEFAULT NULL,
                 PRIMARY KEY (`id`),
                 KEY `entities_id` (`entities_id`),
                 KEY `is_recursive` (`is_recursive`),
                 KEY `default_key` (`default_key`),
-                KEY `date_mod` (`date_mod`)
+                KEY `date_mod` (`date_mod`),
+                KEY `users_id_owner` (`users_id_owner`)
             ) {$suffix}");
         }
         if (!$DB->tableExists(self::REQUIREMENTS)) {
@@ -169,11 +171,21 @@ final class CompetenceTables
      * Lot 3 : titulaires dérivés d'un rôle de la matrice des responsabilités (#612). Ajoute la colonne
      * du rôle aux tables créées par les versions précédentes, et l'inclut dans la clé d'unicité
      * (une même activité peut donner la fonction par deux rôles). Rejouable.
+     *
+     * Issue #834 : responsable propre à une compétence.
      */
     public static function migrate(Migration $migration): void
     {
         global $DB;
 
+        if ($DB->tableExists(self::COMPETENCES) && !$DB->fieldExists(self::COMPETENCES, 'users_id_owner')) {
+            $migration->addField(self::COMPETENCES, 'users_id_owner', 'fkey', [
+                'comment' => 'Responsable de la competence',
+                'after'   => 'comment',
+            ]);
+            $migration->addKey(self::COMPETENCES, 'users_id_owner');
+            $migration->migrationOneTable(self::COMPETENCES);
+        }
         if (!$DB->tableExists(self::HOLDERS) || $DB->fieldExists(self::HOLDERS, 'role')) {
             return;
         }

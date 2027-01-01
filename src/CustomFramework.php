@@ -125,6 +125,20 @@ class CustomFramework extends CustomFrameworkBase
         return $input;
     }
 
+    /** Issue #1873 : la vérification des objets cibles d'IT-Grundschutz serait perdue avec ses exigences. */
+    public function pre_deleteItem()
+    {
+        if (!GrundschutzObject::isFrameworkUsed((int) $this->getID())) {
+            return true;
+        }
+        Session::addMessageAfterRedirect(htmlescape(__(
+            'Target objects are checked against this framework: delete them first, or only disable the framework.',
+            'grcmanager'
+        )), false, ERROR);
+
+        return false;
+    }
+
     public function cleanDBonPurge()
     {
         // Issue #1500 : évaluations par entité des exigences, puis les exigences.
@@ -138,6 +152,7 @@ class CustomFramework extends CustomFrameworkBase
     public function post_purgeItem()
     {
         FrameworkConfig::reset();
+        GrundschutzObject::resetFrameworks();
     }
 
     public function post_addItem()
@@ -226,7 +241,8 @@ class CustomFramework extends CustomFrameworkBase
      *
      * @return array<int, array{code: string, theme: string, title: string, description: string,
      *     annex_a: string, rank: int, is_removed: int, oscal_id: string, oscal_parent: string,
-     *     oscal_params: string, levels: string}>
+     *     oscal_params: string, levels: string, module: string, obligation: string, security_level: string,
+     *     target_categories: string}>
      */
     public static function getExistingForSync(int $id): array
     {
@@ -246,6 +262,11 @@ class CustomFramework extends CustomFrameworkBase
                 'oscal_params' => (string) ($row['oscal_params'] ?? ''),
                 // Issue #1509 : niveaux auxquels s'applique l'exigence (colonne facultative).
                 'levels'       => (string) ($row['levels'] ?? ''),
+                // Issue #1873 : propriétés d'un catalogue du BSI (vides pour les autres).
+                'module'            => (string) ($row['module'] ?? ''),
+                'obligation'        => (string) ($row['obligation'] ?? ''),
+                'security_level'    => (string) ($row['security_level'] ?? ''),
+                'target_categories' => (string) ($row['target_categories'] ?? ''),
             ];
         }
 
@@ -262,7 +283,8 @@ class CustomFramework extends CustomFrameworkBase
      * @param array<string, mixed> $info champs du référentiel
      * @param list<array{line: int, code: string, theme: string, title: string, description: string,
      *     annex_a: list<string>, oscal_id?: string, oscal_parent?: string, oscal_params?: string,
-     *     levels?: string}> $rows lignes valides du fichier
+     *     levels?: string, module?: string, obligation?: string, security_level?: string,
+     *     target_categories?: string}> $rows lignes valides du fichier
      * @return array{id: int, summary: array<string, int>} id 0 : référentiel refusé, rien d'enregistré
      */
     public static function import(int $frameworkId, array $info, array $rows): array
@@ -327,6 +349,7 @@ class CustomFramework extends CustomFrameworkBase
             }
         }
         FrameworkConfig::reset();
+        GrundschutzObject::resetFrameworks();
     }
 
     /**

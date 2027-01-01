@@ -129,7 +129,7 @@ final class StartChecklistTest extends GrcmanagerIntegrationTestCase
                 html_entity_decode($link)
             );
         }
-        $this->assertCount(6, $links[1], 'Every step has a button (#1110: the SoA scoping opens its screen).');
+        $this->assertCount(7, $links[1], 'Every step has a button (#1110: the SoA scoping opens its screen).');
     }
 
     /** Étapes remises « à faire » (la transaction du test annule ces écritures). */

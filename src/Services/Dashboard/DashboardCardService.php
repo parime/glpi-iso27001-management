@@ -1270,4 +1270,24 @@ final class DashboardCardService
             'icon'   => 'ti ti-clock-exclamation',
         ];
     }
+
+    /**
+     * Issue #834 : processus métier dont le dernier test de reprise a perdu plus de données que le RPO,
+     * dans les entités de l'utilisateur.
+     *
+     * @param array<string, mixed> $params
+     * @return array<string, mixed>
+     */
+    public static function businessProcessesRecoveryAboveRpoCount(array $params = []): array
+    {
+        $counts = \GlpiPlugin\Grcmanager\BusinessProcessReminder::dashboardCounts(date('Y-m-d'));
+
+        return [
+            'number' => $counts['recovery_above_rpo'],
+            'url'    => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::getProgrammeURL(),
+            'label'  => $params['label']
+                ?? __('Business processes whose last recovery test exceeded the RPO', 'grcmanager'),
+            'icon'   => 'ti ti-database-exclamation',
+        ];
+    }
 }

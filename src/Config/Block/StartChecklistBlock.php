@@ -60,10 +60,6 @@ final class StartChecklistBlock extends ConfigBlock
 
     public static function data(): array
     {
-        // Issue #1568 : la première étape reprend les cases du réglage « Normes actives ».
-        $standards = ActiveStandardsBlock::data()['active_standards'];
-        $standards['from_checklist'] = ActiveStandardsBlock::FROM_CHECKLIST;
-
-        return ['start_checklist' => StartChecklist::build(), 'active_standards' => $standards];
+        return ['start_checklist' => StartChecklist::build()];
     }
 }

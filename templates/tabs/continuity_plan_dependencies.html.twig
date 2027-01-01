@@ -61,7 +61,7 @@
                            <td><i class="ti {{ row.icon }} me-1" aria-hidden="true"></i>{{ row.layer }}</td>
                         {% endif %}
                         {% if can_edit %}
-                           <td><button type="submit" form="grc-continuity-dependency-remove" name="remove_dependency" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the plan', 'grcmanager') }}" aria-label="{{ __('Remove from the plan', 'grcmanager') }}"><i class="ti ti-x" aria-hidden="true"></i></button></td>
+                           <td><button type="submit" form="grc-continuity-dependency-remove" name="remove_dependency" value="{{ row.id }}" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove from the plan', 'grcmanager') }}" aria-label="{{ __('Remove from the plan', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this dependency?', 'grcmanager') }}"><i class="ti ti-x" aria-hidden="true"></i></button></td>
                         {% endif %}
                      </tr>
                   {% endfor %}

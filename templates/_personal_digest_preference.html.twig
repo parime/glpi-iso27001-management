@@ -33,7 +33,7 @@
          </div>
          {% if not can_be_sent %}
             <div class="alert alert-warning" id="grc-personal-digest-off">
-               <i class="ti ti-alert-triangle me-1"></i>{{ __('Summaries are not sent on this GLPI yet: ask your GLPI administrator to enable the "personaldigest" automatic task and email notifications. Your choice is kept in the meantime.', 'grcmanager') }}
+               <i class="ti ti-alert-triangle me-1"></i>{{ __('Summaries are not sent on this GLPI yet: ask your GLPI administrator to enable email notifications and the automatic action "%s". Your choice is kept in the meantime.', 'grcmanager')|format(task_label) }}
             </div>
          {% endif %}
          <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2">

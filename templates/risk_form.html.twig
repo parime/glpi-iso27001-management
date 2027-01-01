@@ -187,6 +187,19 @@
       {% endfor %}
    {% endif %}
 
+   {# Issue #1873 : objets cibles d'IT-Grundschutz concernés par ce risque (référentiel activé seulement). #}
+   {% if grundschutz_groups is not empty %}
+      {{ fields.smallTitle(__('Linked target objects', 'grcmanager'), 'ti ti-target', '', '', 2) }}
+      {% for group in grundschutz_groups %}
+         {{ fields.dropdownArrayField(group.field, null, group.options, group.label, {
+            'multiple': true,
+            'values': group.values,
+            'full_width': true,
+            'add_field_html': hints.hint(__('The risk also appears in the Risk analysis tab of each linked target object.', 'grcmanager')),
+         }) }}
+      {% endfor %}
+   {% endif %}
+
    {# Issue #368 : alertes Wazuh récentes des ordinateurs liés, lues dans le plugin Wazuh (lecture seule). #}
    {% if wazuh_alerts is not null %}
       {% set alert_badges = {'high': 'bg-red text-white', 'medium': 'bg-orange-lt', 'low': 'bg-secondary-lt', 'unknown': 'bg-secondary-lt'} %}

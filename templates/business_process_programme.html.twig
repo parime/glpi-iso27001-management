@@ -20,7 +20,10 @@
 <div class="container-fluid">
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
     <h2 class="mb-0"><i class="ti ti-calendar-repeat me-1"></i>{{ __('Recovery test programme', 'grcmanager') }}</h2>
-    <a href="{{ list_url }}" class="ms-auto"><i class="ti ti-list me-1"></i>{{ __('All business processes', 'grcmanager') }}</a>
+    {% if programme.rows is not empty %}
+      <a href="{{ export_url }}" class="btn btn-sm btn-outline-secondary ms-auto"><i class="ti ti-file-type-csv me-1"></i>{{ __('Export CSV', 'grcmanager') }}</a>
+    {% endif %}
+    <a href="{{ list_url }}"{% if programme.rows is empty %} class="ms-auto"{% endif %}><i class="ti ti-list me-1"></i>{{ __('All business processes', 'grcmanager') }}</a>
   </div>
 
   <div class="row g-3 mb-3">

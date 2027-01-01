@@ -35,10 +35,14 @@ if (GlpiVersion::isAtLeast12()) {
     abstract class TrustCenterTokenBase extends CommonDBTM
     {
         public static string $rightname = \GlpiPlugin\Grcmanager\TrustCenterToken::RIGHTNAME;
+
+        public static array $undisclosedFields = ['token_hash'];
     }
 } else {
     abstract class TrustCenterTokenBase extends CommonDBTM
     {
         public static $rightname = \GlpiPlugin\Grcmanager\TrustCenterToken::RIGHTNAME;
+
+        public static $undisclosedFields = ['token_hash'];
     }
 }

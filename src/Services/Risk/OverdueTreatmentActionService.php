@@ -56,9 +56,9 @@ final class OverdueTreatmentActionService
 
         foreach ($overdue as $row) {
             $item = new \GlpiPlugin\Grcmanager\RiskTreatmentAction();
-            if (!$item->getFromDB((int) $row['id'])) {
-                continue;
-            }
+            // Issue #2042 : ligne déjà lue en entier par find().
+            $item->getFromResultSet($row);
+            $item->post_getFromDB();
 
             if (NotificationEvent::raiseEvent(self::EVENT, $item)) {
                 $notified++;

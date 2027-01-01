@@ -70,7 +70,7 @@
           <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
           <input type="hidden" name="element" value="value">
           <input type="hidden" name="id" value="{{ value.id }}">
-          <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
+          <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-trash"></i></button>
         </form>
       {% endif %}
     </div>
@@ -91,7 +91,7 @@
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="element" value="feared_event">
                   <input type="hidden" name="id" value="{{ event.id }}">
-                  <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-x"></i></button>
+                  <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-x"></i></button>
                 </form>
               {% endif %}
             </div>
@@ -126,7 +126,7 @@
                   <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                   <input type="hidden" name="element" value="support">
                   <input type="hidden" name="id" value="{{ support.id }}">
-                  <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-x"></i></button>
+                  <button type="submit" name="purge" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-x"></i></button>
                 </form>
               {% endif %}
             </div>
@@ -169,7 +169,7 @@
                   <form method="post" action="{{ data_form_url }}" class="d-inline">
                     <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                     <input type="hidden" name="id" value="{{ data.link_id }}">
-                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger p-0 ms-1" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-x"></i></button>
+                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger p-0 ms-1" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this line?', 'grcmanager') }}"><i class="ti ti-x"></i></button>
                   </form>
                 {% endif %}
               </span>

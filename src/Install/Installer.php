@@ -3123,6 +3123,25 @@ final class Installer
 
             $DB->doQuery($query);
         }
+        // Issue #733 : exercices de reprise. Type d'exercice, perte de données mesurée (RPO mesuré, NULL :
+        // non mesurée) et élément concerné de chaque test. Colonnes ajoutées avant le premier appel à
+        // BusinessProcessReminder::run() ci-dessous, qui lit la perte de données mesurée (issue #834).
+        foreach (
+            [
+                'exercise_type'        => "varchar(64) NOT NULL DEFAULT '' COMMENT 'Type d exercice'",
+                'measured_rpo_minutes' => "int DEFAULT NULL COMMENT 'Perte de donnees en minutes, NULL = non mesuree'",
+                'itemtype'             => "varchar(100) NOT NULL DEFAULT '' COMMENT 'Element teste, facultatif'",
+                'items_id'             => "int {$keySign} NOT NULL DEFAULT 0",
+            ] as $field => $definition
+        ) {
+            if (!$DB->fieldExists(self::BUSINESS_PROCESS_RECOVERIES_TABLE, $field, false)) {
+                $DB->doQuery(
+                    'ALTER TABLE `' . self::BUSINESS_PROCESS_RECOVERIES_TABLE . '` ADD `' . $field . '` ' . $definition
+                );
+            }
+        }
+        $migration->addKey(self::BUSINESS_PROCESS_RECOVERIES_TABLE, ['itemtype', 'items_id'], 'item');
+        $migration->migrationOneTable(self::BUSINESS_PROCESS_RECOVERIES_TABLE);
         // Issue #377, quatrième étape : dernier rappel envoyé pour la BIA à revoir et pour le test de
         // reprise à refaire (échéance et état, voir \GlpiPlugin\Grcmanager\BusinessProcessReminder).
         // À la mise à jour, les échéances déjà proches ou passées sont tenues pour rappelées : pas de
@@ -3141,26 +3160,9 @@ final class Installer
             $migration->migrationOneTable(self::BUSINESS_PROCESSES_TABLE);
             \GlpiPlugin\Grcmanager\BusinessProcessReminder::run(date('Y-m-d'), false);
         }
-        // Issue #733 : exercices de reprise. Type d'exercice, perte de données mesurée (RPO mesuré, NULL :
-        // non mesurée) et élément concerné de chaque test ; fréquence de test propre au processus
-        // (0 : fréquence de la revue périodique). Un processus jamais testé est désormais rappelé : à la
-        // mise à jour, l'état actuel est tenu pour rappelé (pas de rafale de rappels).
-        foreach (
-            [
-                'exercise_type'        => "varchar(64) NOT NULL DEFAULT '' COMMENT 'Type d exercice'",
-                'measured_rpo_minutes' => "int DEFAULT NULL COMMENT 'Perte de donnees en minutes, NULL = non mesuree'",
-                'itemtype'             => "varchar(100) NOT NULL DEFAULT '' COMMENT 'Element teste, facultatif'",
-                'items_id'             => "int {$keySign} NOT NULL DEFAULT 0",
-            ] as $field => $definition
-        ) {
-            if (!$DB->fieldExists(self::BUSINESS_PROCESS_RECOVERIES_TABLE, $field, false)) {
-                $DB->doQuery(
-                    'ALTER TABLE `' . self::BUSINESS_PROCESS_RECOVERIES_TABLE . '` ADD `' . $field . '` ' . $definition
-                );
-            }
-        }
-        $migration->addKey(self::BUSINESS_PROCESS_RECOVERIES_TABLE, ['itemtype', 'items_id'], 'item');
-        $migration->migrationOneTable(self::BUSINESS_PROCESS_RECOVERIES_TABLE);
+        // Issue #733 : fréquence de test propre au processus (0 : fréquence de la revue périodique). Un
+        // processus jamais testé est désormais rappelé : à la mise à jour, l'état actuel est tenu pour
+        // rappelé (pas de rafale de rappels).
         if (!$DB->fieldExists(self::BUSINESS_PROCESSES_TABLE, 'recovery_test_months', false)) {
             $DB->doQuery(
                 'ALTER TABLE `' . self::BUSINESS_PROCESSES_TABLE . '` ADD `recovery_test_months` int NOT NULL DEFAULT 0'

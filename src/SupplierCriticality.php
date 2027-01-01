@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use CommonGLPI;
-use Dropdown;
 use GlpiPlugin\Grcmanager\Config\Block\SupplierCriticalityBlock;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Config\SupplierCriticalitySettings;
@@ -485,7 +484,7 @@ class SupplierCriticality extends CommonGLPI
                 'suppliers_id' => $id,
                 'name'         => $name !== '' ? $name : '#' . $id,
                 'url'          => $named ? SupplierCertification::supplierTabUrl($id) : '',
-                'entity'       => (string) Dropdown::getDropdownName('glpi_entities', (int) $supplier['entities_id']),
+                'entity'       => EntityPerimeter::entityName((int) $supplier['entities_id']),
                 'tier'         => $tier,
                 'overridden'   => $override !== '',
                 'outdated'     => $row !== null && $live !== $computed,

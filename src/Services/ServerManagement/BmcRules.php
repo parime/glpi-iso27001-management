@@ -112,7 +112,7 @@ final class BmcRules
         'name'        => ['name', 'nom', 'controller', 'controleur', 'bmc', 'host', 'hostname'],
         'address'     => ['address', 'adresse', 'ip', 'ipaddress', 'adresseip', 'url'],
         'vendor'      => ['vendor', 'constructeur', 'manufacturer', 'fabricant'],
-        'model'       => ['model', 'modele', 'controllermodel'],
+        'model'       => ['model', 'modele', 'controllermodel', 'modeleducontroleur'],
         'firmware'    => ['firmware', 'firmwareversion', 'versionfirmware', 'micrologiciel'],
         'bios'        => ['bios', 'biosversion', 'versionbios'],
         'serial'      => ['serial', 'serialnumber', 'numerodeserie', 'serie', 'servicetag'],
@@ -120,7 +120,7 @@ final class BmcRules
         'telnet'      => ['telnet'],
         'snmp_v1v2'   => ['snmpv1v2', 'snmpv1v2c', 'snmpv1', 'snmpv2c'],
         'weak_tls'    => ['weaktls', 'tls10', 'tls1011', 'oldtls', 'tlsancien', 'protocolesanciens', 'sslv3'],
-        'secure_boot' => ['secureboot', 'demarragesecurise'],
+        'secure_boot' => ['secureboot', 'demarragesecurise', 'demarragesecuriseactive'],
         'accounts'    => ['accounts', 'comptes', 'users', 'utilisateurs'],
     ];
 

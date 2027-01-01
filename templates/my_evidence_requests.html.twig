@@ -76,7 +76,7 @@
                            <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                            <input type="hidden" name="requests_id" value="{{ row.id }}">
                            <input type="hidden" name="pieces_id" value="{{ piece.id }}">
-                           <button type="submit" name="remove_piece" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Remove', 'grcmanager') }} {{ piece.name }}</span></button>
+                           <button type="submit" name="remove_piece" value="1" class="btn btn-sm btn-ghost-danger" title="{{ __('Remove', 'grcmanager') }}" data-grc-confirm="{{ __('Remove this file from your answer?', 'grcmanager') }}"><i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Remove', 'grcmanager') }} {{ piece.name }}</span></button>
                         </form>
                      {% endif %}
                   </li>

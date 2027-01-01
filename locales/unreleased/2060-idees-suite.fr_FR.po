@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Automatic reading of a connector failed"
+msgstr "Lecture automatique d'un connecteur en échec"
+
+msgid "Automatic reading of a connector restored"
+msgstr "Lecture automatique d'un connecteur rétablie"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Be warned when a connector fails"
+msgstr "Être prévenu quand un connecteur échoue"
+
+msgid "Certificate check"
+msgstr "Contrôle du certificat"
+
+msgid "Color of the notifications"
+msgstr "Couleur des notifications"
+
+msgid "Columns of that import not found in this file: %s"
+msgstr "Colonnes de cet import absentes de ce fichier : %s"
+
+msgid "Columns taken from the import of %s. Check them, change them if needed."
+msgstr "Colonnes reprises de l'import du %s. Vérifiez-les, changez-les au besoin."
+
+msgid "Connector failure alert settings saved."
+msgstr "Réglages de l'alerte des connecteurs enregistrés."
+
+msgid "Connectors: warns once when an automatic reading fails"
+msgstr "Connecteurs : prévient une fois quand une lecture automatique échoue"
+
+msgid "Data read"
+msgstr "Données lues"
+
+msgid "Delete for good the risks created by this import (%d)? They cannot be recovered. The others are kept."
+msgstr "Supprimer définitivement les risques créés par cet import (%d) ? Ils ne pourront pas être récupérés. Les autres sont gardés."
+
+msgid "Existing risks updated by this import: %d. They keep their new values; the former values of their fields are in the History tab of each risk."
+msgstr "Risques existants modifiés par cet import : %d. Ils gardent leurs nouvelles valeurs ; les anciennes valeurs de leurs champs sont dans l'onglet Historique de chaque risque."
+
+msgid "Failure noticed on"
+msgstr "Échec constaté le"
+
+msgid "ID %d"
+msgstr "ID %d"
+
+msgid "Import undone. Risks deleted: %1$d, kept: %2$d."
+msgstr "Import annulé. Risques supprimés : %1$d, gardés : %2$d."
+
+msgid "Keep everything"
+msgstr "Tout garder"
+
+msgid "Keep these columns for the next import"
+msgstr "Garder ces colonnes pour le prochain import"
+
+msgid "Labels"
+msgstr "Libellés"
+
+msgid "Latest imports"
+msgstr "Derniers imports"
+
+msgid "Maximum wait (seconds)"
+msgstr "Attente maximale (secondes)"
+
+msgid "Modified since the import"
+msgstr "Modifié depuis l'import"
+
+msgid "No risk of this import can be deleted."
+msgstr "Aucun risque de cet import ne peut être supprimé."
+
+msgid "Nothing has been deleted yet."
+msgstr "Rien n'a encore été supprimé."
+
+msgid "Nothing to do: the data is up to date again."
+msgstr "Rien à faire : les données sont de nouveau à jour."
+
+msgid "Nothing to undo"
+msgstr "Rien à annuler"
+
+msgid "Notifications are disabled in GLPI (Setup > Notifications): no message is sent. A failure in progress is reported as soon as they are enabled."
+msgstr "Les notifications sont désactivées dans GLPI (Configuration > Notifications) : aucun message ne part. Une panne en cours est signalée dès qu'elles sont activées."
+
+msgid "One message at the first failed automatic reading of a connector, one when it works again. Nothing is repeated in between."
+msgstr "Un message au premier échec de la lecture automatique d'un connecteur, un autre quand elle fonctionne de nouveau. Rien n'est répété entre les deux."
+
+msgid "Only the names of the columns are kept, for everyone who does this import."
+msgstr "Seuls les noms des colonnes sont gardés, pour toutes les personnes qui font cet import."
+
+msgid "Open the page of the connector"
+msgstr "Ouvrir la page du connecteur"
+
+msgid "Page of the connector"
+msgstr "Page du connecteur"
+
+msgid "Reading restored on"
+msgstr "Lecture rétablie le"
+
+msgid "Reading restored"
+msgstr "Lecture rétablie"
+
+msgid "Reason of the failure"
+msgstr "Raison de l'échec"
+
+msgid "Recipients and text: %s"
+msgstr "Destinataires et texte : %s"
+
+msgid "Recipients: by default the CISO group of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinataires : par défaut le groupe RSSI de GRC Manager ; ajoutez des profils, des groupes ou des utilisateurs dans la notification de GLPI. Chaque destinataire doit pouvoir lire la page du connecteur dans son entité."
+
+msgid "Recipients: by default the group with access to all audits of GRC Manager; add profiles, groups or users in the GLPI notification. Each recipient must be able to read the page of the connector in its entity."
+msgstr "Destinataires : par défaut le groupe d'accès à tous les audits de GRC Manager ; ajoutez des profils, des groupes ou des utilisateurs dans la notification de GLPI. Chaque destinataire doit pouvoir lire la page du connecteur dans son entité."
+
+msgid "Report frequency"
+msgstr "Fréquence du rapport"
+
+msgid "Risks added"
+msgstr "Risques ajoutés"
+
+msgid "Risks updated"
+msgstr "Risques modifiés"
+
+msgid "Risks you cannot read, kept: %d"
+msgstr "Risques que vous ne pouvez pas lire, gardés : %d"
+
+msgid "See what can be undone"
+msgstr "Voir ce qui peut être annulé"
+
+msgid "Something was added to it or removed from it since the import"
+msgstr "Quelque chose y a été ajouté ou en a été retiré depuis l'import"
+
+msgid "The \"Failure\" notification is inactive in GLPI: no message is sent."
+msgstr "La notification « Échec » est inactive dans GLPI : aucun message ne part."
+
+msgid "The default group of recipients is not set in GRC Manager: choose recipients in the notification, or nobody is warned."
+msgstr "Le groupe de destinataires par défaut n'est pas réglé dans GRC Manager : choisissez des destinataires dans la notification, sinon personne n'est prévenu."
+
+msgid "Undo the import of \"%1$s\" (%2$s)"
+msgstr "Annuler l'import de « %1$s » (%2$s)"
+
+msgid "Undo the import (risks to delete: %d)"
+msgstr "Annuler l'import (risques à supprimer : %d)"
+
+msgid "Undo"
+msgstr "Annulation"
+
+msgid "Undone on %1$s, risks deleted: %2$d"
+msgstr "Annulé le %1$s, risques supprimés : %2$d"
+
+msgid "Unencrypted connection allowed"
+msgstr "Connexion non chiffrée permise"
+
+msgid "Until the reading works again, the page keeps the old data. Correct the settings of the connector (Connectors tab of the plugin configuration), then test the connection. This failure is reported only once; another message is sent when the reading works again."
+msgstr "Tant que la lecture ne fonctionne pas, la page garde les anciennes données. Corrigez les réglages du connecteur (onglet Connecteurs de la configuration du plugin), puis testez la connexion. Cette panne n'est signalée qu'une fois ; un autre message part quand la lecture fonctionne de nouveau."
+
+msgid "Use automatic recognition instead"
+msgstr "Utiliser plutôt la reconnaissance automatique"
+
+msgid "Validity of a link (days)"
+msgstr "Validité d'un lien (jours)"
+
+msgid "Warn at the first failed automatic reading"
+msgstr "Prévenir au premier échec d'une lecture automatique"
+
+msgid "Warning (days before)"
+msgstr "Avertissement (jours avant)"
+
+msgid "Whistleblowing channel"
+msgstr "Canal de signalement"
+
+msgid "Will be deleted: %d"
+msgstr "Seront supprimés : %d"
+
+msgid "Will be kept: %d"
+msgstr "Seront gardés : %d"
+
+msgid "Wrong file? Undo its import: the risks it created and that nobody has touched since are deleted. You first see what will be deleted and what will be kept."
+msgstr "Mauvais fichier ? Annulez son import : les risques qu'il a créés et que personne n'a touchés depuis sont supprimés. Vous voyez d'abord ce qui sera supprimé et ce qui sera gardé."
+
+msgid "You are not allowed to delete it"
+msgstr "Vous n'avez pas le droit de le supprimer"
+
+msgid "You are not allowed to delete risks"
+msgstr "Vous n'avez pas le droit de supprimer des risques"
+
+msgid "Connector failure alert"
+msgid_plural "Connector failure alerts"
+msgstr[0] "Alerte de connecteur en échec"
+msgstr[1] "Alertes de connecteur en échec"

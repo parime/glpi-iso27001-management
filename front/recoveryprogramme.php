@@ -32,5 +32,6 @@ Session::checkRight(\GlpiPlugin\Grcmanager\BusinessProcess::$rightname, READ);
     'due_labels'    => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::dueLabels(),
     'result_labels' => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::resultLabels(),
     'list_url'      => \GlpiPlugin\Grcmanager\BusinessProcess::getSearchURL(),
+    'export_url'    => \GlpiPlugin\Grcmanager\BusinessProcessRecovery::getProgrammeExportURL(),
 ]);
 Html::footer();

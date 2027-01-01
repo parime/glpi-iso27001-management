@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager;
 
 use CommonGLPI;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Services\License\LicenseComplianceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\License\LicenseInventory;
@@ -217,6 +216,16 @@ class SoftwareLicenseCompliance extends CommonGLPI
                     'Child licenses share the seats of their parent license: each family is counted once.',
                     'grcmanager'
                 )
+                : '') . ($finding['users'] > 0
+                ? ' ' . sprintf(
+                    __(
+                        'Seats needed: %1$d. Users assigned to these licenses: %2$d; all the devices of one of '
+                            . 'them count for one seat.',
+                        'grcmanager'
+                    ),
+                    $finding['needed'],
+                    $finding['users']
+                )
                 : ''),
             Rules::FINDING_EXPIRING     => sprintf(
                 __('Expires on %1$s: %2$d asset(s) assigned, %3$d installation(s) %4$s.', 'grcmanager'),
@@ -224,15 +233,27 @@ class SoftwareLicenseCompliance extends CommonGLPI
                 $finding['assigned'],
                 $finding['installs'],
                 $where
-            ),
+            ) . self::usersDetail($finding),
             default                     => sprintf(
                 __('Expired on %1$s: %2$d asset(s) still assigned, %3$d installation(s) %4$s.', 'grcmanager'),
                 Html::convDate($finding['expire']),
                 $finding['assigned'],
                 $finding['installs'],
                 $where
-            ),
+            ) . self::usersDetail($finding),
         };
+    }
+
+    /**
+     * Issue #834 : personnes affectées à la licence (GLPI 12), en nombre seulement.
+     *
+     * @param Finding $finding
+     */
+    private static function usersDetail(array $finding): string
+    {
+        return $finding['users'] > 0
+            ? ' ' . sprintf(__('Users assigned to this license: %d.', 'grcmanager'), $finding['users'])
+            : '';
     }
 
     // ------------------------------------------------------------------ Constats.
@@ -392,7 +413,7 @@ class SoftwareLicenseCompliance extends CommonGLPI
 
     private static function entityName(int $entityId): string
     {
-        return (string) Dropdown::getDropdownName('glpi_entities', $entityId);
+        return EntityPerimeter::entityName($entityId);
     }
 
     /**
@@ -450,6 +471,7 @@ class SoftwareLicenseCompliance extends CommonGLPI
      */
     public static function csvRows(?string $today = null): array
     {
+        $withUsers = LicenseInventory::hasUserAssignments();
         $rows = [[
             __('Finding', 'grcmanager'),
             __('Entity', 'grcmanager'),
@@ -462,6 +484,7 @@ class SoftwareLicenseCompliance extends CommonGLPI
             __('Expiration date', 'grcmanager'),
             __('Assets still assigned', 'grcmanager'),
             __('Over-quota allowed by the license', 'grcmanager'),
+            ...($withUsers ? [__('Users assigned', 'grcmanager')] : []),
             __('Detail', 'grcmanager'),
         ]];
         foreach (self::findings($today) as $finding) {
@@ -481,6 +504,8 @@ class SoftwareLicenseCompliance extends CommonGLPI
                     ? (string) $finding['assigned'] : '',
                 $finding['type'] === Rules::FINDING_OVERDEPLOYED
                     ? ($finding['overquota_allowed'] ? __('Yes') : __('No')) : '',
+                ...($withUsers
+                    ? [$finding['type'] === Rules::FINDING_UNLICENSED ? '' : (string) $finding['users']] : []),
                 self::detail($finding),
             ];
         }

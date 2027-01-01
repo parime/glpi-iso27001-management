@@ -64,7 +64,7 @@ class AuditProgramme extends CommonGLPI
     private const TYPE_FIELD = 'audit_type';
     private const TYPE_INTERNAL = 'internal';
 
-    private const ACTIVITY_FK = 'plugin_grcmanager_responsibilityactivities_id';
+    public const ACTIVITY_FK = 'plugin_grcmanager_responsibilityactivities_id';
 
     public static function getTypeName($nb = 0)
     {
@@ -168,29 +168,19 @@ class AuditProgramme extends CommonGLPI
     /**
      * Activités que l'audit peut viser (voir processChoices()), lignes complètes.
      *
+     * @param list<array<string, mixed>>|null $activities activités de la session, déjà lues
      * @return array<int, array<string, mixed>>
      */
-    private static function fittingActivities(Audit $audit): array
+    private static function fittingActivities(Audit $audit, ?array $activities = null): array
     {
-        global $DB;
-
-        $table = ResponsibilityActivity::getTable();
-        if (!$DB->tableExists($table)) {
-            return [];
-        }
+        $activities ??= ResponsibilityActivity::visibleActivities();
         $entityId = (int) ($audit->fields['entities_id'] ?? 0);
         $parents = EntityPerimeter::parents();
         $chain = PerimeterRules::chain($entityId, $parents);
         $subtree = PerimeterRules::subtree($entityId, $parents);
         $recursive = !empty($audit->fields['is_recursive']);
         $choices = [];
-        foreach (
-            $DB->request([
-                'FROM'  => $table,
-                'WHERE' => EntityPerimeter::criteria($table),
-                'ORDER' => ['ranking', 'id'],
-            ]) as $row
-        ) {
+        foreach ($activities as $row) {
             $fits = Rules::processFitsAudit(
                 (int) $row['entities_id'],
                 !empty($row['is_recursive']),
@@ -273,10 +263,11 @@ class AuditProgramme extends CommonGLPI
      *
      * @return list<int>
      */
-    public static function auditors(Audit $audit, ?int $leadAuditor = null): array
+    public static function auditors(Audit $audit, ?int $leadAuditor = null, ?AuditBatch $batch = null): array
     {
         $auditors = [$leadAuditor ?? (int) ($audit->fields['users_id'] ?? 0)];
-        foreach (AuditTeam::getMembers($audit->getID()) as $member) {
+        $members = $batch?->members($audit->getID()) ?? AuditTeam::getMembers($audit->getID());
+        foreach ($members as $member) {
             if ($member['role'] === AuditTeam::ROLE_AUDITOR) {
                 $auditors[] = $member['users_id'];
             }
@@ -315,18 +306,23 @@ class AuditProgramme extends CommonGLPI
      *
      * @return list<array<string, mixed>>
      */
-    public static function conflicts(Audit $audit, ?int $leadAuditor = null): array
+    public static function conflicts(Audit $audit, ?int $leadAuditor = null, ?AuditBatch $batch = null): array
     {
-        $auditors = self::auditors($audit, $leadAuditor);
+        $auditors = self::auditors($audit, $leadAuditor, $batch);
         if ($auditors === []) {
             return [];
         }
-        $groups = self::groupsOf($auditors);
+        $groups = $batch?->groupsOf($auditors) ?? self::groupsOf($auditors);
 
         // Issue #2005 : responsables des processus métier visés.
         return array_merge(
-            self::activityConflicts($audit, $auditors, $groups),
-            AuditBusinessProcess::conflicts($audit->getID(), $auditors, $groups)
+            self::activityConflicts($audit, $auditors, $groups, $batch),
+            AuditBusinessProcess::conflicts(
+                $audit->getID(),
+                $auditors,
+                $groups,
+                $batch
+            )
         );
     }
 
@@ -337,15 +333,22 @@ class AuditProgramme extends CommonGLPI
      * @param array<int, list<int>> $groups
      * @return list<array<string, mixed>>
      */
-    private static function activityConflicts(Audit $audit, array $auditors, array $groups): array
-    {
-        $scope = self::scopeProcesses($audit);
+    private static function activityConflicts(
+        Audit $audit,
+        array $auditors,
+        array $groups,
+        ?AuditBatch $batch
+    ): array {
+        $scope = self::scopeProcesses($audit, $batch);
         $processIds = array_keys($scope);
         if ($processIds === []) {
             return [];
         }
-        $assignments = ResponsibilityActivity::assignmentsFor($processIds);
+        $assignments = $batch?->assignments($processIds) ?? ResponsibilityActivity::assignmentsFor($processIds);
         $conflicts = Rules::conflicts($auditors, $groups, $assignments);
+        if ($conflicts === []) {
+            return [];
+        }
         $waivers = self::waivers($audit->getID());
         $labels = self::processLabels($processIds);
         $roles = ResponsibilityActivity::getRoles();
@@ -402,17 +405,17 @@ class AuditProgramme extends CommonGLPI
      *
      * @return list<string>
      */
-    public static function auditedControlCodes(Audit $audit): array
+    public static function auditedControlCodes(Audit $audit, ?AuditBatch $batch = null): array
     {
         global $DB;
 
-        $codes = [];
-        foreach (AuditChecklist::getLines($audit->getID()) as $line) {
+        $codes = $batch?->controlCodes($audit->getID()) ?? [];
+        foreach ($batch?->lines($audit->getID()) ?? AuditChecklist::getLines($audit->getID()) as $line) {
             if ((string) ($line['ref_type'] ?? '') === ChecklistRules::TYPE_CONTROL) {
                 $codes[] = (string) $line['code'];
             }
         }
-        $linked = array_keys(Audit::getLinkedControls($audit->getID()));
+        $linked = $batch === null ? array_keys(Audit::getLinkedControls($audit->getID())) : [];
         if ($linked !== []) {
             $rows = $DB->request(['SELECT' => ['code'], 'FROM' => Control::getTable(), 'WHERE' => ['id' => $linked]]);
             foreach ($rows as $row) {
@@ -429,13 +432,13 @@ class AuditProgramme extends CommonGLPI
      *
      * @return array<int, list<string>> processus => mesures auditées par lesquelles il est visé
      */
-    public static function scopeProcesses(Audit $audit): array
+    public static function scopeProcesses(Audit $audit, ?AuditBatch $batch = null): array
     {
-        $selected = self::processIds($audit->getID());
-        $audited = self::auditedControlCodes($audit);
+        $selected = $batch?->processIds($audit->getID()) ?? self::processIds($audit->getID());
+        $audited = self::auditedControlCodes($audit, $batch);
         $processCodes = [];
         if ($audited !== []) {
-            foreach (self::fittingActivities($audit) as $id => $row) {
+            foreach (self::fittingActivities($audit, $batch?->activities()) as $id => $row) {
                 $processCodes[$id] = ResponsibilityRules::splitCodes((string) ($row['control_codes'] ?? ''));
             }
         }
@@ -858,18 +861,19 @@ class AuditProgramme extends CommonGLPI
      * @return array{checks: array<string, string>, gaps: int, auditors: list<array<string, mixed>>,
      *               conflicts: list<array<string, mixed>>, delivery: array<string, mixed>|null}
      */
-    public static function auditChecks(Audit $audit): array
+    public static function auditChecks(Audit $audit, ?AuditBatch $batch = null): array
     {
-        $auditorIds = self::auditors($audit);
-        $competences = self::competences($auditorIds);
-        $conflicts = self::conflicts($audit);
-        $delivery = self::delivery($audit->getID());
+        $auditId = $audit->getID();
+        $auditorIds = self::auditors($audit, null, $batch);
+        $competences = $batch?->competences($auditorIds) ?? self::competences($auditorIds);
+        $conflicts = self::conflicts($audit, null, $batch);
+        $delivery = $batch === null ? self::delivery($auditId) : $batch->delivery($auditId);
         $result = Rules::auditChecks([
             'objectives'     => (string) ($audit->fields['objectives'] ?? ''),
             'scope'          => (string) ($audit->fields['scope'] ?? ''),
             'criteria'       => (string) ($audit->fields['criteria'] ?? ''),
-            'processes'      => count(self::processIds($audit->getID()))
-                + count(AuditBusinessProcess::ids($audit->getID())),
+            'processes'      => count($batch?->processIds($auditId) ?? self::processIds($auditId))
+                + count($batch?->businessProcessIds($auditId) ?? AuditBusinessProcess::ids($auditId)),
             'competences'    => array_values(array_map(
                 static fn (array $competence): string => $competence['status'],
                 $competences
@@ -882,7 +886,7 @@ class AuditProgramme extends CommonGLPI
         foreach ($auditorIds as $userId) {
             $auditors[] = [
                 'users_id'   => $userId,
-                'name'       => (string) getUserName($userId),
+                'name'       => $batch?->userName($userId) ?? (string) getUserName($userId),
                 'competence' => $competences[$userId] ?? ['status' => Rules::COMPETENCE_MISSING, 'trainings' => []],
             ];
         }
@@ -1097,12 +1101,20 @@ class AuditProgramme extends CommonGLPI
         // indépendance, remise du rapport).
         $auditChecks = [];
         $gapAudits = 0;
-        $auditItem = new Audit();
+        // Issue 2042 : fiches, équipes, grilles et remises de tous ces audits lues ensemble.
+        $fullRows = array_map(
+            static fn (array $rows): array => $rows[0],
+            LinkedItems::rowsBy($table, 'id', array_keys($audits))
+        );
+        $batch = new AuditBatch($fullRows);
         foreach ($audits as $audit) {
-            if (!$auditItem->getFromDB($audit['id'])) {
+            if (!isset($fullRows[$audit['id']])) {
                 continue;
             }
-            $checks = self::auditChecks($auditItem);
+            $auditItem = new Audit();
+            $auditItem->getFromResultSet($fullRows[$audit['id']]);
+            $auditItem->post_getFromDB();
+            $checks = self::auditChecks($auditItem, $batch);
             $gapAudits += $checks['gaps'] > 0 ? 1 : 0;
             $auditChecks[] = $decorate($audit) + ['checks' => $checks['checks'], 'gaps' => $checks['gaps']];
         }

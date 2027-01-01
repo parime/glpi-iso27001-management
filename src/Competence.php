@@ -27,6 +27,7 @@ use GlpiPlugin\Grcmanager\Services\Competence\CompetenceRules as Rules;
 use GlpiPlugin\Grcmanager\Services\Competence\DefaultCompetences;
 use Log;
 use Session;
+use User;
 
 /**
  * Issue #774 : compétence en sécurité de l'information (catalogue de l'organisation), et les
@@ -162,8 +163,57 @@ class Competence extends CompetenceBase
 
             return false;
         }
+        if (array_key_exists('users_id_owner', $input)) {
+            // Issue #834 : seulement un compte lisible ; un responsable que la personne ne voit pas est gardé.
+            $input['users_id_owner'] = FormPreset::linkToSave(
+                User::class,
+                (int) $input['users_id_owner'],
+                (int) ($current['users_id_owner'] ?? 0)
+            );
+        }
 
         return $input;
+    }
+
+    /**
+     * Issue #834 : personne à prévenir pour chaque compétence : son responsable, sinon celui de la
+     * préparation à la certification, sinon celui de l'audit cible (0 : personne).
+     *
+     * @param list<int> $ids
+     * @return array<int, int> compétence => utilisateur
+     */
+    public static function ownersFor(array $ids): array
+    {
+        global $DB;
+
+        $ids = array_values(array_unique($ids));
+        $owners = array_fill_keys($ids, 0);
+        if ($ids === []) {
+            return $owners;
+        }
+        // Un compte supprimé ou désactivé ne reçoit plus rien : la compétence est comme sans responsable.
+        $criteria = [
+            'SELECT'     => [self::getTable() . '.id', self::getTable() . '.users_id_owner'],
+            'FROM'       => self::getTable(),
+            'INNER JOIN' => ['glpi_users' => ['FKEY' => [
+                self::getTable() => 'users_id_owner',
+                'glpi_users'     => 'id',
+            ]]],
+            'WHERE'      => [
+                self::getTable() . '.id' => $ids,
+                'glpi_users.is_deleted'  => 0,
+                'glpi_users.is_active'   => 1,
+            ],
+        ];
+        foreach ($DB->request($criteria) as $row) {
+            $owners[(int) $row['id']] = (int) $row['users_id_owner'];
+        }
+        if (in_array(0, $owners, true)) {
+            $fallback = CertificationReadiness::responsibleUser();
+            $owners = array_map(static fn (int $owner): int => $owner > 0 ? $owner : $fallback, $owners);
+        }
+
+        return $owners;
     }
 
     public function pre_deleteItem()
@@ -291,6 +341,10 @@ class Competence extends CompetenceBase
             'datatype' => 'text',
         ];
         $tab[] = [
+            'id' => 4, 'table' => User::getTable(), 'field' => 'name', 'linkfield' => 'users_id_owner',
+            'name' => __('Owner', 'grcmanager'), 'datatype' => 'dropdown', 'massiveaction' => false,
+        ];
+        $tab[] = [
             'id' => 80, 'table' => 'glpi_entities', 'field' => 'completename', 'name' => Entity::getTypeName(1),
             'datatype' => 'dropdown', 'massiveaction' => false,
         ];
@@ -301,6 +355,7 @@ class Competence extends CompetenceBase
     public function showForm($ID, array $options = []): bool
     {
         $this->initForm($ID, $options);
+        $ownerId = (int) ($this->fields['users_id_owner'] ?? 0);
         $trainings = [];
         if (!$this->isNewItem()) {
             global $DB;
@@ -331,6 +386,8 @@ class Competence extends CompetenceBase
             'main_trainings' => [0 => '-----'] + array_diff_key(Training::getMainTrainings(), [0 => true]),
             'levels'         => IsmsFunction::levelLabels(),
             'training_label' => Training::getTypeName(1),
+            'owner_choice'   => FormPreset::canChoose(User::class, $ownerId),
+            'owner_name'     => FormPreset::linkName(User::class, $ownerId),
         ]);
 
         return true;

@@ -1400,15 +1400,16 @@ class CertificationReadiness extends CommonGLPI
      * événements du calendrier de type certification, surveillance ou renouvellement, lisibles
      * par la personne (entités de sa session pour les audits).
      *
+     * @param bool $restrict false : tous, sans droit ni entité (responsibleUser() seulement)
      * @return list<array{date: string, source: string, type: string, name: string, url: string,
      *     users_id: int}>
      */
-    private static function plannedCertificationAudits(string $today): array
+    private static function plannedCertificationAudits(string $today, bool $restrict = true): array
     {
         global $DB;
 
         $planned = [];
-        if (Audit::canView() && $DB->fieldExists(Audit::getTable(), 'audit_type')) {
+        if ((!$restrict || Audit::canView()) && $DB->fieldExists(Audit::getTable(), 'audit_type')) {
             $rows = $DB->request([
                 'FROM'  => Audit::getTable(),
                 // Issues #1592 et #1598 : audits des entités et des normes de la session.
@@ -1416,7 +1417,7 @@ class CertificationReadiness extends CommonGLPI
                     'audit_type'   => CertificationAuditRules::externalTypes(),
                     'status'       => ['planned', 'in_progress'],
                     'planned_date' => ['>=', $today],
-                ], self::entityCriteria(Audit::class)),
+                ], $restrict ? self::entityCriteria(Audit::class) : []),
             ]);
             foreach ($rows as $row) {
                 $planned[] = [
@@ -1430,7 +1431,7 @@ class CertificationReadiness extends CommonGLPI
                 ];
             }
         }
-        if (ComplianceEvent::canView()) {
+        if (!$restrict || ComplianceEvent::canView()) {
             $rows = $DB->request([
                 'FROM'  => ComplianceEvent::getTable(),
                 'WHERE' => [
@@ -1452,6 +1453,23 @@ class CertificationReadiness extends CommonGLPI
         }
 
         return $planned;
+    }
+
+    /**
+     * Issue #834 : responsable de la préparation s'il est désigné, sinon celui du prochain audit de
+     * certification planifié (0 : aucun). Sans droit ni entité de session : sert aux notifications, qui
+     * vérifient ensuite ce que chaque destinataire peut lire.
+     */
+    public static function responsibleUser(?string $today = null): int
+    {
+        $owner = self::getSettings()['owner'];
+        if ($owner > 0) {
+            return $owner;
+        }
+        $today ??= substr((string) (Session::getCurrentTime() ?: date('Y-m-d H:i:s')), 0, 10);
+        $target = Rules::pickTarget(null, self::plannedCertificationAudits($today, false), null, $today);
+
+        return (int) ($target['users_id'] ?? 0);
     }
 
     /** Date du dernier audit initial ou de renouvellement terminé (certification obtenue). */

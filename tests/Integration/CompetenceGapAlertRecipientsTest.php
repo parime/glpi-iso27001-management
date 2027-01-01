@@ -279,6 +279,175 @@ final class CompetenceGapAlertRecipientsTest extends GrcmanagerIntegrationTestCa
         $this->assertStringContainsString('Collabgroupe', $mails['groupe@phpunit2007.example']);
     }
 
+    /**
+     * Envoi réel de l'alerte avec ces seuls destinataires.
+     *
+     * @param list<array<string, mixed>> $gaps
+     * @param list<array{0: int, 1: int}> $targets cible, type
+     * @return array<string, string> courriel => texte
+     */
+    private function send(array $gaps, array $targets): array
+    {
+        global $DB, $CFG_GLPI, $GLPI_CACHE;
+
+        $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
+        $notification = $DB->request([
+            'FROM'  => 'glpi_notifications',
+            'WHERE' => ['itemtype' => CompetenceGapAlert::class, 'event' => CompetenceGapAlert::EVENT],
+        ])->current();
+        $this->assertIsArray($notification);
+        $DB->delete('glpi_notificationtargets', ['notifications_id' => $notification['id']]);
+        foreach ($targets as [$itemsId, $type]) {
+            $DB->insert('glpi_notificationtargets', [
+                'notifications_id' => $notification['id'], 'items_id' => $itemsId, 'type' => $type,
+            ]);
+        }
+        $saved = [$CFG_GLPI['use_notifications'] ?? 0, $CFG_GLPI['notifications_mailing'] ?? 0];
+        $CFG_GLPI['use_notifications'] = 1;
+        $CFG_GLPI['notifications_mailing'] = 1;
+        try {
+            $alert = $this->alert($gaps);
+            NotificationEvent::raiseEvent(CompetenceGapAlert::EVENT, $alert);
+        } finally {
+            $GLPI_CACHE->delete('sons_cache_glpi_entities_0');
+            [$CFG_GLPI['use_notifications'], $CFG_GLPI['notifications_mailing']] = $saved;
+        }
+        $mails = [];
+        foreach (
+            $DB->request([
+                'FROM'  => 'glpi_queuednotifications',
+                'WHERE' => ['itemtype' => CompetenceGapAlert::class, 'items_id' => $alert->getID()],
+            ]) as $row
+        ) {
+            $mails[explode('@', (string) $row['recipient'])[0]] = (string) $row['body_text'];
+        }
+        ksort($mails);
+
+        return $mails;
+    }
+
+    /** Destinataire avec un courriel « <prénom en minuscules>@phpunit834.example ». */
+    private function mailed(string $firstname, int $profile, int $entity): int
+    {
+        $id = $this->recipient($firstname, $profile, [$entity]);
+        (new \UserEmail())->add([
+            'users_id' => $id, 'email' => strtolower($firstname) . '@phpunit834.example', 'is_default' => 1,
+        ]);
+
+        return $id;
+    }
+
+    /**
+     * Issue #834 : le responsable d'une compétence ne reçoit que les écarts sur elle ; sans responsable,
+     * celui de la préparation, sinon celui de l'audit cible.
+     */
+    public function testTheOwnerOfACompetenceReceivesItsGapsOnly(): void
+    {
+        global $DB;
+
+        $entity = $this->createTestEntity(0, 'PHPUnit 834 ' . bin2hex(random_bytes(3)));
+        $profile = $this->readerProfile();
+        $owner = $this->mailed('Oriane', $profile, $entity);
+        $auditor = $this->mailed('Aude', $profile, $entity);
+        $blind = $this->mailed('Basil', 1, $entity);
+        $ids = [];
+        foreach (['suivie' => $owner, 'libre' => 0, 'aveugle' => $blind] as $name => $usersId) {
+            $ids[$name] = (int) (new Competence())->add([
+                'name' => 'PHPUnit 834 ' . $name, 'entities_id' => 0, 'is_recursive' => 1,
+                'users_id_owner' => $usersId,
+            ]);
+        }
+
+        // Personne n'est responsable de la préparation ; un audit de certification est planifié.
+        \Config::setConfigurationValues('plugin:grcmanager', ['readiness_owner' => 0]);
+        $open = ['status' => ['planned', 'in_progress']];
+        $DB->update('glpi_plugin_grcmanager_audits', ['status' => 'completed'], $open);
+        $DB->update(
+            \GlpiPlugin\Grcmanager\ComplianceEvent::getTable(),
+            ['status' => 'done'],
+            ['status' => 'planned']
+        );
+        $this->assertSame([$ids['libre'] => 0], Competence::ownersFor([$ids['libre']]), 'Personne à prévenir.');
+        $DB->insert('glpi_plugin_grcmanager_audits', [
+            'title' => 'PHPUnit 834 certification', 'audit_type' => 'initial', 'status' => 'planned',
+            'planned_date' => date('Y-m-d', time() + 30 * DAY_TIMESTAMP), 'users_id_responsible' => $auditor,
+            'entities_id' => $entity,
+        ]);
+        $this->assertSame(
+            [$ids['suivie'] => $owner, $ids['libre'] => $auditor],
+            Competence::ownersFor([$ids['suivie'], $ids['libre']])
+        );
+
+        $gaps = [];
+        foreach (['suivie' => 'Sophie', 'libre' => 'Lucien', 'aveugle' => 'Agathe'] as $name => $person) {
+            $gaps[] = [
+                'person' => $this->person($person, $entity), 'competence_id' => $ids[$name], 'level' => 2,
+                'trainings' => [], 'entities' => [$entity],
+            ];
+        }
+        $target = [NotificationTargetCompetenceGapAlert::TARGET_COMPETENCE_OWNER, \Notification::USER_TYPE];
+        $mails = $this->send($gaps, [$target]);
+        $this->assertSame(['aude', 'oriane'], array_keys($mails), 'Rien à qui ne lit pas les compétences.');
+        $this->assertStringContainsString('Sophie', $mails['oriane']);
+        $this->assertStringNotContainsString('Lucien', $mails['oriane']);
+        $this->assertStringNotContainsString('Agathe', $mails['oriane']);
+        $this->assertStringContainsString('Lucien', $mails['aude']);
+        $this->assertStringNotContainsString('Sophie', $mails['aude']);
+
+        // Responsable de la compétence et responsable hiérarchique d'une autre personne : les deux parts.
+        $DB->update(User::getTable(), ['users_id_supervisor' => $owner], ['id' => $gaps[2]['person']]);
+        $supervisor = [NotificationTargetCompetenceGapAlert::TARGET_SUPERVISOR, \Notification::USER_TYPE];
+        foreach ([[$target, $supervisor], [$supervisor, $target]] as $order) {
+            $mails = $this->send($gaps, $order);
+            $this->assertStringContainsString('Sophie', $mails['oriane']);
+            $this->assertStringContainsString('Agathe', $mails['oriane']);
+            $this->assertStringNotContainsString('Lucien', $mails['oriane']);
+        }
+
+        // Compte désactivé : la compétence est comme sans responsable. Responsable de la préparation désigné :
+        // il passe avant celui de l'audit.
+        $DB->update(User::getTable(), ['is_active' => 0], ['id' => $owner]);
+        $this->assertSame([$ids['suivie'] => $auditor], Competence::ownersFor([$ids['suivie']]));
+        \Config::setConfigurationValues('plugin:grcmanager', ['readiness_owner' => $blind]);
+        $this->assertSame([$ids['libre'] => $blind], Competence::ownersFor([$ids['libre']]));
+        $this->assertSame([], Competence::ownersFor([]));
+    }
+
+    public function testTheCompetenceOwnerIsNotARecipientByDefault(): void
+    {
+        $defaults = \GlpiPlugin\Grcmanager\Services\Notification\NotificationTemplateDefaults::class;
+        $source = (string) file_get_contents((string) (new \ReflectionClass($defaults))->getFileName());
+        $this->assertStringNotContainsString('TARGET_COMPETENCE_OWNER', $source);
+    }
+
+    /** Un responsable que la personne ne voit pas n'est ni nommé ni changé. */
+    public function testAHiddenOwnerIsKeptAndNotNamed(): void
+    {
+        $owner = $this->createTestUser('Hector', 'Invisible834');
+        $competence = new Competence();
+        $id = (int) $competence->add(['name' => 'PHPUnit 834 caché', 'entities_id' => 0, 'users_id_owner' => $owner]);
+        $show = static function () use ($id): string {
+            ob_start();
+            (new Competence())->showForm($id);
+
+            return (string) ob_get_clean();
+        };
+        $this->assertStringContainsString('name="users_id_owner"', str_replace("'", '"', $show()));
+
+        $saved = $_SESSION['glpiactiveprofile'][User::$rightname];
+        $_SESSION['glpiactiveprofile'][User::$rightname] = 0;
+        try {
+            $html = $show();
+            $this->assertStringNotContainsString('users_id_owner', $html);
+            $this->assertStringNotContainsString('Invisible834', $html);
+            $competence->update(['id' => $id, 'users_id_owner' => 2]);
+            $competence->getFromDB($id);
+            $this->assertSame($owner, (int) $competence->fields['users_id_owner']);
+        } finally {
+            $_SESSION['glpiactiveprofile'][User::$rightname] = $saved;
+        }
+    }
+
     public function testAFilledGapThatComesBackIsReportedAgain(): void
     {
         global $DB;

@@ -37,8 +37,13 @@ OVERFLOW = """(core) => {
   const root = document.documentElement, width = root.clientWidth, found = [];
   const main = document.querySelector('main') || document.body;
   const scrolls = (el) => {
+    // Un élément en position absolue sort d'un cadre qui défile sans être lui-même positionné.
+    let out = getComputedStyle(el).position === 'absolute';
     for (let n = el.parentElement; n && n !== main; n = n.parentElement) {
-      if (['auto', 'scroll', 'hidden', 'clip'].includes(getComputedStyle(n).overflowX)) return true;
+      const style = getComputedStyle(n);
+      if (out && style.position === 'static') continue;
+      if (['auto', 'scroll', 'hidden', 'clip'].includes(style.overflowX)) return true;
+      out = style.position === 'absolute';
     }
     return false;
   };
@@ -47,9 +52,9 @@ OVERFLOW = """(core) => {
   const seen = [];
   main.querySelectorAll('*').forEach((el) => {
     const r = el.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.right + window.scrollX <= width + 1) return;
+    if (r.width < 1 || r.height < 1 || r.right + window.scrollX <= width + 1) return;
     if (el.closest(core) || scrolls(el) || seen.some((s) => s.contains(el))) return;
-    if (getComputedStyle(el).visibility === 'hidden' || el.closest('.visually-hidden')) return;
+    if (getComputedStyle(el).visibility === 'hidden') return;
     seen.push(el);
     found.push((el.parentElement ? path(el.parentElement) + ' > ' : '') + path(el) + ' (' + Math.round(r.right - width) + ' px)');
   });

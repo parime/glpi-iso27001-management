@@ -33,6 +33,7 @@ use GlpiPlugin\Grcmanager\Services\Policy\PolicyApprovalConfig;
 use Html;
 use Log;
 use Session;
+use User;
 
 /**
  * Issue #377, troisième étape : stratégie de reprise d'un processus métier (ISO 22301 8.4.4,
@@ -385,19 +386,28 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * Tests d'un processus, du plus récent au plus ancien. L'exercice et l'élément ne sont nommés que
      * s'ils sont lisibles.
      *
+     * @param list<array<string, mixed>>|null $tests lignes de test déjà lues, dans cet ordre
+     * @param array<int, list<array<string, mixed>>>|null $evidence preuves déjà lues (evidenceLinksOf())
+     * @param LinkedItems|null $linked documents et comptes déjà lus
      * @return list<array<string, mixed>>
      */
-    public static function getForProcess(BusinessProcess $process): array
-    {
+    public static function getForProcess(
+        BusinessProcess $process,
+        ?array $tests = null,
+        ?array $evidence = null,
+        ?LinkedItems $linked = null
+    ): array {
+        $linked ??= new LinkedItems();
         $rto = (int) ($process->fields['rto_hours'] ?? 0);
         $rpo = (int) ($process->fields['rpo_hours'] ?? 0);
         $rows = [];
-        foreach (
-            (new self())->find(
-                ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
-                ['test_date DESC', 'id DESC']
-            ) as $row
-        ) {
+        $tests ??= (new self())->find(
+            ['plugin_grcmanager_businessprocesses_id' => (int) $process->getID()],
+            ['test_date DESC', 'id DESC']
+        );
+        // Issue #2042 : preuves de tous les tests lues ensemble.
+        $evidence ??= self::evidenceLinksOf(array_map('intval', array_column($tests, 'id')));
+        foreach ($tests as $row) {
             $exerciseId = (int) $row[self::EXERCISE_FIELD];
             $exercise = self::readableExercise($exerciseId);
             $item = self::readableItem((string) $row['itemtype'], (int) $row['items_id']);
@@ -412,10 +422,10 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
                 'exercise_hidden' => $exerciseId > 0 && $exercise === null,
                 'asset'           => $item !== null ? self::itemLabel($item) : '',
                 'asset_url'       => $item?->getLinkURL() ?? '',
-                'by'              => (int) $row['users_id'] > 0 ? getUserName((int) $row['users_id']) : '',
+                'by'              => $linked->userName((int) $row['users_id']),
                 'comment'         => (string) $row['comment'],
                 // Issue #1647 : preuves jointes au test.
-                'evidence'        => self::evidenceFor((int) $row['id']),
+                'evidence'        => self::evidenceFor((int) $row['id'], $evidence[(int) $row['id']] ?? [], $linked),
             ] + self::evaluate($row, $rto, $rpo);
         }
 
@@ -491,11 +501,16 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * pluriannuelle.
      *
      * @param list<array<string, mixed>> $tests tests évalués (getForProcess()), du plus récent au plus ancien
+     * @param int|null $default fréquence de la revue périodique, en mois, si elle est déjà lue
      * @return array<string, mixed>
      */
-    public static function processProgramme(BusinessProcess $process, array $tests, string $today): array
-    {
-        $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
+    public static function processProgramme(
+        BusinessProcess $process,
+        array $tests,
+        string $today,
+        ?int $default = null
+    ): array {
+        $default ??= BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
         $own = RecoveryExerciseRules::sanitizeFrequencyMonths($process->fields['recovery_test_months'] ?? 0);
         $due = BusinessProcessReminder::recoveryDueDate(
             $tests[0]['test_date'] ?? null,
@@ -535,12 +550,25 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         }
         $process = new BusinessProcess();
         $criteria = getEntitiesRestrictCriteria(BusinessProcess::getTable(), '', '', true);
-        foreach ((new BusinessProcess())->find($criteria, ['name ASC'], 1000) as $row) {
-            if (!$process->getFromDB((int) $row['id']) || !$process->can($process->getID(), READ)) {
-                continue;
-            }
-            $tests = self::getForProcess($process);
-            $programme = self::processProgramme($process, $tests, $today);
+        $rows = $process->find($criteria, ['name ASC'], 1000);
+        // Issue 2042 : tests de tous les processus et fréquence de la revue lus une seule fois.
+        $allTests = LinkedItems::rowsBy(
+            self::getTable(),
+            'plugin_grcmanager_businessprocesses_id',
+            array_column($rows, 'id'),
+            [],
+            ['test_date DESC', 'id DESC']
+        );
+        $default = BusinessProcessReminder::frequency(BusinessProcessReminder::RECOVERY_REVIEW);
+        $evidence = self::evidenceLinksOf(array_map('intval', array_column(array_merge(...$allTests), 'id')));
+        $linked = (new LinkedItems())
+            ->load(Document::class, array_column(array_merge(...$evidence), 'documents_id'))
+            ->load(User::class, array_column(array_merge(...$allTests), 'users_id'));
+        foreach (EntityPerimeter::readableRows($process, $rows) as $row) {
+            $process->getFromResultSet($row);
+            $process->post_getFromDB();
+            $tests = self::getForProcess($process, $allTests[(int) $row['id']] ?? [], $evidence, $linked);
+            $programme = self::processProgramme($process, $tests, $today, $default);
             $current = $programme['coverage'][end($years)] ?? RecoveryExerciseRules::RESULT_UNTESTED;
             $result['counts']['total']++;
             if ($programme['due_status'] === ControlTestRules::DUE_OVERDUE) {
@@ -561,6 +589,60 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
         }
 
         return $result;
+    }
+
+    public static function getProgrammeExportURL(): string
+    {
+        global $CFG_GLPI;
+
+        return $CFG_GLPI['root_doc'] . '/plugins/grcmanager/front/recoveryprogramme.export.php';
+    }
+
+    /**
+     * Issue #834 : programme des tests de reprise en CSV, une ligne par processus, avec les mêmes chiffres
+     * que la page. Cellules brutes : la page d'export les neutralise (Csv::neutralizeRow()).
+     *
+     * @param array{years: list<int>, rows: list<array<string, mixed>>, counts: array<string, int>} $programme
+     * @return list<list<string>>
+     */
+    public static function programmeCsvRows(array $programme): array
+    {
+        $results = self::resultLabels();
+        $due = self::dueLabels();
+        $lines = [array_merge([BusinessProcess::getTypeName(1)], array_map('strval', $programme['years']), [
+            __('Last test', 'grcmanager'),
+            __('Type of exercise', 'grcmanager'),
+            __('Measured recovery time', 'grcmanager'),
+            __('Measured data loss', 'grcmanager'),
+            __('Result', 'grcmanager'),
+            self::getTypeName(Session::getPluralNumber()),
+            __('Test frequency (months)', 'grcmanager'),
+            __('Next test due', 'grcmanager'),
+            __('Status', 'grcmanager'),
+        ])];
+        foreach ($programme['rows'] as $row) {
+            $last = $row['last'] ?? [];
+            $lines[] = array_merge(
+                [(string) $row['name']],
+                array_map(
+                    static fn (int $year): string => (string) $results[$row['coverage'][$year]][2],
+                    $programme['years']
+                ),
+                [
+                    (string) ($last['date'] ?? __('Never tested', 'grcmanager')),
+                    (string) ($last['type'] ?? ''),
+                    (string) ($last['duration'] ?? ''),
+                    (string) ($last['rpo_duration'] ?? ''),
+                    $last === [] ? '' : (string) $results[$last['result']][2],
+                    (string) $row['count'],
+                    (string) $row['months'],
+                    (string) $row['due_label'],
+                    (string) $due[$row['due_status']][2],
+                ]
+            );
+        }
+
+        return $lines;
     }
 
     /**
@@ -969,6 +1051,21 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
     }
 
     /**
+     * @param list<int> $testIds
+     * @return array<int, list<array<string, mixed>>> test => liens Document_Item
+     */
+    private static function evidenceLinksOf(array $testIds): array
+    {
+        return LinkedItems::rowsBy(
+            Document_Item::getTable(),
+            'items_id',
+            $testIds,
+            ['itemtype' => self::class],
+            ['id ASC']
+        );
+    }
+
+    /**
      * @return list<array<string, mixed>> liens Document_Item du test
      */
     private static function evidenceLinks(int $testsId): array
@@ -1007,16 +1104,18 @@ class BusinessProcessRecovery extends BusinessProcessRecoveryBase
      * Preuves d'un test, pour l'affichage : appelé seulement pour un test dont le processus est
      * lisible. Le lien de téléchargement passe par le test (Document::canViewFile()).
      *
+     * @param list<array<string, mixed>>|null $links liens déjà lus (evidenceLinksOf())
      * @return list<array{id: int, name: string, url: string}>
      */
-    public static function evidenceFor(int $testsId): array
+    public static function evidenceFor(int $testsId, ?array $links = null, ?LinkedItems $linked = null): array
     {
         global $CFG_GLPI;
 
         $documents = [];
-        $document = new Document();
-        foreach (self::evidenceLinks($testsId) as $link) {
-            if (!$document->getFromDB((int) $link['documents_id'])) {
+        $linked ??= new LinkedItems();
+        foreach ($links ?? self::evidenceLinks($testsId) as $link) {
+            $document = $linked->get(Document::class, (int) $link['documents_id']);
+            if ($document === null) {
                 continue;
             }
             $documents[] = [
