@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\ImportUndo;
 
 use CommonDBTM;
-use GlpiPlugin\Grcmanager\Menu;
 use GlpiPlugin\Grcmanager\PhishingCampaign;
 use GlpiPlugin\Grcmanager\ProductSbom;
 use GlpiPlugin\Grcmanager\Risk;
@@ -230,13 +229,6 @@ abstract class ImportedType
     public function fieldValue(string $field, mixed $value): string
     {
         return is_array($value) ? implode(', ', array_map('strval', $value)) : (string) $value;
-    }
-
-    /** En-tête de la page d'annulation, dans la rubrique de l'import. */
-    public function header(string $title, string $url): void
-    {
-        Menu::header($this->menuPage(), $title, $url);
-        Menu::showSection($this->menuPage());
     }
 
     protected static function front(string $page): string

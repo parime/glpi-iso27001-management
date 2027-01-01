@@ -98,3 +98,6 @@ msgstr "Vous n'avez pas le droit d'annuler cet import"
 
 msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
 msgstr "Les résultats par personne de ce fichier sont supprimés définitivement. La campagne reste, sans résultats."
+
+msgid "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."
+msgstr "Mauvais fichier ? Les derniers imports, et la façon de les annuler, sont en bas de la page « %s »."

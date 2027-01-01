@@ -252,6 +252,8 @@
       </div>
     {% endif %}
 
-    {{ include('@grcmanager/_import_journal.html.twig', {journal: ci.journal}) }}
+    {% if ci.undo_page %}
+      <p class="text-secondary mt-3 mb-0" id="grc-cf-undo"><i class="ti ti-arrow-back-up me-1" aria-hidden="true"></i>{{ __('Wrong file? The latest imports, and the way to undo them, are at the bottom of the page "%s".', 'grcmanager')|format(ci.undo_page) }}</p>
+    {% endif %}
   </div>
 </div>

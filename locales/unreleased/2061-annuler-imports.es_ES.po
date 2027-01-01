@@ -98,3 +98,6 @@ msgstr "No tiene permiso para deshacer esta importación"
 
 msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
 msgstr "Los resultados por persona de este archivo se eliminan definitivamente. La campaña se conserva, sin resultados."
+
+msgid "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."
+msgstr "¿Archivo equivocado? Las últimas importaciones, y cómo deshacerlas, están al final de la página \"%s\"."

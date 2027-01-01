@@ -99,3 +99,6 @@ msgstr "Nie masz prawa cofnąć tego importu"
 
 msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
 msgstr "Wyniki poszczególnych osób z tego pliku zostają trwale usunięte. Sama kampania pozostaje, bez wyników."
+
+msgid "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."
+msgstr "Niewłaściwy plik? Ostatnie importy i sposób ich cofnięcia znajdują się na dole strony „%s”."

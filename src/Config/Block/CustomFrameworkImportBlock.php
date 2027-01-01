@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Config\Tab\FrameworksTab;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
+use GlpiPlugin\Grcmanager\FrameworkAssessment;
 use GlpiPlugin\Grcmanager\ImportJournal;
 use GlpiPlugin\Grcmanager\ImportRecorder;
 use GlpiPlugin\Grcmanager\Services\Control\CisoAssistantLibrary;
@@ -124,7 +125,9 @@ final class CustomFrameworkImportBlock extends ConfigBlock
         return ['custom_import' => [
             'frameworks'   => $frameworks,
             'analysis'     => $analysis,
-            'journal'      => $analysis === null ? ImportJournal::latest(CustomFramework::class) : null,
+            // La liste des imports et leur annulation sont de l'exploitation : page des référentiels.
+            'undo_page'    => $analysis === null && ImportJournal::latest(CustomFramework::class)['runs'] !== []
+                ? FrameworkAssessment::getTypeName() : '',
             'target'       => $target,
             'target_name'  => $target > 0 ? (string) $targetItem->fields['name'] : '',
             'block_url'    => self::url(),

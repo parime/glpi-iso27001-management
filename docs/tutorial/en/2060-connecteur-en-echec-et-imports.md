@@ -21,6 +21,7 @@ proposal of GRC.
 simulation, SBOM or VEX: the steps are the same.
 
 1. Open the page where you imported the file. At the bottom, **Latest imports** gives the date, the file and the person.
+   For a framework, this list is at the bottom of the page **Assessment by framework**.
 2. Click **See what can be undone**. Nothing changes at this step. You read three lists: what will be deleted, what will
    be put back as before (former and new value of each field), and what will be kept with the reason.
 3. Click **Undo the import** and answer the question.

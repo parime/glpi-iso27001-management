@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Import du registre des risques au nom de fichier piégé, avec un risque piégé à supprimer et un autre aux valeurs piégées à remettre. Fragment inclus par
- * tests/security/setup.php.
+ * Import du registre des risques au nom de fichier piégé, avec un risque piégé à supprimer et un autre aux
+ * valeurs piégées à remettre. Fragment inclus par tests/security/setup.php.
  */
 
 $journalRisk = $insert('risks', ['title' => mb_substr($canary, 0, 255), 'description' => $canary]);

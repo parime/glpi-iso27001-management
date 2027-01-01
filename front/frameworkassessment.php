@@ -66,6 +66,7 @@ TemplateRenderer::getInstance()->display('@grcmanager/framework_assessment.html.
         'enabled'       => \GlpiPlugin\Grcmanager\RecyfRequirement::isFrameworkEnabled(),
         'can_configure' => (bool) Session::haveRight(\GlpiPlugin\Grcmanager\Install\Installer::RIGHT_NAME, UPDATE),
     ],
+    'journal'        => \GlpiPlugin\Grcmanager\ImportJournal::latest(\GlpiPlugin\Grcmanager\CustomFramework::class),
     'iso_key'        => FrameworkSelection::ISO27001,
     // Issue #1047 : lien vers la création et l'import des référentiels personnalisés (configuration),
     // seulement pour qui peut en créer ou en modifier un.

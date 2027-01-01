@@ -33,7 +33,8 @@ use GlpiPlugin\Grcmanager\Services\Risk\RiskRegisterSync;
 
 /**
  * Annulation d'un import du registre des risques : ne retire que ce que l'import a créé et que personne n'a touché
- * depuis, et remet les valeurs qu'il a changées. Les autres imports : ImportUndoTypesTest. Données fictives, assertions sur des identifiants et des codes.
+ * depuis, et remet les valeurs qu'il a changées. Les autres imports : ImportUndoTypesTest. Données
+ * fictives, assertions sur des identifiants et des codes.
  */
 final class ImportJournalTest extends GrcmanagerIntegrationTestCase
 {
@@ -211,10 +212,10 @@ final class ImportJournalTest extends GrcmanagerIntegrationTestCase
     {
         global $DB;
 
-        $control = (int) (new Control())->add(['code' => 'A.5.1', 'theme' => 'organizational', 'entities_id' => $this->createTestEntity(
-            0,
-            'PhpUnitDemo SoA ' . $this->suffix
-        )]);
+        $control = (int) (new Control())->add([
+            'code' => 'A.5.1', 'theme' => 'organizational',
+            'entities_id' => $this->createTestEntity(0, 'PhpUnitDemo SoA ' . $this->suffix),
+        ]);
         $this->assertGreaterThan(0, $control);
         ['ids' => $ids] = $this->import(['a']);
         $link = ['plugin_grcmanager_risks_id' => $ids['a'], 'plugin_grcmanager_controls_id' => $control];

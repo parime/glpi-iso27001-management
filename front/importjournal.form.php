@@ -19,7 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use Glpi\Exception\Http\AccessDeniedHttpException;
 use GlpiPlugin\Grcmanager\AuditLog;
 use GlpiPlugin\Grcmanager\ImportJournal;
-use GlpiPlugin\Grcmanager\PageHelp;
+use GlpiPlugin\Grcmanager\Menu;
 
 // Annulation d'un import, commune à tous les imports qui passent par ImportRecorder : ce qui sera supprimé, remis et
 // gardé est montré d'abord (?id=<import>), puis confirmé. Droits de la page de l'import et de son entité
@@ -51,7 +51,8 @@ if (isset($_POST['undo_import'])) {
     Html::redirect($run->pageUrl());
 }
 
-$run->showHeader(__('Undo an import', 'grcmanager'));
-PageHelp::show('importjournal');
+Menu::header($run->menuPage(), __('Undo an import', 'grcmanager'), ImportJournal::getFormURL());
+Menu::showSection($run->menuPage());
+\GlpiPlugin\Grcmanager\PageHelp::show('importjournal');
 TemplateRenderer::getInstance()->display('@grcmanager/import_undo.html.twig', ['undo' => $run->undoData()]);
 Html::footer();

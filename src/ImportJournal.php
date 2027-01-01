@@ -266,7 +266,8 @@ class ImportJournal extends CommonDBTM
      * @return array{
      *     removable: list<array{line: int, type: string, id: int, name: string, url: string}>,
      *     restorable: list<array{line: int, type: string, id: int, name: string, url: string,
-     *         changes: array<string, array{old: mixed, new: mixed}>, all: array<string, array{old: mixed, new: mixed}>}>,
+     *         changes: array<string, array{old: mixed, new: mixed}>,
+     *         all: array<string, array{old: mixed, new: mixed}>}>,
      *     kept: list<array{type: string, id: int, name: string, url: string, reason: string, fields: list<string>}>,
      *     hidden: int, gone: int}
      */
@@ -618,9 +619,9 @@ class ImportJournal extends CommonDBTM
         return (string) $this->type()?->pageUrl($this->owner());
     }
 
-    /** En-tête de la page d'annulation, dans la rubrique de l'import. */
-    public function showHeader(string $title): void
+    /** Page du menu qui reste active pendant l'annulation : celle de l'import. */
+    public function menuPage(): string
     {
-        $this->type()?->header($title, self::getFormURL());
+        return (string) $this->type()?->menuPage();
     }
 }

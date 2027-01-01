@@ -98,3 +98,6 @@ msgstr "You are not allowed to undo this import"
 
 msgid "The results per person of this file are deleted for good. The campaign itself stays, without results."
 msgstr "The results per person of this file are deleted for good. The campaign itself stays, without results."
+
+msgid "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."
+msgstr "Wrong file? The latest imports, and the way to undo them, are at the bottom of the page \"%s\"."

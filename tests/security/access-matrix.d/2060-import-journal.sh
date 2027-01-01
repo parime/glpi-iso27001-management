@@ -9,16 +9,16 @@ import_undo() { # identifiant de l'import, avec le jeton CSRF
 for KIND in "" soa_ framework_ edr_ sbom_; do
   case $ROLE in
     none)
-      expect "importjournal.form.php : import ${KIND}A sans droit" 403 "$(code "$UNDO?id=$(id "importjournal_${KIND}A")")"
-      expect "importjournal.form.php : annuler ${KIND}A sans droit" 403 "$(import_undo "$(id "importjournal_${KIND}A")")" ;;
+      expect "front/importjournal.form.php : import ${KIND}A sans droit" 403 "$(code "$UNDO?id=$(id "importjournal_${KIND}A")")"
+      expect "front/importjournal.form.php : annuler ${KIND}A sans droit" 403 "$(import_undo "$(id "importjournal_${KIND}A")")" ;;
     reader)
-      expect "importjournal.form.php : import ${KIND}A" 200 "$(code "$UNDO?id=$(id "importjournal_${KIND}A")")"
-      expect "importjournal.form.php : import ${KIND}B (autre entite)" 403 \
+      expect "front/importjournal.form.php : import ${KIND}A" 200 "$(code "$UNDO?id=$(id "importjournal_${KIND}A")")"
+      expect "front/importjournal.form.php : import ${KIND}B (autre entite)" 403 \
         "$(code "$UNDO?id=$(id "importjournal_${KIND}B")")"
-      expect "importjournal.form.php : annuler ${KIND}B (autre entite)" 403 \
+      expect "front/importjournal.form.php : annuler ${KIND}B (autre entite)" 403 \
         "$(import_undo "$(id "importjournal_${KIND}B")")" ;;
     admin)
-      expect "importjournal.form.php : import ${KIND}B" 200 "$(code "$UNDO?id=$(id "importjournal_${KIND}B")")" ;;
+      expect "front/importjournal.form.php : import ${KIND}B" 200 "$(code "$UNDO?id=$(id "importjournal_${KIND}B")")" ;;
   esac
 done
 case $ROLE in
@@ -29,7 +29,7 @@ case $ROLE in
     contains "annulation en lecture seule : aucun bouton" 'name="undo_import"' non \
       "$(body "$UNDO?id=$(id importjournal_A)")" ;;
   admin)
-    expect "importjournal.form.php : import inconnu" 403 "$(import_undo 999999999)" ;;
+    expect "front/importjournal.form.php : import inconnu" 403 "$(import_undo 999999999)" ;;
 esac
-expect "importjournal.form.php : annuler un import sans jeton CSRF" 403 \
+expect "front/importjournal.form.php : annuler un import sans jeton CSRF" 403 \
   "$(code -d "undo_import=$(id importjournal_A)" "$UNDO")"

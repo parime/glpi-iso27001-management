@@ -21,7 +21,7 @@ plutôt la reconnaissance automatique** revient à la proposition de GRC.
 EDR / XDR, simulation d'hameçonnage, SBOM ou VEX : la marche à suivre est la même.
 
 1. Ouvrez la page où vous avez importé le fichier. En bas, **Derniers imports** donne la date, le fichier et la
-   personne.
+   personne. Pour un référentiel, cette liste est en bas de la page **Évaluation par référentiel**.
 2. Cliquez sur **Voir ce qui peut être annulé**. Rien ne change à cette étape. Vous lisez trois listes : ce qui sera
    supprimé, ce qui sera remis comme avant (ancienne et nouvelle valeur de chaque champ), et ce qui sera gardé avec la
    raison.

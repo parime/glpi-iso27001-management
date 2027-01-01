@@ -20,7 +20,6 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\ImportUndo;
 
 use CommonDBTM;
-use GlpiPlugin\Grcmanager\Config\Block\CustomFrameworkImportBlock;
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\FrameworkAssessment;
@@ -43,7 +42,7 @@ final class FrameworkType extends ImportedType
 
     public function pageUrl(?CommonDBTM $owner): string
     {
-        return CustomFrameworkImportBlock::url();
+        return FrameworkAssessment::getSearchURL();
     }
 
     public function menuPage(): string
