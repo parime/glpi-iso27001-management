@@ -311,7 +311,10 @@ final class ManagerGroups
         if (!isset(self::missing(self::defaultEntity())[$slot])) {
             return self::FILLED;
         }
-        if (!IsmsRoles::canEdit() || !self::isGroup($groupsId) || !ReAuthentication::allows(new Group(), $groupsId, READ)) {
+        if (
+            !IsmsRoles::canEdit() || !self::isGroup($groupsId)
+            || !ReAuthentication::allows(new Group(), $groupsId, READ)
+        ) {
             return self::REFUSED;
         }
         if (str_starts_with($slot, self::STANDARD)) {

@@ -177,10 +177,11 @@ final class StandardManagersTest extends GrcmanagerIntegrationTestCase
         NotificationEvent::raiseEvent($event, $finding, ['entities_id' => (int) $finding->fields['entities_id']]);
 
         $queued = [];
-        foreach ($DB->request([
+        $rows = $DB->request([
             'FROM'  => 'glpi_queuednotifications',
             'WHERE' => ['itemtype' => Nonconformity::class, 'items_id' => $finding->getID()],
-        ]) as $row) {
+        ]);
+        foreach ($rows as $row) {
             $this->assertArrayNotHasKey((string) $row['recipient'], $queued, 'Jamais deux messages à une adresse.');
             $queued[(string) $row['recipient']] = $row;
         }

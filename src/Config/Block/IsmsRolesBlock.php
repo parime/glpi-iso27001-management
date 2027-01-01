@@ -270,13 +270,19 @@ final class IsmsRolesBlock extends ConfigBlock
             : '';
         $url = rtrim((string) ($GLOBALS['CFG_GLPI']['url_base'] ?? ''), '/') . '/front/central.php';
         if ($email === '' || !GenericAddressMessage::sendTest($email, $url)) {
-            self::error(__('The test message could not be prepared: check the address and the GLPI e-mails.', 'grcmanager'));
+            self::error(__(
+                'The test message could not be prepared: check the address and the GLPI e-mails.',
+                'grcmanager'
+            ));
 
             return;
         }
         self::log(['generic_address_test' => $standard . ':' . $entity]);
         Session::addMessageAfterRedirect(htmlescape(sprintf(
-            __('Test message for %s added to the GLPI mail queue. It leaves with the next automatic sending.', 'grcmanager'),
+            __(
+                'Test message for %s added to the GLPI mail queue. It leaves with the next automatic sending.',
+                'grcmanager'
+            ),
             $email
         )));
     }
