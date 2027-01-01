@@ -69,12 +69,13 @@ corrective renseignée bloque l'enregistrement.
 ![Erreur : action corrective obligatoire](screenshots/tutorial/23-nonconformity-closure-error.png)
 
 Une fois l'action corrective (et, le cas échéant, l'action préventive) renseignée, la
-non-conformité peut être vérifiée : la date de vérification de clôture est alors automatiquement
-renseignée à la date du jour si elle est restée vide.
+non-conformité peut être clôturée. Le statut "Vérifiée" demande en plus une vérification de
+l'efficacité, enregistrée dans l'onglet **Actions** : elle donne aussi la date de vérification de
+clôture. Voir « Suivre les actions d'une non-conformité et vérifier leur efficacité ».
 
-![Action corrective et préventive renseignées, statut Vérifiée](screenshots/tutorial/24-nonconformity-capa-filled.png)
+![Action corrective et préventive renseignées](screenshots/tutorial/24-nonconformity-capa-filled.png)
 
-![Non-conformité clôturée, date de vérification auto-renseignée](screenshots/tutorial/25-nonconformity-closed.png)
+![Non-conformité après sa vérification](screenshots/tutorial/25-nonconformity-closed.png)
 
 #### Audits de certification et constats de l'organisme
 

@@ -1,0 +1,289 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, php-format
+msgid "Action added: %s"
+msgstr "Action added: %s"
+
+#, php-format
+msgid "Action changed: %s"
+msgstr "Action changed: %s"
+
+msgid "Action deleted."
+msgstr "Action deleted."
+
+#, php-format
+msgid "Action deleted: %s"
+msgstr "Action deleted: %s"
+
+msgid "Action on a nonconformity"
+msgstr "Action on a nonconformity"
+
+msgid "Action saved."
+msgstr "Action saved."
+
+msgid "Action: due date"
+msgstr "Action: due date"
+
+msgid "Action: owner"
+msgstr "Action: owner"
+
+msgid "Action: status"
+msgstr "Action: status"
+
+msgid "Actions not effective"
+msgstr "Actions not effective"
+
+msgid "Analyse the cause, then list the actions in the Actions tab, each with an owner and a due date. Once they are done, check in the same tab that the problem has not come back."
+msgstr "Analyse the cause, then list the actions in the Actions tab, each with an owner and a due date. Once they are done, check in the same tab that the problem has not come back."
+
+msgid "Before a non-conformity becomes \"Verified\", someone checks that the problem has not come back. A check is more convincing when it is done by someone else than the person responsible for the action."
+msgstr "Before a non-conformity becomes \"Verified\", someone checks that the problem has not come back. A check is more convincing when it is done by someone else than the person responsible for the action."
+
+msgid "Before it was reopened"
+msgstr "Before it was reopened"
+
+msgid "Change what is planned"
+msgstr "Change what is planned"
+
+msgid "Checked by the owner of an action"
+msgstr "Checked by the owner of an action"
+
+msgid "Checked on"
+msgstr "Checked on"
+
+msgid "Checks already done"
+msgstr "Checks already done"
+
+msgid "Checks of the period: the non-conformity was treated again"
+msgstr "Checks of the period: the non-conformity was treated again"
+
+msgid "Checks that found the actions not effective"
+msgstr "Checks that found the actions not effective"
+
+msgid "Choose the date of the effectiveness check. Nothing was saved."
+msgstr "Choose the date of the effectiveness check. Nothing was saved."
+
+msgid "Choose the person who checked the effectiveness."
+msgstr "Choose the person who checked the effectiveness."
+
+msgid "Choose the result of the check: effective or not effective."
+msgstr "Choose the result of the check: effective or not effective."
+
+msgid "Correction: repairs the problem. Corrective action: removes its cause."
+msgstr "Correction: repairs the problem. Corrective action: removes its cause."
+
+msgid "Current document, not visible to you"
+msgstr "Current document, not visible to you"
+
+msgid "Delete this action? It stays in the history of the non-conformity."
+msgstr "Delete this action? It stays in the history of the non-conformity."
+
+msgid "Describe the action. Nothing was saved."
+msgstr "Describe the action. Nothing was saved."
+
+msgid "Did the actions solve the problem?"
+msgstr "Did the actions solve the problem?"
+
+msgid "Each text below becomes an action, which you can then follow and complete in the Actions tab."
+msgstr "Each text below becomes an action, which you can then follow and complete in the Actions tab."
+
+msgid "Edit or delete"
+msgstr "Edit or delete"
+
+msgid "Edit the action"
+msgstr "Edit the action"
+
+#, php-format
+msgid "Effectiveness check of %1$s: %2$s (%3$s)"
+msgstr "Effectiveness check of %1$s: %2$s (%3$s)"
+
+#, php-format
+msgid "Effectiveness check planned on %1$s: %2$s"
+msgstr "Effectiveness check planned on %1$s: %2$s"
+
+msgid "Effectiveness check planned."
+msgstr "Effectiveness check planned."
+
+msgid "Effectiveness check"
+msgstr "Effectiveness check"
+
+msgid "Effectiveness check: person"
+msgstr "Effectiveness check: person"
+
+msgid "Effectiveness check: planned date"
+msgstr "Effectiveness check: planned date"
+
+msgid "Effectiveness check: result"
+msgstr "Effectiveness check: result"
+
+msgid "Effectiveness of the actions to check"
+msgstr "Effectiveness of the actions to check"
+
+msgid "Evidence: a document of this non-conformity"
+msgstr "Evidence: a document of this non-conformity"
+
+msgid "Expected result"
+msgstr "Expected result"
+
+msgid "How does this tab work?"
+msgstr "How does this tab work?"
+
+msgid "If effective, set the non-conformity to \"Verified\""
+msgstr "If effective, set the non-conformity to \"Verified\""
+
+msgid "List the actions: first what repairs the problem (correction), then what removes its cause (corrective action). Each one has an owner and a due date."
+msgstr "List the actions: first what repairs the problem (correction), then what removes its cause (corrective action). Each one has an owner and a due date."
+
+msgid "No action yet. Start below with what must be done first, and who does it."
+msgstr "No action yet. Start below with what must be done first, and who does it."
+
+msgid "No check planned. Plan one a few weeks or months after the last action, when you can tell whether the problem has come back."
+msgstr "No check planned. Plan one a few weeks or months after the last action, when you can tell whether the problem has come back."
+
+msgid "Not effective"
+msgstr "Not effective"
+
+msgid "Not the person responsible for one of the actions, who cannot record the result either."
+msgstr "Not the person responsible for one of the actions, who cannot record the result either."
+
+msgid "Person who checked"
+msgstr "Person who checked"
+
+msgid "Person who checks"
+msgstr "Person who checks"
+
+msgid "Plan the check"
+msgstr "Plan the check"
+
+msgid "Planned on"
+msgstr "Planned on"
+
+msgid "Preferably not the person responsible for one of the actions: an auditor will look at it."
+msgstr "Preferably not the person responsible for one of the actions: an auditor will look at it."
+
+msgid "Record the result"
+msgstr "Record the result"
+
+msgid "Result of the effectiveness check recorded."
+msgstr "Result of the effectiveness check recorded."
+
+msgid "Save what is planned"
+msgstr "Save what is planned"
+
+msgid "Small team? Leave it unchecked: the check stays possible, and the page shows that it was done by the owner of an action."
+msgstr "Small team? Leave it unchecked: the check stays possible, and the page shows that it was done by the owner of an action."
+
+msgid "Some time later, check that the problem has not come back. \"Effective\": the non-conformity can become \"Verified\". \"Not effective\": it is reopened, and you add other actions."
+msgstr "Some time later, check that the problem has not come back. \"Effective\": the non-conformity can become \"Verified\". \"Not effective\": it is reopened, and you add other actions."
+
+msgid "The date of the check is not valid or is in the future. Nothing was saved."
+msgstr "The date of the check is not valid or is in the future. Nothing was saved."
+
+msgid "The due date is not valid. Nothing was saved."
+msgstr "The due date is not valid. Nothing was saved."
+
+msgid "The evidence must be a document of this non-conformity. Nothing was saved."
+msgstr "The evidence must be a document of this non-conformity. Nothing was saved."
+
+msgid "The file was not accepted. Nothing was saved."
+msgstr "The file was not accepted. Nothing was saved."
+
+msgid "The person responsible for an action cannot check its effectiveness alone"
+msgstr "The person responsible for an action cannot check its effectiveness alone"
+
+msgid "The person responsible for an action cannot check its effectiveness alone: ask someone else to check it and to record the result with their own account."
+msgstr "The person responsible for an action cannot check its effectiveness alone: ask someone else to check it and to record the result with their own account."
+
+msgid "The problem has not come back."
+msgstr "The problem has not come back."
+
+msgid "The problem is still there or has come back: the non-conformity is reopened."
+msgstr "The problem is still there or has come back: the non-conformity is reopened."
+
+msgid "The status \"Verified\" needs an effectiveness check: open the Actions tab and record the result \"Effective\", the person who checked and a comment."
+msgstr "The status \"Verified\" needs an effectiveness check: open the Actions tab and record the result \"Effective\", the person who checked and a comment."
+
+msgid "These texts are used in the reports. Owners, due dates and evidence are followed action by action:"
+msgstr "These texts are used in the reports. Owners, due dates and evidence are followed action by action:"
+
+msgid "This check has just been recorded by someone else. Reload the page."
+msgstr "This check has just been recorded by someone else. Reload the page."
+
+msgid "This non-conformity is verified: its actions no longer change. Reopen it first (status \"In treatment\")."
+msgstr "This non-conformity is verified: its actions no longer change. Reopen it first (status \"In treatment\")."
+
+msgid "This non-conformity is verified: its actions no longer change. To add one, first set its status back to \"In treatment\"."
+msgstr "This non-conformity is verified: its actions no longer change. To add one, first set its status back to \"In treatment\"."
+
+msgid "To be chosen"
+msgstr "To be chosen"
+
+msgid "Verified before these checks were recorded here: the person and the comment are not known."
+msgstr "Verified before these checks were recorded here: the person and the comment are not known."
+
+#, php-format
+msgid "Verified on %s, before these checks were recorded here: the person and the comment are not known."
+msgstr "Verified on %s, before these checks were recorded here: the person and the comment are not known."
+
+msgid "What was checked and found"
+msgstr "What was checked and found"
+
+msgid "What will show that it worked, for example: no new case for 3 months."
+msgstr "What will show that it worked, for example: no new case for 3 months."
+
+msgid "When an action is finished, set it to \"Done\" and attach the evidence."
+msgstr "When an action is finished, set it to \"Done\" and attach the evidence."
+
+msgid "Who checks the effectiveness of the actions"
+msgstr "Who checks the effectiveness of the actions"
+
+msgid "Write the expected result, for example \"no new case for 3 months\". Nothing was saved."
+msgstr "Write the expected result, for example \"no new case for 3 months\". Nothing was saved."
+
+msgid "Write what was checked and what was found."
+msgstr "Write what was checked and what was found."
+
+msgid "\"Verified\" needs an effectiveness check, recorded in the Actions tab."
+msgstr "\"Verified\" needs an effectiveness check, recorded in the Actions tab."
+
+#, php-format
+msgid "action to finish: %s"
+msgstr "action to finish: %s"
+
+#, php-format
+msgid "effectiveness to check: %s"
+msgstr "effectiveness to check: %s"
+
+msgid "open the Actions tab"
+msgstr "open the Actions tab"
+
+msgid "or send a new file"
+msgstr "or send a new file"
+
+#, php-format
+msgid "recorded by %s"
+msgstr "recorded by %s"
+
+msgid "A new non-conformity cannot be created as \"Verified\". Create it with another status, then record the effectiveness check in its Actions tab."
+msgstr "A new non-conformity cannot be created as \"Verified\". Create it with another status, then record the effectiveness check in its Actions tab."
+
+#, php-format
+msgid "%d action is not done yet: set it to \"Done\" before concluding that the actions are effective."
+msgid_plural "%d actions are not done yet: set them to \"Done\" before concluding that the actions are effective."
+msgstr[0] "%d action is not done yet: set it to \"Done\" before concluding that the actions are effective."
+msgstr[1] "%d actions are not done yet: set them to \"Done\" before concluding that the actions are effective."
+
+#, php-format
+msgid "%d action not done yet"
+msgid_plural "%d actions not done yet"
+msgstr[0] "%d action not done yet"
+msgstr[1] "%d actions not done yet"
+
+#, php-format
+msgid "%d check found the actions not effective"
+msgid_plural "%d checks found the actions not effective"
+msgstr[0] "%d check found the actions not effective"
+msgstr[1] "%d checks found the actions not effective"

@@ -370,6 +370,7 @@ final class NonconformityEffectivenessTest extends GrcmanagerIntegrationTestCase
 
     public function testMySpaceListsOnlyWhatWaitsForThePerson(): void
     {
+        EffectivenessReview::setSeparationRequired(false);
         $finding = $this->finding(['due_date' => $this->today('+5 days')]);
         $add = fn (Nonconformity $to, string $text, int $user, string $status = 'planned'): string =>
             NonconformityAction::save($to, [
@@ -410,6 +411,7 @@ final class NonconformityEffectivenessTest extends GrcmanagerIntegrationTestCase
     {
         global $CFG_GLPI, $DB;
 
+        EffectivenessReview::setSeparationRequired(false);
         $saved = array_intersect_key($CFG_GLPI, ['use_notifications' => 1, 'notifications_mailing' => 1]);
         $CFG_GLPI['use_notifications'] = $CFG_GLPI['notifications_mailing'] = 1;
         try {

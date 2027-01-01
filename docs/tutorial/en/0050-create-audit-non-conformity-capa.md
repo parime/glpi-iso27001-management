@@ -68,9 +68,10 @@ corrective action blocks the save.
 ![Error: corrective action required](screenshots/tutorial/23-nonconformity-closure-error.png)
 
 Once the corrective action (and, where relevant, the preventive action) is filled in, the
-non-conformity can be verified: the closure verification date is then automatically stamped with
-today's date if it was left blank.
+non-conformity can be closed. The "Verified" status also needs an effectiveness check, recorded in
+the **Actions** tab: it also gives the closure verification date. See "Follow the actions of a
+non-conformity and check their effectiveness".
 
-![Corrective and preventive action filled in, Verified status](screenshots/tutorial/24-nonconformity-capa-filled.png)
+![Corrective and preventive action filled in](screenshots/tutorial/24-nonconformity-capa-filled.png)
 
-![Closed non-conformity, auto-stamped verification date](screenshots/tutorial/25-nonconformity-closed.png)
+![Non-conformity after its check](screenshots/tutorial/25-nonconformity-closed.png)

@@ -180,7 +180,9 @@ final class CertificationFindingTest extends GrcmanagerIntegrationTestCase
         $verified = $this->finding($audit, Rules::CATEGORY_MINOR_NC, 'GVE-41', [
             'status' => 'closed', 'corrective_action' => 'Action fictive',
         ]);
-        $DB->update(Nonconformity::getTable(), ['status' => 'verified'], ['id' => $verified->getID()]);
+        $DB->update(Nonconformity::getTable(), [
+            'status' => 'verified', 'closure_verification_date' => $this->today(),
+        ], ['id' => $verified->getID()]);
         $this->finding($audit, Rules::CATEGORY_SENSITIVE_POINT, 'GVE-42', ['status' => 'in_progress']);
         $this->finding($other, Rules::CATEGORY_IMPROVEMENT, 'GVE-43', ['status' => 'closed']);
         $this->finding($internal, Rules::CATEGORY_MINOR_NC, 'INT-1');

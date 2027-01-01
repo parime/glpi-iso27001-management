@@ -1,0 +1,289 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#, php-format
+msgid "Action added: %s"
+msgstr "Ação adicionada: %s"
+
+#, php-format
+msgid "Action changed: %s"
+msgstr "Ação alterada: %s"
+
+msgid "Action deleted."
+msgstr "Ação excluída."
+
+#, php-format
+msgid "Action deleted: %s"
+msgstr "Ação excluída: %s"
+
+msgid "Action on a nonconformity"
+msgstr "Ação sobre uma não conformidade"
+
+msgid "Action saved."
+msgstr "Ação salva."
+
+msgid "Action: due date"
+msgstr "Ação: prazo"
+
+msgid "Action: owner"
+msgstr "Ação: responsável"
+
+msgid "Action: status"
+msgstr "Ação: status"
+
+msgid "Actions not effective"
+msgstr "Ações não eficazes"
+
+msgid "Analyse the cause, then list the actions in the Actions tab, each with an owner and a due date. Once they are done, check in the same tab that the problem has not come back."
+msgstr "Analise a causa e liste as ações na aba Ações, cada uma com um responsável e um prazo. Depois de concluídas, verifique na mesma aba se o problema não voltou."
+
+msgid "Before a non-conformity becomes \"Verified\", someone checks that the problem has not come back. A check is more convincing when it is done by someone else than the person responsible for the action."
+msgstr "Antes que uma não conformidade passe a \"Verificada\", alguém verifica se o problema não voltou. Uma verificação é mais convincente quando é feita por outra pessoa que não o responsável pela ação."
+
+msgid "Before it was reopened"
+msgstr "Antes da reabertura"
+
+msgid "Change what is planned"
+msgstr "Alterar o planejado"
+
+msgid "Checked by the owner of an action"
+msgstr "Verificada pelo responsável por uma ação"
+
+msgid "Checked on"
+msgstr "Verificado em"
+
+msgid "Checks already done"
+msgstr "Verificações já feitas"
+
+msgid "Checks of the period: the non-conformity was treated again"
+msgstr "Verificações do período: a não conformidade foi tratada novamente"
+
+msgid "Checks that found the actions not effective"
+msgstr "Verificações que julgaram as ações não eficazes"
+
+msgid "Choose the date of the effectiveness check. Nothing was saved."
+msgstr "Escolha a data da verificação de eficácia. Nada foi salvo."
+
+msgid "Choose the person who checked the effectiveness."
+msgstr "Escolha a pessoa que verificou a eficácia."
+
+msgid "Choose the result of the check: effective or not effective."
+msgstr "Escolha o resultado da verificação: eficaz ou não eficaz."
+
+msgid "Correction: repairs the problem. Corrective action: removes its cause."
+msgstr "Correção: repara o problema. Ação corretiva: elimina a causa."
+
+msgid "Current document, not visible to you"
+msgstr "Documento atual, não visível para você"
+
+msgid "Delete this action? It stays in the history of the non-conformity."
+msgstr "Excluir esta ação? Ela permanece no histórico da não conformidade."
+
+msgid "Describe the action. Nothing was saved."
+msgstr "Descreva a ação. Nada foi salvo."
+
+msgid "Did the actions solve the problem?"
+msgstr "As ações resolveram o problema?"
+
+msgid "Each text below becomes an action, which you can then follow and complete in the Actions tab."
+msgstr "Cada texto abaixo torna-se uma ação, que você pode acompanhar e completar na aba Ações."
+
+msgid "Edit or delete"
+msgstr "Editar ou excluir"
+
+msgid "Edit the action"
+msgstr "Editar a ação"
+
+#, php-format
+msgid "Effectiveness check of %1$s: %2$s (%3$s)"
+msgstr "Verificação de eficácia de %1$s: %2$s (%3$s)"
+
+#, php-format
+msgid "Effectiveness check planned on %1$s: %2$s"
+msgstr "Verificação de eficácia prevista para %1$s: %2$s"
+
+msgid "Effectiveness check planned."
+msgstr "Verificação de eficácia prevista."
+
+msgid "Effectiveness check"
+msgstr "Verificação de eficácia"
+
+msgid "Effectiveness check: person"
+msgstr "Verificação de eficácia: pessoa"
+
+msgid "Effectiveness check: planned date"
+msgstr "Verificação de eficácia: data prevista"
+
+msgid "Effectiveness check: result"
+msgstr "Verificação de eficácia: resultado"
+
+msgid "Effectiveness of the actions to check"
+msgstr "Eficácia das ações a verificar"
+
+msgid "Evidence: a document of this non-conformity"
+msgstr "Evidência: um documento desta não conformidade"
+
+msgid "Expected result"
+msgstr "Resultado esperado"
+
+msgid "How does this tab work?"
+msgstr "Como funciona esta aba?"
+
+msgid "If effective, set the non-conformity to \"Verified\""
+msgstr "Se eficaz, passar a não conformidade para \"Verificada\""
+
+msgid "List the actions: first what repairs the problem (correction), then what removes its cause (corrective action). Each one has an owner and a due date."
+msgstr "Liste as ações: primeiro o que repara o problema (correção), depois o que elimina a causa (ação corretiva). Cada uma tem um responsável e um prazo."
+
+msgid "No action yet. Start below with what must be done first, and who does it."
+msgstr "Nenhuma ação ainda. Comece abaixo pelo que deve ser feito primeiro e por quem."
+
+msgid "No check planned. Plan one a few weeks or months after the last action, when you can tell whether the problem has come back."
+msgstr "Nenhuma verificação prevista. Planeje-a algumas semanas ou meses após a última ação, quando for possível saber se o problema voltou."
+
+msgid "Not effective"
+msgstr "Não eficaz"
+
+msgid "Not the person responsible for one of the actions, who cannot record the result either."
+msgstr "Não o responsável por uma das ações, que também não pode registrar o resultado."
+
+msgid "Person who checked"
+msgstr "Pessoa que verificou"
+
+msgid "Person who checks"
+msgstr "Pessoa que verifica"
+
+msgid "Plan the check"
+msgstr "Planejar a verificação"
+
+msgid "Planned on"
+msgstr "Prevista para"
+
+msgid "Preferably not the person responsible for one of the actions: an auditor will look at it."
+msgstr "De preferência não o responsável por uma das ações: um auditor observará isso."
+
+msgid "Record the result"
+msgstr "Registrar o resultado"
+
+msgid "Result of the effectiveness check recorded."
+msgstr "Resultado da verificação de eficácia registrado."
+
+msgid "Save what is planned"
+msgstr "Salvar o planejado"
+
+msgid "Small team? Leave it unchecked: the check stays possible, and the page shows that it was done by the owner of an action."
+msgstr "Equipe pequena? Deixe desmarcado: a verificação continua possível, e a página mostra que foi feita pelo responsável por uma ação."
+
+msgid "Some time later, check that the problem has not come back. \"Effective\": the non-conformity can become \"Verified\". \"Not effective\": it is reopened, and you add other actions."
+msgstr "Algum tempo depois, verifique se o problema não voltou. \"Eficaz\": a não conformidade pode passar a \"Verificada\". \"Não eficaz\": ela é reaberta, e você adiciona outras ações."
+
+msgid "The date of the check is not valid or is in the future. Nothing was saved."
+msgstr "A data da verificação não é válida ou está no futuro. Nada foi salvo."
+
+msgid "The due date is not valid. Nothing was saved."
+msgstr "O prazo não é válido. Nada foi salvo."
+
+msgid "The evidence must be a document of this non-conformity. Nothing was saved."
+msgstr "A evidência deve ser um documento desta não conformidade. Nada foi salvo."
+
+msgid "The file was not accepted. Nothing was saved."
+msgstr "O arquivo não foi aceito. Nada foi salvo."
+
+msgid "The person responsible for an action cannot check its effectiveness alone"
+msgstr "A pessoa responsável por uma ação não pode verificar sozinha a sua eficácia"
+
+msgid "The person responsible for an action cannot check its effectiveness alone: ask someone else to check it and to record the result with their own account."
+msgstr "A pessoa responsável por uma ação não pode verificar sozinha a sua eficácia: peça a outra pessoa que verifique e registre o resultado com a própria conta."
+
+msgid "The problem has not come back."
+msgstr "O problema não voltou."
+
+msgid "The problem is still there or has come back: the non-conformity is reopened."
+msgstr "O problema continua ou voltou: a não conformidade é reaberta."
+
+msgid "The status \"Verified\" needs an effectiveness check: open the Actions tab and record the result \"Effective\", the person who checked and a comment."
+msgstr "O status \"Verificada\" exige uma verificação de eficácia: abra a aba Ações e registre o resultado \"Eficaz\", a pessoa que verificou e um comentário."
+
+msgid "These texts are used in the reports. Owners, due dates and evidence are followed action by action:"
+msgstr "Estes textos são usados nos relatórios. Responsáveis, prazos e evidências são acompanhados ação por ação:"
+
+msgid "This check has just been recorded by someone else. Reload the page."
+msgstr "Esta verificação acabou de ser registrada por outra pessoa. Recarregue a página."
+
+msgid "This non-conformity is verified: its actions no longer change. Reopen it first (status \"In treatment\")."
+msgstr "Esta não conformidade está verificada: suas ações não mudam mais. Reabra-a primeiro (status \"Em tratamento\")."
+
+msgid "This non-conformity is verified: its actions no longer change. To add one, first set its status back to \"In treatment\"."
+msgstr "Esta não conformidade está verificada: suas ações não mudam mais. Para adicionar uma, volte primeiro o status para \"Em tratamento\"."
+
+msgid "To be chosen"
+msgstr "A escolher"
+
+msgid "Verified before these checks were recorded here: the person and the comment are not known."
+msgstr "Verificada antes de estas verificações serem registradas aqui: a pessoa e o comentário não são conhecidos."
+
+#, php-format
+msgid "Verified on %s, before these checks were recorded here: the person and the comment are not known."
+msgstr "Verificada em %s, antes de estas verificações serem registradas aqui: a pessoa e o comentário não são conhecidos."
+
+msgid "What was checked and found"
+msgstr "O que foi verificado e constatado"
+
+msgid "What will show that it worked, for example: no new case for 3 months."
+msgstr "O que mostrará que funcionou, por exemplo: nenhum caso novo em 3 meses."
+
+msgid "When an action is finished, set it to \"Done\" and attach the evidence."
+msgstr "Quando uma ação terminar, passe-a para \"Concluída\" e anexe a evidência."
+
+msgid "Who checks the effectiveness of the actions"
+msgstr "Quem verifica a eficácia das ações"
+
+msgid "Write the expected result, for example \"no new case for 3 months\". Nothing was saved."
+msgstr "Escreva o resultado esperado, por exemplo \"nenhum caso novo em 3 meses\". Nada foi salvo."
+
+msgid "Write what was checked and what was found."
+msgstr "Escreva o que foi verificado e o que foi constatado."
+
+msgid "\"Verified\" needs an effectiveness check, recorded in the Actions tab."
+msgstr "\"Verificada\" exige uma verificação de eficácia, registrada na aba Ações."
+
+#, php-format
+msgid "action to finish: %s"
+msgstr "ação a concluir: %s"
+
+#, php-format
+msgid "effectiveness to check: %s"
+msgstr "eficácia a verificar: %s"
+
+msgid "open the Actions tab"
+msgstr "abrir a aba Ações"
+
+msgid "or send a new file"
+msgstr "ou enviar um novo arquivo"
+
+#, php-format
+msgid "recorded by %s"
+msgstr "registrada por %s"
+
+msgid "A new non-conformity cannot be created as \"Verified\". Create it with another status, then record the effectiveness check in its Actions tab."
+msgstr "Uma nova não conformidade não pode ser criada como \"Verificada\". Crie-a com outro status e depois registre a verificação de eficácia na aba Ações."
+
+#, php-format
+msgid "%d action is not done yet: set it to \"Done\" before concluding that the actions are effective."
+msgid_plural "%d actions are not done yet: set them to \"Done\" before concluding that the actions are effective."
+msgstr[0] "%d ação ainda não foi concluída: passe-a para \"Concluída\" antes de concluir que as ações são eficazes."
+msgstr[1] "%d ações ainda não foram concluídas: passe-as para \"Concluída\" antes de concluir que as ações são eficazes."
+
+#, php-format
+msgid "%d action not done yet"
+msgid_plural "%d actions not done yet"
+msgstr[0] "%d ação ainda não concluída"
+msgstr[1] "%d ações ainda não concluídas"
+
+#, php-format
+msgid "%d check found the actions not effective"
+msgid_plural "%d checks found the actions not effective"
+msgstr[0] "%d verificação julgou as ações não eficazes"
+msgstr[1] "%d verificações julgaram as ações não eficazes"

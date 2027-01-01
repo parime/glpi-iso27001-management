@@ -674,7 +674,9 @@ class Nonconformity extends NonconformityBase
         $reviews = EffectivenessReview::TABLE;
         $child = ['jointype' => 'child'];
         $common = ['itemtype' => self::class, 'forcegroupby' => true, 'massiveaction' => false];
-        $status = ['datatype' => 'specific', 'searchtype' => ['equals', 'notequals']];
+        $status = [
+            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'], 'searchequalsonfield' => true,
+        ];
         $user = static fn (string $table, string $field): array => [
             'table' => 'glpi_users', 'field' => 'name', 'linkfield' => $field, 'datatype' => 'dropdown',
             'right' => 'all', 'forcegroupby' => true, 'massiveaction' => false,
