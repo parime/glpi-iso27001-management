@@ -546,20 +546,9 @@ class PolicyVersion extends PolicyVersionBase
         $list = [];
         foreach (
             $DB->request([
-                'SELECT'     => ['d.id', 'd.name', 'd.filename', 'd.sha1sum'],
-                'FROM'       => Document_Item::getTable() . ' AS di',
-                'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
-                'LEFT JOIN'  => [
-                    RestrictedDocument::TABLE . ' AS r' => ['FKEY' => ['r' => 'documents_id', 'd' => 'id']],
-                ],
-                'WHERE'      => [
-                    'di.itemtype'  => Policy::class,
-                    'di.items_id'  => $policyId,
-                    'd.is_deleted' => 0,
-                    'r.id'         => null,
-                ],
-                'ORDER'      => ['d.id'],
-            ]) as $row
+                'SELECT' => ['d.id', 'd.name', 'd.filename', 'd.sha1sum'],
+                'ORDER'  => ['d.id'],
+            ] + self::documentsOf([$policyId])) as $row
         ) {
             $list[] = [
                 'id'       => (int) $row['id'],
@@ -570,6 +559,47 @@ class PolicyVersion extends PolicyVersionBase
         }
 
         return $list;
+    }
+
+    /**
+     * Nombre de documents de policyDocuments(), pour plusieurs politiques.
+     *
+     * @param list<int> $policyIds
+     * @return array<int, int> par politique ; une politique sans document est absente
+     */
+    public static function countPolicyDocuments(array $policyIds): array
+    {
+        global $DB;
+
+        $count = [];
+        if ($policyIds !== []) {
+            foreach ($DB->request(['SELECT' => ['di.items_id']] + self::documentsOf($policyIds)) as $row) {
+                $count[(int) $row['items_id']] = ($count[(int) $row['items_id']] ?? 0) + 1;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
+     * @param list<int> $policyIds
+     * @return array<string, mixed> documents joints à ces politiques, hors documents restreints
+     */
+    private static function documentsOf(array $policyIds): array
+    {
+        return [
+            'FROM'       => Document_Item::getTable() . ' AS di',
+            'INNER JOIN' => [Document::getTable() . ' AS d' => ['FKEY' => ['di' => 'documents_id', 'd' => 'id']]],
+            'LEFT JOIN'  => [
+                RestrictedDocument::TABLE . ' AS r' => ['FKEY' => ['r' => 'documents_id', 'd' => 'id']],
+            ],
+            'WHERE'      => [
+                'di.itemtype'  => Policy::class,
+                'di.items_id'  => $policyIds,
+                'd.is_deleted' => 0,
+                'r.id'         => null,
+            ],
+        ];
     }
 
     public static function currentFingerprint(Policy $policy): string

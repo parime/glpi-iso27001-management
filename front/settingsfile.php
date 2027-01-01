@@ -106,6 +106,9 @@ if (isset($_POST['apply_settings_file'])) {
 // Aperçu de l'import en attente, ou rappel de la marche à suivre quand aucun fichier n'a été envoyé.
 $pending = $_SESSION[SettingsFileStore::SESSION_KEY]['document'] ?? null;
 $diff = is_array($pending) ? SettingsFileStore::diff($pending) : null;
+if ($diff !== null) {
+    $diff['lines'] = array_map(\GlpiPlugin\Grcmanager\SettingLabel::describe(...), $diff['lines']);
+}
 
 $title = __('Import a settings file', 'grcmanager');
 Html::header($title, $_SERVER['PHP_SELF'], 'config', 'plugin');

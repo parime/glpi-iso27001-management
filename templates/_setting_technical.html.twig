@@ -1,0 +1,23 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Nom technique d'un réglage, replié, et ses valeurs enregistrées quand elles diffèrent du texte affiché
+   (settings_file_preview.html.twig). #}
+<details class="small text-muted">
+  <summary>{{ __('Technical name', 'grcmanager') }}</summary>
+  <code>{{ line.key }}</code>
+  {% if line.old_text is not same as(line.old) or line.new_text is not same as(line.new) %}
+    <div class="text-break">{{ line.old is same as('') ? __('(empty)', 'grcmanager') : line.old }} <i class="ti ti-arrow-right" aria-hidden="true"></i> {{ line.new is same as('') ? __('(empty)', 'grcmanager') : line.new }}</div>
+  {% endif %}
+</details>

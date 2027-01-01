@@ -10,23 +10,10 @@
 use GlpiPlugin\Grcmanager\CustomFramework;
 use GlpiPlugin\Grcmanager\CustomRequirement;
 use GlpiPlugin\Grcmanager\GrundschutzObject;
-use GlpiPlugin\Grcmanager\Services\Control\CustomFrameworkCatalog;
-use GlpiPlugin\Grcmanager\Services\Control\FrameworkConfig;
 
 $grundschutz = new CustomFramework();
-if (!$grundschutz->getFromDBByCrit(['name' => 'Catalogue GS securite'])) {
-    CustomFramework::import(0, ['name' => 'Catalogue GS securite', 'version' => '1'], [
-        ['line' => 1, 'code' => 'XX.1', 'theme' => 'Fictif', 'title' => 'Exigence GS securite',
-            'description' => 'Texte invente', 'annex_a' => [], 'module' => 'XX Fictif', 'obligation' => 'must',
-            'security_level' => 'normal', 'target_categories' => '["Serveurs"]'],
-        ['line' => 2, 'code' => 'XX.2', 'theme' => 'Fictif', 'title' => 'Seconde exigence GS securite',
-            'description' => 'Texte invente', 'annex_a' => [], 'module' => 'XX Fictif', 'obligation' => 'should',
-            'security_level' => 'normal', 'target_categories' => '["Serveurs"]'],
-    ]);
-    $grundschutz->getFromDBByCrit(['name' => 'Catalogue GS securite']);
-}
-FrameworkConfig::setEnabled(CustomFrameworkCatalog::key((int) $grundschutz->getID()), true);
-GrundschutzObject::resetFrameworks();
+// Catalogue créé et activé avant le relevé des pages du menu : voir 1036-grundschutz-catalogue.php.
+$grundschutz->getFromDBByCrit(['name' => 'Catalogue GS securite']);
 $grundschutzRequirement = new CustomRequirement();
 $grundschutzRequirement->getFromDBByCrit([
     'plugin_grcmanager_customframeworks_id' => $grundschutz->getID(), 'code' => 'XX.1',

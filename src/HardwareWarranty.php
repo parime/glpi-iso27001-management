@@ -351,7 +351,7 @@ class HardwareWarranty extends CommonGLPI
 
     private static function entityName(int $entityId): string
     {
-        return (string) Dropdown::getDropdownName('glpi_entities', $entityId);
+        return EntityPerimeter::entityName($entityId);
     }
 
     /**

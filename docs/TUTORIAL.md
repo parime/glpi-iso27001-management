@@ -444,10 +444,14 @@ Dans l'onglet **Validités des preuves** de l'élément, enregistrez d'abord une
 **Renouvellement depuis une source surveillée**, choisissez la source (sous-dossier du serveur ou
 bibliothèque SharePoint) et la durée de validité, et enregistrez. **Vérifier maintenant** cherche un
 fichier plus récent ; s'il y en a un, GRC propose une nouvelle date (date du fichier + durée).
-**Renouveler la validité** l'applique, **Ignorer ce fichier** l'écarte : les deux sont inscrits au
-journal d'audit. Rien ne change sans ce clic, et rien n'est écrit dans le dossier ni dans SharePoint.
+**Importer le fichier et renouveler** copie ce fichier dans les documents de GLPI, le rattache à
+l'élément, puis applique la date ; l'ancien document reste en place. **Renouveler la validité** applique
+la date sans copier le fichier, **Ignorer ce fichier** l'écarte : tout est inscrit au journal d'audit. Rien ne change sans ce clic, et rien n'est écrit dans le dossier ni dans SharePoint.
 L'action automatique quotidienne `evidencesourcewatch`, désactivée par défaut, fait la même
 vérification chaque jour.
+
+Pour prévenir par courriel la personne responsable du renouvellement, activez la notification
+« Renouvellement de preuve proposé » dans **Configuration > Notifications** (désactivée au départ).
 
 ### Étape 16 : Planifier les revues périodiques
 
@@ -4546,8 +4550,13 @@ page d'accueil de l'interface simplifiée.
    son message, utile à la revue de l'incident.
 6. Pour ne plus avoir à cliquer, cochez dans le même bloc de réglages **Repasser un service en
    opérationnel quand son Problème lié est résolu** (désactivé par défaut). Dès que le technicien
-   résout ou clôt le Problème GLPI, le service repasse au vert, son message est vidé et ses abonnés
-   reçoivent le courriel habituel. L'historique marque ce changement d'un badge **Automatique**.
+   résout ou clôt le Problème GLPI, le service repasse au vert et ses abonnés reçoivent le courriel
+   habituel. Lier un Problème déjà résolu à un service en panne a le même effet. L'historique marque
+   ce changement d'un badge **Automatique**.
+7. Le champ **Message quand un service est rétabli** contient « Service rétabli » : modifiez-le, ou
+   videz-le pour n'afficher aucun message. Il remplace le message de la panne au retour au vert.
+8. Chaque changement d'état, fait à la main ou automatique, est aussi inscrit au **journal d'audit de
+   sécurité** (action **État d'un service modifié**), avec l'état avant et après.
 
 ### Étape 154 : Prévenir les utilisateurs abonnés quand un service change d'état
 
@@ -4847,7 +4856,8 @@ pas ouvert.
 6. Les gestionnaires reçoivent chaque matin, à partir de 8 h, un courriel interne qui donne seulement le
    nombre de nouveaux signalements et de nouveaux messages de la veille et un lien vers la liste. Un envoi
    immédiat laisserait l'heure exacte de chaque signalement dans la file d'envoi de GLPI. La tâche
-   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**). Dans
+   automatique **whistleblowdigest** doit être active (**Configuration > Actions automatiques**) ; un
+   encadré le signale, dans les réglages et sur la liste, si elle n'a pas tourné depuis un jour. Dans
    **GRC > Organisation du SMSI > Signalements d'alerte**, ils voient les badges des délais :
    **accusé de réception sous 7 jours**, **retour d'information sous 3 mois**.
 7. Sur la fiche, **Accuser réception**, puis **Répondre à l'auteur** (cochez la case quand le
@@ -4899,6 +4909,9 @@ sans jamais rien y modifier, pour les montrer à côté de vos applications.
    **Analyse de la composition logicielle (Dependency-Track)** résume les applications analysées,
    les constats critiques ou élevés ouverts, ceux qui ne sont pas encore analysés et les violations
    bloquantes des règles.
+7. Pour suivre ce nombre dans le temps, créez un indicateur de risque (KRI) avec la source
+   **Constats critiques ou élevés ouverts des applications (Dependency-Track)**, ou ajoutez la carte
+   du même nom à un tableau de bord. Seules les applications rattachées à un projet déjà lu comptent.
 
 ### Étape 165 : Surveiller une mesure chaque jour avec un test automatique (clause 9.1, A.5.36)
 
@@ -7933,17 +7946,25 @@ vert » dans Configuration > Notifications. Elle est désactivée au départ.
 
 1. Dans la configuration du plugin, trouvez **Génération planifiée du dossier de preuves**
    (désactivée par défaut).
-2. Activez **Générer automatiquement le dossier de preuves**, puis choisissez le périmètre, la
+2. Sous **Planifier un périmètre**, activez **Générer automatiquement le dossier de preuves**, puis choisissez le périmètre, la
    fréquence et la **personne responsable**. Le dossier contient exactement ce que cette personne
    obtiendrait en cliquant elle-même sur **Générer le dossier de preuves** : elle doit donc avoir le
    droit de modifier les mesures dans cette entité.
 3. Indiquez le nombre de **dossiers planifiés conservés**, puis **Enregistrer**. Les plus anciens sont
    supprimés. Un dossier généré à la main, ou rattaché à une fiche, n'est jamais supprimé.
 
+Pour un autre site ou une autre entité, ouvrez **Planifier un autre périmètre** : chaque périmètre a sa
+fréquence et sa personne responsable. **Retirer ce périmètre** arrête sa planification et garde ses
+dossiers.
+
 La page **Conformité > Dossier de preuves** affiche la dernière génération, la prochaine et, en cas
 d'échec, la cause et la correction. La personne responsable et celle qui a réglé la planification
 sont aussi prévenues par une notification GLPI. La génération est retentée chaque jour, sans jamais
 créer deux dossiers pour la même période.
+
+Pour être aussi prévenu quand un dossier est prêt, activez la notification « Dossier de preuves planifié
+prêt » dans **Configuration > Notifications** (désactivée au départ). Seules les personnes qui peuvent
+lire le dossier la reçoivent ; il n'est jamais joint au message.
 
 La planification a besoin du planificateur du système (cron) : l'action automatique « evidencepack »
 fonctionne en mode CLI seulement.
@@ -7969,6 +7990,68 @@ mise à jour quand un seul processus porte leur nom ; les autres restent comme a
 
 **Exporter en PDF.** Le plan d'échantillonnage de l'organisme de certification et la page **Mesures
 bloquées** ont un bouton **Export PDF**, avec le cycle, le filtre et le tri affichés.
+
+### Étape 253 : Faire lire les rapports de tests d'intrusion automatiquement
+
+Vos analyses ZAP, Nuclei, Nmap ou Burp Suite tournent chaque nuit ? Déposez leurs rapports dans un dossier du serveur :
+GLPI les lit seul, avec les mêmes contrôles qu'un import à la main
+(voir 106). C'est désactivé tant que vous ne réglez aucun dossier.
+
+1. La personne qui administre le serveur crée un dossier, hors du dossier web et du dossier des fichiers de GLPI. Elle
+   donne le droit de lecture au compte qui lance les actions automatiques, puis ajoute une ligne dans
+   `config/local_define.php` :
+
+   ```php
+   define('PLUGIN_GRCMANAGER_SCAN_DIRS', ['/srv/grc-scans']);
+   ```
+
+   Les actions automatiques doivent tourner en ligne de commande : une tâche du serveur lance `php front/cron.php`
+   toutes les minutes ou toutes les cinq minutes. Rien n'est lu depuis une page web.
+2. Dans **Configuration**, onglet **Parc**, bloc **Tests d'intrusion : dossiers surveillés**, cliquez sur **Ajouter un
+   dossier surveillé**. Donnez un nom, le dossier, l'entité des constats et, si vous voulez, le test d'intrusion du
+   calendrier de conformité. GLPI ne devine jamais l'entité ni le test.
+3. Choisissez ce que devient un fichier lu : il reste à sa place, ou il est rangé dans le sous-dossier `imported` ou
+   `rejected`. GLPI ne supprime jamais un fichier.
+4. Cochez **Lire ce dossier toutes les heures** et enregistrez.
+5. Ouvrez la page des rapports de scanners : la carte **Rapports lus automatiquement** montre chaque fichier, son
+   résultat et la raison d'un refus.
+
+Un fichier est lu quand il n'a pas changé depuis deux minutes. Le même rapport déposé deux fois ne crée aucun doublon.
+Un fichier refusé n'empêche pas de lire les suivants. Un échec est signalé une seule fois par la notification
+« Rapports de tests de sécurité non lus », à régler dans Configuration > Notifications.
+
+Vos décisions restent : un risque accepté, un faux positif ou un contre-test n'est jamais effacé par une lecture
+(voir 251).
+
+**Vulnérabilités trouvées par Nmap.** Lancez par exemple
+`nmap -sV --script vuln,vulners --script-args vulns.showall -oX rapport.xml portail.example.test`. Le plugin lit les
+vulnérabilités que les scripts signalent, avec leur CVE. Sans `vulns.showall`, un script ne dit rien quand la
+vulnérabilité a disparu : le constat reste alors ouvert jusqu'à un contre-test.
+
+### Étape 254 : Faire répondre un approbateur sans droit et confier les dossiers au groupe DPO
+
+**Plans de continuité** (**Assistance > Crise et continuité > Plans de continuité et de reprise**)
+
+1. Liez d'abord les processus couverts au plan. Dans l'onglet **Dépendances**, GLPI propose les éléments dont ils
+   dépendent, lus dans la cartographie du système d'information. Cochez ceux à rétablir, puis **Ajouter les éléments
+   cochés**. Donnez ensuite l'ordre de reprise : 1 en premier, le même numéro pour deux reprises en parallèle.
+2. L'approbateur n'a pas besoin de droit sur la continuité. Il trouve le plan dans **Mon espace GRC**, lit la version
+   figée en PDF et répond. S'il est absent, le remplaçant qu'il a déclaré dans ses préférences GLPI répond pour lui, si
+   vous avez coché **Approbation d'un plan de continuité** dans les décisions délégables (**Configuration**, onglet
+   **Personnes**).
+
+**Vie privée** (**GRC > Vie privée (RGPD)**)
+
+1. Choisissez le groupe du DPO dans **Configuration**, onglet **Personnes**, bloc **Rôles du SMSI**.
+2. Une nouvelle demande de droits ou une nouvelle violation propose ce groupe comme **groupe chargé**. Tant que personne
+   n'est nommé, le dossier apparaît dans **Mon espace GRC** de chaque membre du groupe qui peut le lire.
+3. Dans l'onglet **AIPD** d'un traitement, un membre du groupe DPO clique sur **Signer l'avis** une fois l'avis
+   enregistré. Si l'analyse change ensuite, la signature est retirée.
+
+**Courriels** : dans **Configuration > Notifications**, activez ceux que vous voulez. Ils sont livrés désactivés :
+approbation demandée, décision, plan à revoir, nouvelle demande ou violation, échéance proche ou dépassée. Un courriel
+ne part qu'à une personne qui peut lire l'élément. Ceux de la vie privée ne citent jamais de personne. Si une
+notification plus ancienne n'a pas le groupe DPO, le bloc **Rôles du SMSI** propose de l'ajouter.
 
 ## 🇬🇧 English
 
@@ -8372,10 +8455,15 @@ connection already configured.
 In the **Evidence validities** tab of the item, first save a validity, then, under **Renewal from a
 watched source**, choose the source (server sub-folder or SharePoint library) and the validity
 duration, and save. **Check now** looks for a newer file; when there is one, GRC proposes a new date
-(file date + duration). **Renew the validity** applies it, **Ignore this file** sets it aside: both
-are recorded in the audit log. Nothing changes without that click, and nothing is written in the
+(file date + duration). **Import the file and renew** copies the file into the GLPI documents, attaches
+it to the item, then applies the date; the previous document stays in place. **Renew the validity**
+applies the date without copying the file, **Ignore this file** sets it aside: everything is recorded in
+the audit log. Nothing changes without that click, and nothing is written in the
 folder or in SharePoint. The daily automatic action `evidencesourcewatch`, disabled by default, runs
 the same check every day.
+
+To warn the renewal owner by email, enable the "Evidence renewal proposed" notification in
+**Setup > Notifications** (disabled at first).
 
 ### Step 16: Schedule periodic reviews
 
@@ -12285,8 +12373,13 @@ simplified interface.
    message, useful for the review of the incident.
 6. To skip that click, tick **Set a service back to operational when its linked problem is solved**
    in the same settings block (disabled by default). As soon as the technician solves or closes the
-   GLPI problem, the service turns green, its message is emptied and its subscribers receive the
-   usual e-mail. The history marks this change with an **Automatic** badge.
+   GLPI problem, the service turns green and its subscribers receive the usual e-mail. Linking an
+   already solved problem to a service that is down does the same. The history marks this change with
+   an **Automatic** badge.
+7. The field **Message when a service is back to operational** contains "Service restored": change it,
+   or empty it to show no message. It replaces the message of the outage when the service turns green.
+8. Each change of state, made by hand or automatic, is also written in the **security audit log**
+   (action **Service state changed**), with the state before and after.
 
 ### Step 154: Tell the subscribed users when a service changes state
 
@@ -12568,7 +12661,8 @@ neither IP address, nor browser, nor name. It stays closed until an administrato
 6. The handlers receive every morning, from 8 am, an internal email that gives only the number of new
    reports and new messages of the previous day and a link to the list. An immediate email would leave
    the exact time of each report in the mail queue of GLPI. The automatic action **whistleblowdigest**
-   must be enabled (**Setup > Automatic actions**). In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
+   must be enabled (**Setup > Automatic actions**); a notice, in the settings and on the list, tells when
+   it has not run for a day. In **GRC > ISMS organisation > Alert reports**, they see the deadline badges: **acknowledgement of receipt within
    7 days**, **feedback within 3 months**.
 7. On the report, **Acknowledge receipt**, then **Answer the author** (tick the box when the message
    informs them of the action taken) and **Close the report** with its outcome. The author reads
@@ -12616,6 +12710,9 @@ without ever changing anything there, to show them next to your applications.
    KEV and EPSS signals. On controls A.8.28 and A.8.30 of the SoA, the **Software composition
    analysis (Dependency-Track)** frame sums up the applications analysed, the open critical or high
    findings, those not analysed yet and the blocking policy violations.
+7. To follow this number over time, create a risk indicator (KRI) with the source **Open critical or
+   high findings of the applications (Dependency-Track)**, or add the card of the same name to a
+   dashboard. Only the applications linked to a project already read are counted.
 
 ### Step 165: Monitor a control every day with an automated test (clause 9.1, A.5.36)
 
@@ -15531,17 +15628,24 @@ Notifications. It is disabled at first.
 
 1. In the plugin configuration, find **Scheduled generation of the evidence pack** (disabled by
    default).
-2. Enable **Generate the evidence pack automatically**, then choose the perimeter, the frequency and
+2. Under **Schedule a perimeter**, enable **Generate the evidence pack automatically**, then choose the perimeter, the frequency and
    the **responsible person**. The pack holds exactly what this person would get by clicking
    **Generate the evidence pack**: they therefore need the right to update the controls in this
    entity.
 3. Enter the number of **scheduled packs kept**, then **Save**. Older ones are deleted. A pack
    generated by hand, or attached to an item, is never deleted.
 
+For another site or entity, open **Schedule another perimeter**: each perimeter has its own frequency and
+responsible person. **Remove this perimeter** stops its schedule and keeps its packs.
+
 The **Compliance > Evidence pack** page shows the last generation, the next one and, after a failure,
 its cause and how to fix it. The responsible person and the person who set up the schedule are also
 warned by a GLPI notification. The generation is tried again every day, and never creates two packs
 for the same period.
+
+To be notified when a pack is ready too, enable the "Scheduled evidence pack ready" notification in
+**Setup > Notifications** (disabled at first). Only the people who can read the pack receive it; it is
+never attached to the message.
 
 The schedule needs the system scheduler (cron): the automatic action "evidencepack" only works in CLI
 mode.
@@ -15566,3 +15670,63 @@ their name; the others stay as they were.
 
 **Export to PDF.** The sampling programme of the certification body and the **Blocked controls** page
 have an **Export PDF** button, with the cycle, the filter and the sort order displayed.
+
+### Step 253: Read penetration test reports automatically
+
+Do your ZAP, Nuclei, Nmap or Burp Suite scans run every night? Drop their reports in a folder of the server: GLPI reads
+them on its own, with the same checks as an import by hand (see 106).
+This is off until you set a folder.
+
+1. The person who administers the server creates a folder, outside the web folder and the files folder of GLPI. They
+   give read access to the account that runs the automatic actions, then add one line to `config/local_define.php`:
+
+   ```php
+   define('PLUGIN_GRCMANAGER_SCAN_DIRS', ['/srv/grc-scans']);
+   ```
+
+   Automatic actions must run from the command line: a scheduled task of the server runs `php front/cron.php` every
+   minute or every five minutes. Nothing is read from a web page.
+2. In **Setup**, **Assets** tab, block **Penetration tests: watched folders**, click **Add a watched folder**.
+   Give a name, the folder, the entity of the findings and, if you want, the penetration test of the compliance
+   calendar. GLPI never guesses the entity or the test.
+3. Choose what happens to a file once read: it stays where it is, or it is moved to the `imported` or `rejected`
+   sub-folder. GLPI never deletes a file.
+4. Turn on **Read this folder every hour** and save.
+5. Open the scanner reports page: the **Reports read automatically** card shows each file, its result and the reason
+   for a refusal.
+
+A file is read once it has not changed for two minutes. The same report dropped twice creates no duplicate. A refused
+file does not stop the next ones from being read. A failure is reported only once by the "Security test reports not
+read" notification, set in Setup > Notifications.
+
+Your decisions stay: an accepted risk, a false positive or a retest is never erased by a reading
+(see 251).
+
+**Vulnerabilities found by Nmap.** Run for example
+`nmap -sV --script vuln,vulners --script-args vulns.showall -oX report.xml portal.example.test`. The plugin reads the
+vulnerabilities reported by the scripts, with their CVE. Without `vulns.showall`, a script says nothing when the
+vulnerability is gone: the finding then stays open until a retest.
+
+### Step 254: Let an approver without rights answer and entrust records to the DPO group
+
+**Continuity plans** (**Assistance > Crisis and continuity > Continuity and recovery plans**)
+
+1. Link the covered processes to the plan first. In the **Dependencies** tab, GLPI proposes the items they depend on,
+   read from the information system map. Tick those to restore, then **Add the ticked items**. Then give the recovery
+   order: 1 comes first, the same number means two items are restored in parallel.
+2. The approver needs no right on continuity. They find the plan in **My GRC space**, read the frozen version in PDF and
+   answer. If they are absent, the substitute declared in their GLPI preferences answers for them, provided you ticked
+   **Continuity plan approval** among the delegable decisions (**Setup**, **People** tab).
+
+**Privacy** (**GRC > Privacy (GDPR)**)
+
+1. Choose the DPO group in **Setup**, **People** tab, **ISMS roles** block.
+2. A new data subject request or a new breach proposes this group as the **group in charge**. As long as nobody is
+   named, the record appears in **My GRC space** for every member of the group who can read it.
+3. In the **DPIA** tab of a processing activity, a member of the DPO group clicks **Sign the opinion** once the opinion
+   is recorded. If the assessment changes afterwards, the signature is removed.
+
+**Emails**: in **Setup > Notifications**, enable the ones you want. They are shipped disabled: approval requested,
+decision, plan to review, new request or breach, deadline close or passed. An email only goes to a person who can read
+the item. Privacy emails never name anyone. If an older notification lacks the DPO group, the **ISMS roles** block
+offers to add it.

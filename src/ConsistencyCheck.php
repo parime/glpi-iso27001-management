@@ -768,22 +768,6 @@ class ConsistencyCheck extends CommonGLPI
     }
 
     /**
-     * Élément listé seulement s'il est lisible par la personne (droit, entité, restrictions propres
-     * à l'objet). Pour des lignes déjà lues : EntityPerimeter::readableRows().
-     */
-    private static function canRead(string $itemtype, int $id): bool
-    {
-        static $items = [];
-        $items[$itemtype] ??= getItemForItemtype($itemtype);
-        $item = $items[$itemtype];
-        if (!$item instanceof CommonDBTM) {
-            return false;
-        }
-
-        return $item->can($id, READ);
-    }
-
-    /**
      * @return array<string, mixed>
      */
     private static function gap(string $itemtype, int $id, string $name, string $detail, ?string $url = null): array
@@ -1204,23 +1188,28 @@ class ConsistencyCheck extends CommonGLPI
         $risks = Risk::getTable();
         $total = 0;
         $gaps = [];
-        foreach (
-            $DB->request([
-                'SELECT'     => ["$actions.*", "$risks.title AS risk_title"],
-                'FROM'       => $actions,
-                'INNER JOIN' => [$risks => ['ON' => [$actions => 'plugin_grcmanager_risks_id', $risks => 'id']]],
-                // Issue #536 : actions des risques des entités de la session.
-                'WHERE'      => array_merge(
-                    ['NOT' => ["$actions.status" => 'done']],
-                    EntityPerimeter::criteria($risks),
-                    EntityPerimeter::criteria($actions)
-                ),
-                'ORDER'      => "$actions.due_date",
-            ]) as $row
-        ) {
+        $rows = iterator_to_array($DB->request([
+            'SELECT'     => ["$actions.*", "$risks.title AS risk_title"],
+            'FROM'       => $actions,
+            'INNER JOIN' => [$risks => ['ON' => [$actions => 'plugin_grcmanager_risks_id', $risks => 'id']]],
+            // Issue #536 : actions des risques des entités de la session.
+            'WHERE'      => array_merge(
+                ['NOT' => ["$actions.status" => 'done']],
+                EntityPerimeter::criteria($risks),
+                EntityPerimeter::criteria($actions)
+            ),
+            'ORDER'      => "$actions.due_date",
+        ]), false);
+        // Issue 2042 : seuls les risques d'une action en retard sont contrôlés, lus en une requête.
+        $late = array_filter(
+            $rows,
+            static fn (array $row): bool => ConsistencyRules::treatmentActionOverdue($row, $today, $grace)
+        );
+        $linked = (new LinkedItems())->load(Risk::class, array_column($late, 'plugin_grcmanager_risks_id'));
+        foreach ($rows as $index => $row) {
             $total++;
             $riskId = (int) $row['plugin_grcmanager_risks_id'];
-            if (ConsistencyRules::treatmentActionOverdue($row, $today, $grace) && self::canRead(Risk::class, $riskId)) {
+            if (isset($late[$index]) && $linked->canRead(Risk::class, $riskId)) {
                 $gaps[] = self::gap(Risk::class, $riskId, (string) $row['risk_title'], sprintf(
                     __('Action "%1$s" due on %2$s', 'grcmanager'),
                     mb_strimwidth(trim(strip_tags((string) $row['description'])), 0, 80, '...'),
