@@ -51,7 +51,7 @@
                      </td>
                      <td>{% if a.owner %}<i class="ti ti-user me-1 text-muted" aria-hidden="true"></i>{{ a.owner }}{% else %}<span class="text-muted">{{ __('No owner', 'grcmanager') }}</span>{% endif %}</td>
                      <td>
-                        {% if a.due_date %}<i class="ti ti-calendar me-1 text-muted" aria-hidden="true"></i>{{ a.due_date|formatted_date }}{% else %}<span class="text-muted">{{ __('No due date', 'grcmanager') }}</span>{% endif %}
+                        {% if a.due_date %}<i class="ti ti-calendar me-1 text-muted" aria-hidden="true"></i><span class="text-nowrap">{{ a.due_date|formatted_date }}</span>{% else %}<span class="text-muted">{{ __('No due date', 'grcmanager') }}</span>{% endif %}
                         {% if a.overdue %}<span class="badge bg-red-subtle text-red-emphasis"><i class="ti ti-alert-triangle me-1" aria-hidden="true"></i>{{ __('Overdue', 'grcmanager') }}</span>{% endif %}
                      </td>
                      <td>
@@ -64,7 +64,7 @@
                         {% else %}<span class="text-muted">{{ __('No evidence', 'grcmanager') }}</span>{% endif %}
                      </td>
                      {% if can_edit and not locked %}
-                        <td class="text-end">
+                        <td class="text-end text-nowrap">
                            <a href="{{ action_url }}?id={{ a.id }}" class="btn btn-sm btn-outline-primary" aria-label="{{ __('Edit', 'grcmanager') }} - {{ a.description|slice(0, 60) }}"><i class="ti ti-pencil me-1" aria-hidden="true"></i>{{ __('Edit', 'grcmanager') }}</a>
                            <form method="post" action="{{ action_url }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">

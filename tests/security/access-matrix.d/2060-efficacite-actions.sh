@@ -28,7 +28,7 @@ if [ "$ROLE" != admin ]; then
     "$(na_post "save_result=1&$NA_FK=$(id nc_B)&result=effective&users_id_reviewer=2&comment=Force")"
 fi
 case $ROLE in
-  none|reader)
+  none|reader|general)
     contains "onglet Actions en lecture seule" 'name="save_' non "$NA_A"
     expect "constat de A : ajouter une action sans droit" 403 \
       "$(na_post "save_action=1&$NA_FK=$(id nc_A)&description=Force")"

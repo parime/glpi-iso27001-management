@@ -169,7 +169,7 @@
    {{ fields.textareaField('root_cause', item.fields['root_cause'], __('Root cause', 'grcmanager'), {'full_width': true}) }}
    {# Issue #2060 : les textes restent ceux des rapports ; chacun est suivi comme une action. #}
    <div class="col-12 mb-2">
-      <div class="alert alert-info mb-0" id="grc-nc-actions-note"><i class="ti ti-list-check me-1" aria-hidden="true"></i>{% if actions_url %}{{ __('These texts are used in the reports. Owners, due dates and evidence are followed action by action:', 'grcmanager') }} <a href="{{ actions_url }}" class="text-decoration-underline">{{ __('open the Actions tab', 'grcmanager') }}</a>.{% else %}{{ __('Each text below becomes an action, which you can then follow and complete in the Actions tab.', 'grcmanager') }}{% endif %}</div>
+      <div class="alert alert-info mb-0" id="grc-nc-actions-note"><i class="ti ti-list-check me-1" aria-hidden="true"></i><div>{% if actions_url %}{{ __('These texts are used in the reports. Owners, due dates and evidence are followed action by action:', 'grcmanager') }} <a href="{{ actions_url }}" class="text-decoration-underline">{{ __('open the Actions tab', 'grcmanager') }}</a>{% else %}{{ __('Each text below becomes an action, which you can then follow and complete in the Actions tab.', 'grcmanager') }}{% endif %}</div></div>
    </div>
    {{ fields.textareaField('corrective_action', item.fields['corrective_action'], __('Corrective action', 'grcmanager'), {
       'full_width': true,

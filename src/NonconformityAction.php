@@ -179,18 +179,23 @@ final class NonconformityAction
         }
         $findingId = (int) $finding->getID();
         $actions = self::forFinding($findingId);
+        $followed = array_column($actions, 'id', 'source_field');
+        $types = array_column($actions, 'action_type');
         $now = Session::getCurrentTime();
         foreach ($fields as $field) {
             $text = trim((string) ($finding->fields[$field] ?? ''));
             if ($text === '') {
                 continue;
             }
-            $linked = array_column($actions, 'id', 'source_field')[$field] ?? null;
-            if ($linked !== null) {
-                $DB->update(self::TABLE, ['description' => $text, 'date_mod' => $now], ['id' => (int) $linked]);
+            if (isset($followed[$field])) {
+                $DB->update(
+                    self::TABLE,
+                    ['description' => $text, 'date_mod' => $now],
+                    ['id' => (int) $followed[$field]]
+                );
                 continue;
             }
-            if (in_array(Rules::SOURCES[$field], array_column($actions, 'action_type'), true)) {
+            if (in_array(Rules::SOURCES[$field], $types, true)) {
                 continue;
             }
             $status = Rules::statusFrom((string) ($finding->fields['status'] ?? ''));
