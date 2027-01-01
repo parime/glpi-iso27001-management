@@ -25,8 +25,9 @@ use Session;
 /**
  * Nombres décimaux saisis dans un champ texte : « 12,5 », « 1 250,75 » ou « 12.5 ».
  *
- * Sans ce passage, MariaDB coupait « 12,5 » en 12 sans rien dire, et une saisie illisible
- * (« 12 kWh ») effaçait la valeur alors que GLPI annonçait un enregistrement réussi.
+ * Sans ce passage, « 12,5 » était enregistré 12 dans plusieurs registres (mesures d'un objectif
+ * par exemple), et une saisie illisible (« 12 kWh ») effaçait la valeur alors que GLPI annonçait
+ * un enregistrement réussi.
  */
 final class NumberInput
 {

@@ -163,7 +163,7 @@ class Objective extends ObjectiveBase
     }
 
     /**
-     * Valeur cible saisie à la française (« 12,5 ») : sans conversion, MariaDB n'en gardait que 12.
+     * Valeur cible : « 12,5 » est acceptée, une saisie illisible est refusée au lieu d'effacer la valeur.
      *
      * @param array<string, mixed> $input
      * @return array<string, mixed>|false
