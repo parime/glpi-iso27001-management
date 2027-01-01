@@ -22,6 +22,7 @@ namespace GlpiPlugin\Grcmanager\Traits;
 use CommonDBTM;
 use Document;
 use Document_Item;
+use GlpiPlugin\Grcmanager\DocumentState;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\RestrictedDocument;
 use GlpiPlugin\Grcmanager\Services\Approval\AssessmentRules;

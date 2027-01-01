@@ -449,7 +449,8 @@ class AuditEvidenceRequest extends AuditEvidenceRequestBase
      * Pièces d'une demande, avec le nom du document.
      *
      * @return list<array{id: int, documents_id: int, name: string, origin: string, users_id: int,
-     *     is_submitted: bool, date_submitted: ?string, date_creation: ?string}>
+     *     is_submitted: bool, date_submitted: ?string, date_creation: ?string,
+     *     file: array{filepath: ?string, link: ?string}}>
      */
     public static function getPieces(int $requestId): array
     {

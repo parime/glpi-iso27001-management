@@ -5,8 +5,8 @@ msgstr ""
 msgid "Document not available"
 msgstr "Documento não disponível"
 
-msgid "Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup."
-msgstr "O arquivo não está mais no servidor. Peça ao administrador do GLPI que o restaure a partir de um backup."
+msgid "Its file is not on the server. Ask your GLPI administrator to restore it from a backup."
+msgstr "O arquivo não está no servidor. Peça ao administrador do GLPI que o restaure a partir de um backup."
 
 #, php-format
 msgid "The document \"%s\" cannot be opened."
@@ -25,17 +25,17 @@ msgid "%1$s, version %2$d"
 msgstr "%1$s, versão %2$d"
 
 #, php-format
-msgid "Please tell %s, who is responsible for this policy."
-msgstr "Avise %s, responsável por esta política."
+msgid "Its file is not on the server. Please tell %s, who is responsible for this policy."
+msgstr "O arquivo não está no servidor. Avise %s, responsável por esta política."
 
-msgid "Please tell the person responsible for this policy."
-msgstr "Avise a pessoa responsável por esta política."
+msgid "Its file is not on the server. Please tell the person responsible for this policy."
+msgstr "O arquivo não está no servidor. Avise a pessoa responsável por esta política."
 
 msgid "Readers of this policy cannot open these documents:"
 msgstr "Os leitores desta política não conseguem abrir estes documentos:"
 
-msgid "The file is no longer on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file."
-msgstr "O arquivo não está mais no servidor, ou o link da web não começa com http:// ou https://. Anexe o documento novamente, corrija o link ou peça ao administrador do GLPI que restaure o arquivo."
+msgid "The file is not on the server, or the web link does not start with http:// or https://. Attach the document again, correct its link, or ask your GLPI administrator to restore the file."
+msgstr "O arquivo não está no servidor, ou o link da web não começa com http:// ou https://. Anexe o documento novamente, corrija o link ou peça ao administrador do GLPI que restaure o arquivo."
 
 msgid "Open the documents of this policy"
 msgstr "Abrir os documentos desta política"

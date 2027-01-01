@@ -18,7 +18,7 @@
       <i class="ti ti-file-off fs-2" aria-hidden="true"></i>
       <div>
          <p class="fw-bold mb-1">{{ __('The document "%s" cannot be opened.', 'grcmanager')|format(name) }}</p>
-         <p class="mb-0">{{ help ?: __('Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup.', 'grcmanager') }}</p>
+         <p class="mb-0">{{ help ?: __('Its file is not on the server. Ask your GLPI administrator to restore it from a backup.', 'grcmanager') }}</p>
       </div>
    </div>
    <a class="btn btn-primary text-wrap" href="{{ back_url }}"><i class="ti ti-arrow-left me-1" aria-hidden="true"></i>{{ __('Back to: %s', 'grcmanager')|format(back_label) }}</a>

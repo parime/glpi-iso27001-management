@@ -1567,10 +1567,16 @@ class PolicyAcknowledgement extends CommonGLPI
         foreach ($owners as $policyId => $ownerId) {
             $help[$policyId] = $linked->canRead(User::class, $ownerId)
                 ? sprintf(
-                    __('Please tell %s, who is responsible for this policy.', 'grcmanager'),
+                    __(
+                        'Its file is not on the server. Please tell %s, who is responsible for this policy.',
+                        'grcmanager'
+                    ),
                     $linked->userName($ownerId)
                 )
-                : __('Please tell the person responsible for this policy.', 'grcmanager');
+                : __(
+                    'Its file is not on the server. Please tell the person responsible for this policy.',
+                    'grcmanager'
+                );
         }
 
         return $help;

@@ -17,7 +17,7 @@
    doc : {state, url, host} ; label ; icon (« none » : aucune) ; class ; help (marche à suivre) ; icon_only ; new_tab (fichier). #}
 {% set icon_only = icon_only|default(false) %}
 {% if doc.state == 'missing' %}
-   {% set missing_help = help|default(__('Its file is no longer on the server. Ask your GLPI administrator to restore it from a backup.', 'grcmanager')) %}
+   {% set missing_help = help|default(__('Its file is not on the server. Ask your GLPI administrator to restore it from a backup.', 'grcmanager')) %}
    <span class="grc-document-missing d-inline-block text-wrap text-start"{% if icon_only %} title="{{ label }} : {{ missing_help }}"{% endif %}>
       <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-file-off{{ icon_only ? '' : ' me-1' }}" aria-hidden="true"></i><span{% if icon_only %} class="visually-hidden"{% endif %}>{{ __('Document not available', 'grcmanager') }}</span></span>
       <span class="{{ icon_only ? 'visually-hidden' : 'text-break' }}">{{ label }}</span>
