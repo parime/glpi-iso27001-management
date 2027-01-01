@@ -1,6 +1,0 @@
-msgid ""
-msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
-
-msgid "Enter the passwords, keys and tokens again: they are never kept."
-msgstr "Informe novamente as senhas, chaves e tokens: eles nunca são mantidos."

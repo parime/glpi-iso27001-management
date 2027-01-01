@@ -7,6 +7,51 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+## [2.129.0] - 2027-01-01
+
+### Added
+
+- **IT-Grundschutz du BSI appliqué objet par objet** (issue #1873). Après l'import et l'activation du catalogue
+  Grundschutz++ du BSI, l'écran Réglementations > Guides nationaux > IT-Grundschutz permet de décrire des objets
+  cibles (une application, un processus, un équipement, un lieu, ou un groupe d'éléments semblables). Chaque objet
+  reçoit les exigences de ses catégories et de son niveau de sécurité, normal ou élevé.
+- Chaque exigence se vérifie sur chaque objet : statut, justification, responsable, échéance et preuve, une par une
+  ou plusieurs à la fois. Le taux de conformité distingue les exigences obligatoires (MUSS), attendues (SOLLTE) et
+  facultatives (KANN) ; il existe aussi en carte de tableau de bord. Les exigences non tenues se reprennent dans un
+  risque du registre, et un risque existant peut être lié à un objet cible.
+- Le plugin ne contient aucun texte du BSI : vous importez le catalogue vous-même, sa source et sa licence
+  (CC BY-SA 4.0) sont affichées. Pour un catalogue déjà importé, choisissez « Importer une nouvelle version » avec le
+  même fichier afin de compléter les niveaux et les catégories.
+
+- **État des connecteurs** (idée reprise du plugin Docker Inventory). Un tableau en tête de Configuration >
+  Connecteurs montre la dernière lecture de chaque outil réglé, la raison d'un échec et l'étape suivante. Les pages
+  qui dépendent d'un outil annoncent une lecture en échec en haut de la page : une liste ancienne ne passe plus pour à
+  jour. Chacun ne voit que les outils des pages et des entités auxquelles il a accès.
+- Import CSV de la SoA : les en-têtes `applicability` et `implementation_status` sont acceptés, comme les en-têtes
+  français du fichier exporté.
+
+### Changed
+
+- Un référentiel personnalisé auquel des objets cibles sont rattachés ne peut plus être supprimé (issue #1873) :
+  supprimez d'abord les objets, ou désactivez seulement le référentiel.
+
+- **Formulaires de connexion** : les champs confidentiels (mots de passe, clés, jetons) sont à saisir de nouveau après
+  un refus ; un message le rappelle au-dessus du formulaire.
+- **Développement sécurisé** : l'adresse d'un dépôt de code s'enregistre sans identifiant ni mot de passe.
+
+- **Une question avant chaque suppression** : une soixantaine de boutons supprimaient, retiraient ou remettaient à zéro
+  sans demander confirmation. La question dit ce qui est perdu et ce qui est gardé. Un test refuse un nouveau bouton
+  sans question.
+
+### Fixed
+
+- Imports CSV des alertes EDR, de la journalisation, de l'authentification multifacteur, des partages, du coffre-fort et
+  des contrôleurs de serveurs : une colonne française avec un accent (« Hôte », « Gravité », « Modèle ») n'était pas
+  reconnue. Les noms français sont acceptés avec ou sans accents.
+- Coffre-fort : un fichier avec une colonne française de secret (« Clé API », « Code PIN », « Jeton ») est refusé en
+  entier, comme avec son nom anglais.
+- Quiz d'une formation : le bouton d'envoi de la copie n'apparaît plus deux fois.
+
 ## [2.128.0] - 2027-01-01
 
 ### Added
