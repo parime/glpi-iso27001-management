@@ -50,6 +50,10 @@ if ($view === 'isms') {
     TemplateRenderer::getInstance()->display('@grcmanager/dashboard_first_steps.html.twig', [
         'steps' => \GlpiPlugin\Grcmanager\Services\Ui\FirstSteps::steps(),
     ]);
+    // Issue #2057 : normes inactives, et où les activer.
+    TemplateRenderer::getInstance()->display('@grcmanager/_available_standards.html.twig', [
+        'available' => \GlpiPlugin\Grcmanager\AvailableStandards::data(),
+    ]);
 }
 
 $key = $views[$view]['key'];

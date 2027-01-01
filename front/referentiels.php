@@ -84,6 +84,10 @@ $isEnabled = static fn (string $framework): bool => in_array($framework, $enable
 // Rubrique du menu regroupant plusieurs écrans : barre d'onglets commune.
 \GlpiPlugin\Grcmanager\Menu::showSection(\GlpiPlugin\Grcmanager\Referentials::class);
 \GlpiPlugin\Grcmanager\PageHelp::show('referentiels');
+// Issue #2057 : normes inactives, et où les activer.
+\Glpi\Application\View\TemplateRenderer::getInstance()->display('@grcmanager/_available_standards.html.twig', [
+    'available' => \GlpiPlugin\Grcmanager\AvailableStandards::data(),
+]);
 
 $titles = \GlpiPlugin\Grcmanager\Control::getControlTitles();
 $themes = \GlpiPlugin\Grcmanager\Control::getThemes();

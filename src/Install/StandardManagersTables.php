@@ -19,6 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Install;
 
+use GlpiPlugin\Grcmanager\AvailableStandards;
 use GlpiPlugin\Grcmanager\StandardManagers;
 use Migration;
 
@@ -71,6 +72,8 @@ final class StandardManagersTables implements FeatureTables
     public static function migrate(Migration $migration): void
     {
         StandardManagers::createMissingSettings();
+        // Issue #2057 : ligne « Autres normes disponibles », affichée par défaut.
+        AvailableStandards::createMissingSetting();
     }
 
     /** @return list<class-string> */

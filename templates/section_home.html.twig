@@ -24,6 +24,7 @@
    <h2 class="h3 d-flex align-items-center mb-3">
       {% if icon %}<i class="{{ icon }} me-2" aria-hidden="true"></i>{% endif %}{{ title }}
    </h2>
+   {% if contacts is not null %}{{ include('@grcmanager/_standard_contacts.html.twig', contacts, with_context = false) }}{% endif %}
 
    {% if has_todo %}
       <section class="card mb-3" id="grc-section-todo" aria-labelledby="grc-section-todo-title">

@@ -26,6 +26,7 @@ use GlpiPlugin\Grcmanager\Navigation\AbstractSection;
 use GlpiPlugin\Grcmanager\ProcessingActivity;
 use GlpiPlugin\Grcmanager\Referentials;
 use GlpiPlugin\Grcmanager\RetentionRule;
+use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
 use GlpiPlugin\Grcmanager\SubProcessor;
 use GlpiPlugin\Grcmanager\TransferAssessment;
 
@@ -90,5 +91,11 @@ final class PrivacySection extends AbstractSection
             SubProcessor::class       => _x('tab', 'Sub-processors', 'grcmanager'),
             DataDisclosure::class     => _x('tab', 'Data disclosures', 'grcmanager'),
         ];
+    }
+
+    /** Issue #2058 : norme dont le responsable est affiché en tête de la rubrique. */
+    public static function standards(): array
+    {
+        return [StandardRules::GDPR];
     }
 }

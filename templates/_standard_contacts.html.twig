@@ -1,0 +1,32 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2058 : responsable de chaque norme de la page (GlpiPlugin\\Grcmanager\\StandardManagers::contactsData()).
+   Sans responsable : rien pour un lecteur, le lien vers le réglage pour qui peut le choisir. #}
+{% for row in rows %}
+  {% if row.group_id > 0 or row.email is not empty or config_url is not empty %}
+    <p class="grc-standard-contact d-flex flex-wrap align-items-center gap-2 mb-3" data-standard="{{ row.standard }}">
+      <span><i class="ti ti-user-star me-1" aria-hidden="true"></i>{{ __('Manager of %s', 'grcmanager')|format(row.label) }}</span>
+      {% if row.group_id > 0 %}
+        <span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="ti ti-users-group me-1" aria-hidden="true"></i>{% if row.group_url is not empty %}<a href="{{ row.group_url }}" class="text-reset text-decoration-underline">{{ row.group_name }}</a>{% else %}{{ row.group_name }}{% endif %}</span>
+      {% endif %}
+      {% if row.email is not empty %}
+        <a href="mailto:{{ row.email }}" class="text-decoration-underline">{{ row.email }}</a>
+      {% endif %}
+      {% if row.group_id == 0 and row.email is empty %}
+        <a href="{{ config_url }}" class="text-decoration-underline">{{ __('Choose the manager', 'grcmanager') }}</a>
+      {% endif %}
+    </p>
+  {% endif %}
+{% endfor %}

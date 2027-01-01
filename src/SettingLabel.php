@@ -70,6 +70,22 @@ final class SettingLabel
         if ($direct !== '') {
             return $direct;
         }
+        // Issue #2058 : responsable d'une norme.
+        foreach (StandardManagers::configurable() as $standard) {
+            $part = match ($key) {
+                StandardManagers::groupKey($standard) => Group::getTypeName(1),
+                StandardManagers::emailKey($standard) => __('Generic e-mail address', 'grcmanager'),
+                default                               => '',
+            };
+            if ($part !== '') {
+                $manager = sprintf(__('Manager of %s', 'grcmanager'), ActiveStandards::label($standard));
+
+                return self::joined($manager, $part);
+            }
+        }
+        if ($key === AvailableStandards::HIDDEN_KEY) {
+            return __('Other available standards: reminder hidden', 'grcmanager');
+        }
         foreach (self::modules() as $prefix => $module) {
             if (!str_starts_with($key, $prefix . '_')) {
                 continue;

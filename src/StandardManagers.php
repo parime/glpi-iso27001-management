@@ -24,6 +24,8 @@ use CommonGLPI;
 use Config;
 use Dropdown;
 use Entity;
+use GlpiPlugin\Grcmanager\Config\Block\IsmsRolesBlock;
+use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\Install\StandardManagersTables;
 use GlpiPlugin\Grcmanager\Services\People\IsmsRoleRules;
 use GlpiPlugin\Grcmanager\Services\Standard\StandardRules;
@@ -395,6 +397,43 @@ final class StandardManagers
         }
 
         return $rows;
+    }
+
+    /**
+     * Données de _standard_contacts.html.twig pour l'entité active : normes actives auxquelles le profil a
+     * accès, et lien vers le réglage pour qui peut le modifier.
+     *
+     * @param list<string> $standards
+     * @return array{rows: list<array<string, mixed>>, config_url: string}
+     */
+    public static function contactsData(array $standards): array
+    {
+        return [
+            'rows'       => self::summary(
+                array_values(array_filter($standards, StandardRights::has(...))),
+                EntityPerimeter::activeEntity()
+            ),
+            'config_url' => IsmsRoles::canEdit() ? ConfigTabs::anchorUrl(IsmsRolesBlock::ANCHOR) : '',
+        ];
+    }
+
+    /**
+     * Lignes de la matrice des responsabilités : normes dont le responsable n'est pas déjà dans les rôles
+     * communs affichés au-dessus.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function matrixRows(): array
+    {
+        return array_values(array_filter(
+            self::contactsData(StandardRules::KNOWN)['rows'],
+            static function (array $row): bool {
+                $role = self::roleOf($row['standard']);
+
+                return ($row['group_id'] > 0 || $row['email'] !== '')
+                    && ($row['group_id'] !== IsmsRoles::groupId($role) || $row['email'] !== IsmsRoles::email($role));
+            }
+        ));
     }
 
     /**

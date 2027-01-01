@@ -1,0 +1,30 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Issue #2057 : normes connues du plugin mais inactives (GlpiPlugin\\Grcmanager\\AvailableStandards::data()). #}
+{% if available is not null %}
+  <div class="container-fluid">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3" id="grc-available-standards">
+      <span><i class="ti ti-certificate me-1" aria-hidden="true"></i><strong>{{ __('Other standards available:', 'grcmanager') }}</strong> {{ available.names|join(', ') }}.
+      {% if not available.can_edit %}{{ __('To use one, ask your GLPI administrator.', 'grcmanager') }}{% endif %}</span>
+      {% if available.can_edit %}
+        <a href="{{ available.config_url }}" class="btn btn-sm btn-outline-primary">{{ __('Activate a standard', 'grcmanager') }}</a>
+        <form method="post" action="{{ config('root_doc') }}/plugins/grcmanager/front/config.php">
+          <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
+          <button type="submit" name="hide_available_standards" value="1" class="btn btn-sm btn-ghost-secondary" title="{{ __('Hides this line for everyone. It can be shown again in the plugin configuration, "Active standards" box.', 'grcmanager') }}">{{ __('Hide for everyone', 'grcmanager') }}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

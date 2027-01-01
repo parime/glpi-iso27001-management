@@ -967,6 +967,8 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'exports'     => ResponsibilityExport::recent(),
             // Issue #1054 : rôles du SMSI ; le lien vers leur réglage, pour qui peut le modifier.
             'isms_roles'     => IsmsRoles::summary(),
+            // Issue #2058 : responsable de chaque norme active, dans l'entité active.
+            'standard_contacts' => StandardManagers::matrixRows(),
             'isms_roles_url' => IsmsRoles::canEdit()
                 ? ConfigTabs::anchorUrl(IsmsRolesBlock::ANCHOR)
                 : '',
@@ -1051,6 +1053,8 @@ class ResponsibilityActivity extends ResponsibilityActivityBase
             'matrix'             => $matrix,
             'roles'              => self::getRoles(),
             'isms_roles'         => IsmsRoles::summary(),
+            // Issue #2058 : responsable de chaque norme active, dans l'entité active.
+            'standard_contacts' => StandardManagers::matrixRows(),
             'acknowledgement'    => ResponsibilityAcknowledgement::tracking(),
             // Issue #1415 : version approuvée par la direction et échéance de revue.
             'version_status'     => ResponsibilityVersion::status(null, $matrix),

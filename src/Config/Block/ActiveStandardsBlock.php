@@ -20,10 +20,12 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Config\Block;
 
 use GlpiPlugin\Grcmanager\ActiveStandards;
+use GlpiPlugin\Grcmanager\AvailableStandards;
 use GlpiPlugin\Grcmanager\Config\ConfigBlock;
 use GlpiPlugin\Grcmanager\Config\MovedSettings;
 use GlpiPlugin\Grcmanager\Install\Installer;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DefaultDashboardService;
+use Html;
 use Session;
 
 /**
@@ -65,17 +67,31 @@ final class ActiveStandardsBlock extends ConfigBlock
                 'rows'   => ActiveStandards::describe(),
                 'field'  => self::FIELD,
                 'submit' => self::SUBMIT,
+                // Issue #2057 : ligne « Autres normes disponibles ».
+                'line_shown' => !AvailableStandards::isHidden(),
             ],
         ];
     }
 
     public static function handle(): bool
     {
+        if (isset($_POST['hide_available_standards'])) {
+            Session::checkRight(Installer::RIGHT_NAME, UPDATE);
+            AvailableStandards::hide(true);
+            Session::addMessageAfterRedirect(htmlescape(__(
+                'Line hidden. To show it again: plugin configuration, General tab, "Active standards" box.',
+                'grcmanager'
+            )));
+            Html::back();
+        }
         if (!isset($_POST[self::SUBMIT])) {
             return false;
         }
         Session::checkRight(Installer::RIGHT_NAME, UPDATE);
         if (ActiveStandards::save($_POST[self::FIELD] ?? [])) {
+            if (isset($_POST['available_standards_sent'])) {
+                AvailableStandards::hide(empty($_POST['available_standards_line']));
+            }
             // Issue #1563 : cartes des normes nouvellement actives placées sur les tableaux de bord.
             DefaultDashboardService::seed();
             Session::addMessageAfterRedirect(htmlescape(__('Settings saved.', 'grcmanager')));

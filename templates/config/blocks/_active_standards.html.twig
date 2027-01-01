@@ -44,6 +44,11 @@
             </div>
           {% endfor %}
         </div>
+        <input type="hidden" name="available_standards_sent" value="1">
+        <label class="form-check mt-3 mb-0">
+          <input type="checkbox" class="form-check-input" name="available_standards_line" value="1" {{ active_standards.line_shown ? 'checked' : '' }}>
+          <span class="form-check-label">{{ __('Name the standards that are not active on the dashboard and on the reference frameworks page', 'grcmanager') }}</span>
+        </label>
       </fieldset>
       {% if can_edit_config %}
         <div class="mt-3">
