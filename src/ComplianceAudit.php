@@ -674,7 +674,7 @@ class ComplianceAudit extends CommonGLPI
             $isLaptop = DiskEncryptionRules::isLaptopType($typeName);
             $entityId = (int) ($computer['entities_id'] ?? 0);
             $locationId = (int) ($computer['locations_id'] ?? 0);
-            $entities[$entityId] ??= (string) Dropdown::getDropdownName('glpi_entities', $entityId);
+            $entities[$entityId] ??= EntityPerimeter::entityName($entityId);
             $locations[$locationId] ??= $locationId > 0
                 ? (string) Dropdown::getDropdownName(Location::getTable(), $locationId)
                 : '';

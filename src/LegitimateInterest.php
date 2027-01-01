@@ -308,9 +308,10 @@ class LegitimateInterest extends LegitimateInterestBase
      * relue quand il en manque.
      *
      * @param array<string, mixed> $activity
+     * @param array<int, array<string, mixed>>|null $rows analyses déjà lues (rowsFor())
      * @return list<string>
      */
-    public static function gapsOf(array $activity): array
+    public static function gapsOf(array $activity, ?array $rows = null): array
     {
         $id = (int) ($activity['id'] ?? 0);
         if ($id <= 0 || !Rules::isConcerned($activity)) {
@@ -324,7 +325,7 @@ class LegitimateInterest extends LegitimateInterestBase
             $activity = $item->fields;
         }
 
-        return Rules::gaps($activity, self::rowsFor([$id])[$id] ?? null);
+        return Rules::gaps($activity, ($rows ?? self::rowsFor([$id]))[$id] ?? null);
     }
 
     /**
@@ -332,11 +333,12 @@ class LegitimateInterest extends LegitimateInterestBase
      * colonne « Contrôles », qui n'est pas remise à l'autorité dans le PDF.
      *
      * @param array<string, mixed> $activity
+     * @param array<int, array<string, mixed>>|null $rows analyses déjà lues (rowsFor())
      */
-    public static function registerText(array $activity): string
+    public static function registerText(array $activity, ?array $rows = null): string
     {
         $id = (int) ($activity['id'] ?? 0);
-        $row = Rules::isConcerned($activity) ? (self::rowsFor([$id])[$id] ?? null) : null;
+        $row = Rules::isConcerned($activity) ? (($rows ?? self::rowsFor([$id]))[$id] ?? null) : null;
         if ($row === null || $row['status'] !== Rules::STATUS_APPROVED) {
             return '';
         }

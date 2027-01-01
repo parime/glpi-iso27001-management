@@ -1,0 +1,20 @@
+{#
+ # -------------------------------------------------------------------------
+ # GLPI GRC Manager plugin for GLPI
+ # Copyright (C) 2026 Vincent GUILLOTTE
+ # https://github.com/parime/glpi-grc-manager
+ # -------------------------------------------------------------------------
+ # LICENSE
+ #
+ # This program is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version. See LICENSE for the full text.
+ # -------------------------------------------------------------------------
+ #}
+{# Case « garder ces colonnes », cochée par défaut, avant le bouton d'import (ImportColumns). #}
+<div class="form-check mb-3">
+   <input type="checkbox" class="form-check-input" id="grc-keep-columns" name="keep_columns" value="1"{{ keep_columns|default(true) ? ' checked' }}>
+   <label class="form-check-label" for="grc-keep-columns">{{ __('Keep these columns for the next import', 'grcmanager') }}</label>
+   <div class="form-hint">{{ __('Only the names of the columns are kept, for everyone who does this import.', 'grcmanager') }}</div>
+</div>

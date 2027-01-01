@@ -33,6 +33,7 @@ des branches, font le bilan : ils échouent si un job de leur version échoue, e
 | `old-urls.py` | anciennes adresses (`old-urls.txt`) et anciennes ancres de la configuration (`config.php#<bloc>`, carte `data-anchors`) redirigées vers leur nouvelle place, avec un fil d'Ariane, en super-admin puis en lecteur (#1050) |
 | `purge.php` | supprime le jeu de données (entités et comptes « Securite ISO … », objets nommés « … securite ») d'une instance de test partagée ; `--dry-run` compte sans supprimer |
 | `section-only-profile.php`, `section-only-profile.sh` | jeu de données et contrôles communs des profils « une seule rubrique » (droits par rubrique, #1481), inclus par les fragments `1481-droits-*` |
+| `volume/` | gros jeu de données fictif et mesure du temps, des requêtes SQL et de la mémoire de chaque page et tâche planifiée ; lancé à la main sur une instance jetable, voir `volume/README.md` (#2042) |
 | `not-covered.txt` | pages de `front/` volontairement non testées, avec la raison |
 
 ## Parcours de toutes les pages et anciennes adresses (#1050)

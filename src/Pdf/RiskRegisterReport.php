@@ -19,14 +19,18 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Pdf;
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
+use GlpiPlugin\Grcmanager\LinkedItems;
 use GlpiPlugin\Grcmanager\Risk;
 use GlpiPlugin\Grcmanager\RiskAppetite;
 use GlpiPlugin\Grcmanager\RiskCategory;
 use GlpiPlugin\Grcmanager\RiskEffectiveness;
+use GlpiPlugin\Grcmanager\RiskTreatmentAction;
 use GlpiPlugin\Grcmanager\RiskTreatmentItem;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskAppetiteRules;
 use Html;
+use User;
 
 /**
  * Issue #1234 : lignes du PDF « Registre des risques » (front/risk.report.php). En plus du risque
@@ -37,6 +41,9 @@ use Html;
  */
 final class RiskRegisterReport
 {
+    /** Lignes d'une partie du PDF (parts()). */
+    public const PART_LINES = 100;
+
     /**
      * Risques des entités de la session, triés par titre.
      *
@@ -48,15 +55,16 @@ final class RiskRegisterReport
 
         $risks    = [];
         $accepted = [];
-        foreach (
-            $DB->request([
-                'FROM'  => Risk::getTable(),
-                // Issue #536 : risques des entités de la session.
-                'WHERE' => EntityPerimeter::criteria(Risk::getTable()),
-                'ORDER' => 'title ASC',
-            ]) as $row
-        ) {
-            $line    = self::row($row);
+        $rows = iterator_to_array($DB->request([
+            'FROM'  => Risk::getTable(),
+            // Issue #536 : risques des entités de la session.
+            'WHERE' => EntityPerimeter::criteria(Risk::getTable()),
+            'ORDER' => 'title ASC',
+        ]), false);
+        $linked = (new LinkedItems())->load(User::class, array_column($rows, 'users_id'));
+        $plans = RiskTreatmentAction::getActionsForRisks(array_map('intval', array_column($rows, 'id')));
+        foreach ($rows as $row) {
+            $line    = self::row($row, $linked, $plans[(int) $row['id']] ?? []);
             $risks[] = $line;
             if ((string) $row['treatment'] === 'accept') {
                 $accepted[] = self::acceptance($row, $line);
@@ -67,13 +75,42 @@ final class RiskRegisterReport
     }
 
     /**
+     * Rapport en parties successives d'un même PDF (PdfRenderer::renderPartsToPdf()) : un registre de
+     * plusieurs milliers de risques en une seule partie dépassait la mémoire de PHP. Jusqu'à PART_LINES
+     * risques, deux parties : le tableau, puis les acceptations (qui commençaient déjà une page).
+     *
+     * @param array<string, mixed> $context variables du gabarit, risks et accepted compris
+     * @return non-empty-list<string>
+     */
+    public static function parts(array $context): array
+    {
+        $risks = array_chunk($context['risks'], self::PART_LINES) ?: [[]];
+        $accepted = array_chunk($context['accepted'], self::PART_LINES) ?: [[]];
+        $pages = array_merge(
+            array_map(static fn (array $rows): array => ['risks' => $rows, 'accepted' => null], $risks),
+            array_map(static fn (array $rows): array => ['risks' => null, 'accepted' => $rows], $accepted)
+        );
+        $parts = [];
+        foreach ($pages as $index => $page) {
+            $parts[] = TemplateRenderer::getInstance()->render(
+                '@grcmanager/pdf/risk_register_report.html.twig',
+                $page + ['first_part' => $index === 0, 'last_part' => $index === count($pages) - 1] + $context
+            );
+        }
+
+        return $parts;
+    }
+
+    /**
      * Une ligne du tableau détaillé.
      *
      * @param array<string, mixed> $row
+     * @param list<array<string, mixed>>|null $actions actions du risque déjà lues, null pour les lire
      * @return array<string, string>
      */
-    public static function row(array $row): array
+    public static function row(array $row, ?LinkedItems $linked = null, ?array $actions = null): array
     {
+        $linked ??= new LinkedItems();
         $levels        = Risk::getRiskLevels();
         // Issue #706 : libellés de l'échelle configurée, toutes tailles confondues pour qu'une valeur
         // d'une autre taille reste lisible.
@@ -107,10 +144,10 @@ final class RiskRegisterReport
                 ? '' : (RiskAppetite::getPositions()[$position] ?? ''),
             'treatment'            => self::label(Risk::getTreatments(), $row['treatment'] ?? ''),
             'status'               => self::label(Risk::getStatuses(), $row['status'] ?? ''),
-            'owner'                => (int) ($row['users_id'] ?? 0) > 0 ? getUserName((int) $row['users_id']) : '',
+            'owner'                => $linked->userName((int) ($row['users_id'] ?? 0)),
             'review_date'          => !empty($row['review_date']) ? (string) Html::convDate($row['review_date']) : '',
             // Issue #1200 : avancement du plan et éléments liés (projets, politiques, procédures).
-            'plan'                 => RiskTreatmentItem::planSummary((int) $row['id']),
+            'plan'                 => RiskTreatmentItem::planSummary((int) $row['id'], $actions),
         ];
     }
 
