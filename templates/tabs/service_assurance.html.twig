@@ -41,7 +41,7 @@
                         <span class="form-hint">{{ __('GLPI calendar: its time ranges are the service hours and its close times are excluded.', 'grcmanager') }}</span>
                      </div>
                      <div class="col-md-4">
-                        {{ fields.dropdownField('User', 'users_id', service.users_id|default(0), __('Person in charge of the service', 'grcmanager'), {'right': 'all', 'is_horizontal': false, 'full_width': true, 'rand': 'grcsaowner'}) }}
+                        {{ fields.dropdownField('User', 'users_id', service.users_id|default(0), __('Person in charge of the service', 'grcmanager'), {'right': 'all', 'is_horizontal': false, 'full_width': true}) }}
                      </div>
                      <div class="col-md-6">
                         <label class="form-label" for="grc-sa-comment">{{ __('How availability is measured', 'grcmanager') }}</label>

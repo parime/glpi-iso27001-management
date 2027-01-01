@@ -16,7 +16,7 @@
 {% if sbom is not null %}
    <div class="card mt-3" id="grc-supplier-sbom-summary">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-         <h4 class="card-title mb-0"><i class="ti ti-packages me-1"></i>{{ __('Software bills of materials (SBOM)', 'grcmanager') }}</h4>
+         <h3 class="card-title h4 mb-0"><i class="ti ti-packages me-1"></i>{{ __('Software bills of materials (SBOM)', 'grcmanager') }}</h3>
          {% if sbom.count == 0 %}
             <span class="badge bg-warning-subtle text-warning-emphasis"><i class="ti ti-file-off me-1"></i>{{ __('SBOM missing', 'grcmanager') }}</span>
          {% else %}

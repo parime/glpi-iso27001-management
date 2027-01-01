@@ -94,6 +94,7 @@
                         {% for cell in safety.cells %}
                            {% set clickable = can_edit and cell.state in ['safe', 'to_validate'] %}
                            <div role="listitem" class="grc-qrqc-r{{ cell.row }} grc-qrqc-c{{ cell.col }}">
+                              {# Issue #663 : l'état du jour se lit aussi à son icône, pas seulement à sa couleur. #}
                               {% if clickable %}
                                  <form method="post" action="{{ action }}" class="m-0">
                                     {{ qrqc.hidden(board, week, csrf) }}
@@ -102,10 +103,10 @@
                                     <button type="submit" name="validate_day" value="1"
                                        class="grc-qrqc-day bg-{{ cell.style.color }}-subtle text-{{ cell.style.color }}-emphasis{{ cell.in_week ? ' grc-qrqc-week' : '' }}"
                                        title="{{ cell.label }} - {{ cell.state == 'safe' ? __('click to cancel', 'grcmanager') : __('click to validate a safe day', 'grcmanager') }}"
-                                       aria-label="{{ cell.label }} - {{ cell.state == 'safe' ? __('click to cancel', 'grcmanager') : __('click to validate a safe day', 'grcmanager') }}">{{ cell.day }}</button>
+                                       aria-label="{{ cell.label }} - {{ cell.state == 'safe' ? __('click to cancel', 'grcmanager') : __('click to validate a safe day', 'grcmanager') }}">{{ cell.day }}<i class="ti {{ cell.style.icon }} grc-qrqc-day-icon" aria-hidden="true"></i></button>
                                  </form>
                               {% else %}
-                                 <span class="grc-qrqc-day {{ cell.state == 'future' ? 'grc-qrqc-future' : 'bg-' ~ cell.style.color ~ '-subtle text-' ~ cell.style.color ~ '-emphasis' }}{{ cell.in_week ? ' grc-qrqc-week' : '' }}" title="{{ cell.label }}" aria-label="{{ cell.label }}">{{ cell.day }}</span>
+                                 <span class="grc-qrqc-day {{ cell.state == 'future' ? 'grc-qrqc-future' : 'bg-' ~ cell.style.color ~ '-subtle text-' ~ cell.style.color ~ '-emphasis' }}{{ cell.in_week ? ' grc-qrqc-week' : '' }}" title="{{ cell.label }}" role="img" aria-label="{{ cell.label }}">{{ cell.day }}{% if cell.state != 'future' %}<i class="ti {{ cell.style.icon }} grc-qrqc-day-icon" aria-hidden="true"></i>{% endif %}</span>
                               {% endif %}
                            </div>
                         {% endfor %}

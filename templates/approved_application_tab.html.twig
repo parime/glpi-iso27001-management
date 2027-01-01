@@ -119,7 +119,6 @@
             {{ fields.dropdownField('User', 'users_id_owner', sheet.users_id_owner|default(0), __('Application owner', 'grcmanager'), {
                'right': 'all',
                'entity': entities_id,
-               'rand': 'grcappokowner',
                'add_field_html': hints.hint(__('Receives the reassessment ticket. Empty: the technical owner of the application.', 'grcmanager')),
             }) }}
             {{ fields.textareaField('user_services', sheet.user_services|default(''), __('User departments', 'grcmanager'), {

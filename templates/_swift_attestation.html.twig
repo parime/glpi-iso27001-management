@@ -48,7 +48,7 @@
         <input type="hidden" name="entities_id" value="{{ entity_id }}">
         <div class="row">
           {{ fields.dropdownField('User', 'users_id', attestation.users_id, __('Owner', 'grcmanager'), {
-            'right': 'all', 'entity': entity_id, 'rand': 'grcswiftowner',
+            'right': 'all', 'entity': entity_id,
             'add_field_html': hints.hint(__('Reminded in My GRC space as soon as the campaign opens.', 'grcmanager')),
           }) }}
           {{ fields.dateField('assessed_on', attestation.assessed_on, __('Last independent assessment', 'grcmanager'), {'rand': 'grcswiftassessed'}) }}

@@ -1,0 +1,24 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$s: the field \"%2$s\" is required. Nothing was saved."
+msgstr "%1$s: il campo «%2$s» è obbligatorio. Non è stato salvato nulla."
+
+msgid "This field is required."
+msgstr "Questo campo è obbligatorio."
+
+msgid "%s without a title"
+msgstr "%s senza titolo"
+
+msgid "Records without a title"
+msgstr "Schede senza titolo"
+
+msgid "Open the record and give it a title, so that it can be found in the lists."
+msgstr "Aprire la scheda e darle un titolo, per ritrovarla negli elenchi."
+
+msgid "No title"
+msgstr "Senza titolo"
+
+msgid "Choose the files again: the browser does not keep them."
+msgstr "Scegliere di nuovo i file: il browser non li conserva."

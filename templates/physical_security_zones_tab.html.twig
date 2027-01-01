@@ -20,7 +20,7 @@
 {% macro zone_fields(zone, zone_types, access_means, rand) %}
    {% import 'components/form/fields_macros.html.twig' as fields %}
    {% set v = {'is_horizontal': false} %}
-   {{ fields.textField('name', zone.name|default(''), __('Name'), v|merge({'field_class': 'col-md-6', 'rand': 'grcpzname' ~ rand})) }}
+   {{ fields.textField('name', zone.name|default(''), __('Name'), v|merge({'field_class': 'col-md-6', 'required': true, 'rand': 'grcpzname' ~ rand})) }}
    {{ fields.dropdownArrayField('zone_type', zone.type|default('controlled'), zone_types, __('Type of zone', 'grcmanager'), v|merge({'field_class': 'col-md-6', 'rand': 'grcpztype' ~ rand})) }}
    <div class="col-12">
       <label class="form-label">{{ __('Access controls', 'grcmanager') }}</label>

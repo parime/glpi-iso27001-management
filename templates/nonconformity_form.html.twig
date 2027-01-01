@@ -105,7 +105,7 @@
       {{ fields.htmlField('', findings_html, __('Security test finding', 'grcmanager'), {'full_width': true}) }}
    {% endif %}
 
-   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
+   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true, 'required': true}) }}
    {# Issue #772 : constat d'un audit de certification : vocabulaire et référence de l'organisme. #}
    {% if certification %}
       {{ fields.dropdownArrayField('_certification_category', certification_category, certification_categories, __('Finding of the certification body', 'grcmanager'), {

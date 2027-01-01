@@ -42,16 +42,53 @@ final class PdfRenderer
      */
     public static function renderHtmlToPdf(string $html, string $orientation = 'portrait'): string
     {
-        $options = new Options();
-        $options->set('isRemoteEnabled', false);
-        $options->set('defaultFont', 'DejaVu Sans');
-        $options->set('chroot', GLPI_DOC_DIR);
-
-        $dompdf = new Dompdf($options);
+        $dompdf = self::dompdf();
         $dompdf->loadHtml($html, 'UTF-8');
         $dompdf->setPaper('A4', $orientation === 'landscape' ? 'landscape' : 'portrait');
         $dompdf->render();
 
         return $dompdf->output();
+    }
+
+    /**
+     * Un seul PDF (A4 portrait) à partir de plusieurs documents HTML, mis en page l'un après l'autre sur le
+     * même canevas : la mémoire dépend de la plus longue partie, pas de la longueur du rapport. Chaque
+     * partie commence sur une nouvelle page, la numérotation continue.
+     *
+     * @param non-empty-list<string> $parts
+     */
+    public static function renderPartsToPdf(array $parts): string
+    {
+        $canvas = null;
+        foreach ($parts as $html) {
+            $dompdf = self::dompdf();
+            if ($canvas === null) {
+                $dompdf->setPaper('A4');
+            } else {
+                // Suite de la numérotation : Dompdf compte les pages sur le corps du document.
+                $html .= sprintf('<style>body { counter-reset: page %d; }</style>', $canvas->get_page_count());
+                $canvas->new_page();
+                $dompdf->setCanvas($canvas);
+                $dompdf->getFontMetrics()->setCanvas($canvas);
+            }
+            $dompdf->loadHtml($html, 'UTF-8');
+            $dompdf->render();
+            $canvas = $dompdf->getCanvas();
+            // Les objets de Dompdf se référencent en boucle : libérés avant la partie suivante.
+            unset($dompdf);
+            gc_collect_cycles();
+        }
+
+        return $canvas->output();
+    }
+
+    private static function dompdf(): Dompdf
+    {
+        $options = new Options();
+        $options->set('isRemoteEnabled', false);
+        $options->set('defaultFont', 'DejaVu Sans');
+        $options->set('chroot', GLPI_DOC_DIR);
+
+        return new Dompdf($options);
     }
 }

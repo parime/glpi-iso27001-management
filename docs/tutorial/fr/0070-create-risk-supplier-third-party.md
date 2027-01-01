@@ -17,7 +17,7 @@ Comme pour le registre générique, le niveau de risque et le score sont calcul�
 
 ![Risque fournisseur enregistré avec niveau calculé](screenshots/tutorial/30-supplierrisk-created-level.png)
 
-Le même cycle de décision de traitement (accepter/mitiger/transférer/éviter) et de justification
+Le même cycle de décision de traitement (accepter/réduire/transférer/éviter) et de justification
 que le registre générique s'applique ensuite.
 
 ![Décision de traitement et justification avant enregistrement](screenshots/tutorial/31-supplierrisk-treatment-filled.png)

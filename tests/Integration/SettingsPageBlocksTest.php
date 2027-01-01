@@ -70,6 +70,18 @@ final class SettingsPageBlocksTest extends GrcmanagerIntegrationTestCase
         ]);
     }
 
+    /** Sommaire de l'onglet : un emplacement, et un repère unique par bloc affiché. */
+    public function testEachBlockIsReachableFromTheTabSummary(): void
+    {
+        foreach (ConfigTabs::visibleTabs() as $tab) {
+            $html = $this->page($tab);
+            $this->assertSame(1, substr_count($html, 'id="grc-config-toc"'), $tab);
+            preg_match_all('/data-grc-config-block="([^"]*)"/', $html, $blocks);
+            $this->assertNotSame([], $blocks[1], $tab);
+            $this->assertSame(array_unique($blocks[1]), $blocks[1], $tab);
+        }
+    }
+
     /**
      * Boutons d'envoi reconnus par un bloc : clés de $_POST testées par la première condition de
      * son handle().

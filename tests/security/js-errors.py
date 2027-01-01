@@ -13,7 +13,11 @@ front/ du plugin, en super-admin, et relève :
 Une erreur n'est retenue que si elle revient à une seconde visite de la page : une erreur isolée,
 due à une page quittée en plein chargement sur une machine lente, est signalée en avertissement.
 
+Le journal donne le code HTTP obtenu pour chaque page et le nombre de pages par code : une page que le
+jeu de données ne sert plus se voit d'une exécution à l'autre.
+
 Usage : python3 js-errors.py <url GLPI> <dossier front/ du plugin> [identifiant] [mot de passe]
+Variable : BROWSER_SHARD=i/n n'ouvre que la tranche i sur n (tranches lancées en parallèle par la CI).
 """
 import glob
 import os
@@ -29,6 +33,10 @@ PASSWORD = sys.argv[4] if len(sys.argv) > 4 else 'glpi'
 PAGES = ['front/central.php'] + [
     'plugins/grcmanager/front/' + os.path.basename(f) for f in sorted(glob.glob(os.path.join(FRONT, '*.php')))
 ]
+# Une page sur n, à partir de la i-ième : les n tranches réunies couvrent toutes les pages, une seule fois.
+SHARD, SHARDS = (int(v) for v in os.environ.get('BROWSER_SHARD', '1/1').split('/'))
+PAGES = PAGES[SHARD - 1::SHARDS]
+STATUSES = {}
 
 
 # Issue #1076 : titres h1 de la page, s'il s'agit d'une page HTML du plugin servie dans la mise en page
@@ -54,7 +62,9 @@ def visit(page, url, found, headings=None):
     except Exception as exc:  # téléchargement direct (PDF, CSV) : aucune page à vérifier
         if 'Download is starting' not in str(exc):
             found.append('navigation : ' + str(exc).splitlines()[0][:200])
+        STATUSES.setdefault(url, 'téléchargement' if 'Download is starting' in str(exc) else 'échec')
         return list(found)
+    STATUSES.setdefault(url, str(resp.status) if resp else 'aucun')
     try:
         page.wait_for_load_state('networkidle', timeout=2000)
     except Exception:
@@ -116,6 +126,12 @@ def main():
         print('::warning::' + msg)
     for msg in failures:
         print('::error::' + msg)
+    print('::group::Code HTTP de chaque page')
+    for url in PAGES:
+        print('PAGE %s %s' % (STATUSES.get(url), url))
+    print('::endgroup::')
+    codes = sorted(STATUSES.values())
+    print('Pages par code HTTP : ' + ', '.join('%s = %d' % (c, codes.count(c)) for c in sorted(set(codes))))
     print('%d pages ouvertes, %d erreur(s), %d avertissement(s)' % (len(PAGES), len(failures), len(warnings)))
     return 1 if failures else 0
 

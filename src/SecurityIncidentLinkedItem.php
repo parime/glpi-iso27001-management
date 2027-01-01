@@ -321,7 +321,10 @@ class SecurityIncidentLinkedItem extends CommonGLPI
         $input = ['entities_id' => $entity];
         if ($item instanceof CommonITILObject) {
             $input += [
-                'name'    => (string) $item->fields['name'],
+                'name'    => RequiredField::orPlaceholder(
+                    (string) $item->fields['name'],
+                    PluginGrcmanagerSecurityIncident::class
+                ),
                 'content' => (string) $item->fields['content'],
                 'date'    => (string) $item->fields['date'],
                 'urgency' => (int) $item->fields['urgency'],

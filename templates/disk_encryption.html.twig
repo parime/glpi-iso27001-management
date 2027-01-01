@@ -187,7 +187,7 @@
                                  <span class="form-check-label">{{ __('Backed up', 'grcmanager') }}</span>
                               </label>
                               <input type="date" class="form-control form-control-sm w-auto" name="backup_date" max="{{ today }}" value="{{ row.key.backup_date }}" aria-label="{{ __('Backup date', 'grcmanager') }}">
-                              <button type="submit" class="btn btn-sm btn-outline-primary" name="declare_key" value="1" title="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
+                              <button type="submit" class="btn btn-sm btn-outline-primary" name="declare_key" value="1" title="{{ __('Save', 'grcmanager') }}" aria-label="{{ __('Save', 'grcmanager') }}"><i class="ti ti-device-floppy"></i></button>
                            </form>
                         {% elseif row.key.is_backed_up %}
                            <span class="badge bg-success-subtle text-success-emphasis"><i class="ti ti-check me-1"></i>{{ row.key.backup_date is empty ? __('Yes') : row.key.backup_date|date('Y-m-d') }}</span>

@@ -320,7 +320,7 @@
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="canonical_id" value="{{ row.canonical_id }}">
-                              <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Create the software update ticket', 'grcmanager') }}"><i class="ti ti-ticket"></i></button>
+                              <button type="submit" name="create_ticket" value="1" class="btn btn-sm btn-outline-secondary" title="{{ __('Create the software update ticket', 'grcmanager') }}" aria-label="{{ __('Create the software update ticket', 'grcmanager') }}"><i class="ti ti-ticket"></i></button>
                            </form>
                         {% endif %}
                      </td>
