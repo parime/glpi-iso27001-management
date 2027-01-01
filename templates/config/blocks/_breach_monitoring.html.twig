@@ -67,7 +67,7 @@
       <div class="border rounded p-2 mb-2">
         <h3 class="h5 mb-1"><i class="ti ti-world-search me-1" aria-hidden="true"></i>XposedOrNot</h3>
         <p class="text-muted small mb-2">
-          {{ __('Free API: up to %1$d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the automatic action "%2$s" every hour.', 'grcmanager')|format(breach_xon_limit, breach_task_label) }}
+          {{ __('Free API: up to %1$d addresses per run (the provider allows 25 per hour and 100 per day); the next run resumes where the previous one stopped. To go faster, run the "%2$s" automatic action every hour.', 'grcmanager')|format(breach_xon_limit, breach_task_label) }}
           <a href="https://xposedornot.com/api_doc" target="_blank" rel="noopener noreferrer">{{ __('API documentation', 'grcmanager') }}</a>
         </p>
         <label class="form-label" for="grc-xon-key">{{ __('XposedOrNot domain API key (optional)', 'grcmanager') }}</label>

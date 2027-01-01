@@ -19,8 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
-namespace GlpiPlugin\Grcmanager\Tests\Integration;
-
 use Dompdf\Dompdf;
 use Dompdf\Frame;
 use Dompdf\Options;
@@ -79,7 +77,8 @@ final class PdfHeaderTest extends GrcmanagerIntegrationTestCase
 
         $this->assertCount(4, $boxes, 'Filet, titre, date et contenu mesurés.');
         $rule = $boxes['grcmanager-pdf-header']['bottom'];
-        $this->assertGreaterThan($lines * 9, $boxes['h1']['bottom'] - $boxes['h1']['top'], 'Titre sur assez de lignes.');
+        $height = $boxes['h1']['bottom'] - $boxes['h1']['top'];
+        $this->assertGreaterThan($lines * 9, $height, 'Titre sur assez de lignes.');
         $this->assertLessThanOrEqual($boxes['grcmanager-pdf-meta']['top'], $boxes['h1']['bottom']);
         $this->assertLessThanOrEqual($rule - 1.5, $boxes['grcmanager-pdf-meta']['bottom'], 'Rien sous le filet.');
         $this->assertGreaterThan($rule, $boxes['p']['top']);

@@ -19,8 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
-namespace GlpiPlugin\Grcmanager\Tests\Integration;
-
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Config\ConfigTabs;
 use GlpiPlugin\Grcmanager\TrainingCycle;
@@ -126,7 +124,10 @@ final class AutomaticActionNamesTest extends GrcmanagerIntegrationTestCase
     {
         $label = TrainingCycle::cronInfo(TrainingCycle::CRON_NAME)['description'];
         $page = ConfigTabs::blockClasses();
-        $block = array_values(array_filter($page, static fn (string $class): bool => $class::key() === 'TrainingReminders'))[0];
+        $block = array_values(array_filter(
+            $page,
+            static fn (string $class): bool => $class::key() === 'TrainingReminders'
+        ))[0];
         $html = TemplateRenderer::getInstance()->render(
             $block::template(),
             $block::data() + ['csrf_token' => '', 'can_edit_config' => true]

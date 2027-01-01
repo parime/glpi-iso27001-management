@@ -196,7 +196,10 @@ class IncidentAccessWatch extends CommonDBTM
     public static function cronInfo($name): array
     {
         return $name === 'accesswatch'
-            ? ['description' => __('Tells the CISO group who gains or loses access to the security incidents', 'grcmanager')]
+            ? ['description' => __(
+                'Tells the CISO group who gains or loses access to the security incidents',
+                'grcmanager'
+            )]
             : [];
     }
 

@@ -16,6 +16,7 @@
  */
 
 declare(strict_types=1);
+
 namespace GlpiPlugin\Grcmanager\Tests\Integration;
 
 use GlpiPlugin\Grcmanager\AuditLog;
@@ -73,7 +74,8 @@ final class AuditLogLabelsTest extends GrcmanagerIntegrationTestCase
         }
         if ($name !== 'self') {
             $short = preg_quote($name, '/');
-            if (preg_match('/^use ([\\\\\w]+) as ' . $short . ';|^use ((?:[\\\\\w]+\\\\)?' . $short . ');/m', $code, $use)) {
+            $import = '/^use ([\\\\\w]+) as ' . $short . ';|^use ((?:[\\\\\w]+\\\\)?' . $short . ');/m';
+            if (preg_match($import, $code, $use)) {
                 return $use[1] !== '' ? $use[1] : $use[2];
             }
         } elseif (preg_match('/^(?:(?:final|abstract|readonly) )*class (\w+)/m', $code, $class)) {

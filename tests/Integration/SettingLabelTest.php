@@ -33,8 +33,11 @@ final class SettingLabelTest extends GrcmanagerIntegrationTestCase
         $this->assertStringNotContainsString('url', SettingLabel::label('uptimekuma_url'));
         $this->assertNotSame(SettingLabel::label('zabbix_enabled'), SettingLabel::label('zabbix_url'));
         $this->assertStringStartsWith('GitLab', SettingLabel::label('codesecurity_gitlab_url'), 'Le plus précis.');
-        $this->assertStringContainsString(__('NMS type', 'grcmanager'), SettingLabel::label('zabbix_nms_type'));
-        $this->assertSame(__('Consistency checks', 'grcmanager'), SettingLabel::label('consistency_rules'));
+        $this->assertStringStartsWith('Zabbix', SettingLabel::label('zabbix_nms_type'));
+        foreach (['zabbix_nms_type', 'consistency_rules'] as $key) {
+            $this->assertStringEndsNotWith(SettingLabel::other(), SettingLabel::label($key));
+            $this->assertStringNotContainsString(str_replace('_', ' ', $key), SettingLabel::label($key));
+        }
         $this->assertStringNotContainsString('_', SettingLabel::label('ciso_groups_id'));
     }
 
@@ -58,7 +61,8 @@ final class SettingLabelTest extends GrcmanagerIntegrationTestCase
             if (!str_contains($source, 'setConfigurationValues(')) {
                 continue;
             }
-            preg_match_all("/const (?:CONFIG_\\w+|\\w*_KEY|CONFIG_KEY) = '([a-z0-9]+_[a-z0-9_]+)'/", $source, $constants);
+            $constant = "/const (?:CONFIG_\\w+|\\w*_KEY|CONFIG_KEY) = '([a-z0-9]+_[a-z0-9_]+)'/";
+            preg_match_all($constant, $source, $constants);
             preg_match_all("/setConfigurationValues\\([^;]*?'([a-z0-9]+_[a-z0-9_]+)'\\s*=>/s", $source, $literals);
             array_push($keys, ...$constants[1], ...$literals[1]);
         }
