@@ -39,25 +39,46 @@ final class EdrCsvImport
      * @var array<string, list<string>>
      */
     public const FIELDS = [
-        'alert_id'     => ['alertid', 'detectionid', 'incidentid', 'eventid', 'id', 'alertuuid', 'compositeid'],
+        'alert_id'     => [
+            'alertid', 'detectionid', 'incidentid', 'eventid', 'id', 'alertuuid', 'compositeid',
+            'identifiant', 'iddelalerte', 'idalerte', 'numerodalerte',
+        ],
         'detected_at'  => [
             'detectiontime', 'detectedat', 'timestamp', 'time', 'date', 'createdat', 'firstseen', 'eventtime',
             'alertcreationtime', 'creationtime', 'datetime',
+            'datededetection', 'datedetection', 'detectele', 'horodatage', 'datedecreation', 'heure',
         ],
-        'title'        => ['alertname', 'title', 'name', 'detectionname', 'threatname', 'rulename', 'description'],
-        'hostname'     => ['hostname', 'devicename', 'computername', 'host', 'devicehostname', 'endpoint', 'agentname'],
-        'username'     => ['username', 'user', 'accountname', 'userprincipalname', 'loggedonuser', 'useraccount'],
-        'severity'     => ['severity', 'priority', 'risklevel', 'threatlevel', 'criticality'],
-        'tactic'       => ['tactic', 'mitretactic', 'tactics', 'attacktactic'],
+        'title'        => [
+            'alertname', 'title', 'name', 'detectionname', 'threatname', 'rulename', 'description',
+            'titre', 'nomdelalerte', 'nomdelamenace', 'menace', 'alerte', 'nom',
+        ],
+        'hostname'     => [
+            'hostname', 'devicename', 'computername', 'host', 'devicehostname', 'endpoint', 'agentname',
+            'hote', 'nomdhote', 'poste', 'nomduposte', 'ordinateur', 'nomdelordinateur', 'machine', 'appareil',
+        ],
+        'username'     => [
+            'username', 'user', 'accountname', 'userprincipalname', 'loggedonuser', 'useraccount',
+            'utilisateur', 'nomdutilisateur', 'compte',
+        ],
+        'severity'     => [
+            'severity', 'priority', 'risklevel', 'threatlevel', 'criticality',
+            'gravite', 'severite', 'criticite', 'priorite', 'niveauderisque',
+        ],
+        'tactic'       => ['tactic', 'mitretactic', 'tactics', 'attacktactic', 'tactique', 'tactiques'],
         'technique'    => ['technique', 'mitretechnique', 'techniques', 'techniqueid', 'mitretechniqueid'],
-        'command_line' => ['commandline', 'cmdline', 'processcommandline', 'command'],
+        'command_line' => ['commandline', 'cmdline', 'processcommandline', 'command', 'lignedecommande', 'commande'],
         'sha256'       => ['sha256', 'filesha256', 'processsha256', 'hashsha256'],
         'md5'          => ['md5', 'filemd5', 'processmd5'],
-        'file_name'    => ['filename', 'processname', 'imagename', 'filepath', 'processpath', 'image'],
-        'ip'           => ['ip', 'remoteip', 'sourceip', 'destinationip', 'externalip', 'localip', 'ipaddress'],
-        'domain'       => ['domain', 'remotedomain', 'dnsname', 'fqdn'],
+        'file_name'    => [
+            'filename', 'processname', 'imagename', 'filepath', 'processpath', 'image',
+            'nomdufichier', 'fichier', 'processus', 'nomduprocessus',
+        ],
+        'ip'           => [
+            'ip', 'remoteip', 'sourceip', 'destinationip', 'externalip', 'localip', 'ipaddress', 'adresseip',
+        ],
+        'domain'       => ['domain', 'remotedomain', 'dnsname', 'fqdn', 'domaine', 'nomdedomaine'],
         'url'          => ['url', 'remoteurl'],
-        'console_url'  => ['consoleurl', 'link', 'alertlink', 'detectionlink', 'permalink'],
+        'console_url'  => ['consoleurl', 'link', 'alertlink', 'detectionlink', 'permalink', 'lien'],
     ];
 
     /**
@@ -144,9 +165,26 @@ final class EdrCsvImport
         return ['headers' => $headers, 'rows' => $rows, 'truncated' => $truncated];
     }
 
+    /**
+     * En-tête comparable : minuscules, sans accent (« Hôte » donne « hote »), lettres et chiffres
+     * seulement. Commun à tous les imports CSV dont les colonnes sont reconnues par leur en-tête.
+     */
     public static function normalizeHeader(string $header): string
     {
-        return (string) preg_replace('/[^a-z0-9]/', '', mb_strtolower($header));
+        return (string) preg_replace('/[^a-z0-9]/', '', self::withoutAccents($header));
+    }
+
+    /** Texte en minuscules, sans accent : langues du plugin, lettres composées ou décomposées. */
+    public static function withoutAccents(string $value): string
+    {
+        $folded = strtr(mb_strtolower($value), [
+            'à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ã' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e',
+            'ê' => 'e', 'ë' => 'e', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'ñ' => 'n', 'ó' => 'o', 'ô' => 'o',
+            'ö' => 'o', 'õ' => 'o', 'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'ł' => 'l', 'ś' => 's',
+            'ź' => 'z', 'ż' => 'z', 'ć' => 'c', 'ń' => 'n', 'ę' => 'e', 'ą' => 'a',
+        ]);
+
+        return (string) preg_replace('/\p{Mn}/u', '', $folded);
     }
 
     /**

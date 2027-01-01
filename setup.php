@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.128.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.129.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -305,6 +305,8 @@ function plugin_init_grcmanager(): void
         'js/grcmanager-a11y.js',
         'js/grcmanager-tabs.js',
         'js/grcmanager-config.js',
+        // Question posée avant une suppression (attribut data-grc-confirm).
+        'js/grcmanager-actions.js',
     ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture

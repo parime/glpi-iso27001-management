@@ -8055,6 +8055,78 @@ approbation demandée, décision, plan à revoir, nouvelle demande ou violation,
 ne part qu'à une personne qui peut lire l'élément. Ceux de la vie privée ne citent jamais de personne. Si une
 notification plus ancienne n'a pas le groupe DPO, le bloc **Rôles du SMSI** propose de l'ajouter.
 
+### Étape 255 : Appliquer l'IT-Grundschutz du BSI à vos applications, processus et équipements
+
+L'IT-Grundschutz est la méthode de l'office fédéral allemand de la sécurité informatique (BSI). Depuis
+2026, ses exigences sont publiées en allemand, dans un catalogue OSCAL gratuit appelé Grundschutz++, sous la
+licence CC BY-SA 4.0. Le plugin ne contient ni ne télécharge ce catalogue : vous l'importez vous-même.
+
+**Importer le catalogue**
+
+1. Téléchargez le fichier `Grundschutz++-resolved_catalog.json` dans la
+   [bibliothèque du BSI](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek), dossier
+   `control_layer/Grundschutz++`.
+2. Importez-le comme expliqué dans 146. L'aperçu affiche **Catalogue du BSI
+   (IT-Grundschutz)**, sa source et sa licence. L'obligation (MUSS, SOLLTE, KANN), le niveau de sécurité et les
+   catégories d'objets de chaque exigence sont conservés.
+3. Ouvrez le référentiel et cliquez sur **Activer**. L'écran **GRC & Conformité > Réglementations > Guides
+   nationaux > IT-Grundschutz** apparaît alors.
+
+Catalogue déjà importé avec une version antérieure du plugin ? Cliquez sur **Importer une nouvelle version**
+et choisissez le même fichier : les niveaux et les catégories sont complétés, vos évaluations restent.
+
+**Décrire vos objets cibles**
+
+4. Cliquez sur **Créer l'objet cible de toute l'organisation** : il reçoit les exigences sans catégorie, qui
+   portent sur l'organisation et la gestion de la sécurité.
+5. Cliquez sur **Ajouter un objet cible** et nommez un élément important, ou un groupe d'éléments semblables :
+   « Serveur de messagerie », « Postes bureautiques ». Dix postes identiques se vérifient une seule fois.
+6. Cochez les catégories qui le décrivent, **et aussi les plus générales** : un serveur de messagerie est une
+   application de messagerie (E-Mail), une application (Anwendungen) et un système (IT-Systeme). Le lien de la
+   fiche ouvre la liste du BSI avec les catégories parentes.
+7. Choisissez le **niveau de sécurité** : normal, ou élevé si une panne ou une fuite aurait de graves
+   conséquences. Le niveau élevé ajoute des exigences et demande une analyse de risques.
+8. Dans l'onglet **Éléments de GLPI**, rattachez les ordinateurs, logiciels, processus, lieux ou fournisseurs
+   concernés.
+
+**Vérifier les exigences**
+
+9. Dans l'onglet **Vérification**, cliquez sur le numéro d'une exigence pour lire son texte, puis donnez son
+   statut, un responsable, une échéance, et la preuve (un document de GLPI). Pour **Non applicable**, la
+   justification est obligatoire. Si une exigence attendue (SOLLTE) n'est pas tenue, expliquez pourquoi.
+10. Pour aller plus vite, filtrez par module, cochez plusieurs exigences et utilisez **Appliquer aux exigences
+    cochées** : seuls les champs remplis changent.
+11. L'onglet **Analyse de risque** liste les exigences non tenues. **Créer le risque de cet objet** les reprend
+    dans un nouveau risque du registre, à évaluer vous-même.
+
+La page des objets cibles donne le taux de conformité de chacun et le total ; la même valeur existe en carte
+pour les tableaux de bord de GLPI. Conforme compte 1, partiellement conforme 0,5, non évaluée 0. Les exigences
+non applicables sont écartées et une exigence facultative (KANN) ne compte qu'une fois évaluée. Ces
+vérifications ne changent pas l'évaluation générale du référentiel. C'est une aide au suivi, pas une
+certification.
+
+### Étape 256 : Vérifier que vos connecteurs lisent toujours leurs outils
+
+Un mot de passe expiré, un certificat changé, et une lecture automatique s'arrête sans bruit : la page garde les
+anciennes données. GRC le dit maintenant à deux endroits.
+
+1. Ouvrez une page dont les données viennent d'un outil, par exemple **Sécurité du parc** ou **Virtualisation**. Si
+   la dernière lecture a échoué, un encadré rouge l'annonce en haut : nom de l'outil, raison, et date de la dernière
+   lecture réussie quand elle est connue.
+2. Si vous avez le droit de configurer GRC, cliquez sur le nom de l'outil : le bloc de ses réglages s'ouvre. Sinon,
+   transmettez la raison affichée à la personne qui administre GRC.
+3. Corrigez le réglage, enregistrez, puis cliquez sur le bouton de test du bloc.
+4. Pour voir tous les outils d'un coup, ouvrez **Configuration**, onglet **Connecteurs** : le tableau **État des
+   connecteurs** est en haut. Les lectures en échec viennent en premier, puis les outils jamais lus. La dernière
+   colonne dit quoi faire.
+
+L'encadré disparaît à la prochaine lecture réussie. Un outil dont vous avez arrêté la lecture automatique reste dans le
+tableau, mais n'est plus annoncé en haut des pages. Chacun ne voit que les outils des pages et des entités auxquelles il
+a accès.
+
+**Fichiers CSV.** Les imports reconnaissent les noms de colonnes en français comme en anglais, avec ou sans accents :
+« Hôte », « hote » et « host » donnent le même résultat.
+
 ## 🇬🇧 English
 
 **Tutorial: Using GLPI GRC Manager**
@@ -15734,3 +15806,71 @@ vulnerability is gone: the finding then stays open until a retest.
 decision, plan to review, new request or breach, deadline close or passed. An email only goes to a person who can read
 the item. Privacy emails never name anyone. If an older notification lacks the DPO group, the **ISMS roles** block
 offers to add it.
+
+### Step 255: Applying the BSI IT-Grundschutz to your applications, processes and devices
+
+IT-Grundschutz is the method of the German Federal Office for Information Security (BSI). Since 2026 its
+requirements are published in German, in a free OSCAL catalog called Grundschutz++, under the CC BY-SA 4.0
+licence. The plugin neither contains nor downloads this catalog: you import it yourself.
+
+**Importing the catalog**
+
+1. Download the file `Grundschutz++-resolved_catalog.json` from the
+   [BSI library](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek), folder
+   `control_layer/Grundschutz++`.
+2. Import it as explained in 146. The preview shows **BSI catalog (IT-Grundschutz)**, its
+   source and its licence. The obligation (MUSS, SOLLTE, KANN), the security level and the object categories of
+   each requirement are kept.
+3. Open the framework and click **Enable**. The screen **GRC & Compliance > Regulations > National guides >
+   IT-Grundschutz** then appears.
+
+Was the catalog already imported with an earlier version of the plugin? Click **Import a new version** and
+choose the same file: the levels and categories are filled in, and your assessments are kept.
+
+**Describing your target objects**
+
+4. Click **Create the target object of the whole organisation**: it gets the requirements without category,
+   which concern the organisation and the management of security.
+5. Click **Add a target object** and name an important item, or a group of similar items: "Mail server",
+   "Office workstations". Ten identical workstations are checked once.
+6. Tick the categories that describe it, **and also the more general ones**: a mail server is a mail application
+   (E-Mail), an application (Anwendungen) and a system (IT-Systeme). The link in the form opens the BSI list
+   with the parent categories.
+7. Choose the **security level**: normal, or high if a failure or a leak would have serious consequences. The
+   high level adds requirements and calls for a risk analysis.
+8. In the **GLPI items** tab, attach the computers, software, processes, locations or suppliers concerned.
+
+**Checking the requirements**
+
+9. In the **Verification** tab, click the number of a requirement to read its text, then give its status, an
+   owner, a due date and the evidence (a GLPI document). **Not applicable** requires a justification. If an
+   expected requirement (SOLLTE) is not met, explain why.
+10. To go faster, filter by module, tick several requirements and use **Apply to the ticked requirements**: only
+    the fields you fill in are changed.
+11. The **Risk analysis** tab lists the requirements not met. **Create the risk of this object** copies them into
+    a new risk of the register, for you to assess.
+
+The target objects page gives the compliance rate of each object and the total; the same value exists as a card
+for GLPI dashboards. Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable requirements are
+left out, and an optional requirement (KANN) only counts once assessed. These checks do not change the general
+assessment of the framework. This is a tracking aid, not a certification.
+
+### Step 256: Check that your connectors still read their tools
+
+A password expires, a certificate changes, and an automatic reading stops silently: the page keeps the old data. GRC now
+says so in two places.
+
+1. Open a page whose data comes from a tool, for example **Asset security** or **Virtualization**. If the last reading
+   failed, a red box says so at the top: name of the tool, reason, and date of the last successful reading when it is
+   known.
+2. If you may configure GRC, click the name of the tool: the block of its settings opens. Otherwise, send the reason
+   shown to the person who administers GRC.
+3. Correct the setting, save, then click the test button of the block.
+4. To see all the tools at once, open **Configuration**, tab **Connectors**: the **Status of the connectors** table is at
+   the top. Failed readings come first, then the tools never read. The last column says what to do.
+
+The box disappears at the next successful reading. A tool whose automatic reading you stopped stays in the table, but is
+no longer announced at the top of the pages. Everyone only sees the tools of the pages and entities they have access to.
+
+**CSV files.** The imports recognize column names in French as well as in English, with or without accents: "Hôte",
+"hote" and "host" give the same result.

@@ -164,6 +164,7 @@
             <li>{{ __('Microsoft Entra ID: Protection > Authentication methods > User registration details, download (columns userPrincipalName, methodsRegistered, isMfaRegistered, isAdmin).', 'grcmanager') }}</li>
             <li>{{ __('Okta, Google Workspace or an on-premises solution: a CSV file with a header, one account per line.', 'grcmanager') }}</li>
             <li>{{ __('Recognized columns: login or email; methods (separated by commas or semicolons) or mfa (yes/no); optional admin, remote_access, excluded and exclusion_reason (yes/no and text).', 'grcmanager') }}</li>
+            <li>{{ __('French column names are accepted too, with or without accents.', 'grcmanager') }}</li>
             <li>{{ __('SMS, phone call and email codes are reported as weak methods.', 'grcmanager') }}</li>
          </ul>
          {% if imports is not empty %}
@@ -181,7 +182,7 @@
                            <form method="post" action="{{ action }}" class="d-inline">
                               <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                               <input type="hidden" name="provider" value="{{ import.provider }}">
-                              <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_mfa" value="1"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
+                              <button type="submit" class="btn btn-sm btn-outline-danger" name="clear_mfa" value="1" data-grc-confirm="{{ __('Delete this import? Its data leaves this page until a file is imported again.', 'grcmanager') }}"><i class="ti ti-trash me-1"></i>{{ __('Delete the import', 'grcmanager') }}</button>
                            </form>
                         </td>
                      {% endif %}

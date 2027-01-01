@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 14:01+0000\n"
+"POT-Creation-Date: 2027-01-01 18:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -481,7 +481,7 @@ msgid "Link added."
 msgstr ""
 
 #: front/cerequirement.form.php:33 front/iec62443requirement.form.php:34
-#: front/swiftrequirement.form.php:34
+#: front/swiftrequirement.form.php:34 src/GrundschutzCheck.php:247
 #, php-format
 msgid "%d requirement updated."
 msgid_plural "%d requirements updated."
@@ -949,23 +949,23 @@ msgstr ""
 msgid "No valid file was uploaded."
 msgstr ""
 
-#: front/control.csv.php:114
+#: front/control.csv.php:112
 msgid "Code unknown in the Annex A catalogue."
 msgstr ""
 
-#: front/control.csv.php:116
+#: front/control.csv.php:114
 msgid "Unrecognized applicability value."
 msgstr ""
 
-#: front/control.csv.php:118
+#: front/control.csv.php:116
 msgid "Unrecognized implementation status value."
 msgstr ""
 
-#: front/control.csv.php:120
+#: front/control.csv.php:118
 msgid "Justification required: this control is not fully applicable."
 msgstr ""
 
-#: front/control.csv.php:142
+#: front/control.csv.php:140
 msgid "CSV import/export: Annex A"
 msgstr ""
 
@@ -1436,6 +1436,10 @@ msgstr ""
 
 #: front/gapstock.php:40 src/PhysicalSecurityReport.php:229
 msgid "The report could not be archived."
+msgstr ""
+
+#: front/grundschutzobject.form.php:59
+msgid "Choose an item that is not in this target object yet."
 msgstr ""
 
 #: front/iec62443zone.form.php:56
@@ -1919,8 +1923,9 @@ msgstr ""
 #: templates/config/blocks/_recyf.html.twig
 #: templates/config/blocks/_swift.html.twig
 #: templates/config/blocks/_tisax.html.twig templates/dl125_register.html.twig
-#: templates/edr_coverage.html.twig templates/iec62443_zones.html.twig
-#: templates/iso27035_register.html.twig templates/park_cve_ticket.html.twig
+#: templates/edr_coverage.html.twig templates/grundschutz_objects.html.twig
+#: templates/iec62443_zones.html.twig templates/iso27035_register.html.twig
+#: templates/park_cve_ticket.html.twig
 #: templates/park_hardware_warranty.html.twig
 #: templates/park_software_machines.html.twig
 #: templates/pdf/access_review_report.html.twig
@@ -2484,7 +2489,7 @@ msgstr ""
 msgid "Risk heatmap"
 msgstr ""
 
-#: front/riskimport.php:80 src/Config/Block/CustomFrameworkImportBlock.php:295
+#: front/riskimport.php:80 src/Config/Block/CustomFrameworkImportBlock.php:306
 #: src/Config/Block/FrameworkMappingBlock.php:247
 #: src/Config/Block/OscalProfileImportBlock.php:197
 msgid "This analysis has expired: choose the file again."
@@ -2514,7 +2519,7 @@ msgstr ""
 msgid "To update"
 msgstr ""
 
-#: front/riskimport.php:155
+#: front/riskimport.php:155 templates/tabs/grundschutz_checks.html.twig
 msgid "No change"
 msgstr ""
 
@@ -3224,11 +3229,14 @@ msgstr ""
 #: src/PhysicalSecurity.php:363 src/PhysicalSecurityCheck.php:270
 #: src/QrqcBoardView.php:354 src/RiskProfiles.php:146
 #: src/Services/Dashboard/DashboardCardService.php:632
+#: templates/_failed_sources.html.twig templates/_grundschutz_source.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/pdf/backup_evidence_report.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/physical_security_page.html.twig
 #: templates/physical_security_zones_tab.html.twig
 #: templates/tabs/calibration_item.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/supplier_quality.html.twig
 #, php-format
 msgid "%1$s: %2$s"
@@ -3640,18 +3648,18 @@ msgstr ""
 msgid "Average incident response time (hours)"
 msgstr ""
 
-#: hook.php:1132 src/SecurityIncidentTicket.php:210
+#: hook.php:1136 src/SecurityIncidentTicket.php:210
 #: templates/tabs/ticket_security_incidents.html.twig
 msgid "Qualify as a security incident"
 msgstr ""
 
-#: hook.php:1190
+#: hook.php:1194
 #, php-format
 msgid ""
 "Copy of the plugin tables made before the migration: %1$d tables, %2$d rows."
 msgstr ""
 
-#: hook.php:1196
+#: hook.php:1200
 msgid ""
 "The copy of the plugin tables made before the previous, failed migration "
 "attempt is kept unchanged."
@@ -4009,7 +4017,7 @@ msgstr ""
 #: inc/securityincident.class.php:1051 src/EnergyConsumption.php:521
 #: src/NetworkFlow.php:312 src/NetworkFlow.php:537
 #: src/NotificationTargetRiskIndicator.php:162 src/RiskIndicator.php:1086
-#: templates/_cartography_map.html.twig
+#: templates/_cartography_map.html.twig templates/_grundschutz_source.html.twig
 #: templates/asset_security_360_tab.html.twig
 #: templates/attack_surface.html.twig
 #: templates/config/blocks/_custom_framework_import.html.twig
@@ -4127,8 +4135,12 @@ msgstr[1] ""
 msgid "Lines shown: %d"
 msgstr ""
 
-#: public/js/grcmanager-a11y.js:597
+#: public/js/grcmanager-a11y.js:607
 msgid "Choose the files again: the browser does not keep them."
+msgstr ""
+
+#: public/js/grcmanager-a11y.js:610
+msgid "Enter the passwords, keys and tokens again: they are never kept."
 msgstr ""
 
 #: src/AccessReview.php:76 src/MySpace.php:156 src/PersonnelCompliance.php:262
@@ -4165,7 +4177,7 @@ msgid "In progress"
 msgstr ""
 
 #: src/AccessReview.php:103 src/Nonconformity.php:157 src/Nonconformity.php:715
-#: src/ServiceReview.php:75 src/WhistleblowReport.php:125
+#: src/ServiceReview.php:75 src/WhistleblowReport.php:128
 #: templates/gap_stock.html.twig templates/pdf/gap_stock_report.html.twig
 #: templates/policy_acknowledgement_tab.html.twig
 #: templates/whistleblow_report_list.html.twig
@@ -4231,7 +4243,7 @@ msgstr ""
 #: src/PersonnelCompliance.php:758 src/PhysicalSecurityAssessment.php:474
 #: src/Policy.php:222 src/Pptx/ManagementReviewDeck.php:177
 #: src/Pptx/RiskCommitteeDeck.php:184 src/ProcessingActivity.php:645
-#: src/ProcessingActivity.php:1159 src/Risk.php:654 src/RiskIndicator.php:1066
+#: src/ProcessingActivity.php:1159 src/Risk.php:657 src/RiskIndicator.php:1066
 #: src/RiskRegisterImport.php:616 src/RiskTreatmentAction.php:184
 #: src/SupplierRisk.php:263 src/UsFederalRegister.php:458
 #: templates/_park_cve_exclusions.html.twig
@@ -4295,6 +4307,7 @@ msgstr ""
 #: templates/tabs/breach_exposures.html.twig
 #: templates/tabs/business_process_risks.html.twig
 #: templates/tabs/control_access_reviews.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/isms_resource_risk.html.twig
 #: templates/tabs/supplier_certifications.html.twig
 #: templates/tabs/supplier_evaluation_link.html.twig
@@ -4400,6 +4413,7 @@ msgstr ""
 #: templates/risk_treatment_plan.html.twig
 #: templates/tabs/ai_system_obligations.html.twig
 #: templates/tabs/calibration_item.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/isms_change_tasks.html.twig
 #: templates/tabs/isms_communication_occurrences.html.twig
 #: templates/tabs/regulatory_change_tasks.html.twig
@@ -4581,7 +4595,9 @@ msgstr ""
 #: src/SupplierSecurityTab.php:216 src/Traits/RiskAssessmentTrait.php:122
 #: src/Traits/RiskAssessmentTrait.php:138
 #: src/Traits/RiskAssessmentTrait.php:322 src/ZabbixMonitoring.php:144
+#: templates/grundschutz_objects.html.twig
 #: templates/park_vulnerabilities.html.twig templates/risk_heatmap.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 msgid "High"
 msgstr ""
 
@@ -4643,11 +4659,11 @@ msgstr ""
 #: templates/tabs/ebios_workshop2.html.twig
 #: templates/tabs/ebios_workshop3.html.twig
 #: templates/tabs/ebios_workshop4.html.twig
-#: templates/tabs/iec62443_zone_items.html.twig
 #: templates/tabs/incident_playbook.html.twig templates/tabs/ioc.html.twig
 #: templates/tabs/mitre_attack.html.twig
 #: templates/tabs/playbook_steps.html.twig
 #: templates/tabs/recovery_needs.html.twig
+#: templates/tabs/register_items.html.twig
 msgid "Remove"
 msgstr ""
 
@@ -4878,7 +4894,7 @@ msgid "Account activity: %s"
 msgstr ""
 
 #: src/AccountActivity.php:704 src/BackupEvidenceReport.php:372
-#: src/BusinessProcess.php:572 src/Cartography.php:394
+#: src/BusinessProcess.php:574 src/Cartography.php:394
 #: src/ContinuityPlan.php:1198 templates/pdf/action_log.html.twig
 #: templates/pdf/remediation_plan.html.twig
 #, php-format
@@ -5003,8 +5019,8 @@ msgstr ""
 #: src/Accreditation.php:352 src/AiSystem.php:317 src/CraConformity.php:500
 #: src/CraProduct.php:163 src/CustomerQuestionnaire.php:331
 #: src/CustomerQuestionnaire.php:340 src/CustomerQuestionnaire.php:350
-#: src/EbiosValue.php:57 src/Iec62443Zone.php:158 src/Iec62443Zone.php:182
-#: src/PciTra.php:285 src/QuestionnaireAnswer.php:282
+#: src/EbiosValue.php:57 src/GrundschutzCheck.php:263 src/Iec62443Zone.php:160
+#: src/Iec62443Zone.php:184 src/PciTra.php:285 src/QuestionnaireAnswer.php:282
 #: src/ServiceAgreement.php:191 src/Traits/AiResourceRegisterTrait.php:100
 msgid "A linked item cannot be found."
 msgstr ""
@@ -5259,6 +5275,7 @@ msgstr ""
 #: templates/pdf/internal_audit_report.html.twig
 #: templates/pdf/soa_report.html.twig
 #: templates/swift_requirement_form.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 msgid "Requirement"
 msgstr ""
 
@@ -5499,7 +5516,7 @@ msgstr ""
 
 #: src/AdAttackPath.php:75 src/AdSecurityAudit.php:232
 #: src/Config/Block/FrameworkMappingBlock.php:285 src/ControlTest.php:658
-#: src/CustomFramework.php:469 src/CustomerQuestionnaireQuestion.php:508
+#: src/CustomFramework.php:492 src/CustomerQuestionnaireQuestion.php:508
 #: src/ProductSbom.php:283 src/RiskRegisterImport.php:499
 #: src/ServerManagement.php:352 src/Services/Settings/SettingsFileStore.php:257
 #: src/SupplierEvaluationFile.php:322
@@ -6160,8 +6177,8 @@ msgstr[1] ""
 msgid "Approval status"
 msgstr ""
 
-#: src/AiSystem.php:534 src/BusinessData.php:228 src/BusinessProcess.php:606
-#: src/BusinessProcess.php:681 src/CareObjective.php:514
+#: src/AiSystem.php:534 src/BusinessData.php:228 src/BusinessProcess.php:608
+#: src/BusinessProcess.php:683 src/CareObjective.php:514
 #: src/CareObjective.php:575 src/CertificationResponse.php:258
 #: src/ComplianceEvent.php:244 src/ContinuityPlan.php:1256
 #: src/CraProduct.php:516 src/EbiosStudy.php:658 src/EnsRequirement.php:562
@@ -6200,6 +6217,8 @@ msgstr ""
 #: templates/dl125_requirement_form.html.twig
 #: templates/ebios_study_form.html.twig templates/ens_register.html.twig
 #: templates/ens_requirement_form.html.twig templates/gap_stock.html.twig
+#: templates/grundschutz_object_form.html.twig
+#: templates/grundschutz_objects.html.twig
 #: templates/iec62443_register.html.twig
 #: templates/iec62443_requirement_form.html.twig
 #: templates/iec62443_zone_form.html.twig templates/iec62443_zones.html.twig
@@ -6239,6 +6258,7 @@ msgstr ""
 #: templates/service_agreement_form.html.twig templates/share_access.html.twig
 #: templates/tabs/_access_review_rows.html.twig
 #: templates/tabs/ai_system_obligations.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/isms_change_tasks.html.twig
 #: templates/tabs/regulatory_change_tasks.html.twig
 #: templates/tabs/service_review_actions.html.twig
@@ -7517,7 +7537,7 @@ msgid "Exposure to the Internet"
 msgstr ""
 
 #: src/AssetClassification.php:218 src/BusinessData.php:116
-#: src/BusinessDataEbiosValue.php:163 src/Risk.php:1458
+#: src/BusinessDataEbiosValue.php:163 src/Risk.php:1463
 #: src/SupplierCriticality.php:759 src/ZabbixMonitoring.php:140
 #: templates/asset_classification_tab.html.twig
 #: templates/share_access_detail.html.twig
@@ -7651,8 +7671,8 @@ msgstr ""
 #: src/NotificationTargetRisk.php:216
 #: src/NotificationTargetSupplierRisk.php:117
 #: src/NotificationTargetTraining.php:172 src/Objective.php:190
-#: src/Policy.php:205 src/PolicyCoverage.php:682 src/RequiredField.php:297
-#: src/Risk.php:596 src/RiskRegisterImport.php:604 src/SupplierRisk.php:190
+#: src/Policy.php:205 src/PolicyCoverage.php:682 src/RequiredField.php:298
+#: src/Risk.php:599 src/RiskRegisterImport.php:604 src/SupplierRisk.php:190
 #: src/SwiftRequirement.php:211 src/TisaxRequirement.php:507
 #: src/Training.php:621 src/Traits/AccreditedSystemRegisterTrait.php:645
 #: src/Traits/ChannelNotificationTargetTrait.php:51
@@ -8089,7 +8109,7 @@ msgstr ""
 #: templates/mfa_coverage.html.twig templates/phishing_import.html.twig
 #: templates/privileged_vault.html.twig templates/product_sbom_tab.html.twig
 #: templates/scanner_import.html.twig templates/server_management.html.twig
-#: templates/share_access.html.twig templates/training_quiz_tab.html.twig
+#: templates/share_access.html.twig
 msgid "Import"
 msgstr ""
 
@@ -8603,6 +8623,7 @@ msgid "The last successful backup is within the maximum age allowed."
 msgstr ""
 
 #: src/BackupCoverage.php:204
+#: templates/config/blocks/_connector_health.html.twig
 msgid "Success"
 msgstr ""
 
@@ -9278,91 +9299,91 @@ msgstr ""
 msgid "The business process name is required."
 msgstr ""
 
-#: src/BusinessProcess.php:217
+#: src/BusinessProcess.php:219
 msgid "Reminds business impact analyses to review and recovery tests due"
 msgstr ""
 
-#: src/BusinessProcess.php:233
+#: src/BusinessProcess.php:235
 #, php-format
 msgid "%d BIA reminder(s), %d recovery test reminder(s)."
 msgstr ""
 
-#: src/BusinessProcess.php:387
+#: src/BusinessProcess.php:389
 msgid "No impact assessed yet: fill in the business impact analysis."
 msgstr ""
 
-#: src/BusinessProcess.php:388
+#: src/BusinessProcess.php:390
 msgid "Maximum tolerable period of disruption (MTPD) not set."
 msgstr ""
 
-#: src/BusinessProcess.php:389
+#: src/BusinessProcess.php:391
 msgid "Recovery time objective (RTO) not set."
 msgstr ""
 
-#: src/BusinessProcess.php:391
+#: src/BusinessProcess.php:393
 msgid "The RTO is longer than the maximum tolerable period of disruption."
 msgstr ""
 
-#: src/BusinessProcess.php:395
+#: src/BusinessProcess.php:397
 msgid ""
 "The maximum tolerable period of disruption is longer than the duration from "
 "which the impact becomes serious."
 msgstr ""
 
-#: src/BusinessProcess.php:400
+#: src/BusinessProcess.php:402
 msgid "The RPO is longer than the maximum tolerable period of disruption."
 msgstr ""
 
-#: src/BusinessProcess.php:404
+#: src/BusinessProcess.php:406
 msgid ""
 "An impact decreases when the disruption lasts longer: check the analysis."
 msgstr ""
 
-#: src/BusinessProcess.php:407
+#: src/BusinessProcess.php:409
 msgid "Recovers more slowly than the process requires (RTO)"
 msgstr ""
 
-#: src/BusinessProcess.php:408
+#: src/BusinessProcess.php:410
 msgid "May lose more data than the process accepts (RPO)"
 msgstr ""
 
-#: src/BusinessProcess.php:409
+#: src/BusinessProcess.php:411
 msgid "No RTO set on this item (C/I/A classification tab)"
 msgstr ""
 
-#: src/BusinessProcess.php:410
+#: src/BusinessProcess.php:412
 msgid "No RTO set on this process"
 msgstr ""
 
-#: src/BusinessProcess.php:413
+#: src/BusinessProcess.php:415
 msgid "The recovery time measured at the last test exceeds the RTO."
 msgstr ""
 
-#: src/BusinessProcess.php:418
+#: src/BusinessProcess.php:420
 msgid "The data loss measured at the last test exceeds the RPO."
 msgstr ""
 
-#: src/BusinessProcess.php:422
+#: src/BusinessProcess.php:424
 msgid ""
 "No recovery strategy described (degraded mode, backup solution or procedure)."
 msgstr ""
 
-#: src/BusinessProcess.php:426
+#: src/BusinessProcess.php:428
 msgid ""
 "Recovery never tested: record the time measured during a test or a crisis "
 "exercise."
 msgstr ""
 
-#: src/BusinessProcess.php:569
+#: src/BusinessProcess.php:571
 #, php-format
 msgid "Business continuity plan: %s"
 msgstr ""
 
-#: src/BusinessProcess.php:570
+#: src/BusinessProcess.php:572
 msgid "Business continuity plan"
 msgstr ""
 
-#: src/BusinessProcess.php:607 src/BusinessProcess.php:689
+#: src/BusinessProcess.php:609 src/BusinessProcess.php:691
 #: src/NotificationTargetBusinessProcess.php:165
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -9370,7 +9391,7 @@ msgstr ""
 msgid "Business criticality"
 msgstr ""
 
-#: src/BusinessProcess.php:609 src/BusinessProcess.php:693
+#: src/BusinessProcess.php:611 src/BusinessProcess.php:695
 #: templates/business_process_form.html.twig
 #: templates/continuity_plan_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -9383,27 +9404,27 @@ msgstr ""
 msgid "MTPD"
 msgstr ""
 
-#: src/BusinessProcess.php:612 src/BusinessProcess.php:706
+#: src/BusinessProcess.php:614 src/BusinessProcess.php:708
 #: src/NotificationTargetBusinessProcess.php:168
 #: templates/business_process_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 msgid "Last business impact analysis"
 msgstr ""
 
-#: src/BusinessProcess.php:616
+#: src/BusinessProcess.php:618
 #, php-format
 msgid "Worst impact after %s"
 msgstr ""
 
-#: src/BusinessProcess.php:618 src/ImpactAnalysis.php:271
+#: src/BusinessProcess.php:620 src/ImpactAnalysis.php:271
 msgid "Depends on"
 msgstr ""
 
-#: src/BusinessProcess.php:619
+#: src/BusinessProcess.php:621
 msgid "Items not meeting the objectives"
 msgstr ""
 
-#: src/BusinessProcess.php:620 templates/control_blockers.html.twig
+#: src/BusinessProcess.php:622 templates/control_blockers.html.twig
 #: templates/isms_scope.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/policy_coverage.html.twig
@@ -9415,13 +9436,13 @@ msgstr ""
 msgid "Consistency checks"
 msgstr ""
 
-#: src/BusinessProcess.php:621 src/NotificationTargetBusinessProcess.php:170
+#: src/BusinessProcess.php:623 src/NotificationTargetBusinessProcess.php:170
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery time measured at the last test"
 msgstr ""
 
-#: src/BusinessProcess.php:719 templates/_recovery_needs_crisis.html.twig
+#: src/BusinessProcess.php:721 templates/_recovery_needs_crisis.html.twig
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/pdf/continuity_plan.html.twig
 #: templates/tabs/business_process_recovery.html.twig
@@ -9429,13 +9450,13 @@ msgstr ""
 msgid "Degraded mode"
 msgstr ""
 
-#: src/BusinessProcess.php:723
+#: src/BusinessProcess.php:725
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Backup solution"
 msgstr ""
 
-#: src/BusinessProcess.php:727
+#: src/BusinessProcess.php:729
 #: templates/pdf/business_continuity_report.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 msgid "Recovery procedure"
@@ -9519,10 +9540,10 @@ msgstr ""
 
 #: src/BusinessProcessRecovery.php:724 src/CalibrationPlan.php:796
 #: src/DataSubjectRequest.php:121 src/DoraTest.php:130 src/DoraTlpt.php:112
-#: src/EnergyAction.php:95 src/IsmsCommunicationOccurrence.php:98
-#: src/PhysicalSecurityTapa.php:288 src/Services/Ui/RegisterGuide.php:116
-#: src/Services/Ui/RegisterGuide.php:161 src/SupplierCriticality.php:741
-#: src/WhistleblowReport.php:166
+#: src/EnergyAction.php:95 src/GrundschutzCheck.php:300
+#: src/IsmsCommunicationOccurrence.php:98 src/PhysicalSecurityTapa.php:288
+#: src/Services/Ui/RegisterGuide.php:116 src/Services/Ui/RegisterGuide.php:161
+#: src/SupplierCriticality.php:741 src/WhistleblowReport.php:169
 #: templates/_ai_system_obligation_evidence.html.twig
 #: templates/_crisis_review.html.twig
 #: templates/_themed_register_lines.html.twig
@@ -9531,8 +9552,9 @@ msgstr ""
 #: templates/audit_programme.html.twig templates/c5_register.html.twig
 #: templates/care_register.html.twig templates/crisis_room.html.twig
 #: templates/dl125_register.html.twig templates/ens_register.html.twig
-#: templates/gap_stock.html.twig templates/iec62443_register.html.twig
-#: templates/iso27035_register.html.twig templates/iso27036_register.html.twig
+#: templates/gap_stock.html.twig templates/grundschutz_objects.html.twig
+#: templates/iec62443_register.html.twig templates/iso27035_register.html.twig
+#: templates/iso27036_register.html.twig
 #: templates/management_review_dossier_tab.html.twig
 #: templates/pdf/acn_report.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
@@ -9551,6 +9573,7 @@ msgstr ""
 #: templates/tabs/_service_capacity.html.twig
 #: templates/tabs/ai_system_obligations.html.twig
 #: templates/tabs/entrusted_property_item.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/isms_change_tasks.html.twig
 #: templates/tabs/regulatory_change_tasks.html.twig
 #: templates/tabs/supplier_security.html.twig
@@ -9563,7 +9586,7 @@ msgstr ""
 #: src/NotificationTargetBusinessProcess.php:133
 #: src/NotificationTargetContinuityPlan.php:197
 #: src/NotificationTargetControl.php:138 src/PhysicalSecurityTapa.php:287
-#: src/SupplierCriticality.php:744 src/WhistleblowReport.php:162
+#: src/SupplierCriticality.php:744 src/WhistleblowReport.php:165
 #: templates/itil_regulatory_section.html.twig templates/my_space.html.twig
 #: templates/section_home.html.twig
 msgid "Due soon"
@@ -9680,7 +9703,7 @@ msgid "Sub-criteria"
 msgstr ""
 
 #: src/C5Requirement.php:277 src/CeRequirement.php:165
-#: src/Config/Block/CustomFrameworkImportBlock.php:461 src/Control.php:1032
+#: src/Config/Block/CustomFrameworkImportBlock.php:472 src/Control.php:1032
 #: src/Dl125Requirement.php:291 src/EnsRequirement.php:553
 #: src/Iec62443Requirement.php:492 src/Iso27036Register.php:210
 #: src/TrainingQuestionStats.php:223
@@ -9808,8 +9831,9 @@ msgid "Not conforming"
 msgstr ""
 
 #: src/CalibrationPlan.php:818 src/DesignProject.php:115
-#: templates/_official_contact_rows.html.twig
+#: src/GrundschutzCheck.php:59 templates/_official_contact_rows.html.twig
 #: templates/context_item_form.html.twig
+#: templates/grundschutz_objects.html.twig
 msgid "Verification"
 msgstr ""
 
@@ -10008,7 +10032,7 @@ msgstr ""
 #: src/Iso27035Requirement.php:350 src/Iso27036Register.php:211
 #: src/MaturityAssessment.php:260 src/NetworkFlow.php:322
 #: src/NonconformingOutput.php:717 src/PciTra.php:140 src/PciTra.php:690
-#: src/Risk.php:753 src/RiskRegisterImport.php:612 src/SoaScoping.php:460
+#: src/Risk.php:756 src/RiskRegisterImport.php:612 src/SoaScoping.php:460
 #: src/TisaxRequirement.php:509
 #: src/Traits/AccreditedSystemRegisterTrait.php:645
 #: src/Traits/AccreditedSystemRegisterTrait.php:700
@@ -10136,10 +10160,11 @@ msgstr ""
 
 #: src/Cartography.php:412 src/Cartography.php:413 src/CausalLink.php:125
 #: src/CodeSecurity.php:508 src/Competence.php:274 src/FormPreset.php:145
-#: src/Iec62443Zone.php:243 src/Iec62443Zone.php:255 src/Iec62443Zone.php:443
-#: src/ImpactAnalysis.php:144 src/IsmsScope.php:408
+#: src/Iec62443Zone.php:245 src/Iec62443Zone.php:394 src/ImpactAnalysis.php:144
+#: src/IsmsScope.php:408 src/Traits/LinkedRisksTrait.php:41
 #: templates/_ad_attack_paths.html.twig
 #: templates/accreditation_contents.html.twig
+#: templates/grundschutz_object_form.html.twig
 #: templates/iec62443_zone_form.html.twig templates/log_coverage.html.twig
 #: templates/pdf/accreditation_dossier.html.twig
 #: templates/product_sbom_tab.html.twig
@@ -10244,7 +10269,7 @@ msgid_plural "Cyber Essentials requirements"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/CeRequirement.php:95
+#: src/CeRequirement.php:95 templates/grundschutz_objects.html.twig
 msgid "Whole organisation"
 msgstr ""
 
@@ -10786,7 +10811,9 @@ msgstr ""
 #: templates/_isms_change_evidence.html.twig
 #: templates/_isms_communication_evidence.html.twig
 #: templates/dora/_testing_evidence.html.twig
+#: templates/grundschutz_objects.html.twig
 #: templates/isms_communication_overview.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #, php-format
 msgid "Overdue: %d"
 msgstr ""
@@ -12093,6 +12120,7 @@ msgstr ""
 #: templates/standard_requirements.html.twig
 #: templates/tabs/ai_system_obligations.html.twig
 #: templates/tabs/business_process_recovery.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/item_business_processes.html.twig
 #: templates/tabs/supplier_evaluation_answers.html.twig
 #: templates/us_federal_register.html.twig
@@ -12483,8 +12511,8 @@ msgstr ""
 
 #: src/ComplianceObligation.php:148 src/ComplianceObligation.php:435
 #: src/CraAssessment.php:91 src/CustomRequirement.php:60 src/LossEvent.php:761
-#: src/PhysicalSecurity.php:94 src/ProcessingActivity.php:220 src/Risk.php:1122
-#: src/Risk.php:1123 src/Risk.php:1172 src/Risk.php:1173 src/Risk.php:1194
+#: src/PhysicalSecurity.php:94 src/ProcessingActivity.php:220 src/Risk.php:1126
+#: src/Risk.php:1127 src/Risk.php:1176 src/Risk.php:1177 src/Risk.php:1198
 #: src/TisaxRequirement.php:158 src/TisaxRequirement.php:172
 #: templates/_cra_product_rows.html.twig templates/_red_macros.html.twig
 #: templates/_risk_residual_suggestion_tab.html.twig
@@ -12513,7 +12541,7 @@ msgstr ""
 #: src/ContextItem.php:958 src/IsmsChange.php:686 src/NetworkFlow.php:323
 #: src/Objective.php:231 src/Policy.php:246 src/ProcessingActivity.php:666
 #: src/ProcessingActivity.php:1162 src/RegulatoryChange.php:803
-#: src/Risk.php:645 src/RiskIndicator.php:1093 src/RiskRegisterImport.php:613
+#: src/Risk.php:648 src/RiskIndicator.php:1093 src/RiskRegisterImport.php:613
 #: src/RiskRegisterImport.php:614 src/RiskTreatmentAction.php:169
 #: src/SupplierRisk.php:254 templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -12539,7 +12567,7 @@ msgstr ""
 #: src/NotificationTargetContinuityPlan.php:232
 #: src/NotificationTargetRisk.php:219
 #: src/NotificationTargetSupplierRisk.php:121
-#: src/Pptx/ManagementReviewDeck.php:77 src/Risk.php:662
+#: src/Pptx/ManagementReviewDeck.php:77 src/Risk.php:665
 #: src/RiskRegisterImport.php:615 src/SupplierRisk.php:271
 #: templates/compliance_obligation_form.html.twig
 #: templates/context_item_form.html.twig templates/context_linked_tab.html.twig
@@ -12720,7 +12748,7 @@ msgid ""
 msgstr ""
 
 #: src/Config/Block/BackupWatchBlock.php:138
-#: src/Config/Block/VeeamConnectorBlock.php:169
+#: src/Config/Block/VeeamConnectorBlock.php:162
 #: src/Config/Block/VirtualizationConnectorBlock.php:161 src/ScanFolder.php:192
 msgid "Not saved: choose an entity you have access to."
 msgstr ""
@@ -12871,71 +12899,71 @@ msgid ""
 "visible."
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:188
+#: src/Config/Block/CustomFrameworkImportBlock.php:189
 #, php-format
 msgid ""
 "This server refuses files larger than %s (upload_max_filesize and "
 "post_max_size in PHP)."
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:210
+#: src/Config/Block/CustomFrameworkImportBlock.php:211
 #, php-format
 msgid ""
 "Choose a CSV (%1$d MB at most), OSCAL (%2$d MB) or CISO Assistant (%3$d MB) "
 "file."
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:242
+#: src/Config/Block/CustomFrameworkImportBlock.php:243
 #: src/CustomFramework.php:120
 msgid "Give the framework a name."
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:341
+#: src/Config/Block/CustomFrameworkImportBlock.php:352
 #, php-format
 msgid ""
 "Import finished: %1$d requirements added, %2$d updated, %3$d restored, %4$d "
 "marked as removed."
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:411
+#: src/Config/Block/CustomFrameworkImportBlock.php:422
 msgid "Risk matrices"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:412 src/PciTra.php:137
+#: src/Config/Block/CustomFrameworkImportBlock.php:423 src/PciTra.php:137
 #: src/PciTra.php:685 src/SentinelOneAlert.php:713
 #: templates/pci_tra_form.html.twig templates/pdf/threat_model_report.html.twig
 #: templates/threat_model_tab.html.twig
 msgid "Threats"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:413
+#: src/Config/Block/CustomFrameworkImportBlock.php:424
 msgid "Reference controls"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:414
+#: src/Config/Block/CustomFrameworkImportBlock.php:425
 msgid "Implementation groups"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:415
+#: src/Config/Block/CustomFrameworkImportBlock.php:426
 #: templates/config/blocks/_project_security.html.twig
 #: templates/dora/classification_tab.html.twig
 #: templates/training_question_bank_tab.html.twig
 msgid "Questions"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:416
+#: src/Config/Block/CustomFrameworkImportBlock.php:427
 msgid "Score scales"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:418
+#: src/Config/Block/CustomFrameworkImportBlock.php:429
 msgid "Other frameworks of the library (only the first one is imported)"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:421
+#: src/Config/Block/CustomFrameworkImportBlock.php:432
 msgid "Other objects"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:437
+#: src/Config/Block/CustomFrameworkImportBlock.php:448
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/isms_scope.html.twig templates/pdf/isms_scope.html.twig
 #: templates/pdf/responsibility_version.html.twig
@@ -12943,28 +12971,28 @@ msgstr ""
 msgid "Added"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:442
+#: src/Config/Block/CustomFrameworkImportBlock.php:453
 #: templates/config/blocks/_custom_framework_import.html.twig
 msgid "Changed"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:447
+#: src/Config/Block/CustomFrameworkImportBlock.php:458
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/crisis_room.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
 msgid "Restored"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:452
+#: src/Config/Block/CustomFrameworkImportBlock.php:463
 #: templates/config/blocks/_custom_framework_import.html.twig
 msgid "Unchanged"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:457
+#: src/Config/Block/CustomFrameworkImportBlock.php:468
 msgid "Removed (kept with its status)"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:462
+#: src/Config/Block/CustomFrameworkImportBlock.php:473
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/config/blocks/_oscal_profile_import.html.twig
 #: templates/control_form.html.twig templates/pdf/soa_report.html.twig
@@ -12973,28 +13001,54 @@ msgctxt "label"
 msgid "Title"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:464
+#: src/Config/Block/CustomFrameworkImportBlock.php:475
 #: src/ConsistencyCheck.php:1788
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/custom_framework_form.html.twig
 msgid "Annex A"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:468
+#: src/Config/Block/CustomFrameworkImportBlock.php:479
 msgid "Source identifier"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:469
+#: src/Config/Block/CustomFrameworkImportBlock.php:480
 msgid "OSCAL identifier"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:470
+#: src/Config/Block/CustomFrameworkImportBlock.php:481
 msgid "OSCAL parameters"
 msgstr ""
 
-#: src/Config/Block/CustomFrameworkImportBlock.php:472
+#: src/Config/Block/CustomFrameworkImportBlock.php:483
 #: templates/custom_framework_form.html.twig
 msgid "Levels"
+msgstr ""
+
+#: src/Config/Block/CustomFrameworkImportBlock.php:485
+#: templates/_policy_conditions_preview.html.twig
+#: templates/pdf/tisax_report.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
+#: templates/tisax_register.html.twig
+msgid "Module"
+msgstr ""
+
+#: src/Config/Block/CustomFrameworkImportBlock.php:486
+#: templates/ai_system_form.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Obligation"
+msgstr ""
+
+#: src/Config/Block/CustomFrameworkImportBlock.php:487
+#: templates/grundschutz_object_form.html.twig
+#: templates/grundschutz_objects.html.twig
+msgid "Security level"
+msgstr ""
+
+#: src/Config/Block/CustomFrameworkImportBlock.php:488
+#: templates/grundschutz_objects.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Categories"
 msgstr ""
 
 #: src/Config/Block/DataDisclosureRetentionBlock.php:89
@@ -13173,7 +13227,7 @@ msgstr ""
 msgid "Target requirement code missing."
 msgstr ""
 
-#: src/Config/Block/FrameworkMappingBlock.php:293 src/CustomFramework.php:477
+#: src/Config/Block/FrameworkMappingBlock.php:293 src/CustomFramework.php:500
 #, php-format
 msgid "Code longer than %d characters."
 msgstr ""
@@ -13312,8 +13366,8 @@ msgstr ""
 
 #: src/Config/Block/FrameworksNationalBlock.php:44 src/Feature/C5Feature.php:44
 #: src/Feature/CareFeature.php:44 src/Feature/CeFeature.php:42
-#: src/Feature/EnsFeature.php:44 src/Feature/Ii901Feature.php:44
-#: src/Feature/RgsFeature.php:44
+#: src/Feature/EnsFeature.php:44 src/Feature/GrundschutzFeature.php:34
+#: src/Feature/Ii901Feature.php:44 src/Feature/RgsFeature.php:44
 msgid "National guides"
 msgstr ""
 
@@ -13840,27 +13894,21 @@ msgstr ""
 msgid "US frameworks: settings saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:151
-msgid ""
-"The entity of the scheduled reading no longer exists: save the settings "
-"again."
-msgstr ""
-
-#: src/Config/Block/VeeamConnectorBlock.php:179
+#: src/Config/Block/VeeamConnectorBlock.php:172
 msgid "Scheduled reading of Veeam saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:213
+#: src/Config/Block/VeeamConnectorBlock.php:206
 msgid ""
 "Not saved: the address must start with https:// (for example https://"
 "veeam.example.test:9419) and contain no user name or password."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:223
+#: src/Config/Block/VeeamConnectorBlock.php:216
 msgid "Veeam settings saved."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:245
+#: src/Config/Block/VeeamConnectorBlock.php:238
 #, php-format
 msgid ""
 "Connection to Veeam succeeded with the REST API revision %1$s announced by "
@@ -13868,8 +13916,14 @@ msgid ""
 "%1$s and save to use it directly."
 msgstr ""
 
-#: src/Config/Block/VeeamConnectorBlock.php:255
+#: src/Config/Block/VeeamConnectorBlock.php:248
 msgid "Connection to Veeam succeeded."
+msgstr ""
+
+#: src/Config/Block/VeeamConnectorBlock.php:257
+msgid ""
+"The entity of the scheduled reading no longer exists: save the settings "
+"again."
 msgstr ""
 
 #: src/Config/Block/VirtualizationConnectorBlock.php:192
@@ -14158,6 +14212,15 @@ msgstr ""
 
 #: src/ConfigurationCompliance.php:1074 src/Feature/ConfigScanFeature.php:59
 msgid "Computers with a high severity configuration rule failed"
+msgstr ""
+
+#: src/ConnectorHealth.php:476 templates/config/blocks/_backup_watch.html.twig
+msgid "Backup coverage: watched folder"
+msgstr ""
+
+#: src/ConnectorHealth.php:493
+#: templates/config/blocks/_config_scan_import.html.twig
+msgid "Configuration compliance: watched folder"
 msgstr ""
 
 #: src/ConsistencyCheck.php:115
@@ -15050,8 +15113,8 @@ msgstr ""
 msgid "Hosting provider"
 msgstr ""
 
-#: src/ContextItem.php:209 src/Iso27036Relationship.php:479 src/Risk.php:880
-#: src/Risk.php:900 src/Risk.php:1023 src/Risk.php:1024
+#: src/ContextItem.php:209 src/Iso27036Relationship.php:479 src/Risk.php:883
+#: src/Risk.php:903 src/Risk.php:1027 src/Risk.php:1028
 #: src/RiskRatingRequest.php:811 templates/_risk_rating_approval_tab.html.twig
 #: templates/_risk_residual_suggestion_tab.html.twig
 #: templates/_risk_trajectory_register.html.twig templates/risk_form.html.twig
@@ -15099,7 +15162,7 @@ msgstr ""
 #: src/NotificationTargetRisk.php:217
 #: src/NotificationTargetRiskIndicator.php:163
 #: src/NotificationTargetSupplierRisk.php:119 src/Playbook.php:214
-#: src/Policy.php:275 src/Risk.php:605 src/RiskIndicator.php:1090
+#: src/Policy.php:275 src/Risk.php:608 src/RiskIndicator.php:1090
 #: src/RiskRegisterImport.php:606 src/SupplierRisk.php:214
 #: templates/ad_security_audit.html.twig
 #: templates/config/blocks/_risk_taxonomy.html.twig
@@ -15645,7 +15708,7 @@ msgstr ""
 msgid "Recover"
 msgstr ""
 
-#: src/Control.php:574 src/CustomFramework.php:604 src/Nis2Readiness.php:124
+#: src/Control.php:574 src/CustomFramework.php:627 src/Nis2Readiness.php:124
 #: src/PolicyCatalog.php:53
 msgid "Governance"
 msgstr ""
@@ -18222,7 +18285,7 @@ msgstr ""
 #: src/NotificationTargetPersonalDigest.php:189
 #: src/NotificationTargetResponsibilityAcknowledgement.php:113
 #: src/NotificationTargetVulnerabilityDigest.php:232
-#: src/QuestionnaireAnswer.php:778 src/RequiredField.php:299
+#: src/QuestionnaireAnswer.php:778 src/RequiredField.php:300
 #: templates/_crisis_alert_panel.html.twig
 #: templates/crisis_alert_prepare.html.twig
 #: templates/crisis_communication_tab.html.twig
@@ -18439,183 +18502,189 @@ msgstr ""
 msgid "Alerts"
 msgstr ""
 
-#: src/CustomFramework.php:471
+#: src/CustomFramework.php:135
+msgid ""
+"Target objects are checked against this framework: delete them first, or "
+"only disable the framework."
+msgstr ""
+
+#: src/CustomFramework.php:494
 msgid ""
 "Header line without the \"code\" and \"title\" columns: start from the "
 "template."
 msgstr ""
 
-#: src/CustomFramework.php:474
+#: src/CustomFramework.php:497
 msgid "Code missing."
 msgstr ""
 
-#: src/CustomFramework.php:475 src/RiskRegisterImport.php:513
+#: src/CustomFramework.php:498 src/RiskRegisterImport.php:513
 msgid "Title missing."
 msgstr ""
 
-#: src/CustomFramework.php:481
+#: src/CustomFramework.php:504
 #, php-format
 msgid "Code already used on line %s."
 msgstr ""
 
-#: src/CustomFramework.php:485 src/RiskRegisterImport.php:531
+#: src/CustomFramework.php:508 src/RiskRegisterImport.php:531
 #, php-format
 msgid "Unknown ISO 27001 Annex A control: %s (expected format: A.5.1)."
 msgstr ""
 
-#: src/CustomFramework.php:490
+#: src/CustomFramework.php:513
 #, php-format
 msgid ""
 "Invalid levels: %s (expected letters or digits separated by spaces, for "
 "example: A B C)."
 msgstr ""
 
-#: src/CustomFramework.php:496
+#: src/CustomFramework.php:519
 #, php-format
 msgid "More than %s requirements: the following lines were not read."
 msgstr ""
 
-#: src/CustomFramework.php:499 src/IacScan.php:117
+#: src/CustomFramework.php:522 src/IacScan.php:117
 msgid "The file is not valid JSON."
 msgstr ""
 
-#: src/CustomFramework.php:501
+#: src/CustomFramework.php:524
 msgid "The file is not an OSCAL catalog: the \"catalog\" object is missing."
 msgstr ""
 
-#: src/CustomFramework.php:505
+#: src/CustomFramework.php:528
 #, php-format
 msgid "Not compliant with the OSCAL %1$s catalog schema: %2$s"
 msgstr ""
 
-#: src/CustomFramework.php:509
+#: src/CustomFramework.php:532
 msgid "The file is nested too deeply."
 msgstr ""
 
-#: src/CustomFramework.php:512
+#: src/CustomFramework.php:535
 msgid ""
 "This is an OSCAL profile: import its catalog first, then use \"Apply an "
 "OSCAL profile\" below."
 msgstr ""
 
-#: src/CustomFramework.php:516
+#: src/CustomFramework.php:539
 msgid "The file is not an OSCAL profile: the \"profile\" object is missing."
 msgstr ""
 
-#: src/CustomFramework.php:520
+#: src/CustomFramework.php:543
 #, php-format
 msgid "Not compliant with the OSCAL %1$s profile schema: %2$s"
 msgstr ""
 
-#: src/CustomFramework.php:525
+#: src/CustomFramework.php:548
 msgid "The file is not valid XML."
 msgstr ""
 
-#: src/CustomFramework.php:526 src/Services/Settings/SettingsFileStore.php:258
+#: src/CustomFramework.php:549 src/Services/Settings/SettingsFileStore.php:258
 msgid "The file is not valid YAML."
 msgstr ""
 
-#: src/CustomFramework.php:529
+#: src/CustomFramework.php:552
 #, php-format
 msgid ""
 "The OSCAL file is too large or too complex: %1$d MB at most, %2$d MB in YAML."
 msgstr ""
 
-#: src/CustomFramework.php:534
+#: src/CustomFramework.php:557
 msgid ""
 "XML files with a DOCTYPE or entity declaration are refused (protection "
 "against external entities)."
 msgstr ""
 
-#: src/CustomFramework.php:538
+#: src/CustomFramework.php:561
 #, php-format
 msgid "The profile imports itself, directly or through another profile: %s"
 msgstr ""
 
-#: src/CustomFramework.php:542
+#: src/CustomFramework.php:565
 #, php-format
 msgid "Profiles imported over more than %s levels."
 msgstr ""
 
-#: src/CustomFramework.php:547
+#: src/CustomFramework.php:570
 #, php-format
 msgid ""
 "Several profiles are imported by no other one (%s): send only one profile "
 "and those it imports."
 msgstr ""
 
-#: src/CustomFramework.php:554 src/ProductSbom.php:285
+#: src/CustomFramework.php:577 src/ProductSbom.php:285
 #, php-format
 msgid "The file is larger than %d MB."
 msgstr ""
 
-#: src/CustomFramework.php:558
+#: src/CustomFramework.php:581
 msgid ""
 "The file is not valid YAML, or uses tags that are refused (PHP objects, "
 "custom tags)."
 msgstr ""
 
-#: src/CustomFramework.php:562
+#: src/CustomFramework.php:585
 msgid "The file is nested too deeply or contains too many values."
 msgstr ""
 
-#: src/CustomFramework.php:566
+#: src/CustomFramework.php:589
 msgid ""
 "The file is not a CISO Assistant library: the \"urn\" and \"objects\" fields "
 "are missing."
 msgstr ""
 
-#: src/CustomFramework.php:570
+#: src/CustomFramework.php:593
 msgid ""
 "This CISO Assistant library contains no framework (risk matrix, threats or "
 "controls only)."
 msgstr ""
 
-#: src/CustomFramework.php:574
+#: src/CustomFramework.php:597
 msgid ""
 "This is a CISO Assistant mapping file: import it in \"Correspondences "
 "between frameworks\"."
 msgstr ""
 
-#: src/CustomFramework.php:578
+#: src/CustomFramework.php:601
 msgid "This CISO Assistant library contains no mapping between frameworks."
 msgstr ""
 
-#: src/CustomFramework.php:582
+#: src/CustomFramework.php:605
 msgid "This mapping file does not link this framework to ISO/IEC 27001:2022."
 msgstr ""
 
-#: src/CustomFramework.php:585
+#: src/CustomFramework.php:608
 msgid "Requirement without an \"urn\" field."
 msgstr ""
 
-#: src/CustomFramework.php:587
+#: src/CustomFramework.php:610
 #, php-format
 msgid "More than %s requirement nodes: the file is refused."
 msgstr ""
 
-#: src/CustomFramework.php:605
+#: src/CustomFramework.php:628
 msgid "Information security policy approved by management"
 msgstr ""
 
-#: src/CustomFramework.php:606
+#: src/CustomFramework.php:629
 msgid "The policy is reviewed every year and published to all staff."
 msgstr ""
 
-#: src/CustomFramework.php:611 src/StandardRights.php:197
+#: src/CustomFramework.php:634 src/StandardRights.php:197
 #: templates/my_trainings_tab.html.twig
 msgid "Access"
 msgstr ""
 
-#: src/CustomFramework.php:612
+#: src/CustomFramework.php:635
 msgid "Multi-factor authentication for remote access"
 msgstr ""
 
-#: src/CustomFramework.php:613
+#: src/CustomFramework.php:636
 msgid "Every remote access to the information system requires a second factor."
 msgstr ""
 
-#: src/CustomFramework.php:618 src/SupplierPosture.php:801
+#: src/CustomFramework.php:641 src/SupplierPosture.php:801
 #: templates/continuity_plan_form.html.twig
 #: templates/isms_communication_form.html.twig
 #: templates/iso27036_requirement_form.html.twig
@@ -18624,7 +18693,7 @@ msgstr ""
 msgid "Suppliers"
 msgstr ""
 
-#: src/CustomFramework.php:619
+#: src/CustomFramework.php:642
 msgid "Security clause in supplier contracts"
 msgstr ""
 
@@ -18929,7 +18998,7 @@ msgstr ""
 msgid "Line %1$d: question already in the file (%2$s), ignored."
 msgstr ""
 
-#: src/CustomerQuestionnaireQuestion.php:534 src/Risk.php:1169
+#: src/CustomerQuestionnaireQuestion.php:534 src/Risk.php:1173
 #: src/RiskScoringLabels.php:81 src/RiskScoringLabels.php:207
 #: src/SupplierPosture.php:622 templates/_evidence_sources.html.twig
 #: templates/accreditation_contents.html.twig
@@ -19624,7 +19693,7 @@ msgstr ""
 msgid "Answered"
 msgstr ""
 
-#: src/DataSubjectRequest.php:119 src/WhistleblowReport.php:158
+#: src/DataSubjectRequest.php:119 src/WhistleblowReport.php:161
 #: templates/crisis_room.html.twig
 #: templates/pdf/crisis_exercise_report.html.twig
 msgid "On time"
@@ -20652,7 +20721,7 @@ msgid ""
 msgstr ""
 
 #: src/DoraClassificationForm.php:466 src/Pptx/ManagementReviewDeck.php:203
-#: src/Pptx/RiskCommitteeDeck.php:76 src/Risk.php:613
+#: src/Pptx/RiskCommitteeDeck.php:76 src/Risk.php:616
 #: src/RiskRatingRequest.php:806 src/RiskRegisterImport.php:607
 #: src/RiskScaleChange.php:128 src/SupplierRisk.php:222
 #: templates/config/blocks/_loss_criteria.html.twig
@@ -26580,6 +26649,32 @@ msgstr ""
 msgid "Mean time to close gaps (days, 12 months)"
 msgstr ""
 
+#: src/Feature/GrundschutzFeature.php:38
+msgid ""
+"The German BSI method: apply the requirements of the catalog to your "
+"applications, processes, devices and locations, then check them object by "
+"object."
+msgstr ""
+
+#: src/Feature/GrundschutzFeature.php:49
+msgid ""
+"Applies the BSI IT-Grundschutz requirements to what you really operate: each "
+"target object stands for one or more similar applications, processes, "
+"devices or locations, and gets the requirements of its categories."
+msgstr ""
+
+#: src/Feature/GrundschutzFeature.php:55
+msgid ""
+"Create one object for the whole organisation (requirements without "
+"category), then one for each group of similar items. On its Verification "
+"tab, give each requirement a status, an owner, a due date and the evidence. "
+"The Risk analysis tab links the gaps to the risk register."
+msgstr ""
+
+#: src/Feature/GrundschutzFeature.php:68
+msgid "IT-Grundschutz: compliance of the target objects (%)"
+msgstr ""
+
 #: src/Feature/IacScanFeature.php:33
 msgid "Infrastructure as code analyses (Checkov, KICS, Trivy)"
 msgstr ""
@@ -27782,9 +27877,8 @@ msgid "Management controller"
 msgstr ""
 
 #: src/Feature/Security360CoreSourcesFeature.php:91 src/ImpactAnalysis.php:274
-#: templates/control_form.html.twig
+#: templates/_linked_risks.html.twig templates/control_form.html.twig
 #: templates/pdf/business_continuity_report.html.twig
-#: templates/tabs/iec62443_zone_gaps.html.twig
 msgid "Linked risks"
 msgstr ""
 
@@ -28911,6 +29005,132 @@ msgstr ""
 msgid "Gap backlog report - %1$s (%2$s to %3$s)"
 msgstr ""
 
+#: src/GrundschutzCheck.php:230
+msgid "Tick at least one requirement."
+msgstr ""
+
+#: src/GrundschutzCheck.php:231
+msgid "Fill in at least one field to apply."
+msgstr ""
+
+#: src/GrundschutzCheck.php:259 src/StandardRequirements.php:249
+#: src/UsFederalRegister.php:376
+msgid "Give the justification before marking a requirement not applicable."
+msgstr ""
+
+#: src/GrundschutzCheck.php:262
+msgid "The due date is not valid."
+msgstr ""
+
+#: src/GrundschutzCheck.php:264 src/StandardRequirements.php:252
+#: src/UsFederalRegister.php:379
+msgid "Choose a document you can open."
+msgstr ""
+
+#: src/GrundschutzCheck.php:265 src/StandardRequirements.php:257
+#: src/UsFederalRegister.php:384
+msgid "Unknown requirement or status."
+msgstr ""
+
+#: src/GrundschutzCheck.php:298
+msgid "To assess"
+msgstr ""
+
+#: src/GrundschutzCheck.php:299 src/Iec62443Zone.php:461
+#: src/MaturityCampaign.php:327
+#: src/NotificationTargetPersonnelCompliance.php:98
+#: templates/_backup_profiles_card.html.twig
+#: templates/consistency_check.html.twig
+#: templates/framework_assessment.html.twig templates/mfa_coverage.html.twig
+#: templates/pdf/competence_report.html.twig
+#: templates/pdf/network_flow_report.html.twig
+#: templates/personnel_compliance_list.html.twig
+#: templates/privileged_vault.html.twig templates/server_management.html.twig
+#: templates/share_access.html.twig templates/share_access_detail.html.twig
+#: templates/tabs/access_review_container_accounts.html.twig
+#: templates/tabs/access_review_privileged_vault.html.twig
+msgid "Gaps"
+msgstr ""
+
+#: src/GrundschutzCheck.php:301
+msgid "Compliant or not applicable"
+msgstr ""
+
+#: src/GrundschutzObject.php:80
+msgid "IT-Grundschutz target object"
+msgid_plural "IT-Grundschutz target objects"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/GrundschutzObject.php:211
+msgid "Mandatory (MUSS)"
+msgstr ""
+
+#: src/GrundschutzObject.php:213
+msgid "Expected (SOLLTE)"
+msgstr ""
+
+#: src/GrundschutzObject.php:215
+msgid "Optional (KANN)"
+msgstr ""
+
+#: src/GrundschutzObject.php:224
+msgid "Normal (normal-SdT)"
+msgstr ""
+
+#: src/GrundschutzObject.php:225
+msgid "High (erhöht)"
+msgstr ""
+
+#: src/GrundschutzObject.php:262
+msgid "Choose an enabled BSI catalog."
+msgstr ""
+
+#: src/GrundschutzObject.php:311
+msgid ""
+"Choose at least one category, or the requirements without category: no "
+"requirement would apply."
+msgstr ""
+
+#: src/GrundschutzObject.php:466
+msgid "Target object with the high security level."
+msgstr ""
+
+#: src/GrundschutzObject.php:472
+#, php-format
+msgid "And %d other gap."
+msgid_plural "And %d other gaps."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/GrundschutzObject.php:476
+#, php-format
+msgid "Risk analysis: %s (IT-Grundschutz)"
+msgstr ""
+
+#: src/GrundschutzObject.php:538 templates/accreditation_form.html.twig
+msgid "Risk analysis"
+msgstr ""
+
+#: src/GrundschutzObjectItem.php:40 templates/grundschutz_objects.html.twig
+msgid "GLPI items"
+msgstr ""
+
+#: src/GrundschutzObjectItem.php:60
+msgid ""
+"Applications, business processes, devices, locations or suppliers that this "
+"target object stands for. Group similar items: ten identical workstations "
+"are checked once."
+msgstr ""
+
+#: src/GrundschutzObjectItem.php:64
+msgid "No item to show."
+msgstr ""
+
+#: src/GrundschutzObjectItem.php:65
+msgid "Some items are not shown: you do not have the right to see them."
+msgstr ""
+
 #: src/HardwareModelEol.php:55 templates/hardware_model_eol.html.twig
 msgid "Manufacturer end of life of hardware models"
 msgstr ""
@@ -29149,68 +29369,67 @@ msgstr ""
 msgid "IEC 62443 statement of applicability"
 msgstr ""
 
-#: src/Iec62443Zone.php:73
+#: src/Iec62443Zone.php:75
 msgid "IEC 62443 zone or conduit"
 msgid_plural "IEC 62443 zones and conduits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Iec62443Zone.php:90 templates/pdf/ebios_study_report.html.twig
+#: src/Iec62443Zone.php:92 templates/pdf/ebios_study_report.html.twig
 #: templates/pdf/physical_security_report.html.twig
 #: templates/physical_security_zones_tab.html.twig
 msgid "Zone"
 msgstr ""
 
-#: src/Iec62443Zone.php:91
+#: src/Iec62443Zone.php:93
 msgid "Conduit"
 msgstr ""
 
-#: src/Iec62443Zone.php:98
+#: src/Iec62443Zone.php:100
 msgid "SL 0: nothing required"
 msgstr ""
 
-#: src/Iec62443Zone.php:142
+#: src/Iec62443Zone.php:144
 msgid "Give a name to the zone or conduit."
 msgstr ""
 
-#: src/Iec62443Zone.php:186
+#: src/Iec62443Zone.php:188
 msgid "A conduit links two different zones: choose both."
 msgstr ""
 
-#: src/Iec62443Zone.php:205
+#: src/Iec62443Zone.php:207
 msgid ""
 "This zone is linked by a conduit: delete the conduit or change its zones "
 "first."
 msgstr ""
 
-#: src/Iec62443Zone.php:390
+#: src/Iec62443Zone.php:358
 #, php-format
 msgid "Security level not reached: %s (IEC 62443)"
 msgstr ""
 
-#: src/Iec62443Zone.php:402
+#: src/Iec62443Zone.php:363
 #, php-format
 msgid "%1$s %2$s: level reached %3$d, level aimed for %4$d"
 msgstr ""
 
-#: src/Iec62443Zone.php:510 src/MaturityCampaign.php:327
-#: src/NotificationTargetPersonnelCompliance.php:98
-#: templates/_backup_profiles_card.html.twig
-#: templates/consistency_check.html.twig
-#: templates/framework_assessment.html.twig templates/mfa_coverage.html.twig
-#: templates/pdf/competence_report.html.twig
-#: templates/pdf/network_flow_report.html.twig
-#: templates/personnel_compliance_list.html.twig
-#: templates/privileged_vault.html.twig templates/server_management.html.twig
-#: templates/share_access.html.twig templates/share_access_detail.html.twig
-#: templates/tabs/access_review_container_accounts.html.twig
-#: templates/tabs/access_review_privileged_vault.html.twig
-msgid "Gaps"
+#: src/Iec62443ZoneItem.php:39 templates/iec62443_zones.html.twig
+msgid "Devices"
 msgstr ""
 
-#: src/Iec62443ZoneItem.php:41 templates/iec62443_zones.html.twig
-#: templates/tabs/iec62443_zone_items.html.twig
-msgid "Devices"
+#: src/Iec62443ZoneItem.php:57
+msgid ""
+"Devices of this zone or conduit: controllers, workstations, network devices. "
+"A controller is usually recorded in GLPI as a device (peripheral) or as an "
+"asset type of your own."
+msgstr ""
+
+#: src/Iec62443ZoneItem.php:61
+msgid "No device to show."
+msgstr ""
+
+#: src/Iec62443ZoneItem.php:62
+msgid "Some devices are not shown: you do not have the right to see them."
 msgstr ""
 
 #: src/Ii901Requirement.php:63
@@ -31938,7 +32157,7 @@ msgid "Recorded by"
 msgstr ""
 
 #: src/LossEvent.php:745 src/Pptx/ManagementReviewDeck.php:203
-#: src/Pptx/RiskCommitteeDeck.php:76 src/Risk.php:621
+#: src/Pptx/RiskCommitteeDeck.php:76 src/Risk.php:624
 #: src/RiskRatingRequest.php:807 src/RiskRegisterImport.php:608
 #: src/RiskScaleChange.php:128 src/SecurityIncidentTechnique.php:67
 #: src/SupplierRisk.php:230 templates/_loss_event_risk_tab.html.twig
@@ -33561,36 +33780,36 @@ msgctxt "tab"
 msgid "Supplier quality"
 msgstr ""
 
-#: src/Navigation/Section/RegulationSection.php:73
+#: src/Navigation/Section/RegulationSection.php:74
 msgid "Regulations"
 msgstr ""
 
-#: src/Navigation/Section/RegulationSection.php:84
+#: src/Navigation/Section/RegulationSection.php:85
 msgid ""
 "The laws and standards that apply besides ISO 27001 (NIS2 and its national "
 "versions, DORA, other frameworks) and how far you comply with them."
 msgstr ""
 
-#: src/Navigation/Section/RegulationSection.php:103
+#: src/Navigation/Section/RegulationSection.php:104
 msgid "NIS2 by country"
-msgstr ""
-
-#: src/Navigation/Section/RegulationSection.php:143
-msgctxt "tab"
-msgid "Frameworks"
 msgstr ""
 
 #: src/Navigation/Section/RegulationSection.php:144
 msgctxt "tab"
-msgid "Industries"
+msgid "Frameworks"
 msgstr ""
 
 #: src/Navigation/Section/RegulationSection.php:145
 msgctxt "tab"
-msgid "Artificial intelligence"
+msgid "Industries"
 msgstr ""
 
 #: src/Navigation/Section/RegulationSection.php:146
+msgctxt "tab"
+msgid "Artificial intelligence"
+msgstr ""
+
+#: src/Navigation/Section/RegulationSection.php:147
 msgctxt "tab"
 msgid "PCI DSS analyses"
 msgstr ""
@@ -34516,6 +34735,7 @@ msgstr ""
 #: src/Services/PrivacyRegister/CnilRegisterExport.php:83 src/Training.php:670
 #: templates/_crisis_review.html.twig
 #: templates/audit_evidence_requests_tab.html.twig
+#: templates/grundschutz_object_form.html.twig
 #: templates/iec62443_zone_form.html.twig
 #: templates/nonconformity_form.html.twig templates/objective_form.html.twig
 #: templates/pdf/policy_version.html.twig
@@ -35750,7 +35970,7 @@ msgid "Risk no. %d"
 msgstr ""
 
 #: src/NotificationTargetRisk.php:218
-#: src/NotificationTargetSupplierRisk.php:120 src/Risk.php:629
+#: src/NotificationTargetSupplierRisk.php:120 src/Risk.php:632
 #: src/SupplierRisk.php:238 templates/_risk_rating_approval_tab.html.twig
 #: templates/accreditation_contents.html.twig
 #: templates/pdf/accreditation_dossier.html.twig
@@ -35772,14 +35992,14 @@ msgstr ""
 msgid "Effectiveness of the treatment"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:222 src/Risk.php:736 src/RiskReview.php:285
+#: src/NotificationTargetRisk.php:222 src/Risk.php:739 src/RiskReview.php:285
 #: templates/_risk_target_fields.html.twig
 #: templates/pdf/risk_register_report.html.twig
 #: templates/risk_review_tab.html.twig
 msgid "Target risk level"
 msgstr ""
 
-#: src/NotificationTargetRisk.php:223 src/Risk.php:700 src/RiskReview.php:284
+#: src/NotificationTargetRisk.php:223 src/Risk.php:703 src/RiskReview.php:284
 #: templates/_risk_rating_approval_tab.html.twig templates/risk_form.html.twig
 #: templates/risk_scale_change.html.twig
 msgid "Residual risk level"
@@ -36466,7 +36686,7 @@ msgstr ""
 msgid "Not rated yet"
 msgstr ""
 
-#: src/OccupationalRisk.php:426 src/Risk.php:216 src/SupplierReport.php:181
+#: src/OccupationalRisk.php:426 src/Risk.php:219 src/SupplierReport.php:181
 #: templates/_causal_graph.html.twig
 #: templates/_risk_trajectory_register.html.twig
 #: templates/accreditation_contents.html.twig
@@ -36503,11 +36723,11 @@ msgstr ""
 msgid "Type of hazard"
 msgstr ""
 
-#: src/OccupationalRisk.php:432 src/Risk.php:718 templates/risk_form.html.twig
+#: src/OccupationalRisk.php:432 src/Risk.php:721 templates/risk_form.html.twig
 msgid "Initial score"
 msgstr ""
 
-#: src/OccupationalRisk.php:433 src/Risk.php:726 templates/risk_form.html.twig
+#: src/OccupationalRisk.php:433 src/Risk.php:729 templates/risk_form.html.twig
 msgid "Residual score"
 msgstr ""
 
@@ -39765,7 +39985,7 @@ msgstr[1] ""
 msgid "Procedure domain"
 msgstr ""
 
-#: src/Policy.php:292 src/RequiredField.php:298
+#: src/Policy.php:292 src/RequiredField.php:299
 #: src/SupplierEvaluationFile.php:112 templates/_red_macros.html.twig
 #: templates/config/blocks/_risk_taxonomy.html.twig
 #: templates/customer_questionnaire_import.html.twig
@@ -41254,9 +41474,9 @@ msgstr ""
 #: templates/tabs/business_process_links.html.twig
 #: templates/tabs/business_process_recovery.html.twig
 #: templates/tabs/business_process_risks.html.twig
-#: templates/tabs/iec62443_zone_items.html.twig
 #: templates/tabs/isms_resource_control.html.twig
 #: templates/tabs/recovery_needs.html.twig
+#: templates/tabs/register_items.html.twig
 #: templates/tabs/supplier_report.html.twig
 msgid "Actions"
 msgstr ""
@@ -42209,17 +42429,17 @@ msgstr ""
 msgid "My risk reports"
 msgstr ""
 
-#: src/RequiredField.php:254
+#: src/RequiredField.php:255
 #, php-format
 msgid "%s without a title"
 msgstr ""
 
-#: src/RequiredField.php:279
+#: src/RequiredField.php:280
 #, php-format
 msgid "%1$s: the field \"%2$s\" is required. Nothing was saved."
 msgstr ""
 
-#: src/RequiredField.php:285
+#: src/RequiredField.php:286
 msgid "This field is required."
 msgstr ""
 
@@ -42580,23 +42800,23 @@ msgstr[1] ""
 msgid "All the chapters"
 msgstr ""
 
-#: src/Risk.php:254
+#: src/Risk.php:257
 msgid "You cannot create a risk in this entity."
 msgstr ""
 
-#: src/Risk.php:314
+#: src/Risk.php:317
 msgid ""
 "A treatment plan (at least one action) is required to close a risk being "
 "mitigated or transferred."
 msgstr ""
 
-#: src/Risk.php:496
+#: src/Risk.php:499
 msgid ""
 "This risk exceeds the appetite of its category: accepting it requires a "
 "justification."
 msgstr ""
 
-#: src/Risk.php:521
+#: src/Risk.php:524
 #, php-format
 msgid ""
 "This risk exceeds the tolerance of its category: only a member of the "
@@ -42604,13 +42824,13 @@ msgid ""
 "to sign the acceptance."
 msgstr ""
 
-#: src/Risk.php:547
+#: src/Risk.php:550
 msgid ""
 "The owner of a risk cannot sign its acceptance (segregation of duties). Ask "
 "the risk manager, the risk committee or management to sign it."
 msgstr ""
 
-#: src/Risk.php:637 src/RiskRegisterImport.php:611 src/SupplierRisk.php:246
+#: src/Risk.php:640 src/RiskRegisterImport.php:611 src/SupplierRisk.php:246
 #: templates/accreditation_contents.html.twig
 #: templates/pdf/accreditation_dossier.html.twig
 #: templates/pdf/business_continuity_report.html.twig
@@ -42623,103 +42843,103 @@ msgstr ""
 msgid "Treatment"
 msgstr ""
 
-#: src/Risk.php:684 templates/pdf/risk_register_report.html.twig
+#: src/Risk.php:687 templates/pdf/risk_register_report.html.twig
 msgid "Formally accepted by"
 msgstr ""
 
-#: src/Risk.php:692 templates/pdf/risk_register_report.html.twig
+#: src/Risk.php:695 templates/pdf/risk_register_report.html.twig
 msgid "Formal acceptance date"
 msgstr ""
 
-#: src/Risk.php:698 src/RiskRatingRequest.php:808
+#: src/Risk.php:701 src/RiskRatingRequest.php:808
 #: src/RiskRegisterImport.php:609 templates/occupational_risk_form.html.twig
 #: templates/risk_form.html.twig
 msgid "Residual probability"
 msgstr ""
 
-#: src/Risk.php:699 src/RiskRatingRequest.php:809
+#: src/Risk.php:702 src/RiskRatingRequest.php:809
 #: src/RiskRegisterImport.php:610 templates/risk_form.html.twig
 msgid "Residual impact"
 msgstr ""
 
-#: src/Risk.php:744 templates/_risk_acceptance_fields.html.twig
+#: src/Risk.php:747 templates/_risk_acceptance_fields.html.twig
 #: templates/pdf/risk_register_report.html.twig
 msgid "Acceptance valid until"
 msgstr ""
 
-#: src/Risk.php:764 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:767 templates/_risk_taxonomy_fields.html.twig
 msgid "Sub-category"
 msgstr ""
 
-#: src/Risk.php:772 templates/pdf/risk_register_report.html.twig
+#: src/Risk.php:775 templates/pdf/risk_register_report.html.twig
 msgid "Position against appetite"
 msgstr ""
 
-#: src/Risk.php:780 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:783 templates/_risk_taxonomy_fields.html.twig
 msgid "Velocity"
 msgstr ""
 
-#: src/Risk.php:787 templates/_risk_taxonomy_fields.html.twig
+#: src/Risk.php:790 templates/_risk_taxonomy_fields.html.twig
 msgid "Trend"
 msgstr ""
 
-#: src/Risk.php:797 templates/_loss_event_risk_tab.html.twig
+#: src/Risk.php:800 templates/_loss_event_risk_tab.html.twig
 msgid "Annual loss expectancy"
 msgstr ""
 
-#: src/Risk.php:813
+#: src/Risk.php:816
 msgid "Number of treatment actions"
 msgstr ""
 
-#: src/Risk.php:836 templates/risk_form.html.twig
+#: src/Risk.php:839 templates/risk_form.html.twig
 msgid "External reference"
 msgstr ""
 
-#: src/Risk.php:892 src/Risk.php:1215
+#: src/Risk.php:895 src/Risk.php:1219
 #: templates/asset_classification_tab.html.twig
 #: templates/dora/function_tab.html.twig
 msgid "Not defined"
 msgstr ""
 
-#: src/Risk.php:1140
+#: src/Risk.php:1144
 msgid "Immediate (days)"
 msgstr ""
 
-#: src/Risk.php:1141
+#: src/Risk.php:1145
 msgid "Within weeks"
 msgstr ""
 
-#: src/Risk.php:1142
+#: src/Risk.php:1146
 msgid "Within months"
 msgstr ""
 
-#: src/Risk.php:1143
+#: src/Risk.php:1147
 msgid "A year or more"
 msgstr ""
 
-#: src/Risk.php:1155
+#: src/Risk.php:1159
 msgid "Increasing"
 msgstr ""
 
-#: src/Risk.php:1156 templates/risk_indicator_values.html.twig
+#: src/Risk.php:1160 templates/risk_indicator_values.html.twig
 msgid "Stable"
 msgstr ""
 
-#: src/Risk.php:1157
+#: src/Risk.php:1161
 msgid "Decreasing"
 msgstr ""
 
-#: src/Risk.php:1278
+#: src/Risk.php:1282
 #, php-format
 msgid "(C: %1$s, I: %2$s, A: %3$s)"
 msgstr ""
 
-#: src/Risk.php:1400
+#: src/Risk.php:1405
 #, php-format
 msgid "%1$s #%2$d (deleted)"
 msgstr ""
 
-#: src/Risk.php:1772
+#: src/Risk.php:1777
 #, php-format
 msgid "%d risk(s) awaiting review, %d notification(s) raised."
 msgstr ""
@@ -45721,7 +45941,9 @@ msgstr ""
 msgid "The values shown come from the previous successful reading."
 msgstr ""
 
-#: src/ServerManagement.php:156 templates/edr_coverage.html.twig
+#: src/ServerManagement.php:156
+#: templates/config/blocks/_connector_health.html.twig
+#: templates/edr_coverage.html.twig
 #: templates/server_management_item_tab.html.twig
 msgid "Never read"
 msgstr ""
@@ -49797,22 +50019,10 @@ msgstr ""
 msgid "Assessment of the entity created."
 msgstr ""
 
-#: src/StandardRequirements.php:249 src/UsFederalRegister.php:376
-msgid "Give the justification before marking a requirement not applicable."
-msgstr ""
-
-#: src/StandardRequirements.php:252 src/UsFederalRegister.php:379
-msgid "Choose a document you can open."
-msgstr ""
-
 #: src/StandardRequirements.php:254 src/UsFederalRegister.php:381
 msgid ""
 "The assessment of this entity cannot be changed from here: check the active "
 "entity."
-msgstr ""
-
-#: src/StandardRequirements.php:257 src/UsFederalRegister.php:384
-msgid "Unknown requirement or status."
 msgstr ""
 
 #: src/StandardRights.php:198
@@ -51900,13 +52110,13 @@ msgstr ""
 msgid "The name is mandatory."
 msgstr ""
 
-#: src/TrustCenterToken.php:51
+#: src/TrustCenterToken.php:54
 msgid "Access link"
 msgid_plural "Access links"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/TrustCenterToken.php:68
+#: src/TrustCenterToken.php:71
 msgid "Give the name of the person or company that receives the link."
 msgstr ""
 
@@ -52033,6 +52243,7 @@ msgstr ""
 #: templates/cra_technical_file_tab.html.twig
 #: templates/pdf/care_report.html.twig
 #: templates/standard_requirements.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/us_federal_register.html.twig
 msgid "Justification or notes"
 msgstr ""
@@ -52347,63 +52558,63 @@ msgstr ""
 msgid "Team in charge of reports"
 msgstr ""
 
-#: src/WhistleblowReport.php:59 templates/whistleblow_report_list.html.twig
+#: src/WhistleblowReport.php:62 templates/whistleblow_report_list.html.twig
 msgid "Alert report"
 msgid_plural "Alert reports"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/WhistleblowReport.php:113
+#: src/WhistleblowReport.php:116
 msgid "Received, to acknowledge"
 msgstr ""
 
-#: src/WhistleblowReport.php:114
+#: src/WhistleblowReport.php:117
 msgid "Received, waiting for the acknowledgement of receipt"
 msgstr ""
 
-#: src/WhistleblowReport.php:119
+#: src/WhistleblowReport.php:122
 msgid "Acknowledged, being handled"
 msgstr ""
 
-#: src/WhistleblowReport.php:120
+#: src/WhistleblowReport.php:123
 msgid "Acknowledged: your report is being handled"
 msgstr ""
 
-#: src/WhistleblowReport.php:126
+#: src/WhistleblowReport.php:129
 msgid "Closed: the handling of your report is over"
 msgstr ""
 
-#: src/WhistleblowReport.php:137
+#: src/WhistleblowReport.php:140
 msgid "Substantiated: action taken"
 msgstr ""
 
-#: src/WhistleblowReport.php:138
+#: src/WhistleblowReport.php:141
 msgid "Not substantiated"
 msgstr ""
 
-#: src/WhistleblowReport.php:139
+#: src/WhistleblowReport.php:142
 msgid "Outside the scope of the channel"
 msgstr ""
 
-#: src/WhistleblowReport.php:150
+#: src/WhistleblowReport.php:153
 msgid "Done on time"
 msgstr ""
 
-#: src/WhistleblowReport.php:154
+#: src/WhistleblowReport.php:157
 msgid "Done late"
 msgstr ""
 
-#: src/WhistleblowReport.php:291
+#: src/WhistleblowReport.php:294
 msgid "Anonymous reporter"
 msgstr ""
 
-#: src/WhistleblowReport.php:365
+#: src/WhistleblowReport.php:368
 msgid ""
 "Tells the people in charge of the alert channel, once a day, about the new "
 "reports and messages"
 msgstr ""
 
-#: src/WhistleblowReport.php:501 src/WhistleblowReport.php:549
+#: src/WhistleblowReport.php:504 src/WhistleblowReport.php:552
 #, php-format
 msgid ""
 "Created from alert report no. %d. The identity of the reporter is not known."
@@ -52837,6 +53048,13 @@ msgstr ""
 msgid "Delete this import"
 msgstr ""
 
+#: templates/_ad_attack_paths.html.twig templates/backup_coverage.html.twig
+#: templates/log_coverage.html.twig templates/mfa_coverage.html.twig
+#: templates/privileged_vault.html.twig templates/share_access.html.twig
+msgid ""
+"Delete this import? Its data leaves this page until a file is imported again."
+msgstr ""
+
 #: templates/_ad_attack_paths.html.twig templates/ad_security_audit.html.twig
 msgid "Domain (if the file gives none)"
 msgstr ""
@@ -53091,6 +53309,22 @@ msgstr ""
 #: templates/_ai_system_resources.html.twig
 #, php-format
 msgid "Remove %s from this system"
+msgstr ""
+
+#: templates/_ai_system_resources.html.twig
+#: templates/_dependency_track_application.html.twig
+#: templates/_endoflife_links.html.twig templates/causal_tab.html.twig
+#: templates/dora/arrangement_tab.html.twig
+#: templates/policy_coverage_control_tab.html.twig
+#: templates/policy_coverage_policy_tab.html.twig
+#: templates/processing_activity_tab.html.twig
+#: templates/tabs/business_data_items.html.twig
+#: templates/tabs/business_data_processes.html.twig
+#: templates/tabs/business_process_data.html.twig
+#: templates/tabs/business_process_risks.html.twig
+#: templates/tabs/register_items.html.twig
+#: templates/tabs/service_agreement_items.html.twig
+msgid "Remove this link?"
 msgstr ""
 
 #: templates/_ai_system_resources.html.twig templates/ai_dataset_form.html.twig
@@ -53936,6 +54170,7 @@ msgstr ""
 #: templates/park_vulnerabilities.html.twig
 #: templates/pdf/internal_audit_report.html.twig
 #: templates/physical_security_checklist_tab.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #, php-format
 msgid "%1$s: %2$d"
 msgstr ""
@@ -54306,11 +54541,11 @@ msgstr[1] ""
 #: templates/tabs/ebios_workshop2.html.twig
 #: templates/tabs/ebios_workshop3.html.twig
 #: templates/tabs/ebios_workshop4.html.twig
-#: templates/tabs/iec62443_zone_items.html.twig
 #: templates/tabs/incident_playbook.html.twig templates/tabs/ioc.html.twig
 #: templates/tabs/mitre_attack.html.twig
 #: templates/tabs/playbook_steps.html.twig
-#: templates/tabs/recovery_needs.html.twig templates/trust_center.html.twig
+#: templates/tabs/recovery_needs.html.twig
+#: templates/tabs/register_items.html.twig templates/trust_center.html.twig
 msgid "Add"
 msgstr ""
 
@@ -54340,6 +54575,17 @@ msgstr ""
 #: templates/audit_evidence_requests_tab.html.twig
 #: templates/cloud_security.html.twig templates/scanner_import.html.twig
 msgid "Delete"
+msgstr ""
+
+#: templates/_crisis_review.html.twig
+#: templates/config/blocks/_risk_taxonomy.html.twig
+#: templates/product_sbom_tab.html.twig
+#: templates/tabs/_service_capacity.html.twig
+#: templates/tabs/_service_outages.html.twig
+#: templates/tabs/ai_model_versions.html.twig
+#: templates/tabs/calibration_item.html.twig
+#: templates/tabs/energy_normalisation.html.twig
+msgid "Delete this item? It cannot be recovered."
 msgstr ""
 
 #: templates/_crisis_review.html.twig
@@ -55020,6 +55266,7 @@ msgid "Fetch now"
 msgstr ""
 
 #: templates/_edr_vendor_review.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 msgid "Last read"
 msgstr ""
 
@@ -55108,6 +55355,7 @@ msgstr ""
 #: templates/_endoflife_links.html.twig templates/attack_surface.html.twig
 #: templates/config/blocks/_attack_surface.html.twig
 #: templates/config/blocks/_breach_monitoring.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/config/blocks/_crowdstrike_falcon.html.twig
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/config/blocks/_delegation.html.twig
@@ -55143,6 +55391,7 @@ msgstr ""
 #: templates/_endoflife_links.html.twig templates/attack_surface.html.twig
 #: templates/config/blocks/_attack_surface.html.twig
 #: templates/config/blocks/_breach_monitoring.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/config/blocks/_crowdstrike_falcon.html.twig
 #: templates/config/blocks/_custom_framework_import.html.twig
 #: templates/config/blocks/_delegation.html.twig
@@ -55188,7 +55437,8 @@ msgid ""
 "them; reject the wrong ones so they are no longer proposed."
 msgstr ""
 
-#: templates/_endoflife_links.html.twig
+#: templates/_endoflife_links.html.twig templates/_failed_sources.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/config/blocks/_endoflife.html.twig
 msgid "Last successful reading"
 msgstr ""
@@ -55379,6 +55629,7 @@ msgstr ""
 #: templates/pdf/park_vulnerability_report.html.twig
 #: templates/personnel_compliance_list.html.twig
 #: templates/scanner_import.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/training_question_stats.html.twig
 msgid "Filter"
 msgstr ""
@@ -55768,6 +56019,10 @@ msgstr ""
 msgid "sub-folder, for example backups/monthly"
 msgstr ""
 
+#: templates/_failed_sources.html.twig
+msgid "Last read failed: the data shown may be out of date."
+msgstr ""
+
 #: templates/_finding_actions.html.twig
 msgid "Accept the risk for a time"
 msgstr ""
@@ -55865,6 +56120,48 @@ msgstr ""
 #: templates/_gap_stock_evidence.html.twig
 #, php-format
 msgid "Open gaps: %d"
+msgstr ""
+
+#: templates/_grundschutz_progress.html.twig
+#, php-format
+msgid "%1$d of %2$d assessed"
+msgstr ""
+
+#: templates/_grundschutz_progress.html.twig
+#: templates/acn_requirement_form.html.twig
+#: templates/c5_requirement_form.html.twig
+#: templates/care_objective_form.html.twig
+#: templates/ce_requirement_form.html.twig
+#: templates/configuration_compliance.html.twig
+#: templates/configuration_compliance_report.html.twig
+#: templates/dl125_requirement_form.html.twig
+#: templates/ens_requirement_form.html.twig
+#: templates/grundschutz_objects.html.twig
+#: templates/iec62443_requirement_form.html.twig
+#: templates/recyf_requirement_form.html.twig
+#: templates/swift_requirement_form.html.twig
+msgid "Compliance"
+msgstr ""
+
+#: templates/_grundschutz_progress.html.twig
+msgid "No requirement applies"
+msgstr ""
+
+#: templates/_grundschutz_source.html.twig
+#: templates/config/blocks/_custom_framework_import.html.twig
+msgid "Source and licence:"
+msgstr ""
+
+#: templates/_grundschutz_source.html.twig
+#: templates/config/blocks/_custom_framework_import.html.twig
+msgid "licence text"
+msgstr ""
+
+#: templates/_grundschutz_source.html.twig
+#: templates/continuity_plan_form.html.twig
+#: templates/continuity_plan_register.html.twig
+#, php-format
+msgid "version %s"
 msgstr ""
 
 #: templates/_hidden_link.html.twig
@@ -56016,6 +56313,7 @@ msgstr ""
 #: templates/pdf/acn_report.html.twig templates/pdf/dl125_report.html.twig
 #: templates/pdf/gap_stock_report.html.twig
 #: templates/secure_development_page.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 msgid "Requirements"
 msgstr ""
 
@@ -57549,6 +57847,7 @@ msgid "Condition"
 msgstr ""
 
 #: templates/_policy_conditions_preview.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 msgid "Connector"
 msgstr ""
 
@@ -57589,11 +57888,6 @@ msgstr ""
 msgid ""
 "Line %d: this block is never closed by [[endif]]; it runs to the end of the "
 "text."
-msgstr ""
-
-#: templates/_policy_conditions_preview.html.twig
-#: templates/pdf/tisax_report.html.twig templates/tisax_register.html.twig
-msgid "Module"
 msgstr ""
 
 #: templates/_policy_conditions_preview.html.twig
@@ -58548,6 +58842,7 @@ msgstr ""
 #: templates/personnel_compliance_list.html.twig
 #: templates/phishing_results_tab.html.twig
 #: templates/retention_schedule.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 msgid "Next"
 msgstr ""
 
@@ -58893,6 +59188,10 @@ msgstr ""
 
 #: templates/_sbom_license_findings.html.twig
 msgid "Detach the waiver"
+msgstr ""
+
+#: templates/_sbom_license_findings.html.twig
+msgid "Detach the waiver? The waiver itself is kept."
 msgstr ""
 
 #: templates/_sbom_license_findings.html.twig
@@ -59375,6 +59674,7 @@ msgstr ""
 #: templates/config/blocks/_sbom_license_policy.html.twig
 #: templates/gap_stock.html.twig templates/processing_activity_import.html.twig
 #: templates/settings_file_preview.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/tabs/incident_playbook.html.twig
 msgid "Apply"
 msgstr ""
@@ -60271,7 +60571,7 @@ msgid ""
 msgstr ""
 
 #: templates/account_activity.html.twig templates/audit_log.html.twig
-#: templates/gap_stock.html.twig
+#: templates/gap_stock.html.twig templates/tabs/grundschutz_checks.html.twig
 msgid "Reset"
 msgstr ""
 
@@ -60687,10 +60987,6 @@ msgid ""
 msgstr ""
 
 #: templates/accreditation_form.html.twig
-msgid "Risk analysis"
-msgstr ""
-
-#: templates/accreditation_form.html.twig
 msgid ""
 "Risks of the system that are neither in the study nor linked to the process. "
 "Their measures and their residual risk are shown in the dossier."
@@ -60950,20 +61246,6 @@ msgid "Back to the NIS2 Italy register"
 msgstr ""
 
 #: templates/acn_requirement_form.html.twig
-#: templates/c5_requirement_form.html.twig
-#: templates/care_objective_form.html.twig
-#: templates/ce_requirement_form.html.twig
-#: templates/configuration_compliance.html.twig
-#: templates/configuration_compliance_report.html.twig
-#: templates/dl125_requirement_form.html.twig
-#: templates/ens_requirement_form.html.twig
-#: templates/iec62443_requirement_form.html.twig
-#: templates/recyf_requirement_form.html.twig
-#: templates/swift_requirement_form.html.twig
-msgid "Compliance"
-msgstr ""
-
-#: templates/acn_requirement_form.html.twig
 msgid ""
 "Controls that NIST links to this subcategory. You do not need the Statement "
 "of Applicability to follow this requirement."
@@ -61106,6 +61388,10 @@ msgstr ""
 
 #: templates/ad_security_audit.html.twig
 msgid "Delete the import and its archived report"
+msgstr ""
+
+#: templates/ad_security_audit.html.twig
+msgid "Delete the import and its archived report?"
 msgstr ""
 
 #: templates/ad_security_audit.html.twig
@@ -61546,6 +61832,17 @@ msgid "Related (indicative):"
 msgstr ""
 
 #: templates/ai_risk_grid.html.twig
+#: templates/config/blocks/_retention_schedule.html.twig
+#: templates/config/blocks/_sbom_license_policy.html.twig
+#: templates/dora/arrangement_tab.html.twig templates/isms_scope.html.twig
+#: templates/policy_acknowledgement_tab.html.twig
+#: templates/tabs/ebios_workshop1.html.twig
+#: templates/tabs/isms_resource_control.html.twig
+#: templates/tabs/recovery_needs.html.twig
+msgid "Remove this line?"
+msgstr ""
+
+#: templates/ai_risk_grid.html.twig
 #, php-format
 msgid "Reopen the point %s"
 msgstr ""
@@ -61690,10 +61987,6 @@ msgstr ""
 
 #: templates/ai_system_form.html.twig
 msgid "Justification of the category"
-msgstr ""
-
-#: templates/ai_system_form.html.twig
-msgid "Obligation"
 msgstr ""
 
 #: templates/ai_system_form.html.twig
@@ -63639,6 +63932,10 @@ msgid ""
 msgstr ""
 
 #: templates/audit_team_tab.html.twig
+msgid "Remove this person from the team?"
+msgstr ""
+
+#: templates/audit_team_tab.html.twig
 msgid "audit form"
 msgstr ""
 
@@ -64846,6 +65143,7 @@ msgid "Next certification audit planned:"
 msgstr ""
 
 #: templates/certification_readiness.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/ebios_study_form.html.twig templates/nis2_readiness.html.twig
 #: templates/pdf/certification_readiness_report.html.twig
 msgid "Next step"
@@ -65127,6 +65425,10 @@ msgstr ""
 msgid "Cloud accounts"
 msgstr ""
 
+#: templates/cloud_security.html.twig templates/scanner_import.html.twig
+msgid "Delete this import and the findings it was the last to see?"
+msgstr ""
+
 #: templates/cloud_security.html.twig
 msgid "Deletes this import and the findings it was the last to see."
 msgstr ""
@@ -65375,6 +65677,14 @@ msgstr ""
 #: templates/uptime_kuma.html.twig templates/virtualization.html.twig
 #: templates/zabbix_monitoring.html.twig
 msgid "Delete the readings"
+msgstr ""
+
+#: templates/code_security.html.twig templates/endpoint_compliance.html.twig
+#: templates/uptime_kuma.html.twig templates/virtualization.html.twig
+#: templates/zabbix_monitoring.html.twig
+msgid ""
+"Delete the readings? Everything already read is deleted, history included. "
+"The connection settings are kept."
 msgstr ""
 
 #: templates/code_security.html.twig
@@ -66903,6 +67213,7 @@ msgstr ""
 #: templates/config/blocks/_backup_profiles.html.twig
 #: templates/config/blocks/_backup_settings.html.twig
 #: templates/config/blocks/_bitwarden_connector.html.twig
+#: templates/config/blocks/_connector_health.html.twig
 #: templates/config/blocks/_log_api_connector.html.twig
 #: templates/config/blocks/_mail_dns_connector.html.twig
 #: templates/config/blocks/_tenable_sc.html.twig
@@ -66974,10 +67285,6 @@ msgstr ""
 #: templates/config/blocks/_backup_watch.html.twig
 #: templates/config/blocks/_config_scan_import.html.twig
 msgid "Automatic import enabled"
-msgstr ""
-
-#: templates/config/blocks/_backup_watch.html.twig
-msgid "Backup coverage: watched folder"
 msgstr ""
 
 #: templates/config/blocks/_backup_watch.html.twig
@@ -67413,6 +67720,12 @@ msgid "Restore the default controls"
 msgstr ""
 
 #: templates/config/blocks/_cga_audit.html.twig
+#: templates/config/blocks/_license_watch.html.twig
+#: templates/config/blocks/_network_flow_crypto_policy.html.twig
+msgid "Restore the default values? Your own values are lost."
+msgstr ""
+
+#: templates/config/blocks/_cga_audit.html.twig
 msgid "Show the latest configuration audit as evidence on the controls"
 msgstr ""
 
@@ -67615,10 +67928,6 @@ msgid "%d scan result(s) imported"
 msgstr ""
 
 #: templates/config/blocks/_config_scan_import.html.twig
-msgid "Configuration compliance: watched folder"
-msgstr ""
-
-#: templates/config/blocks/_config_scan_import.html.twig
 msgid ""
 "Drop the results files of your scans in this folder (OpenSCAP XCCDF or ARF "
 "results, lynis-report.dat or lynis.log of Lynis), for example with a "
@@ -67642,6 +67951,43 @@ msgid ""
 "Simple names separated by /, without \"..\": the folder always stays inside "
 "the GLPI files folder. It is created if missing. Files read: %1$s, %2$d at "
 "most per run; the file itself is not kept in GLPI."
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid "Automatic reading"
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid "Correct the settings, then test the connection."
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid "Failure"
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid ""
+"Last read of each connector set up. The name leads to its settings, further "
+"down in this tab."
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid ""
+"No connector is set up yet. Choose a tool below, enter its address and its "
+"key, save, then test the connection."
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid "On click only"
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+msgid "Status of the connectors"
+msgstr ""
+
+#: templates/config/blocks/_connector_health.html.twig
+#, php-format
+msgid "Test the connection, then start a first read from the page \"%s\"."
 msgstr ""
 
 #: templates/config/blocks/_consistency_rules.html.twig
@@ -67955,6 +68301,10 @@ msgid "Analysis of the file for \"%s\""
 msgstr ""
 
 #: templates/config/blocks/_custom_framework_import.html.twig
+msgid "BSI catalog (IT-Grundschutz)"
+msgstr ""
+
+#: templates/config/blocks/_custom_framework_import.html.twig
 msgid "CISO Assistant library"
 msgstr ""
 
@@ -67979,6 +68329,7 @@ msgstr ""
 #: templates/risk_scale_change.html.twig
 #: templates/standard_requirements.html.twig
 #: templates/supplier_evaluation_import.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/us_federal_register.html.twig
 msgid "Cancel"
 msgstr ""
@@ -68171,6 +68522,14 @@ msgstr ""
 msgid ""
 "The library does not state its licence: check it with its publisher before "
 "importing it."
+msgstr ""
+
+#: templates/config/blocks/_custom_framework_import.html.twig
+msgid ""
+"The obligation, the security level and the target object categories are "
+"kept. Once the framework is enabled, GRC & Compliance > Regulations > IT-"
+"Grundschutz lets you check each requirement on your applications, processes, "
+"devices and locations."
 msgstr ""
 
 #: templates/config/blocks/_custom_framework_import.html.twig
@@ -73989,6 +74348,7 @@ msgid "Gaps to fix: %d"
 msgstr ""
 
 #: templates/consistency_check.html.twig
+#: templates/grundschutz_objects.html.twig
 #, php-format
 msgid "Gaps: %d"
 msgstr ""
@@ -74424,12 +74784,6 @@ msgstr ""
 msgid "What the plan covers"
 msgstr ""
 
-#: templates/continuity_plan_form.html.twig
-#: templates/continuity_plan_register.html.twig
-#, php-format
-msgid "version %s"
-msgstr ""
-
 #: templates/continuity_plan_register.html.twig
 #, php-format
 msgid "%d plan"
@@ -74706,6 +75060,10 @@ msgstr ""
 msgid ""
 "No usable row was found in this file: check that it is really a CSV exported "
 "from this screen (semicolon-separated columns)."
+msgstr ""
+
+#: templates/control_csv.html.twig
+msgid "The applicability and implementation_status headers are accepted too."
 msgstr ""
 
 #: templates/control_form.html.twig
@@ -75576,6 +75934,7 @@ msgid ""
 msgstr ""
 
 #: templates/control_test_tab.html.twig
+#: templates/tabs/continuity_plan_tests.html.twig
 msgid "Delete this test?"
 msgstr ""
 
@@ -75827,6 +76186,7 @@ msgstr ""
 
 #: templates/cra_assessment_tab.html.twig
 #: templates/standard_requirements.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/us_federal_register.html.twig
 msgid "Save the assessment"
 msgstr ""
@@ -77093,6 +77453,10 @@ msgid ""
 msgstr ""
 
 #: templates/custom_framework_form.html.twig
+msgid "Check by target object"
+msgstr ""
+
+#: templates/custom_framework_form.html.twig
 msgid ""
 "Compliant requirements among the applicable ones you assessed (partially "
 "compliant counts half)."
@@ -77177,6 +77541,7 @@ msgid "Removed on %s"
 msgstr ""
 
 #: templates/custom_framework_form.html.twig
+#: templates/grundschutz_objects.html.twig
 msgid "Requirements assessed"
 msgstr ""
 
@@ -79202,6 +79567,11 @@ msgid "Record the date and the result of the test first, then its findings."
 msgstr ""
 
 #: templates/dora/test_findings_tab.html.twig
+#: templates/tabs/service_review_actions.html.twig
+msgid "Remove this link? The nonconformity itself is kept."
+msgstr ""
+
+#: templates/dora/test_findings_tab.html.twig
 msgid ""
 "The findings are recorded from the closure phase, so that the test stays "
 "secret until then."
@@ -79667,6 +80037,12 @@ msgstr ""
 
 #: templates/edr_import.html.twig templates/phishing_results_tab.html.twig
 msgid "Example file"
+msgstr ""
+
+#: templates/edr_import.html.twig templates/log_coverage.html.twig
+#: templates/mfa_coverage.html.twig templates/privileged_vault.html.twig
+#: templates/server_management.html.twig templates/share_access.html.twig
+msgid "French column names are accepted too, with or without accents."
 msgstr ""
 
 #: templates/edr_import.html.twig
@@ -80998,6 +81374,10 @@ msgid "Remove the validity date"
 msgstr ""
 
 #: templates/evidence_tab.html.twig
+msgid "Remove the validity date? The document itself is kept."
+msgstr ""
+
+#: templates/evidence_tab.html.twig
 #, php-format
 msgid "Renewal ticket #%d"
 msgstr ""
@@ -81360,6 +81740,141 @@ msgstr ""
 msgid "To (month)"
 msgstr ""
 
+#: templates/grundschutz_object_form.html.twig
+#, php-format
+msgid "%d requirement applies to this object"
+msgid_plural "%d requirements apply to this object"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid ""
+"Also tick the more general categories: a mail server is a mail application, "
+"an application and a host system. The number is that of the requirements of "
+"the category."
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid "BSI list of the categories and of their parents"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid "Back to the target objects"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid "Categories that describe the object"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid ""
+"High: the requirements of the high level are added, and the risks of the "
+"object must be looked at."
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid ""
+"One item, or a group of similar items, e.g. \"Payroll application\" or "
+"\"Office workstations\"."
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid "Only some modules (optional)"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid "Requirements to apply"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid ""
+"Requirements without category: the object stands for the whole organisation"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+#, php-format
+msgid "Use the catalog \"%s\" instead"
+msgstr ""
+
+#: templates/grundschutz_object_form.html.twig
+msgid ""
+"Without a choice, every module of the catalog applies. Tick modules only to "
+"share the work between several target objects."
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+#, php-format
+msgid ""
+"%1$s: %2$d requirements name no category. They concern the whole "
+"organisation and no target object carries them yet."
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Add a target object"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+#, php-format
+msgid "Add a target object: %s"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig templates/iec62443_zones.html.twig
+msgid "Attached"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid ""
+"Compliant counts 1, partially compliant 0.5, not assessed 0. Not applicable "
+"requirements are left out, and an optional requirement (KANN) only counts "
+"once assessed."
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Create the target object of the whole organisation"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+#, php-format
+msgid "Mandatory not met: %d"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Mandatory requirements not met"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid ""
+"No target object yet. Start with your most important application or server, "
+"then group similar items."
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Normal"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig templates/iec62443_zones.html.twig
+#: templates/pdf/iec62443_report.html.twig
+#, php-format
+msgid "Only the first %d records are shown."
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Open the check"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+#, php-format
+msgid "Open the check of %s"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "Target objects"
+msgstr ""
+
+#: templates/grundschutz_objects.html.twig
+msgid "To handle"
+msgstr ""
+
 #: templates/hardware_model_eol.html.twig
 #: templates/hardware_model_eol_tab.html.twig
 #, php-format
@@ -81551,10 +82066,6 @@ msgid "Add a zone"
 msgstr ""
 
 #: templates/iec62443_zones.html.twig
-msgid "Attached"
-msgstr ""
-
-#: templates/iec62443_zones.html.twig
 msgid "Conduits"
 msgstr ""
 
@@ -81591,11 +82102,6 @@ msgstr ""
 #: templates/tabs/business_process_recovery.html.twig
 #: templates/tabs/recovery_needs.html.twig
 msgid "Not described"
-msgstr ""
-
-#: templates/iec62443_zones.html.twig templates/pdf/iec62443_report.html.twig
-#, php-format
-msgid "Only the first %d records are shown."
 msgstr ""
 
 #: templates/iec62443_zones.html.twig
@@ -84290,6 +84796,10 @@ msgstr ""
 #: templates/my_evidence_requests.html.twig
 msgid ""
 "PDF, image, office document... The file types allowed by GLPI are accepted."
+msgstr ""
+
+#: templates/my_evidence_requests.html.twig
+msgid "Remove this file from your answer?"
 msgstr ""
 
 #: templates/my_evidence_requests.html.twig
@@ -88553,12 +89063,14 @@ msgid ""
 msgstr ""
 
 #: templates/personnel_compliance_list.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
 #: templates/personnel_compliance_list.html.twig
 #: templates/retention_schedule.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 msgid "Previous"
 msgstr ""
 
@@ -89954,6 +90466,10 @@ msgid "Anonymize the account"
 msgstr ""
 
 #: templates/privacy/erasure_preview.html.twig
+msgid "Anonymize this account? This cannot be undone."
+msgstr ""
+
+#: templates/privacy/erasure_preview.html.twig
 msgid "Back to the request"
 msgstr ""
 
@@ -90477,6 +90993,10 @@ msgstr ""
 
 #: templates/product_sbom_tab.html.twig
 msgid "Delete this SBOM"
+msgstr ""
+
+#: templates/product_sbom_tab.html.twig
+msgid "Delete this SBOM? Its components and licences are deleted with it."
 msgstr ""
 
 #: templates/product_sbom_tab.html.twig
@@ -92885,6 +93405,10 @@ msgid "Remove the exception"
 msgstr ""
 
 #: templates/retention_schedule.html.twig
+msgid "Remove this exception? The rule of the schedule applies again."
+msgstr ""
+
+#: templates/retention_schedule.html.twig
 #, php-format
 msgid "Report no. %d"
 msgstr ""
@@ -93275,6 +93799,10 @@ msgid "Linked suppliers"
 msgstr ""
 
 #: templates/risk_form.html.twig
+msgid "Linked target objects"
+msgstr ""
+
+#: templates/risk_form.html.twig
 #, php-format
 msgid "No Wazuh alert on the linked computers in the last %d days."
 msgstr ""
@@ -93322,6 +93850,11 @@ msgid ""
 "The customer file, payroll data... threatened by this risk, as described in "
 "Assistance > Crisis and continuity > Business data. The risk also appears in "
 "the Risks tab of each linked business data."
+msgstr ""
+
+#: templates/risk_form.html.twig
+msgid ""
+"The risk also appears in the Risk analysis tab of each linked target object."
 msgstr ""
 
 #: templates/risk_form.html.twig
@@ -94187,10 +94720,6 @@ msgstr ""
 
 #: templates/scanner_import.html.twig
 msgid "Delete this finding entered by hand?"
-msgstr ""
-
-#: templates/scanner_import.html.twig
-msgid "Delete this import and the findings it was the last to see?"
 msgstr ""
 
 #: templates/scanner_import.html.twig
@@ -95758,6 +96287,7 @@ msgid "Assessment of the entity %s."
 msgstr ""
 
 #: templates/standard_requirements.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/us_federal_register.html.twig
 msgid "Attached, not open to your profile"
 msgstr ""
@@ -95810,6 +96340,7 @@ msgid "The entity %1$s follows the assessment of %2$s."
 msgstr ""
 
 #: templates/standard_requirements.html.twig
+#: templates/tabs/grundschutz_checks.html.twig
 #: templates/us_federal_register.html.twig
 #, php-format
 msgid "With evidence: %1$d of %2$d"
@@ -96587,6 +97118,10 @@ msgstr ""
 
 #: templates/tabs/_service_capacity.html.twig
 msgid "Delete the resource and its measures"
+msgstr ""
+
+#: templates/tabs/_service_capacity.html.twig
+msgid "Delete this resource and all its measures?"
 msgstr ""
 
 #: templates/tabs/_service_capacity.html.twig
@@ -97457,13 +97992,6 @@ msgid "RPO to meet: %s"
 msgstr ""
 
 #: templates/tabs/business_data_items.html.twig
-#: templates/tabs/business_data_processes.html.twig
-#: templates/tabs/business_process_data.html.twig
-#: templates/tabs/business_process_risks.html.twig
-msgid "Remove this link?"
-msgstr ""
-
-#: templates/tabs/business_data_items.html.twig
 msgid ""
 "The applications, databases, servers or suppliers that store or process this "
 "data. Their RPO comes from the C/I/A classification tab of each item."
@@ -97608,6 +98136,7 @@ msgstr ""
 
 #: templates/tabs/business_process_items.html.twig
 #: templates/tabs/business_process_links.html.twig
+#: templates/tabs/continuity_plan_dependencies.html.twig
 msgid "Remove this dependency?"
 msgstr ""
 
@@ -99022,6 +99551,86 @@ msgstr ""
 msgid "Property owner"
 msgstr ""
 
+#: templates/tabs/grundschutz_checks.html.twig
+#, php-format
+msgid "%1$d %%, %2$d assessed of %3$d"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+#, php-format
+msgid "%1$d assessed of %2$d"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Apply to the ticked requirements"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Back to the requirements"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "No requirement applies to this object: check its categories."
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "No requirement matches this filter."
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Only the fields you fill in are changed."
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Pages of requirements"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid ""
+"Required for \"Not applicable\". Also explain why an expected requirement "
+"(SOLLTE) is not met."
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+#, php-format
+msgid "Tick %s"
+msgstr ""
+
+#: templates/tabs/grundschutz_checks.html.twig
+msgid "Tick every requirement of this page"
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid "Create the risk of this object"
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid ""
+"High security level: applying the requirements is not enough, the BSI also "
+"asks for a risk analysis of the object."
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid ""
+"No gap found so far. Only the requirements already assessed on the "
+"Verification tab are counted."
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid "No risk that you can see is linked to this object."
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid "Requirements not met"
+msgstr ""
+
+#: templates/tabs/grundschutz_risks.html.twig
+msgid ""
+"The new risk lists the gaps; its likelihood and impact remain to be "
+"assessed. To link a risk that already exists, open it and choose this target "
+"object in its form."
+msgstr ""
+
 #: templates/tabs/iec62443_zone_gaps.html.twig
 msgid "Choose the levels aimed for in the main tab: the gaps then appear here."
 msgstr ""
@@ -99058,25 +99667,6 @@ msgstr ""
 msgid ""
 "To link a risk that already exists, open it and choose this zone or conduit "
 "in its form."
-msgstr ""
-
-#: templates/tabs/iec62443_zone_items.html.twig
-msgid "Also in"
-msgstr ""
-
-#: templates/tabs/iec62443_zone_items.html.twig
-msgid ""
-"Devices of this zone or conduit: controllers, workstations, network devices. "
-"A controller is usually recorded in GLPI as a device (peripheral) or as an "
-"asset type of your own."
-msgstr ""
-
-#: templates/tabs/iec62443_zone_items.html.twig
-msgid "No device to show."
-msgstr ""
-
-#: templates/tabs/iec62443_zone_items.html.twig
-msgid "Some devices are not shown: you do not have the right to see them."
 msgstr ""
 
 #: templates/tabs/incident_data_breach.html.twig
@@ -99815,6 +100405,10 @@ msgstr ""
 
 #: templates/tabs/recovery_needs.html.twig
 msgid "Staff expected"
+msgstr ""
+
+#: templates/tabs/register_items.html.twig
+msgid "Also in"
 msgstr ""
 
 #: templates/tabs/regulatory_change_obligation.html.twig
@@ -101386,6 +101980,10 @@ msgid "Attached (restricted access)"
 msgstr ""
 
 #: templates/training_quiz_tab.html.twig
+msgid "Delete this copy? It cannot be recovered."
+msgstr ""
+
+#: templates/training_quiz_tab.html.twig
 msgid "No participant in this session."
 msgstr ""
 
@@ -101691,6 +102289,10 @@ msgstr ""
 
 #: templates/trust_center.html.twig
 msgid "Remove from the page"
+msgstr ""
+
+#: templates/trust_center.html.twig
+msgid "Remove this item from the page?"
 msgstr ""
 
 #: templates/trust_center.html.twig
@@ -102325,6 +102927,10 @@ msgstr ""
 
 #: templates/whistleblow_report_form.html.twig
 msgid "Close the report"
+msgstr ""
+
+#: templates/whistleblow_report_form.html.twig
+msgid "Delete this report and its messages permanently?"
 msgstr ""
 
 #: templates/whistleblow_report_form.html.twig

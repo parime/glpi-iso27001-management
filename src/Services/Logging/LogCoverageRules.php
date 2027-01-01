@@ -70,7 +70,8 @@ final class LogCoverageRules
     public const FIELDS = [
         'host'       => [
             'host', 'hostname', 'hostnamekeyword', 'source', 'sourcehost', 'agent', 'agentname',
-            'name', 'computer', 'computername', 'device', 'devicename', 'hote', 'nom', 'machine', 'asset',
+            'name', 'computer', 'computername', 'device', 'devicename', 'hote', 'nom', 'nomdhote', 'machine',
+            'ordinateur', 'serveur', 'equipement', 'asset',
         ],
         'ip'         => [
             'ip', 'ipaddress', 'hostip', 'agentip', 'sourceip', 'srcip', 'address', 'adresse', 'adresseip',
@@ -78,6 +79,7 @@ final class LogCoverageRules
         'last_event' => [
             'lastevent', 'lasttime', 'recenttime', 'lastseen', 'lastmessage', 'lastreceived', 'lastkeepalive',
             'maxtimestamp', 'latest', 'latesttime', 'timestamp', 'lastlog', 'dernierevenement', 'derniereactivite',
+            'derniermessage', 'derniercontact', 'derniereremontee', 'dernierjournal', 'horodatage',
             'date', 'time',
         ],
     ];

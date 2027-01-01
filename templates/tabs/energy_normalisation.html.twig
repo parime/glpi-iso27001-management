@@ -217,7 +217,7 @@
                                  {% if can_edit and row.has_value %}
                                     {{ _self.start(action, item_id, false) }}
                                        {% set remove = __('Remove the variable values of %s', 'grcmanager')|format(row.month) %}
-                                       <button type="submit" name="delete_month" value="{{ row.month }}" class="btn btn-sm btn-ghost-danger" title="{{ remove }}" aria-label="{{ remove }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
+                                       <button type="submit" name="delete_month" value="{{ row.month }}" class="btn btn-sm btn-ghost-danger" title="{{ remove }}" data-grc-confirm="{{ __('Delete this item? It cannot be recovered.', 'grcmanager') }}" aria-label="{{ remove }}"><i class="ti ti-trash" aria-hidden="true"></i></button>
                                     </form>
                                  {% endif %}
                               </td>

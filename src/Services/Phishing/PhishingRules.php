@@ -99,21 +99,6 @@ final class PhishingRules
     }
 
     /**
-     * En-tête normalisé comme pour l'import EDR, accents retirés (« Cliqué » donne « clique »).
-     */
-    public static function normalizeHeader(string $header): string
-    {
-        $folded = strtr(mb_strtolower($header), [
-            'à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ã' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e',
-            'ê' => 'e', 'ë' => 'e', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'ñ' => 'n', 'ó' => 'o', 'ô' => 'o',
-            'ö' => 'o', 'õ' => 'o', 'ú' => 'u', 'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'ł' => 'l', 'ś' => 's',
-            'ź' => 'z', 'ż' => 'z', 'ć' => 'c', 'ń' => 'n', 'ę' => 'e', 'ą' => 'a',
-        ]);
-
-        return EdrCsvImport::normalizeHeader($folded);
-    }
-
-    /**
      * Correspondance automatique : champ => index de colonne.
      *
      * @param list<string> $headers
@@ -126,7 +111,7 @@ final class PhishingRules
         foreach (self::FIELDS as $field => $aliases) {
             foreach ($aliases as $alias) {
                 foreach ($headers as $index => $header) {
-                    if (!isset($used[$index]) && self::normalizeHeader($header) === $alias) {
+                    if (!isset($used[$index]) && EdrCsvImport::normalizeHeader($header) === $alias) {
                         $mapping[$field] = $index;
                         $used[$index] = true;
                         continue 3;
