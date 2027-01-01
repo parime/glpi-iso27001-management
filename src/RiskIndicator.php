@@ -1065,7 +1065,7 @@ class RiskIndicator extends RiskIndicatorBase
         ];
         $tab[] = [
             'id' => 2, 'table' => $table, 'field' => 'status',
-            'name' => __('Status', 'grcmanager'), 'datatype' => 'specific',
+            'name' => __('Status', 'grcmanager'), 'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id' => 3, 'table' => $table, 'field' => 'last_value',
@@ -1085,11 +1085,11 @@ class RiskIndicator extends RiskIndicatorBase
         ];
         $tab[] = [
             'id' => 7, 'table' => $table, 'field' => 'source',
-            'name' => __('Source', 'grcmanager'), 'datatype' => 'specific',
+            'name' => __('Source', 'grcmanager'), 'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id' => 8, 'table' => $table, 'field' => 'category',
-            'name' => __('Category', 'grcmanager'), 'datatype' => 'specific',
+            'name' => __('Category', 'grcmanager'), 'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id' => 9, 'table' => 'glpi_users', 'field' => 'name', 'name' => _x('owner', 'Owner', 'grcmanager'),

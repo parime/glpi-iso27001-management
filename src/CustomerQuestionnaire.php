@@ -22,7 +22,6 @@ namespace GlpiPlugin\Grcmanager;
 use CommonDBTM;
 use CommonGLPI;
 use Document_Item;
-use Dropdown;
 use Entity;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\CustomerQuestionnaireBase;
@@ -485,10 +484,10 @@ class CustomerQuestionnaire extends CustomerQuestionnaireBase
     public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
     {
         if ($field === 'status') {
-            return Dropdown::showFromArray($name, self::statusLabels(), ['display' => false] + $options);
+            return ChoiceSearch::select($name, self::statusLabels(), ['display' => false] + $options);
         }
         if ($field === 'customer_type') {
-            return Dropdown::showFromArray($name, self::customerTypeLabels(), ['display' => false] + $options);
+            return ChoiceSearch::select($name, self::customerTypeLabels(), ['display' => false] + $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

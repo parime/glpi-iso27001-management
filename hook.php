@@ -1157,6 +1157,17 @@ function plugin_grcmanager_addWhere($link, $nott, $itemtype, $ID, $val, $searcht
     if ($standards !== null) {
         return $standards;
     }
+    // Choix vide d'une liste (« Aucune décision ») et champs à plusieurs valeurs.
+    $choice = \GlpiPlugin\Grcmanager\ChoiceSearch::addWhere(
+        (string) $itemtype,
+        (int) $ID,
+        $val,
+        (string) $searchtype,
+        (bool) $nott
+    );
+    if ($choice !== null) {
+        return $choice;
+    }
     if ($itemtype !== \GlpiPlugin\Grcmanager\Control::class) {
         return '';
     }

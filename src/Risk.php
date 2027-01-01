@@ -607,6 +607,7 @@ class Risk extends RiskBase
             'field'    => 'category',
             'name'     => __('Category', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -615,6 +616,7 @@ class Risk extends RiskBase
             'field'    => 'probability',
             'name'     => __('Probability', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -623,6 +625,7 @@ class Risk extends RiskBase
             'field'    => 'impact',
             'name'     => __('Impact', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -631,6 +634,7 @@ class Risk extends RiskBase
             'field'    => 'risk_level',
             'name'     => __('Risk level', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -639,6 +643,7 @@ class Risk extends RiskBase
             'field'    => 'treatment',
             'name'     => __('Treatment', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -656,6 +661,7 @@ class Risk extends RiskBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -709,6 +715,7 @@ class Risk extends RiskBase
                 'field'         => $field,
                 'name'          => $name,
                 'datatype'      => 'specific',
+                'searchtype'    => ['equals', 'notequals'],
                 'massiveaction' => false,
             ];
         }
@@ -738,6 +745,7 @@ class Risk extends RiskBase
             'field'         => 'target_level',
             'name'          => __('Target risk level', 'grcmanager'),
             'datatype'      => 'specific',
+            'searchtype'    => ['equals', 'notequals'],
             'massiveaction' => false,
         ];
         $tab[] = [
@@ -766,6 +774,7 @@ class Risk extends RiskBase
             'field'         => 'plugin_grcmanager_riskcategories_id',
             'name'          => __('Sub-category', 'grcmanager'),
             'datatype'      => 'specific',
+            'searchtype'    => ['equals', 'notequals'],
             'massiveaction' => false,
         ];
         $tab[] = [
@@ -774,6 +783,7 @@ class Risk extends RiskBase
             'field'         => 'appetite_position',
             'name'          => __('Position against appetite', 'grcmanager'),
             'datatype'      => 'specific',
+            'searchtype'    => ['equals', 'notequals'],
             'massiveaction' => false,
         ];
         $tab[] = [
@@ -782,6 +792,7 @@ class Risk extends RiskBase
             'field'    => 'velocity',
             'name'     => __('Velocity', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id'       => 24,
@@ -789,6 +800,7 @@ class Risk extends RiskBase
             'field'    => 'trend',
             'name'     => __('Trend', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         // Issue #1183 : perte annuelle attendue (pertes réelles des trois dernières années),
@@ -937,7 +949,7 @@ class Risk extends RiskBase
         // Issue #1181 : listes de la taxonomie, de la position, de la vélocité et de la tendance.
         $choices = self::taxonomyChoices($field);
         if ($choices !== null) {
-            return Dropdown::showFromArray($name, $choices, $options);
+            return ChoiceSearch::select($name, $choices, $options);
         }
         $residual = self::RESIDUAL_FIELDS + ['target_level' => 'risk_level'];
         $common = self::commonValueToSelect($residual[$field] ?? $field, $name, $options);

@@ -234,13 +234,15 @@ class ComplianceEvent extends ComplianceEventBase
         $tab[] = ['id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Name', 'grcmanager'),
             'datatype' => 'itemlink', 'itemtype' => self::class];
         $tab[] = ['id' => 2, 'table' => $table, 'field' => 'event_type', 'name' => __('Type', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 3, 'table' => $table, 'field' => 'date_begin', 'name' => __('Start', 'grcmanager'),
             'datatype' => 'datetime'];
         $tab[] = ['id' => 4, 'table' => $table, 'field' => 'date_end', 'name' => __('End', 'grcmanager'),
             'datatype' => 'datetime'];
         $tab[] = ['id' => 5, 'table' => $table, 'field' => 'status', 'name' => __('Status', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 6, 'table' => 'glpi_users', 'field' => 'name', 'name' => __('Owner', 'grcmanager'),
             'datatype' => 'dropdown', 'right' => 'all'];
         $tab[] = ['id' => 7, 'table' => 'glpi_suppliers', 'field' => 'name', 'name' => __('Provider', 'grcmanager'),

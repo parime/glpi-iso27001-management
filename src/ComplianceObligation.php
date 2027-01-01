@@ -271,6 +271,7 @@ class ComplianceObligation extends ComplianceObligationBase
             'field'    => 'type',
             'name'     => __('Type', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -287,6 +288,7 @@ class ComplianceObligation extends ComplianceObligationBase
             'field'    => 'compliance_status',
             'name'     => __('Compliance status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -312,6 +314,7 @@ class ComplianceObligation extends ComplianceObligationBase
             'field'    => 'plugin_grcmanager_risks_id',
             'name'     => Risk::getTypeName(1),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -348,6 +351,7 @@ class ComplianceObligation extends ComplianceObligationBase
             'field'         => self::CONTROL_FIELD,
             'name'          => __('Linked control', 'grcmanager'),
             'datatype'      => 'specific',
+            'searchtype'    => ['equals', 'notequals'],
             'massiveaction' => false,
         ];
 
@@ -408,6 +412,12 @@ class ComplianceObligation extends ComplianceObligationBase
 
             case 'compliance_status':
                 return Dropdown::showFromArray($name, self::getComplianceStatuses(), $options);
+
+            case 'plugin_grcmanager_risks_id':
+                return ChoiceSearch::itemSelect(Risk::class, $name, $options['value']);
+
+            case self::CONTROL_FIELD:
+                return ChoiceSearch::itemSelect(Control::class, $name, $options['value']);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

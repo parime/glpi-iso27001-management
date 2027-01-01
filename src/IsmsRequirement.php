@@ -311,6 +311,7 @@ class IsmsRequirement extends IsmsRequirementBase
             'field'    => 'clause',
             'name'     => __('Article', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -319,6 +320,7 @@ class IsmsRequirement extends IsmsRequirementBase
             'field'    => 'status',
             'name'     => __('Status'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [

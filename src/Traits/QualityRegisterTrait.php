@@ -19,8 +19,8 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Traits;
 
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
+use GlpiPlugin\Grcmanager\ChoiceSearch;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\FormPreset;
 use GlpiPlugin\Grcmanager\ItemStandard;
@@ -192,7 +192,7 @@ trait QualityRegisterTrait
         }
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
 
-        return Dropdown::showFromArray($name, $choices, ['display' => false, 'value' => $value] + $options);
+        return ChoiceSearch::select($name, $choices, ['display' => false, 'value' => $value] + $options);
     }
 
     /**

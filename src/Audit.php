@@ -252,6 +252,7 @@ class Audit extends AuditBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -285,6 +286,7 @@ class Audit extends AuditBase
             'field'    => 'risk_categories',
             'name'     => __('Risk categories covered', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -321,6 +323,7 @@ class Audit extends AuditBase
             'field'    => 'audit_type',
             'name'     => __('Audit type', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id'       => 31,
@@ -422,10 +425,8 @@ class Audit extends AuditBase
     /**
      * Real `<select>` filter widgets for status/risk_categories, same lesson as
      * Risk::getSpecificValueToSelect()/Control::getSpecificValueToSelect().
-     * For `risk_categories` (a comma-separated column), the filter searches for a single category
-     * key via GLPI's default "contains" search type, matching if that category is anywhere in the
-     * stored list; not a genuine multi-value AND/OR filter, a deliberate simplification for a
-     * first version (see TECH_DEBT.md Sprint 4).
+     * For `risk_categories` (a comma-separated column), "is" looks for one category anywhere in the
+     * stored list (ChoiceSearch::addWhere()).
      */
     public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
     {

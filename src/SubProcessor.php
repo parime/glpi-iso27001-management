@@ -19,7 +19,6 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager;
 
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\SubProcessorBase;
 use GlpiPlugin\Grcmanager\Install\DataTransferTables;
@@ -412,7 +411,7 @@ class SubProcessor extends SubProcessorBase
             default              => null,
         };
         if ($choices !== null) {
-            return Dropdown::showFromArray($name, $choices, ['display' => false] + $options);
+            return ChoiceSearch::select($name, $choices, ['display' => false] + $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

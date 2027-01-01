@@ -21,7 +21,6 @@ namespace GlpiPlugin\Grcmanager;
 
 use CommonDBTM;
 use CronTask;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Compat\Base\IsmsCommunicationBase;
 use GlpiPlugin\Grcmanager\Install\IsmsCommunicationTables;
@@ -707,7 +706,7 @@ class IsmsCommunication extends IsmsCommunicationBase
             $options['display'] = false;
             $options['value'] = is_array($values) ? ($values[$field] ?? '') : $values;
 
-            return Dropdown::showFromArray($name, self::enumLabels()[$field], $options);
+            return ChoiceSearch::select($name, self::enumLabels()[$field], $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

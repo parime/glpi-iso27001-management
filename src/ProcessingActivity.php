@@ -697,26 +697,33 @@ class ProcessingActivity extends ProcessingActivityBase
         $tab[] = ['id' => 2, 'table' => $table, 'field' => 'reference', 'name' => __('Reference', 'grcmanager'),
             'datatype' => 'string'];
         $tab[] = ['id' => 3, 'table' => $table, 'field' => 'status', 'name' => __('Status', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 4, 'table' => $table, 'field' => 'role',
-            'name' => __('Role of the organisation', 'grcmanager'), 'datatype' => 'specific'];
+            'name' => __('Role of the organisation', 'grcmanager'), 'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 5, 'table' => $table, 'field' => 'purpose', 'name' => __('Purpose', 'grcmanager'),
             'datatype' => 'text'];
         $tab[] = ['id' => 6, 'table' => $table, 'field' => 'legal_basis', 'name' => __('Legal basis', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 7, 'table' => $table, 'field' => 'data_subjects',
-            'name' => __('Data subjects', 'grcmanager'), 'datatype' => 'specific', 'massiveaction' => false];
+            'name' => __('Data subjects', 'grcmanager'), 'datatype' => 'specific', 'massiveaction' => false,
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 8, 'table' => $table, 'field' => 'data_categories',
             'name' => __('Categories of personal data', 'grcmanager'), 'datatype' => 'specific',
-            'massiveaction' => false];
+            'massiveaction' => false,
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 9, 'table' => $table, 'field' => 'sensitive_data',
-            'name' => __('Sensitive data', 'grcmanager'), 'datatype' => 'specific', 'massiveaction' => false];
+            'name' => __('Sensitive data', 'grcmanager'), 'datatype' => 'specific', 'massiveaction' => false,
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 10, 'table' => $table, 'field' => 'transfers_outside_eu',
             'name' => __('Transfers outside the EU', 'grcmanager'), 'datatype' => 'bool'];
         $tab[] = ['id' => 11, 'table' => $table, 'field' => 'retention_period',
             'name' => __('Retention period', 'grcmanager'), 'datatype' => 'text'];
         $tab[] = ['id' => 12, 'table' => $table, 'field' => 'dpia_status', 'name' => __('DPIA', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 13, 'table' => 'glpi_users', 'field' => 'name', 'name' => _x('owner', 'Owner', 'grcmanager'),
             'datatype' => 'dropdown', 'right' => 'all'];
         $tab[] = ['id' => 14, 'table' => $table, 'field' => 'last_review_date',
@@ -785,6 +792,10 @@ class ProcessingActivity extends ProcessingActivityBase
             'role'        => Dropdown::showFromArray($name, self::getRoles(), $options),
             'legal_basis' => Dropdown::showFromArray($name, self::getLegalBases(), $options),
             'dpia_status' => Dropdown::showFromArray($name, self::getDpiaStatuses(), $options),
+            // « est » cherche la valeur dans la liste enregistrée (ChoiceSearch::addWhere()).
+            'data_subjects'   => Dropdown::showFromArray($name, self::getDataSubjects(), $options),
+            'data_categories' => Dropdown::showFromArray($name, self::getDataCategories(), $options),
+            'sensitive_data'  => Dropdown::showFromArray($name, self::getSensitiveData(), $options),
             default       => parent::getSpecificValueToSelect($field, $name, $values, $options),
         };
     }

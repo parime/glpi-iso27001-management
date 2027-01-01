@@ -209,6 +209,7 @@ class Objective extends ObjectiveBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [

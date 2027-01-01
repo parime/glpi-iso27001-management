@@ -308,14 +308,16 @@ class NetworkFlow extends NetworkFlowBase
         $tab[] = ['id' => 1, 'table' => $table, 'field' => 'name', 'name' => __('Name', 'grcmanager'),
             'datatype' => 'itemlink', 'itemtype' => self::class];
         $tab[] = ['id' => 2, 'table' => $table, 'field' => 'flow_type', 'name' => __('Type', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 3, 'table' => $table, 'field' => 'source_label', 'name' => __('Source', 'grcmanager'),
             'datatype' => 'specific', 'additionalfields' => ['source_itemtype', 'source_items_id']];
         $tab[] = ['id' => 4, 'table' => $table, 'field' => 'destination_label',
             'name' => __('Destination', 'grcmanager'), 'datatype' => 'specific',
             'additionalfields' => ['destination_itemtype', 'destination_items_id']];
         $tab[] = ['id' => 5, 'table' => $table, 'field' => 'protocol', 'name' => __('Protocol', 'grcmanager'),
-            'datatype' => 'specific'];
+            'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals']];
         $tab[] = ['id' => 6, 'table' => $table, 'field' => 'ports', 'name' => __('Ports', 'grcmanager'),
             'datatype' => 'specific'];
         $tab[] = ['id' => 7, 'table' => $table, 'field' => 'justification',

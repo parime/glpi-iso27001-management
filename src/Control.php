@@ -1033,6 +1033,7 @@ class Control extends ControlBase
             'field'    => 'theme',
             'name'     => __('Theme', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -1041,6 +1042,7 @@ class Control extends ControlBase
             'field'    => 'applicability',
             'name'     => __('Applicability', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -1049,6 +1051,7 @@ class Control extends ControlBase
             'field'    => 'implementation_status',
             'name'     => __('Implementation status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [

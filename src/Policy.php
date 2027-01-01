@@ -221,6 +221,7 @@ class Policy extends PolicyBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -274,6 +275,7 @@ class Policy extends PolicyBase
             'field'    => 'category',
             'name'     => __('Category', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -282,6 +284,7 @@ class Policy extends PolicyBase
             'field'    => 'procedure_domain',
             'name'     => __('Procedure domain', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         // Issue #1783 : code court de la politique.
@@ -298,7 +301,7 @@ class Policy extends PolicyBase
         $libraryOptions[13] = ['confidentiality', __('Confidentiality', 'grcmanager')];
         foreach ($libraryOptions as $optionId => [$field, $label]) {
             $tab[] = ['id' => $optionId, 'table' => $this->getTable(), 'field' => $field, 'name' => $label]
-                + ['datatype' => 'specific'];
+                + ['datatype' => 'specific', 'searchtype' => ['equals', 'notequals']];
         }
 
         // Issue #1505 (lot 2) : normes rattachées (recherche, colonne et exports).
@@ -354,23 +357,23 @@ class Policy extends PolicyBase
         $options['value']   = $values[$field] ?? '';
 
         if ($field === 'status') {
-            return Dropdown::showFromArray($name, self::getStatuses(), $options);
+            return ChoiceSearch::select($name, self::getStatuses(), $options);
         }
         if ($field === 'category') {
-            return Dropdown::showFromArray($name, self::getCategories(), $options);
+            return ChoiceSearch::select($name, self::getCategories(), $options);
         }
         if ($field === 'procedure_domain') {
-            return Dropdown::showFromArray(
+            return ChoiceSearch::select(
                 $name,
                 OperatingProcedure::domainChoices((string) $options['value']),
                 $options
             );
         }
         if ($field === 'policy_type') {
-            return Dropdown::showFromArray($name, PolicyCatalog::typeChoices((string) $options['value']), $options);
+            return ChoiceSearch::select($name, PolicyCatalog::typeChoices((string) $options['value']), $options);
         }
         if ($field === 'confidentiality') {
-            return Dropdown::showFromArray($name, PolicyLibraryFields::confidentialityLabels(), $options);
+            return ChoiceSearch::select($name, PolicyLibraryFields::confidentialityLabels(), $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

@@ -1233,7 +1233,8 @@ class ContinuityPlan extends ContinuityPlanBase
         $tab[] = ['id' => 2, 'table' => $table, 'field' => 'id', 'name' => __('ID'), 'datatype' => 'number'];
         $tab[] = [
             'id' => 3, 'table' => $table, 'field' => 'plan_type', 'name' => __('Type'),
-            'datatype' => 'specific', 'massiveaction' => false,
+            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
+            'massiveaction' => false,
         ];
         $tab[] = [
             'id' => 4, 'table' => $table, 'field' => 'version', 'name' => __('Version', 'grcmanager'),
@@ -1241,7 +1242,8 @@ class ContinuityPlan extends ContinuityPlanBase
         ];
         $tab[] = [
             'id' => 5, 'table' => $table, 'field' => 'status', 'name' => __('Status'),
-            'datatype' => 'specific', 'massiveaction' => false,
+            'datatype' => 'specific', 'searchtype' => ['equals', 'notequals'],
+            'massiveaction' => false,
         ];
         $tab[] = [
             'id' => 6, 'table' => $table, 'field' => 'date_approved', 'name' => __('Approval date', 'grcmanager'),
@@ -1280,5 +1282,19 @@ class ContinuityPlan extends ContinuityPlanBase
         }
 
         return parent::getSpecificValueToDisplay($field, $values, $options);
+    }
+
+    public static function getSpecificValueToSelect($field, $name = '', $values = '', array $options = [])
+    {
+        $value = is_array($values) ? ($values[$field] ?? '') : $values;
+        $choices = match ($field) {
+            'plan_type' => self::typeLabels(),
+            'status'    => array_map(static fn (array $status): string => $status[0], self::statusLabels()),
+            default     => null,
+        };
+
+        return $choices === null
+            ? parent::getSpecificValueToSelect($field, $name, $values, $options)
+            : ChoiceSearch::select($name, $choices, ['value' => $value] + $options);
     }
 }

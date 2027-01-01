@@ -755,7 +755,7 @@ class DataDisclosure extends DataDisclosureBase
 
         return $choices === null
             ? parent::getSpecificValueToSelect($field, $name, $values, $options)
-            : Dropdown::showFromArray($name, $choices, ['value' => $values[$field] ?? '', 'display' => false]);
+            : ChoiceSearch::select($name, $choices, ['value' => $values[$field] ?? '', 'display' => false]);
     }
 
     // ------------------------------------------------------------------ Preuve et export.

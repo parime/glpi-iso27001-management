@@ -313,6 +313,7 @@ class AccessReview extends AccessReviewBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id'       => 3,
@@ -320,6 +321,7 @@ class AccessReview extends AccessReviewBase
             'field'    => 'frequency',
             'name'     => __('Frequency', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id'       => 4,

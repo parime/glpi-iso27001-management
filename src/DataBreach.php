@@ -826,7 +826,7 @@ class DataBreach extends DataBreachBase
             default              => null,
         };
         if ($choices !== null) {
-            return Dropdown::showFromArray($name, $choices, ['value' => $values[$field] ?? '', 'display' => false]);
+            return ChoiceSearch::select($name, $choices, ['value' => $values[$field] ?? '', 'display' => false]);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

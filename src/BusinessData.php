@@ -290,14 +290,14 @@ class BusinessData extends BusinessDataBase
             $values = [$field => $values];
         }
         if (in_array($field, ClassificationLevels::AXES, true)) {
-            return Dropdown::showFromArray($name, self::levelChoices(), [
+            return ChoiceSearch::select($name, self::levelChoices(), [
                 'value' => $values[$field] ?? '', 'display' => false,
             ]);
         }
         if ($field === 'rpo_hours') {
             $durations = [0 => Dropdown::EMPTY_VALUE] + BusinessProcess::getDurationOptions();
 
-            return Dropdown::showFromArray($name, $durations, ['value' => $values[$field] ?? 0, 'display' => false]);
+            return ChoiceSearch::select($name, $durations, ['value' => $values[$field] ?? 0, 'display' => false]);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

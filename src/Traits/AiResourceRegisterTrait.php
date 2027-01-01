@@ -20,10 +20,10 @@ declare(strict_types=1);
 namespace GlpiPlugin\Grcmanager\Traits;
 
 use CommonDBTM;
-use Dropdown;
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\AiSystem;
 use GlpiPlugin\Grcmanager\AiSystemResource;
+use GlpiPlugin\Grcmanager\ChoiceSearch;
 use GlpiPlugin\Grcmanager\EntityPerimeter;
 use GlpiPlugin\Grcmanager\Menu;
 use Html;
@@ -249,7 +249,7 @@ trait AiResourceRegisterTrait
         }
         $value = is_array($values) ? ($values[$field] ?? '') : $values;
 
-        return Dropdown::showFromArray($name, $choices, ['display' => false, 'value' => $value] + $options);
+        return ChoiceSearch::select($name, $choices, ['display' => false, 'value' => $value] + $options);
     }
 
     /**

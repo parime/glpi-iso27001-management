@@ -639,7 +639,7 @@ class TransferAssessment extends TransferAssessmentBase
             default               => null,
         };
         if ($choices !== null) {
-            return Dropdown::showFromArray($name, $choices, ['display' => false] + $options);
+            return ChoiceSearch::select($name, $choices, ['display' => false] + $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

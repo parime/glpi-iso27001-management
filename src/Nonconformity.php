@@ -438,6 +438,7 @@ class Nonconformity extends NonconformityBase
             'field'    => 'finding_type',
             'name'     => __('Finding type', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -446,6 +447,7 @@ class Nonconformity extends NonconformityBase
             'field'    => 'severity',
             'name'     => __('Severity', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -454,6 +456,7 @@ class Nonconformity extends NonconformityBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -487,6 +490,7 @@ class Nonconformity extends NonconformityBase
             'field'    => 'plugin_grcmanager_audits_id',
             'name'     => Audit::getTypeName(1),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -582,6 +586,7 @@ class Nonconformity extends NonconformityBase
             'field'    => 'body_decision',
             'name'     => __('Decision of the certification body', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
         $tab[] = [
             'id'       => 37,
@@ -661,16 +666,19 @@ class Nonconformity extends NonconformityBase
 
         switch ($field) {
             case 'finding_type':
-                return Dropdown::showFromArray($name, self::getFindingTypes(), $options);
+                return ChoiceSearch::select($name, self::getFindingTypes(), $options);
 
             case 'severity':
-                return Dropdown::showFromArray($name, self::getSeverities(), $options);
+                return ChoiceSearch::select($name, self::getSeverities(), $options);
 
             case 'status':
-                return Dropdown::showFromArray($name, self::getStatuses(), $options);
+                return ChoiceSearch::select($name, self::getStatuses(), $options);
 
             case 'body_decision':
-                return Dropdown::showFromArray($name, CertificationResponse::getDecisions(), $options);
+                return ChoiceSearch::select($name, CertificationResponse::getDecisions(), $options);
+
+            case 'plugin_grcmanager_audits_id':
+                return ChoiceSearch::itemSelect(Audit::class, $name, $options['value']);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);

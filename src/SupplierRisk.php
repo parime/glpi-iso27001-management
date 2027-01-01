@@ -213,6 +213,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'category',
             'name'     => __('Category', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -221,6 +222,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'probability',
             'name'     => __('Probability', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -229,6 +231,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'impact',
             'name'     => __('Impact', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -237,6 +240,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'risk_level',
             'name'     => __('Risk level', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -245,6 +249,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'treatment',
             'name'     => __('Treatment', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -262,6 +267,7 @@ class SupplierRisk extends SupplierRiskBase
             'field'    => 'status',
             'name'     => __('Status', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [

@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 namespace GlpiPlugin\Grcmanager\Traits;
 
-use Dropdown;
+use GlpiPlugin\Grcmanager\ChoiceSearch;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskMatrixConfig;
 use GlpiPlugin\Grcmanager\Services\Risk\RiskScale;
 use GlpiPlugin\Grcmanager\Services\Ui\Badge;
@@ -252,12 +252,12 @@ trait RiskAssessmentTrait
     protected static function commonValueToSelect(string $field, string $name, array $options): ?string
     {
         return match ($field) {
-            'category'             => Dropdown::showFromArray($name, self::getCategories(), $options),
-            'probability'          => Dropdown::showFromArray($name, self::getProbabilities(), $options),
-            'impact'               => Dropdown::showFromArray($name, self::getImpacts(), $options),
-            'risk_level'           => Dropdown::showFromArray($name, self::getRiskLevels(), $options),
-            'treatment'            => Dropdown::showFromArray($name, self::getTreatments(), $options),
-            'status'               => Dropdown::showFromArray($name, self::getStatuses(), $options),
+            'category'             => ChoiceSearch::select($name, self::getCategories(), $options),
+            'probability'          => ChoiceSearch::select($name, self::getProbabilities(), $options),
+            'impact'               => ChoiceSearch::select($name, self::getImpacts(), $options),
+            'risk_level'           => ChoiceSearch::select($name, self::getRiskLevels(), $options),
+            'treatment'            => ChoiceSearch::select($name, self::getTreatments(), $options),
+            'status'               => ChoiceSearch::select($name, self::getStatuses(), $options),
             default                => null,
         };
     }

@@ -629,6 +629,7 @@ class Training extends TrainingBase
             'field'    => 'format',
             'name'     => __('Format', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [

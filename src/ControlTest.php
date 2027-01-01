@@ -1072,6 +1072,7 @@ class ControlTest extends ControlTestBase
             'field'    => 'method',
             'name'     => __('Method', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -1080,6 +1081,7 @@ class ControlTest extends ControlTestBase
             'field'    => 'result',
             'name'     => __('Result', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         $tab[] = [
@@ -1127,6 +1129,7 @@ class ControlTest extends ControlTestBase
             'field'    => 'review_status',
             'name'     => __('Review', 'grcmanager'),
             'datatype' => 'specific',
+            'searchtype' => ['equals', 'notequals'],
         ];
 
         return $tab;

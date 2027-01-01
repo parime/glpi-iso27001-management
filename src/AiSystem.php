@@ -577,7 +577,7 @@ class AiSystem extends AiSystemBase
             default         => null,
         };
         if ($labels !== null) {
-            return Dropdown::showFromArray($name, $labels, ['display' => false] + $options);
+            return ChoiceSearch::select($name, $labels, ['display' => false] + $options);
         }
 
         return parent::getSpecificValueToSelect($field, $name, $values, $options);
@@ -679,8 +679,11 @@ class AiSystem extends AiSystemBase
     /** Registre filtré sur une catégorie de risque. */
     public static function categorySearchUrl(string $category): string
     {
+        // « Pas encore classé » : GLPI ignore un critère dont la valeur est vide.
+        $value = $category === Rules::CATEGORY_NONE ? ChoiceSearch::NONE : $category;
+
         return self::getSearchURL() . '?' . http_build_query([
-            'criteria' => [['field' => self::SEARCH_CATEGORY, 'searchtype' => 'equals', 'value' => $category]],
+            'criteria' => [['field' => self::SEARCH_CATEGORY, 'searchtype' => 'equals', 'value' => $value]],
             'reset'    => 'reset',
         ]);
     }
