@@ -15,6 +15,7 @@
  * -------------------------------------------------------------------------
  */
 
+use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Grcmanager\Pdf\PdfRenderer;
 use GlpiPlugin\Grcmanager\Pdf\RiskRegisterReport;
 use GlpiPlugin\Grcmanager\Services\Dashboard\DashboardCardService;
@@ -38,7 +39,7 @@ foreach ($byLevel['data'] as &$entry) {
 }
 unset($entry);
 
-$parts = RiskRegisterReport::parts([
+$html = TemplateRenderer::getInstance()->render('@grcmanager/pdf/risk_register_report.html.twig', [
     'report_title'       => __('Risk register', 'grcmanager'),
     'generated_at_label' => sprintf(
         __('Generated on %s', 'grcmanager'),
@@ -60,7 +61,7 @@ $parts = RiskRegisterReport::parts([
 ]);
 
 // Issue #1234 : paysage, le tableau détaillé compte seize colonnes.
-$pdf = PdfRenderer::renderPartsToPdf($parts, 'landscape');
+$pdf = PdfRenderer::renderHtmlToPdf($html, 'landscape');
 
 header('Content-Type: application/pdf');
 header('Content-Disposition: attachment; filename="registre-risques-' . date('Y-m-d') . '.pdf"');

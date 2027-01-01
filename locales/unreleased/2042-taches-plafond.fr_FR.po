@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#, php-format
+msgid "Limit of %1$d reminders and tickets per run reached: %2$d left, handled at the next runs."
+msgstr "Plafond de %1$d rappels et tickets par passage atteint : %2$d restants, traités aux passages suivants."
