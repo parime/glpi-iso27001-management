@@ -13,6 +13,7 @@
  # -------------------------------------------------------------------------
  #}
 {# Encadré « À quoi sert cette page ? » des écrans du menu GRC & Conformité (repliable, choix retenu par page).
+   Ouvert à la première visite de la page, replié ensuite : le contenu passe en premier, l'aide reste à un clic.
    Issue #663 : titre en couleur du texte (contraste en thème sombre), focus visible, icônes décoratives masquées. #}
 {% set help_id = 'grc-help-' ~ page %}
 <div class="container-fluid mt-2 mb-2">
@@ -36,12 +37,18 @@
    (function () {
       const key = 'grcmanager.help.{{ page }}';
       const panel = document.getElementById('{{ help_id }}');
+      const toggle = document.querySelector('[aria-controls="{{ help_id }}"]');
       try {
-         if (window.localStorage.getItem(key) === 'hidden') {
+         const state = window.localStorage.getItem(key);
+         if (state === 'hidden' || state === 'seen') {
             panel.classList.remove('show');
+            toggle.classList.add('collapsed');
+            toggle.setAttribute('aria-expanded', 'false');
+         } else if (state === null) {
+            window.localStorage.setItem(key, 'seen');
          }
          panel.addEventListener('hidden.bs.collapse', function () { window.localStorage.setItem(key, 'hidden'); });
-         panel.addEventListener('shown.bs.collapse', function () { window.localStorage.removeItem(key); });
+         panel.addEventListener('shown.bs.collapse', function () { window.localStorage.setItem(key, 'open'); });
       } catch (e) {
          // Stockage du navigateur indisponible : l'encadré reste simplement ouvert.
       }

@@ -32,7 +32,7 @@ if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     \GlpiPlugin\Grcmanager\Compat\LegacyNamespace::register();
 }
 
-define('PLUGIN_GRCMANAGER_VERSION', '2.127.0');
+define('PLUGIN_GRCMANAGER_VERSION', '2.128.0');
 define('PLUGIN_GRCMANAGER_MIN_GLPI', '11.0.0');
 // GLPI 11 and 12 from a single code base (see src/Compat/).
 define('PLUGIN_GRCMANAGER_MAX_GLPI', '12.99.99');
@@ -300,7 +300,12 @@ function plugin_init_grcmanager(): void
     // Issue #1076 : messages annoncés aux lecteurs d'écran (zones role=status et role=alert, filtres
     // des listes), sur toutes les pages pour les onglets GRC des fiches du cœur.
     // Issue #1949 : onglet courant visible dans une barre d'onglets qui défile.
-    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = ['js/grcmanager-a11y.js', 'js/grcmanager-tabs.js'];
+    // Page de configuration : sommaire de l'onglet et retour sur le bloc enregistré.
+    $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['grcmanager'] = [
+        'js/grcmanager-a11y.js',
+        'js/grcmanager-tabs.js',
+        'js/grcmanager-config.js',
+    ];
 
     // Issue #25 (lien registre de risques <-> actifs GLPI/CMDB) : onglet "Risques" en lecture
     // seule sur la fiche de chaque actif potentiellement lié (voir
@@ -889,6 +894,14 @@ function plugin_init_grcmanager(): void
     $PLUGIN_HOOKS[Hooks::DASHBOARD_FILTERS]['grcmanager'] = [
         \GlpiPlugin\Grcmanager\Services\Dashboard\StandardDashboardFilter::class,
     ];
+
+    // Fiche enregistrée sans son titre : refus commun à tous les types (formulaire, action en masse, import, API),
+    // et champ en cause transmis à la page affichée après le refus.
+    \GlpiPlugin\Grcmanager\RequiredField::register($PLUGIN_HOOKS);
+    $formErrors = \GlpiPlugin\Grcmanager\FormErrors::headerTag($_SERVER);
+    if ($formErrors !== null) {
+        $PLUGIN_HOOKS[Hooks::ADD_HEADER_TAG]['grcmanager'] = [$formErrors];
+    }
 
     // Encarts de l'accueil : état des services en interface simplifiée (issue #862), formations en
     // attente de la personne connectée dans les deux interfaces (issue #1956).

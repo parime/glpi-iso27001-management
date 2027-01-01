@@ -3,7 +3,7 @@
 Un auditeur demande souvent si le plan de traitement des risques avance comme prévu (articles 6.1.3
 et 8.3). L'onglet **Trajectoire projetée** de chaque risque y répond d'un coup d'œil :
 
-1. Sur la fiche du risque, choisissez le traitement **Mitiger** ou **Transférer**, renseignez la
+1. Sur la fiche du risque, choisissez le traitement **Réduire** ou **Transférer**, renseignez la
    **probabilité résiduelle** et l'**impact résiduel** (le niveau visé une fois le traitement
    terminé), puis ajoutez les actions du plan de traitement, chacune avec une **échéance**.
 2. Ouvrez l'onglet **Trajectoire projetée**. La courbe en pointillés bleus part du niveau actuel et
@@ -16,7 +16,7 @@ et 8.3). L'onglet **Trajectoire projetée** de chaque risque y répond d'un coup
    attendu ensuite.
 
 Une action sans échéance est signalée : la courbe prévue n'atteint pas le niveau visé tant qu'elle
-n'en a pas. Pour une vue d'ensemble, la **Cartographie des risques** affiche en bas la carte
+n'en a pas. Pour une vue d'ensemble, la **Carte des risques** affiche en bas la carte
 **Trajectoire projetée du registre** : la somme des scores des risques en traitement, prévue et
 réelle, puis la liste des risques avec l'état de leur plan, les retards en premier. Tout est en
 lecture seule : rien n'est modifié automatiquement.

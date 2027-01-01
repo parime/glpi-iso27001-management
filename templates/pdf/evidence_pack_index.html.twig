@@ -13,7 +13,9 @@
  # -------------------------------------------------------------------------
  #}
 {# Issue #868 : index PDF du dossier de preuves (7.5.3, 9.2) : mesure par mesure et sous-article par
-   sous-article, chaque pièce avec sa date, son état, son nom dans l'archive et son empreinte. #}
+   sous-article, une ligne par pièce avec sa date, son état, son nom dans l'archive et son empreinte.
+   Un long index est rendu en plusieurs parties (EvidencePack::renderIndex()) ; le résumé n'est que
+   dans la première. #}
 {% include '@grcmanager/pdf/_pdf_style.html.twig' %}
 <style>
   .pill { display: inline-block; padding: 1px 6px; border-radius: 8px; font-size: 8.5px; font-weight: bold; }
@@ -30,6 +32,7 @@
 {% macro pill(text, tone) %}<span class="pill pill-{{ tone }}">{{ text }}</span>{% endmacro %}
 {% import _self as m %}
 
+{% if first_part %}
 <h2>{{ __('Evidence pack', 'grcmanager') }}</h2>
 <table class="grcmanager-pdf-summary">
   <tr><td>{{ __('Perimeter', 'grcmanager') }}</td><td><strong>{{ perimeter }}</strong></td></tr>
@@ -42,30 +45,26 @@
   </td></tr>
 </table>
 <p class="muted">{{ __('This index lists the evidence that the person who generated the pack can read, in the perimeter entity and its sub-entities. Expired evidence is listed but not included. Each included file is stored once in the "evidence" folder of the archive; its SHA-256 fingerprint is given here and in the SHA256SUMS.txt file, to check that nothing was changed.', 'grcmanager') }}</p>
+{% endif %}
 
 {% for group in groups %}
   <h2>{{ group.title }}</h2>
   <table class="grcmanager-pdf-table">
     <thead><tr><th>{{ __('Reference', 'grcmanager') }}</th><th>{{ __('Evidence', 'grcmanager') }}</th><th>{{ __('State', 'grcmanager') }}</th></tr></thead>
     <tbody>
-      {% for row in group.rows %}
+      {% for line in group.lines %}
+        {% set link = line.link %}
         <tr>
-          <td style="width: 28%;">{{ m.pill(row.code, 'clause') }} {{ row.title }}{% if row.status %}<br><span class="muted">{{ row.status }}</span>{% endif %}</td>
-          {% if row.links is empty %}
-            <td colspan="2" class="muted">{{ row.applicable ? __('No evidence attached', 'grcmanager') : '-' }}</td>
+          <td style="width: 28%;">{{ m.pill(line.code, 'clause') }} {{ line.title }}{% if line.status %}<br><span class="muted">{{ line.status }}</span>{% endif %}</td>
+          {% if link is null %}
+            <td colspan="2" class="muted">{{ line.applicable ? __('No evidence attached', 'grcmanager') : '-' }}</td>
           {% else %}
             <td>
-              {% for link in row.links %}
-                <div>{{ link.name }}<span class="muted">{% if link.date %} - {{ link.date }}{% endif %}{% if link.valid_until %} - {{ __('valid until %s', 'grcmanager')|format(link.valid_until) }}{% endif %}</span></div>
-                {% if link.stale %}<div>{{ m.pill(__('Not renewed in time', 'grcmanager'), 'warning') }} <span class="muted">{{ __('Recurring renewal due on %s', 'grcmanager')|format(link.next_due) }}</span></div>{% endif %}
-                {% if link.sha256 %}<div class="hash">{{ link.entry }}<br>SHA-256 {{ link.sha256 }}</div>{% endif %}
-              {% endfor %}
+              <div>{{ link.name }}<span class="muted">{% if link.date %} - {{ link.date }}{% endif %}{% if link.valid_until %} - {{ __('valid until %s', 'grcmanager')|format(link.valid_until) }}{% endif %}</span></div>
+              {% if link.stale %}<div>{{ m.pill(__('Not renewed in time', 'grcmanager'), 'warning') }} <span class="muted">{{ __('Recurring renewal due on %s', 'grcmanager')|format(link.next_due) }}</span></div>{% endif %}
+              {% if link.sha256 %}<div class="hash">{{ link.entry }}<br>SHA-256 {{ link.sha256 }}</div>{% endif %}
             </td>
-            <td style="width: 18%;">
-              {% for link in row.links %}
-                <div>{{ m.pill(states[link.state].label, states[link.state].tone) }}</div>
-              {% endfor %}
-            </td>
+            <td style="width: 18%;">{{ m.pill(states[link.state].label, states[link.state].tone) }}</td>
           {% endif %}
         </tr>
       {% else %}

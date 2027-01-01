@@ -15,7 +15,6 @@
  * -------------------------------------------------------------------------
  */
 
-use Glpi\Application\View\TemplateRenderer;
 use Glpi\Search\Input\QueryBuilder;
 use GlpiPlugin\Grcmanager\Services\DefaultSearchColumns;
 
@@ -30,24 +29,10 @@ Session::checkRight(\GlpiPlugin\Grcmanager\Nonconformity::$rightname, READ);
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('nonconformity');
 
-// Owner-scoped default view (same "Mes ..." shortcut already offered by front/risk.php): a
-// one-click link to this same list pre-filtered on the "Responsable" search option (id 4, see
-// \GlpiPlugin\Grcmanager\Nonconformity::rawSearchOptions()) to the logged-in user's own ID.
-$myCapaURL = \GlpiPlugin\Grcmanager\Nonconformity::getSearchURL() . '?' . http_build_query([
-    'criteria' => [
-        ['field' => 4, 'searchtype' => 'equals', 'value' => Session::getLoginUserID()],
-    ],
-]);
-TemplateRenderer::getInstance()->display('@grcmanager/_list_toolbar.html.twig', [
-    'buttons' => [[
-        'url'   => $myCapaURL,
-        'icon'  => 'ti-user-check',
-        'label' => __('My corrective/preventive actions', 'grcmanager'),
-    ]],
-]);
-
 // Same URL-driven search fix as front/risk.php/front/control.php/front/audit.php.
 $params = QueryBuilder::manageParams(\GlpiPlugin\Grcmanager\Nonconformity::class, $_GET);
+// Vues toutes prêtes, dont « Mes actions correctives/préventives ».
+\GlpiPlugin\Grcmanager\Services\Ui\RegisterGuide::show(\GlpiPlugin\Grcmanager\Nonconformity::class, $params);
 
 \GlpiPlugin\Grcmanager\Services\Ui\SearchPage::show(
     \GlpiPlugin\Grcmanager\Nonconformity::class,

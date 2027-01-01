@@ -58,7 +58,7 @@
          </div>
       </div>
    {% endif %}
-   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true}) }}
+   {{ fields.textField('title', item.fields['title'], __('Title', 'grcmanager'), {'full_width': true, 'required': true}) }}
    {{ fields.dropdownArrayField('plugin_grcmanager_trainings_id', item.fields['plugin_grcmanager_trainings_id'] ?: 0, main_trainings, __('Session of the training', 'grcmanager'), {
       'add_field_html': main_url ? '<a href="' ~ main_url|e('html_attr') ~ '" class="ms-2"><i class="ti ti-arrow-up-right"></i> ' ~ __('View the training', 'grcmanager')|e ~ '</a>' : '',
    }) }}

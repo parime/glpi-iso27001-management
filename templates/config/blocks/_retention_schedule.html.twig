@@ -54,7 +54,7 @@
                <input type="hidden" name="id" value="{{ retention.editing ? r.id : 0 }}">
                <div class="row g-3">
                   <div class="col-md-6">
-                     <label class="form-label" for="grc-retention-name">{{ __('Category of data', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-retention-name">{{ __('Category of data', 'grcmanager') }}</label>
                      <input type="text" class="form-control" id="grc-retention-name" name="name" maxlength="255" required value="{{ r.name }}">
                   </div>
                   <div class="col-md-6">

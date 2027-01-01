@@ -165,6 +165,17 @@ final class RiskRegisterImportTest extends GrcmanagerIntegrationTestCase
         $this->assertSame('Saisie dans GLPI', $this->risk("$ref-02")->fields['justification']);
     }
 
+    /** Ancien libellé français de la décision « réduire » : un fichier déjà exporté reste reconnu. */
+    public function testFormerFrenchTreatmentLabelIsStillRecognised(): void
+    {
+        $ref = 'PHPU-' . $this->suffix;
+        $import = $this->import("reference;title;category;probability;impact;treatment\n"
+            . "$ref-01;Ancien libellé;technical;3;4;Mitiger\n");
+
+        $this->assertSame([], $import['errors']);
+        $this->assertSame('mitigate', $this->risk("$ref-01")->fields['treatment']);
+    }
+
     /**
      * @return list<string>
      */

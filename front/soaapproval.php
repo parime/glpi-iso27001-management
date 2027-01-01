@@ -111,6 +111,10 @@ if (isset($_POST['answer'])) {
 }
 
 \GlpiPlugin\Grcmanager\Menu::header(\GlpiPlugin\Grcmanager\Control::class, __('SoA approval', 'grcmanager'));
+// Barre de la rubrique : retour à la SoA (absente pour un approbateur sans droit de lecture).
+if ($canRead) {
+    \GlpiPlugin\Grcmanager\Menu::showSection(\GlpiPlugin\Grcmanager\Control::class);
+}
 // Encadré « À quoi sert cette page ? ».
 \GlpiPlugin\Grcmanager\PageHelp::show('soaapproval');
 

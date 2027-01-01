@@ -5,7 +5,7 @@ chaque risque appartient à une entité : un utilisateur limité à Filiale Nord
 de Filiale Nord. Pour qu'une filiale tienne sa propre Déclaration d'Applicabilité :
 
 1. Choisissez l'entité Filiale Nord dans le sélecteur d'entité de GLPI.
-2. Ouvrez Conformité > Contrôles Annexe A : l'encadré indique « Filiale Nord suit la SoA de Entité
+2. Ouvrez GRC & Conformité > Mesures de sécurité (SoA) : l'encadré indique « Filiale Nord suit la SoA de Entité
    racine ». Cliquez sur **Créer la SoA de cette entité** et confirmez.
 3. Les 93 mesures de Filiale Nord reprennent l'applicabilité et les justifications de la SoA commune ;
    revoyez-les une à une, puis demandez l'approbation de la direction comme pour la SoA commune.

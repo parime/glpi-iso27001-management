@@ -94,7 +94,7 @@
    (function () {
       const draw = function () {
          const gauge = document.getElementById('grc-maturity-gauge');
-         window.echarts.init(gauge).setOption({
+         window.GrcManagerA11y.chart(gauge).setOption({
             series: [{
                type: 'gauge', min: 0, max: 100, startAngle: 210, endAngle: -30,
                progress: {show: true, width: 14, itemStyle: {color: gauge.dataset.color}},
@@ -106,7 +106,7 @@
          const radar = document.getElementById('grc-maturity-radar');
          if (radar) {
             const themes = JSON.parse(radar.dataset.themes);
-            window.echarts.init(radar).setOption({
+            window.GrcManagerA11y.chart(radar).setOption({
                radar: {indicator: themes.map(function (t) { return {name: t.label, max: 100}; })},
                series: [{type: 'radar', areaStyle: {opacity: 0.25}, data: [{value: themes.map(function (t) { return t.value; })}]}]
             });
@@ -114,7 +114,7 @@
          const history = document.getElementById('grc-maturity-history');
          if (history) {
             const points = JSON.parse(history.dataset.history);
-            window.echarts.init(history).setOption({
+            window.GrcManagerA11y.chart(history).setOption({
                grid: {left: 40, right: 20, top: 20, bottom: 30},
                xAxis: {type: 'category', data: points.map(function (p) { return p.month; })},
                yAxis: {type: 'value', min: 0, max: 100},
@@ -123,13 +123,6 @@
             });
          }
       };
-      if (typeof window.echarts === 'undefined') {
-         const script = document.createElement('script');
-         script.src = '{{ config('root_doc') }}/lib/echarts.min.js';
-         script.onload = draw;
-         document.head.appendChild(script);
-      } else {
-         draw();
-      }
+      {{ include('@grcmanager/_draw_chart.html.twig', {}, with_context = false) }}
    })();
 </script>

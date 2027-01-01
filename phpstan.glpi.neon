@@ -1,7 +1,7 @@
 # Issue #146 : analyse statique de TOUT le plugin (inc/, front/, src/, setup.php, hook.php), avec
 # les sources de GLPI. phpstan.neon.dist ne couvre que les services en PHP pur, analysables sans
-# GLPI ; cette configuration tourne dans le conteneur GLPI de la CI (job « Installation reelle sur
-# GLPI »), où le plugin est dans plugins/grcmanager.
+# GLPI ; cette configuration tourne dans le conteneur GLPI de la CI (job « GLPI 11 - integration,
+# installation et PHPStan »), où le plugin est dans plugins/grcmanager.
 #
 # Aucune base d'exceptions : les 42 signalements de départ ont été corrigés (issue #146). Un
 # nouveau signalement se corrige ; à défaut, il s'ignore sur sa ligne avec sa justification.

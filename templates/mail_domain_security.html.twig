@@ -95,11 +95,11 @@
                                  <input type="hidden" name="id" value="{{ d.id }}">
                                  <button type="submit" class="btn btn-sm btn-outline-primary" name="check_domain" value="1"><i class="ti ti-refresh me-1"></i>{{ __('Check now', 'grcmanager') }}</button>
                               </form>
-                              <a class="btn btn-sm btn-ghost-secondary" href="{{ action }}?edit={{ d.id }}#grc-mail-domain-form" title="{{ __('Edit', 'grcmanager') }}"><i class="ti ti-pencil"></i></a>
+                              <a class="btn btn-sm btn-ghost-secondary" href="{{ action }}?edit={{ d.id }}#grc-mail-domain-form" title="{{ __('Edit', 'grcmanager') }}" aria-label="{{ __('Edit', 'grcmanager') }}"><i class="ti ti-pencil"></i></a>
                               <form method="post" action="{{ action }}" class="d-inline">
                                  <input type="hidden" name="_glpi_csrf_token" value="{{ call('GlpiPlugin\\Grcmanager\\Compat\\Csrf::token') }}">
                                  <input type="hidden" name="id" value="{{ d.id }}">
-                                 <button type="submit" class="btn btn-sm btn-ghost-danger" name="delete_domain" value="1" title="{{ __('Remove', 'grcmanager') }}" onclick="return confirm('{{ __('Remove this domain from the list? Nothing is changed in the DNS.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
+                                 <button type="submit" class="btn btn-sm btn-ghost-danger" name="delete_domain" value="1" title="{{ __('Remove', 'grcmanager') }}" aria-label="{{ __('Remove', 'grcmanager') }}" onclick="return confirm('{{ __('Remove this domain from the list? Nothing is changed in the DNS.', 'grcmanager')|e('js') }}');"><i class="ti ti-trash"></i></button>
                               </form>
                            </td>
                         {% endif %}

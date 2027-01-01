@@ -156,7 +156,7 @@
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-shield-exclamation text-danger me-1"></i>{{ __('Create a security incident', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the incident. The messages are not copied.', 'grcmanager') }}</p>
-                     <label class="form-label" for="grc-wb-incident-name">{{ __('Title', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-wb-incident-name">{{ __('Title', 'grcmanager') }}</label>
                      <input type="text" class="form-control mb-2" id="grc-wb-incident-name" name="name" maxlength="255" required value="{{ prefill_name }}">
                      <label class="form-label" for="grc-wb-incident-content">{{ __('Description', 'grcmanager') }}</label>
                      <textarea class="form-control mb-2" id="grc-wb-incident-content" name="content" rows="4" maxlength="{{ max_text }}" required>{{ prefill_content }}</textarea>
@@ -173,7 +173,7 @@
                      <input type="hidden" name="id" value="{{ r.id }}">
                      <h4><i class="ti ti-alert-triangle text-orange me-1"></i>{{ __('Create a risk', 'grcmanager') }}</h4>
                      <p class="text-muted small">{{ __('Check the text and remove any detail that could identify the author before creating the risk, to be completed afterwards (owner, likelihood, impact).', 'grcmanager') }}</p>
-                     <label class="form-label" for="grc-wb-risk-name">{{ __('Title', 'grcmanager') }}</label>
+                     <label class="form-label required" for="grc-wb-risk-name">{{ __('Title', 'grcmanager') }}</label>
                      <input type="text" class="form-control mb-2" id="grc-wb-risk-name" name="name" maxlength="255" required value="{{ prefill_name }}">
                      <label class="form-label" for="grc-wb-risk-category">{{ __('Category', 'grcmanager') }}</label>
                      <select class="form-select mb-2" id="grc-wb-risk-category" name="category">

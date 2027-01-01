@@ -181,6 +181,13 @@ class ConsistencyCheck extends CommonGLPI
                     'grcmanager'
                 ),
             ],
+            'record_without_title'                 => [
+                'label' => __('Records without a title', 'grcmanager'),
+                'fix'   => __(
+                    'Open the record and give it a title, so that it can be found in the lists.',
+                    'grcmanager'
+                ),
+            ],
             'control_without_approved_policy'      => [
                 'label' => __(
                     'Applicable controls not covered by an approved text of the policy library whose review is up '
@@ -712,6 +719,7 @@ class ConsistencyCheck extends CommonGLPI
         return match ($key) {
             'policy_review_overdue'                => self::policyReview($today, $number),
             'policy_without_owner'                 => self::policyOwner(),
+            'record_without_title'                 => self::untitledRecords(),
             'control_without_approved_policy'      => PolicyCoverage::consistencyGaps($today),
             'risk_without_owner', 'risk_review_overdue', 'risk_without_decision', 'risk_accepted_without_approval'
                                                    => self::riskRule($cache, $key, $today, $number, $level),
@@ -828,6 +836,25 @@ class ConsistencyCheck extends CommonGLPI
         }
 
         return ['total' => count($readable), 'gaps' => $gaps];
+    }
+
+    /**
+     * Fiches de tous les registres enregistrées sans titre, que la personne peut lire.
+     *
+     * @return array{total: int, gaps: list<array<string, mixed>>}|null
+     */
+    private static function untitledRecords(): ?array
+    {
+        $records = RequiredField::untitled();
+        if ($records === null) {
+            return null;
+        }
+        $gaps = [];
+        foreach ($records as $record) {
+            $gaps[] = self::gap($record['itemtype'], $record['id'], '', __('No title', 'grcmanager'));
+        }
+
+        return ['total' => count($gaps), 'gaps' => $gaps];
     }
 
     private static function reviewDetail(mixed $date, ?string $state): ?string
